@@ -102,6 +102,29 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
   </style>
+<style>
+#new-1{direction:rtl;padding:72px 0 82px;background:radial-gradient(ellipse at 50% 42%,rgba(31,94,123,.2),transparent 60%);border-top:1px solid var(--line);overflow:hidden}
+#new-1 .map-wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+#new-1 .map-head{text-align:center;margin:0 auto 25px;max-width:740px}
+#new-1 h2{margin:0 0 9px;font-size:clamp(25px,4vw,38px);line-height:1.4}
+#new-1 p{color:var(--muted);margin:0}
+#new-1 .mapbox{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,34,57,.88),rgba(8,22,38,.88));box-shadow:0 22px 70px #0004;overflow:hidden}
+#new-1 svg{display:block;width:100%;height:auto;min-height:310px}
+#new-1 .land{fill:#17314a;stroke:#31516a;stroke-width:1.2;opacity:.83}
+#new-1 .gridline{stroke:#8cb4ca;stroke-opacity:.07;stroke-width:1}
+#new-1 .route{fill:none;stroke:#5be0b0;stroke-width:2;stroke-dasharray:7 8;opacity:.8;animation:dash 3s linear infinite}
+#new-1 .route.alt{stroke:#55c7e9;animation-duration:4.5s}
+#new-1 .route.alert{stroke:#ff7184;opacity:.95;animation-duration:2s}
+#new-1 .pulse{fill:#5be0b0;filter:drop-shadow(0 0 7px #5be0b0)}
+#new-1 .pulse.bad{fill:#ff7184;filter:drop-shadow(0 0 8px #ff7184)}
+#new-1 .legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:15px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+#new-1 .legend span{display:flex;align-items:center;gap:8px}
+#new-1 .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 10px currentColor}
+#new-1 .dot.cyan{background:var(--cyan)}#new-1 .dot.red{background:#ff7184}
+#new-1 .map-note{position:absolute;top:15px;right:17px;color:#d4e4f1;font-size:12px;background:#07111fbd;border:1px solid var(--line);padding:5px 11px;border-radius:30px}
+@keyframes dash{to{stroke-dashoffset:-60}}
+@media(max-width:600px){#new-1{padding:52px 0}#new-1 svg{min-height:230px}.map-note{font-size:10px!important}}
+</style>
 </head>
 <body>
   <header class="top">
@@ -228,7 +251,25 @@
     </section>
   </main>
 
-  <footer>
+  <section id="new-1" aria-labelledby="cyber-map-title">
+ <div class="map-wrap">
+  <div class="map-head"><h2 id="cyber-map-title">خريطة الهجمات السيبرانية حول العالم</h2><p>رؤية مباشرة لمسارات التهديدات الرقمية ونقاط الرصد الدولية — تصور توضيحي متحرك.</p></div>
+  <div class="mapbox">
+   <div class="map-note">رصد عالمي · محاكاة توضيحية</div>
+   <svg viewBox="0 0 1000 470" role="img" aria-label="خريطة عالمية توضح مسارات هجمات سيبرانية بين القارات">
+    <defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8cb4ca" opacity=".16"/></pattern></defs>
+    <rect width="1000" height="470" fill="url(#dots)"/>
+    <g class="gridline"><path d="M0 117H1000M0 235H1000M0 352H1000M200 0V470M400 0V470M600 0V470M800 0V470"/></g>
+    <g class="land">
+     <path d="M96 112l35-28 57-8 34 18 44 3 31 27-10 23-35 5-18 30-33 7-16 32-31-7-22-29-28-9-29-31-23-8zM203 231l34 5 25 25-8 37-20 29-9 41-19 33-18-23-4-39-21-36 7-38zM397 105l37-20 55 7 15 22 41-4 28 19 34-5 40 19-13 19-43 1-18 23-42-4-26 18-34-12-27 14-34-17-24-30-28-4-12-24zM466 205l29 6 30 30-4 39-24 31-12 51-25 24-19-27-4-39-17-27 8-42zM620 115l31-18 59 11 24 22 52 2 31 26-23 24-52-7-28 19-38-11-36 14-36-22-19-31zM754 287l38-16 46 9 25 29-18 30-46 18-38-17-20-28z"/>
+    </g>
+    <g id="routes"></g><g id="nodes"></g>
+   </svg>
+   <div class="legend"><span><i class="dot red"></i>محاولات هجوم</span><span><i class="dot cyan"></i>مراكز رصد</span><span><i class="dot"></i>مسارات التهديد</span></div>
+  </div>
+ </div>
+</section>
+<footer>
     <div class="wrap foot">
       <a class="brand" href="#home"><span class="logo">盾</span> درع</a>
       <span>الأمن السيبراني الذي يحمي أعمالك.</span>
@@ -253,5 +294,14 @@
       window.location.href='mailto:hello@dera3.iq?subject='+subject+'&body='+body;
     });
   </script>
+<script>
+(()=>{const r=document.querySelector('#new-1 #routes'),n=document.querySelector('#new-1 #nodes');if(!r||!n)return;
+const pts=[[155,140],[237,285],[480,128],[502,263],[675,145],[795,308],[850,180],[358,161],[585,177],[735,160],[440,304],[270,170]];
+const links=[[0,2],[2,4],[4,6],[6,1],[8,2],[3,4],[7,5],[11,9],[0,5],[10,6],[1,8],[9,3]];
+links.forEach(([a,b],i)=>{const p=pts[a],q=pts[b],cx=(p[0]+q[0])/2,cy=Math.min(p[1],q[1])-45;
+const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M${p[0]} ${p[1]} Q${cx} ${cy} ${q[0]} ${q[1]}`);path.setAttribute('class','route '+(i%4===0?'alert':i%2?'alt':''));r.appendChild(path)});
+pts.forEach((p,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%3===0?4:3);c.setAttribute('class','pulse '+(i%4===0?'bad':''));n.appendChild(c)});
+})();
+</script>
 </body>
 </html>
