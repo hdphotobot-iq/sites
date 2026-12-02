@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>درع | الأمن السيبراني الذي يحمي أعمالك</title>
+  <meta name="description" content="درع شركة عراقية للأمن السيبراني. نحمي أعمالك بالفحص الأمني، الاستجابة للحوادث، وحلول الحماية المصممة لاحتياجاتك.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07111f;--panel:#0c1a2b;--panel2:#102239;--text:#eef5ff;--muted:#a5b6ca;--green:#5be0b0;--cyan:#55c7e9;--line:rgba(201,224,255,.12);--radius:20px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Cairo",sans-serif;line-height:1.8}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .top{position:sticky;top:0;z-index:10;background:rgba(7,17,31,.86);backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-.5px}
+    .logo{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--cyan));color:#07111f}
+    .logo svg{width:25px;height:25px}
+    .links{display:flex;align-items:center;gap:27px;color:#cfdae8;font-size:14px}
+    .links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 20px;border-radius:12px;background:linear-gradient(120deg,var(--green),var(--cyan));color:#06131d;font-weight:800;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #5be0b033}
+    .menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 11px;font-size:19px}
+    .hero{position:relative;overflow:hidden;padding:92px 0 78px;background:radial-gradient(ellipse at 10% 5%,#12444855,transparent 42%),radial-gradient(ellipse at 90% 70%,#123e6b55,transparent 43%)}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:65px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid #5be0b044;border-radius:30px;background:#5be0b00e;color:var(--green);font-size:13px;font-weight:700}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+    h1{font-size:clamp(38px,5vw,62px);line-height:1.28;letter-spacing:-1.7px;margin:20px 0 15px}
+    h1 span{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:17px;max-width:570px;margin:0 0 27px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:10px 19px;border:1px solid var(--line);border-radius:12px;color:var(--text);font-weight:700}
+    .btn-outline:hover{border-color:var(--green);color:var(--green)}
+    .visual{position:relative;min-height:360px;display:grid;place-items:center}
+    .orb{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#70f4c755,transparent 67%);filter:blur(8px)}
+    .shield{position:relative;width:225px;height:260px;display:grid;place-items:center;filter:drop-shadow(0 18px 35px #4be0b02c)}
+    .shield svg{width:100%;height:100%}
+    .float-card{position:absolute;padding:13px 16px;background:#0e2032dd;border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);font-size:13px}
+    .float-card strong{display:block;font-size:14px;color:var(--text)}
+    .float-card span{color:var(--muted)}
+    .fc1{top:52px;right:0}.fc2{bottom:48px;left:0}
+    .status{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-left:7px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px}
+    .stat{background:#0a1726;padding:15px;text-align:center}.stat b{font-size:21px;color:var(--green)}.stat small{display:block;color:var(--muted);font-size:12px}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:650px;margin:0 auto 38px}
+    .section-head h2{font-size:clamp(28px,4vw,40px);line-height:1.35;margin:0 0 10px}
+    .section-head p{color:var(--muted);margin:0}
+    .accent{color:var(--green)}
+    .services{background:linear-gradient(180deg,#091625,#0a1726)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#102239aa,#0b1929)}
+    .card:hover{border-color:#5be0b055;transform:translateY(-3px);transition:.2s}
+    .icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#5be0b016;color:var(--green);font-size:22px}
+    .card h3{font-size:19px;margin:15px 0 7px}
+    .card p{color:var(--muted);font-size:14px;margin:0}
+    .assessment{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+    .assessment h2{font-size:clamp(28px,4vw,40px);line-height:1.4;margin:0 0 12px}
+    .assessment p{color:var(--muted)}
+    .checklist{display:grid;gap:12px;margin:24px 0}
+    .check{display:flex;gap:11px;align-items:flex-start;color:#dce8f5}
+    .check i{font-style:normal;color:var(--green);font-weight:800}
+    .audit-box{padding:28px;border:1px solid #5be0b033;background:linear-gradient(145deg,#102b34,#0d1c2b);border-radius:22px}
+    .audit-box h3{margin:0 0 8px;font-size:22px}
+    .audit-box>p{font-size:14px;margin:0 0 20px}
+    .field{margin-bottom:13px}
+    .field label{display:block;font-size:13px;color:#c5d3e3;margin-bottom:5px}
+    .field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#071522;color:var(--text);font:inherit;font-size:14px;outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
+    .field textarea{resize:vertical;min-height:75px}
+    .audit-box .btn{width:100%;font:inherit}
+    .note{font-size:12px!important;text-align:center;margin-top:12px!important;color:#91a4ba!important}
+    .why{background:radial-gradient(ellipse at 50% 100%,#12444833,transparent 60%)}
+    .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .why-item{padding:20px 17px;border-right:2px solid #5be0b077}
+    .why-item h3{font-size:16px;margin:0 0 5px}
+    .why-item p{font-size:13px;color:var(--muted);margin:0}
+    .cta{padding:48px;border-radius:24px;text-align:center;border:1px solid #5be0b033;background:radial-gradient(ellipse at 50% 0%,#16484a88,transparent 70%),#0c1a2b}
+    .cta h2{font-size:clamp(27px,4vw,39px);margin:0 0 8px}
+    .cta p{color:var(--muted);margin:0 auto 23px;max-width:570px}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .foot-links{display:flex;gap:18px}.foot-links a:hover{color:var(--green)}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.show{opacity:1;transform:none}
+    @media(max-width:800px){
+      .hero-grid{grid-template-columns:1fr;gap:20px}.visual{min-height:310px}
+      .grid{grid-template-columns:repeat(2,1fr)}.assessment{grid-template-columns:1fr;gap:25px}
+      .why-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(100% - 30px,1120px)}nav{height:66px}.menu{display:block}
+      .links{display:none;position:absolute;top:65px;left:0;right:0;padding:18px 22px;background:#091625;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:12px}
+      .links.open{display:flex}.links .btn{width:100%}.nav-cta{display:none}
+      .hero{padding:60px 0 45px}h1{font-size:39px}
+      section{padding:60px 0}.grid{grid-template-columns:1fr}.why-grid{grid-template-columns:1fr 1fr}
+      .why-item{padding:14px 12px}.cta{padding:30px 18px}.fc1{right:-4px}.fc2{left:-4px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <nav class="wrap" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#home" aria-label="درع، الصفحة الرئيسية">
+        <span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 20 5v6c0 5.2-3.4 9-8 11-4.6-2-8-5.8-8-11V5l8-3Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        درع
+      </a>
+      <button class="menu" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <div class="links" id="navLinks">
+        <a href="#services">خدماتنا</a>
+        <a href="#assessment">الفحص الأمني</a>
+        <a href="#why">لماذا درع؟</a>
+        <a href="#contact">تواصل معنا</a>
+        <a class="btn" href="#assessment">اطلب فحصاً أمنياً</a>
+      </div>
+      <a class="btn nav-cta" href="#contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <span class="eyebrow"><span class="dot"></span> خبرة عراقية، حماية بمعايير عالمية</span>
+          <h1>أمان أعمالك يبدأ<br>من <span>درعٍ تثق به</span></h1>
+          <p>نساعد المؤسسات العراقية على اكتشاف المخاطر الرقمية وتقليلها، بحلول أمن سيبراني عملية تناسب أعمالك وتحمي بياناتك.</p>
+          <div class="actions">
+            <a class="btn" href="#assessment">ابدأ بالفحص الأمني <span aria-hidden="true">←</span></a>
+            <a class="btn-outline" href="#services">اكتشف خدماتنا</a>
+          </div>
+          <div class="stats" aria-label="مزايا درع">
+            <div class="stat"><b>استباقي</b><small>نكتشف قبل أن تتفاقم المخاطر</small></div>
+            <div class="stat"><b>محلي</b><small>فهم لاحتياجات السوق العراقي</small></div>
+            <div class="stat"><b>موثوق</b><small>خطوات واضحة وتقارير مفهومة</small></div>
+          </div>
+        </div>
+        <div class="visual reveal" aria-label="درع رقمي يرمز إلى الحماية">
+          <div class="orb"></div>
+          <div class="shield">
+            <svg viewBox="0 0 220 255" fill="none" aria-hidden="true">
+              <path d="M110 10 201 43v66c0 61-38 104-91 132-53-28-91-71-91-132V43l91-33Z" fill="url(#shieldFill)" stroke="#77efc7" stroke-width="2"/>
+              <path d="M110 31 181 57v52c0 47-28 80-71 105-43-25-71-58-71-105V57l71-26Z" fill="#0a1c2b" stroke="#55c7e9" stroke-opacity=".55"/>
+              <path d="m77 125 21 21 47-51" stroke="#69ecc1" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs><linearGradient id="shieldFill" x1="35" y1="20" x2="190" y2="225"><stop stop-color="#5be0b0" stop-opacity=".26"/><stop offset="1" stop-color="#55c7e9" stop-opacity=".08"/></linearGradient></defs>
+            </svg>
+          </div>
+          <div class="float-card fc1"><strong><span class="status"></span> الأنظمة تحت المراقبة</strong><span>حماية مستمرة، ومؤشرات واضحة</span></div>
+          <div class="float-card fc2"><strong>🔎 اكتشاف مبكر</strong><span>نقاط الضعف تصبح خطة عمل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>حماية متكاملة، <span class="accent">بلا تعقيد</span></h2>
+          <p>خدمات أمن سيبراني تساعدك على الوقاية والاستعداد والاستجابة بثقة.</p>
+        </div>
+        <div class="grid">
+          <article class="card reveal"><div class="icon">⌕</div><h3>اختبار الاختراق</h3><p>محاكاة هجمات مصرح بها لكشف الثغرات في تطبيقاتك وشبكاتك قبل استغلالها.</p></article>
+          <article class="card reveal"><div class="icon">▤</div><h3>تقييم المخاطر</h3><p>تحديد الأصول والمخاطر الأمنية وترتيب أولويات المعالجة بما يناسب واقع مؤسستك.</p></article>
+          <article class="card reveal"><div class="icon">◈</div><h3>أمن التطبيقات</h3><p>مراجعة أمنية للتطبيقات وواجهات البرمجة، مع توصيات عملية للفِرق التقنية.</p></article>
+          <article class="card reveal"><div class="icon">⌘</div><h3>حماية الشبكات</h3><p>مراجعة إعدادات الشبكة وأجهزة الحماية لتقليل فرص الوصول غير المصرح به.</p></article>
+          <article class="card reveal"><div class="icon">⚑</div><h3>الاستجابة للحوادث</h3><p>مساندة منظمة عند وقوع حادث أمني، لاحتواء أثره وتوضيح خطوات التعافي.</p></article>
+          <article class="card reveal"><div class="icon">◎</div><h3>التوعية الأمنية</h3><p>تدريب مخصص يساعد الموظفين على التعرف إلى التصيد والتهديدات اليومية.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="assessment">
+      <div class="wrap assessment">
+        <div class="reveal">
+          <span class="eyebrow">خطوتك الأولى نحو حماية أفضل</span>
+          <h2>هل تعرف أين تكمن <span class="accent">نقاط الضعف؟</span></h2>
+          <p>الفحص الأمني يمنحك صورة أوضح عن مستوى المخاطر، وما ينبغي معالجته أولاً. أخبرنا باحتياجك لنقترح نطاقاً مناسباً—وبموافقة صريحة قبل أي اختبار.</p>
+          <divclass="checklist">
+            <div class="check"><i>✓</i><span>تحديد نطاق الفحص بما يتناسب مع أنظمتك.</span></div>
+            <div class="check"><i>✓</i><span>نتائج مرتبة حسب مستوى الخطورة والأولوية.</span></div>
+            <div class="check"><i>✓</i><span>توصيات واضحة تساعد فريقك على المعالجة.</span></div>
+          </div>
+        </div>
+        <form class="audit-box reveal" id="auditForm">
+          <h3>اطلب تقييماً أولياً</h3>
+          <p>أرسل تفاصيل مختصرة، وسنتواصل معك لمناقشة الخطوة المناسبة.</p>
+          <div class="field"><label for="name">الاسم</label><input id="name" name="name" placeholder="اسمك أو اسم ممثل المؤسسة" required></div>
+          <div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="name@example.com" required></div>
+          <div class="field"><label for="service">الخدمة المطلوبة</label>
+            <select id="service" name="service" required>
+              <option value="">اختر الخدمة</option>
+              <option>اختبار الاختراق</option><option>تقييم المخاطر</option><option>أمن التطبيقات</option><option>حماية الشبكات</option><option>الاستجابة للحوادث</option><option>خدمة أخرى</option>
+            </select>
+          </div>
+          <div class="field"><label for="details">ملاحظات مختصرة</label><textarea id="details" name="details" placeholder="ما الذي ترغب في فحصه أو حمايته؟"></textarea></div>
+          <button class="btn" type="submit">إرسال طلب الفحص <span aria-hidden="true">←</span></button>
+          <p class="note" id="formNote">نستخدم معلوماتك للتواصل بشأن طلبك فقط.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="why" id="why">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2>شريك أمني <span class="accent">يفهم احتياجك</span></h2>
+          <p>الأمن الفعّال لا يعني تعقيد العمل؛ بل اتخاذ قرارات أفضل في الوقت المناسب.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-item reveal"><h3>خبرة محلية</h3><p>تواصل قريب وفهم للتحديات التشغيلية داخل العراق.</p></div>
+          <div class="why-item reveal"><h3>وضوح في النتائج</h3><p>تقارير مفهومة تشرح الأثر والخطوات المقترحة.</p></div>
+          <div class="why-item reveal"><h3>حلول حسب الحاجة</h3><p>نطاق عمل يناسب حجم مؤسستك وأولوياتها.</p></div>
+          <div class="why-item reveal"><h3>سرية واحترافية</h3><p>نتعامل بحرص مع المعلومات ونطاق العمل المتفق عليه.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>جاهز لتعزيز <span class="accent">أمان مؤسستك؟</span></h2>
+          <p>ابدأ بمحادثة بسيطة حول احتياجاتك الأمنية، ودعنا نساعدك على تحديد الخطوة التالية.</p>
+          <a class="btn" href="mailto:hello@dera3.iq?subject=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A3%D9%85%D9%86%20%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A">راسل فريق درع <span aria-hidden="true">←</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#home"><span class="logo">盾</span> درع</a>
+      <span>الأمن السيبراني الذي يحمي أعمالك.</span>
+      <div class="foot-links"><a href="#services">الخدمات</a><a href="#assessment">الفحص الأمني</a><a href="mailto:hello@dera3.iq">البريد الإلكتروني</a></div>
+      <span>© <span id="year"></span> درع. جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕':'☰'});
+    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+    document.getElementById('auditForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const form=e.currentTarget,data=new FormData(form);
+      const subject=encodeURIComponent('طلب فحص أمني - '+data.get('name'));
+      const body=encodeURIComponent('الاسم: '+data.get('name')+'\nالبريد: '+data.get('email')+'\nالخدمة: '+data.get('service')+'\nالتفاصيل: '+(data.get('details')||'لا توجد'));
+      document.getElementById('formNote').textContent='سيتم فتح بريدك الإلكتروني لإرسال الطلب. شكراً لثقتك بدرع.';
+      window.location.href='mailto:hello@dera3.iq?subject='+subject+'&body='+body;
+    });
+  </script>
+</body>
+</html>
