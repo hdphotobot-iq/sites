@@ -125,6 +125,32 @@
 @keyframes dash{to{stroke-dashoffset:-60}}
 @media(max-width:600px){#new-1{padding:52px 0}#new-1 svg{min-height:230px}.map-note{font-size:10px!important}}
 </style>
+<style>
+#new-1{direction:rtl;padding:44px 20px 72px;background:radial-gradient(ellipse at 50% 45%,rgba(28,70,100,.22),transparent 65%);color:var(--text);font-family:"Cairo",sans-serif}
+#new-1 .world-wrap{width:min(1120px,100%);margin:auto}
+#new-1 .map-head{text-align:center;margin-bottom:24px}
+#new-1 h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px}
+#new-1 p{color:var(--muted);margin:0}
+#new-1 .map-shell{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,34,57,.96),rgba(8,22,37,.96));overflow:hidden;box-shadow:0 20px 60px #0004}
+#new-1 svg{display:block;width:100%;height:auto;min-height:300px}
+#new-1 .land{fill:#1b354d;stroke:#3d5d75;stroke-width:1.1;opacity:.9}
+#new-1 .gridline{stroke:#8cb2c7;stroke-opacity:.08;stroke-width:1}
+#new-1 .route{fill:none;stroke:#5be0b0;stroke-width:1.7;stroke-dasharray:5 7;opacity:.78;animation:routeflow 5s linear infinite}
+#new-1 .route.hot{stroke:#55c7e9;animation-duration:3.7s}
+#new-1 .node{fill:#5be0b0;stroke:#07111f;stroke-width:2}
+#new-1 .pulse{fill:none;stroke:#5be0b0;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+#new-1 .attack{fill:#ff7e79;stroke:#07111f;stroke-width:2}
+#new-1 .map-label{fill:#d7e9f5;font:12px "Cairo",sans-serif}
+#new-1 .map-legend{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:15px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+#new-1 .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:7px;background:var(--green)}
+#new-1 .legend-dot.red{background:#ff7e79}
+#new-1 .map-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+#new-1 .live{color:var(--green)}#new-1 .live:before{content:"";display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-left:7px;box-shadow:0 0 12px var(--green)}
+@keyframes routeflow{to{stroke-dashoffset:-48}}
+@keyframes pulse{0%{opacity:.8;transform:scale(.6)}100%{opacity:0;transform:scale(2.8)}}
+@media(max-width:600px){#new-1{padding:30px 14px 48px}#new-1 svg{min-height:230px}#new-1 .map-foot{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){#new-1 .route,#new-1 .pulse{animation:none}}
+</style>
 </head>
 <body>
   <header class="top">
@@ -269,6 +295,40 @@
   </div>
  </div>
 </section>
+<section id="new-1" aria-labelledby="world-title">
+<div class="world-wrap">
+<div class="map-head">
+<h2 id="world-title">خريطة الهجمات السيبرانية حول العالم</h2>
+<p>تصوّر تفاعلي لمسارات التهديدات الدولية ونقاط انطلاقها ووجهاتها.</p>
+</div>
+<div class="map-shell">
+<svg viewBox="0 0 1000 470" role="img" aria-label="خريطة عالمية تعرض خيوط هجمات سيبرانية بين قارات العالم">
+<defs>
+<pattern id="mapdots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8cb2c7" opacity=".15"/></pattern>
+</defs>
+<rect width="1000" height="470" fill="url(#mapdots)"/>
+<g aria-hidden="true">
+<path class="gridline" d="M0 117H1000M0 235H1000M0 352H1000M200 0V470M400 0V470M600 0V470M800 0V470"/>
+<path class="land" d="M90 105 120 75 169 58 207 69 229 93 257 99 271 124 248 142 240 168 217 181 208 211 182 218 164 246 140 227 132 198 110 179 96 150 77 133Z"/>
+<path class="land" d="M245 246 272 234 298 246 318 274 309 301 292 326 286 365 267 398 252 375 247 342 230 311 231 280Z"/>
+<path class="land" d="M424 103 453 86 485 90 505 108 526 108 542 124 572 122 592 143 580 164 554 166 542 185 518 185 501 208 482 214 469 193 449 183 436 158 417 143Z"/>
+<path class="land" d="M486 218 515 202 550 212 573 239 568 274 550 297 542 331 519 357 499 340 491 309 472 281 471 250Z"/>
+<path class="land" d="M555 111 600 92 643 88 678 102 711 95 752 107 780 126 816 127 845 147 869 169 853 185 820 181 800 201 769 196 744 218 711 207 688 183 660 184 641 162 610 164 592 143 568 144Z"/>
+<path class="land" d="M779810 244 835 231 857 240 866 261 850 279 827 276 813 261Z"/>
+<path class="land" d="M891 326 912 316 930 328 927 347 908 355 892 344Z"/>
+<path class="route" d="M190 137 Q340 68 478 145"/><path class="route hot" d="M190 137 Q365 289 519 267"/>
+<path class="route" d="M478 145 Q617 77 734 152"/><path class="route hot" d="M734 152 Q615 244 519 267"/>
+<path class="route" d="M734 152 Q820 207 845 258"/><path class="route hot" d="M519 267 Q641 346 734 152"/>
+<path class="route" d="M190 137 Q461 376 845 258"/><path class="route hot" d="M478 145 Q329 203 267 300"/>
+<g><circle class="pulse" cx="190" cy="137" r="12"/><circle class="node" cx="190" cy="137" r="5"/><circle class="attack" cx="478" cy="145" r="5"/><circle class="pulse" cx="519" cy="267" r="12"/><circle class="node" cx="519" cy="267" r="5"/><circle class="attack" cx="734" cy="152" r="5"/><circle class="node" cx="845" cy="258" r="5"/><circle class="attack" cx="267" cy="300" r="5"/></g>
+<text class="map-label" x="160" y="124">أمريكا الشمالية</text><text class="map-label" x="463" y="129">أوروبا</text><text class="map-label" x="491" y="291">أفريقيا</text><text class="map-label" x="695" y="137">آسيا</text><text class="map-label" x="815" y="282">أوقيانوسيا</text>
+</g>
+</svg>
+<div class="map-legend"><span><i class="legend-dot red"></i>مصدر تهديد مرصود</span><span><i class="legend-dot"></i>نقطة مراقبة</span><span>الخطوط المتحركة: مسارات هجمات دولية</span></div>
+<div class="map-foot"><span class="live">عرض توضيحي مباشر لمسارات التهديدات</span><span>تمثيل بصري توضيحي — لا يعرض بيانات تشغيلية آنية</span></div>
+</div>
+</div>
+</section>
 <footer>
     <div class="wrap foot">
       <a class="brand" href="#home"><span class="logo">盾</span> درع</a>
@@ -302,6 +362,9 @@ links.forEach(([a,b],i)=>{const p=pts[a],q=pts[b],cx=(p[0]+q[0])/2,cy=Math.min(p
 const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',`M${p[0]} ${p[1]} Q${cx} ${cy} ${q[0]} ${q[1]}`);path.setAttribute('class','route '+(i%4===0?'alert':i%2?'alt':''));r.appendChild(path)});
 pts.forEach((p,i)=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%3===0?4:3);c.setAttribute('class','pulse '+(i%4===0?'bad':''));n.appendChild(c)});
 })();
+</script>
+<script>
+(()=>{const s=document.querySelector('#new-1 svg');if(!s)return;const routes=s.querySelectorAll('.route');routes.forEach((r,i)=>{r.style.animationDelay=(-i*.63)+'s'});})();
 </script>
 </body>
 </html>
