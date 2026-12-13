@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من نحن | علامتنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#ff6f61;--c2:#ffcc5c;--c3:#88b04b;--c4:#3a7bd5;--bg:#fafafa;--txt:#222;--muted:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:14px 32px;border-radius:50px;font-weight:700;font-size:1rem;transition:.3s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--c1),var(--c4));color:#fff;box-shadow:0 4px 15px rgba(58,123,213,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(58,123,213,.5)}
+.btn-outline{background:transparent;border:2px solid var(--c1);color:var(--c1)}
+.btn-outline:hover{background:var(--c1);color:#fff}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid #eee}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-weight:900;font-size:1.5rem;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{font-weight:600;color:var(--txt);position:relative;padding:5px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c4));transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.menu-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--txt)}
+
+/* Hero */
+.hero{padding:100px 0 80px;background:linear-gradient(135deg,#fff 0%,#fef9f0 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(255,111,97,.15),transparent);border-radius:50%}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(58,123,213,.15),transparent);border-radius:50%}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:50px;align-items:center;position:relative}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.2;margin-bottom:20px;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:30px;max-width:550px}
+.hero-visual{display:flex;justify-content:center}
+.hero-card{background:#fff;border-radius:24px;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.08);max-width:400px;width:100%;text-align:center;position:relative}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4));border-radius:24px 24px 0 0}
+.hero-icon{width:80px;height:80px;margin:0 auto 20px;background:linear-gradient(135deg,var(--c1),var(--c4));border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff}
+.hero-card h3{font-size:1.3rem;margin-bottom:10px}
+.hero-card p{color:var(--muted);font-size:.95rem}
+
+/* Sections */
+section{padding:80px 0}
+.section-head{text-align:center;margin-bottom:50px}
+.section-head h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+.section-head p{color:var(--muted);max-width:600px;margin:0 auto;font-size:1.05rem}
+
+/* Mission */
+.mission{background:#fff}
+.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px}
+.mission-card{background:#fafafa;border-radius:20px;padding:40px 30px;text-align:center;transition:.3s;border:1px solid #f0f0f0}
+.mission-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,.08);border-color:#ffe}
+.mission-icon{width:70px;height:70px;margin:0 auto 20px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff}
+.mission-card:nth-child(1) .mission-icon{background:linear-gradient(135deg,var(--c1),#ff9a8a)}
+.mission-card:nth-child(2) .mission-icon{background:linear-gradient(135deg,var(--c2),#ffe08a)}
+.mission-card:nth-child(3) .mission-icon{background:linear-gradient(135deg,var(--c3),#a8d06b)}
+.mission-card:nth-child(4) .mission-icon{background:linear-gradient(135deg,var(--c4),#6a9cf5)}
+.mission-card h3{font-size:1.2rem;margin-bottom:12px;font-weight:700}
+.mission-card p{color:var(--muted);font-size:.95rem}
+
+/* Story */
+.story{background:linear-gradient(135deg,#fef9f0 0%,#fff 100%)}
+.story-grid{display:grid;grid-template-columns:1fr;gap:50px;align-items:center}
+.story-img{background:linear-gradient(135deg,var(--c1),var(--c4));border-radius:24px;padding:60px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.story-img::before{content:'';position:absolute;top:-50%;right:-20%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
+.story-img::after{content:'';position:absolute;bottom:-30%;left:-15%;width:150px;height:150px;background:rgba(255,255,255,.1);border-radius:50%}
+.story-img h3{font-size:1.8rem;margin-bottom:15px;position:relative}
+.story-img p{font-size:1.1rem;opacity:.9;position:relative}
+.story-content h3{font-size:1.6rem;font-weight:800;margin-bottom:20px;color:var(--txt)}
+.story-content p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+.story-stats{display:flex;gap:30px;margin-top:30px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{color:var(--muted);font-size:.9rem}
+
+/* Team */
+.team{background:#fff}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.team-card{background:#fafafa;border-radius:20px;overflow:hidden;transition:.3s;border:1px solid #f0f0f0;text-align:center}
+.team-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.team-img{height:280px;background:linear-gradient(135deg,var(--c1),var(--c4));position:relative;display:flex;align-items:center;justify-content:center;font-size:4rem;color:rgba(255,255,255,.3)}
+.team-img::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.3))}
+.team-info{padding:25px}
+.team-info h3{font-size:1.15rem;font-weight:700;margin-bottom:5px}
+.team-info .role{color:var(--c1);font-size:.9rem;font-weight:600;margin-bottom:12px}
+.team-info p{color:var(--muted);font-size:.9rem}
+.team-social{display:flex;justify-content:center;gap:12px;margin-top:15px}
+.team-social a{width:36px;height:36px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.3s;font-size:.9rem}
+.team-social a:hover{background:var(--c1);color:#fff;transform:scale(1.1)}
+
+/* Values */
+.values{background:linear-gradient(135deg,#f0f4ff 0%,#fff 100%)}
+.values-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:25px}
+.value-item{display:flex;gap:20px;background:#fff;padding:30px;border-radius:16px;box-shadow:0 5px 20px rgba(58,123,213,.08);transition:.3s}
+.value-item:hover{transform:translateX(-5px);box-shadow:0 10px 30px rgba(58,123,213,.15)}
+.value-num{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;flex-shrink:0}
+.value-content h3{font-size:1.15rem;margin-bottom:8px;font-weight:700}
+.value-content p{color:var(--muted);font-size:.95rem}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--c4),var(--c1));border-radius:24px;padding:70px 40px;text-align:center;color:#fff;margin:40px 0;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:rgba(255,255,255,.1);border-radius:50%}
+.cta::after{content:'';position:absolute;bottom:-30%;left:-10%;width:200px;height:200px;background:rgba(255,255,255,.1);border-radius:50%}
+.cta h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin-bottom:15px;position:relative}
+.cta p{font-size:1.1rem;opacity:.9;margin-bottom:30px;max-width:500px;margin-left:auto;margin-right:auto;position:relative}
+.cta .btn-primary{background:#fff;color:var(--c4);box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.cta .btn-primary:hover{background:#f5f5f5;transform:translateY(-2px)}
+
+/* Footer */
+footer{background:#1a1a2e;color:#fff;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:40px}
+.footer-brand h3{font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:15px}
+.footer-brand p{color:#aaa;max-width:300px}
+.footer-links h4,.footer-contact h4{font-size:1.1rem;font-weight:700;margin-bottom:20px;color:var(--c2)}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{color:#ccc;transition:.3s}
+.footer-links a:hover{color:var(--c1);transform:translateX(-5px);display:inline-block}
+.footer-contact p{color:#aaa;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.footer-contact svg{color:var(--c1);flex-shrink:0}
+.footer-bottom{border-top:1px solid #333;padding-top:30px;text-align:center;color:#888;font-size:.9rem}
+.footer-bottom a{color:var(--c2)}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:.6s ease-out}
+.fade-up.show{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+
+/* Mobile */
+@media(max-width:768px){
+.menu-toggle{display:block}
+.nav-links{position:fixed;top:70px;right:-100%;width:280px;height:calc(100vh - 70px);background:#fff;flex-direction:column;padding:30px;gap:20px;box-shadow:-5px 0 30px rgba(0,0,0,.1);transition:.3s}
+.nav-links.open{right:0}
+.nav-links a{font-size:1.1rem}
+.hero{padding:80px 0 60px}
+.hero-grid{gap:40px}
+.hero-card{padding:30px 20px}
+section{padding:60px 0}
+.story-img{padding:40px 20px}
+.team-img{height:220px}
+.value-item{flex-direction:column;text-align:center}
+.value-num{margin-bottom:10px}
+.cta{padding:50px 25px;border-radius:16px}
+.footer-grid{gap:30px}
+}
+@media(min-width:769px){
+.story-grid{grid-template-columns:1fr 1fr}
+.footer-grid{grid-template-columns:2fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="container nav">
+<a href="index.html" class="logo">علامتنا</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html" class="active">من نحن</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle" aria-label="قائمة التنقل">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<h1 class="fade-up">رؤيتنا تصنع الفرق</h1>
+<p class="fade-up delay-1">نؤمن بأن الابتكار الحقيقي ينبع من فهم احتياجات الناس. منذ تأسيسنا، نعمل بشغف لنقدم حلولاً تُثري حياة عملائنا وتُحدث أثراً إيجابياً مستداماً.</p>
+<a href="#team" class="btn btn-primary fade-up delay-2">تعرف على فريقنا</a>
+</div>
+<div class="hero-visual fade-up delay-3">
+<div class="hero-card">
+<div class="hero-icon">🎯</div>
+<h3>رسالة واضحة</h3>
+<p>نلتزم بالجودة والشفافية في كل تعامل، ونضع ثقة عملائنا في مقدمة أولوياتنا.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="mission" id="mission">
+<div class="container">
+<div class="section-head fade-up">
+<h2>مبادئنا الأساسية</h2>
+<p>أربع قيم توجه قراراتنا اليومية وتشكل ثقافة عملنا المتميزة</p>
+</div>
+<div class="mission-grid">
+<article class="mission-card fade-up delay-1">
+<div class="mission-icon">💡</div>
+<h3>الابتكار المستمر</h3>
+<p>لا نتوقف عن البحث عن طرق أفضل. كل تحدٍ فرصة للابتكار، وكل فكرة تستحق الاستكشاف.</p>
+</article>
+<article class="mission-card fade-up delay-2">
+<div class="mission-icon">🤝</div>
+<h3>الشراكة الحقيقية</h3>
+<p>نحن شركاء النجاح لعملائنا. نسمع، نفهم، ونبني حلولاً تنمو مع نمو أعمالهم.</p>
+</article>
+<article class="mission-card fade-up delay-3">
+<div class="mission-icon">🌱</div>
+<h3>الاستدامة</h3>
+<p>نعمل بمسؤولية نحو البيئة والمجتمع. قراراتنا اليوم تصنع غداً أفضل للجميع.</p>
+</article>
+<article class="mission-card fade-up delay-4">
+<div class="mission-icon">🏆</div>
+<h3>التميز في التفاصيل</h3>
+<p>الجودة ليست فعلاً بل عادة. نهتم بأصغر التفاصيل لنقدم تجربة استثنائية.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="story">
+<div class="container story-grid">
+<div class="story-img fade-up">
+<h3>رحلتنا</h3>
+<p>من فكرة صغيرة في غرفة اجتماعات إلى علامة موثوقة يثق بها الآلاف. كل محطة في طريقنا علمتنا شيئاً جديداً.</p>
+</div>
+<div class="story-content fade-up delay-1">
+<h3>قصة بدأت بشغف</h3>
+<p>تأسست علامتنا عام ٢٠١٨ على يد مجموعة من الرواد الذين آمنوا بأن التكنولوجيا يجب أن تخدم الإنسان، لا أن تعقد حياته. بدأنا بفريق من ٥ أشخاص في مكتب صغير، واليوم نفخر بفريق يتجاوز ٥٠ خبيراً في مجالات التصميم، التطوير، والاستراتيجية.</p>
+<p>خلال رحلتنا، أطلقنا أكثر من ٢٠٠ مشروع ناجح، وساعدنا شركات ناشئة ومؤسسات كبرى على تحقيق تحول رقمي حقيقي. لكن فخرنا الحقيقي يكمن في العلاقات طويلة الأمد التي بنيناها مع عملائنا، الذين أصبحوا جزءاً من عائلتنا الممتدة.</p>
+<div class="story-stats">
+<div class="stat"><div class="stat-num">٢٠٠+</div><div class="stat-label">مشروع منجز</div></div>
+<div class="stat"><div class="stat-num">٥٠+</div><div class="stat-label">خبير في الفريق</div></div>
+<div class="stat"><div class="stat-num">٩٥٪</div><div class="stat-label">رضا العملاء</div></div>
+<div class="stat"><div class="stat-num">٦</div><div class="stat-label">سنوات خبرة</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="team" id="team">
+<div class="container">
+<div class="section-head fade-up">
+<h2>فريق العمل</h2>
+<p>العقول المبدعة وراء كل إنجاز. تنوع الخبرات يجمعنا هدف واحد</p>
+</div>
+<div class="team-grid">
+<article class="team-card fade-up delay-1">
+<div class="team-img">👩‍💼</div>
+<div class="team-info">
+<h3>سارة أحمد</h3>
+<div class="role">المؤسسة والمديرة التنفيذية</div>
+<p>رائدة أعمال بخبرة ١٥ عاماً في التقنية والاستراتيجية. قادت التحول الرقمي لكبرى الشركات.</p>
+<div class="team-social">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="البريد">✉</a>
+</div>
+</div>
+</article>
+<article class="team-card fade-up delay-2">
+<div class="team-img">👨‍💻</div>
+<div class="team-info">
+<h3>عمر محمد</h3>
+<div class="role">المدير التقني</div>
+<p>مهندس أنظمة متخصص في بنى تحتية سحابية قابلة للتوسع. مهووس بالكود النظيف والأداء.</p>
+<div class="team-social">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="البريد">✉</a>
+</div>
+</div>
+</article>
+<article class="team-card fade-up delay-3">
+<div class="team-img">👩‍🎨</div>
+<div class="team-info">
+<h3>ليلى حسن</h3>
+<div class="role">مديرة التصميم</div>
+<p>مصممة تجربة مستخدم حائزة على جوائز. تؤمن بأن التصميم الجيد غير مرئي لكن أثره محسوس.</p>
+<div class="team-social">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="البريد">✉</a>
+</div>
+</div>
+</article>
+<article class="team-card fade-up delay-4">
+<div class="team-img">👨‍💼</div>
+<div class="team-info">
+<h3>خالد علي</h3>
+<div class="role">مدير العمليات</div>
+<p>خبير في إدارة المشاريع والمنهجيات الرشيقة. يضمن تسليم القيمة في الموعد المحدد دائماً.</p>
+<div class="team-social">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="البريد">✉</a>
+</div>
+</div>
+</article>
+<article class="team-card fade-up delay-1">
+<div class="team-img">👩‍💻</div>
+<div class="team-info">
+<h3>نورا سعيد</h3>
+<div class="role">مطورة واجهات أمامية</div>
+<p>شغوفة بتجربة المستخدم والوصولية. تحوّل التصاميم إلى واجهات حية وسريعة.</p>
+<div class="team-social">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="البريد">✉</a>
+</div>
+</div>
+</article>
+<article class="team-card fade-up delay-2">
+<div class="team-img">👨‍🔬</div>
+<div class="team-info">
+<h3>أحمد محمود</h3>
+<div class="role">محلل بيانات</div>
+<p>يحول البيانات الخام إلى رؤى استراتيجية. خبير في التعلم الآلي وتحليل السلوك.</p>
+<div class="team-social">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="البريد">✉</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="values">
+<div class="container">
+<div class="section-head fade-up">
+<h2>ما يميزنا</h2>
+<p>تفاصيل صغيرة تصنع فارقاً كبيراً في تجربة عملائنا</p>
+</div>
+<div class="values-grid">
+<div class="value-item fade-up delay-1"><span class="value-num">٠١</span><div class="value-content"><h3>شفافية مطلقة</h3><p>لا رسوم مخفية، لا مفاجآت. خطط واضحة وتقارير دورية تبقيك مطلعاً على كل خطوة.</p></div></div>
+<div class="value-item fade-up delay-2"><span class="value-num">٠٢</span><div class="value-content"><h3>دعم متواصل</h3><p>فريق دعم متاح ١٦ ساعة يومياً، ٧ أيام أسبوعياً. مشكلتك هي أولويتنا القصوى.</p></div></div>
+<div class="value-item fade-up delay-3"><span class="value-num">٠٣</span><div class="value-content"><h3>مرونة في التعاقد</h3><p>باقات تناسب كل الأحجام، مع حرية الترقية أو التعديل حسب نمو احتياجاتك.</p></div></div>
+<div class="value-item fade-up delay-4"><span class="value-num">٠٤</span><div class="value-content"><h3>تطوير مستمر</h3><p>تحديثات شهرية مجانية تضيف ميزات جديدة وتحسّن الأداء بناءً على ملاحظاتك.</p></div></div>
+<div class="value-item fade-up delay-1"><span class="value-num">٠٥</span><div class="value-content"><h3>أمان البيانات</h3><p>معايير تشفير مصرفية، نسخ احتياطي يومي، وامتثال كامل لقوانين حماية البيانات.</p></div></div>
+<div class="value-item fade-up delay-2"><span class="value-num">٠٦</span><div class="value-content"><h3>تدريب وتمكين</h3><p>ورش عمل مجانية لفريقك، توثيق شامل، ومكتبة فيديو تضمن استقلالية فريقك.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="cta fade-up">
+<div class="container">
+<h2>مستعد للبدء معنا؟</h2>
+<p>انضم لأكثر من ٢٠٠ عميل وثقوا بنا لتحقيق أهدافهم. دعنا نبني شيئاً رائعاً معاً.</p>
+<a href="contact.html" class="btn btn-primary">تواصل معنا الآن</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container footer-grid">
+<div class="footer-brand">
+<h3>علامتنا</h3>
+<p>نصنع حلولاً تقنية تُبسط التعقيد وتُطلق إمكانات أعمالك. شريكك الموثوق في رحلة التحول الرقمي.</p>
+</div>
+<nav class="footer-links">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+<li><a href="#">سياسة الخصوصية</a></li>
+<li><a href="#">شروط الاستخدام</a></li>
+</ul>
+</nav>
+<div class="footer-contact">
+<h4>تواصل معنا</h4>
+<p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> الرياض، المملكة العربية السعودية</p>
+<p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> hello@brand.example</p>
+<p><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> +966 50 123 4567</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© ٢٠٢٤ علامتنا. جميع الحقوق محفوظة. صُنع بـ ❤️ في الرياض</p>
+</div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const toggle=document.getElementById('menuToggle');
+const links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -50px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const id=a.getAttribute('href');
+if(id.length>1){
+const el=document.querySelector(id);
+if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});history.pushState(null,null,id);}
+}
+});
+});
+
+// Active nav highlight on scroll
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+let cur='';
+sections.forEach(s=>{const top=s.offsetTop-100;if(scrollY>=top)cur=s.id;});
+navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+cur||(cur===''&&l.getAttribute('href')==='about.html'));});
+});
+</script>
+</body>
+</html>
