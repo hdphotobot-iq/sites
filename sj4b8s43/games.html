@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جميع الألعاب - جيم زون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--b:#1E90FF;--o:#FF4500;--w:#fff;--d:#333;--g:#f5f7fa;--t:#666}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--g);color:var(--d);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 1rem}
+
+/* Header */
+header{background:var(--w);box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:900;font-size:1.4rem;background:linear-gradient(135deg,var(--b),var(--o));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-weight:600;padding:.5rem 0;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:linear-gradient(90deg,var(--b),var(--o));transition:.3s}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--b)}
+.menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--d)}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--b) 0%,#0066cc 50%,var(--o) 100%);color:var(--w);padding:4rem 0;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-bottom:1rem;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero p{font-size:1.1rem;opacity:.9;max-width:600px;margin:0 auto}
+
+/* Sections */
+section{padding:3rem 0}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.section-head h2{font-size:1.5rem;font-weight:800;position:relative;padding-right:1rem}
+.section-head h2::before{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:4px;height:24px;background:linear-gradient(180deg,var(--b),var(--o));border-radius:2px}
+.view-all{font-weight:600;color:var(--b);display:flex;align-items:center;gap:.3rem;transition:.3s}
+.view-all:hover{color:var(--o);gap:.5rem}
+
+/* Game Grid */
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:1rem}
+.game-card{background:var(--w);border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06);transition:.3s;position:relative}
+.game-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(30,144,255,.15)}
+.game-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--b),var(--o));display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+.game-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.4));opacity:0;transition:.3s}
+.game-card:hover .game-thumb::after{opacity:1}
+.game-info{padding:1rem}
+.game-title{font-weight:700;font-size:.95rem;margin-bottom:.4rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.game-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--t)}
+.rating{display:flex;align-items:center;gap:.2rem;color:var(--o);font-weight:600}
+.category-tag{background:var(--g);padding:.15rem .5rem;border-radius:20px;font-size:.7rem;font-weight:600;color:var(--b)}
+.game-actions{display:flex;gap:.5rem;padding:0 1rem 1rem}
+.btn{flex:1;padding:.5rem;border-radius:8px;font-weight:700;font-size:.8rem;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:.3rem;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--b),#0066cc);color:var(--w)}
+.btn-primary:hover{filter:brightness(1.1)}
+.btn-secondary{background:var(--g);color:var(--d);border:1px solid #e0e0e0}
+.btn-secondary:hover{background:#e0e0e0}
+.btn-secondary.fav-active{background:var(--o);color:var(--w);border-color:var(--o)}
+.fav-toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--d);color:var(--w);padding:1rem 2rem;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.2);z-index:1000;opacity:0;transition:.3s}
+.fav-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.cat-card{background:var(--w);border-radius:12px;padding:1.5rem 1rem;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);transition:.3s;cursor:pointer;border:2px solid transparent}
+.cat-card:hover{border-color:var(--b);transform:translateY(-2px)}
+.cat-icon{font-size:2.5rem;margin-bottom:.5rem;display:block}
+.cat-name{font-weight:700;color:var(--d)}
+.cat-count{font-size:.8rem;color:var(--t);margin-top:.3rem}
+
+/* Reviews */
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.review-card{background:var(--w);border-radius:12px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.review-head{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
+.review-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--b),var(--o));display:flex;align-items:center;justify-content:center;color:var(--w);font-weight:700;font-size:1.2rem}
+.review-user h4{font-weight:700}
+.review-user .review-meta{font-size:.8rem;color:var(--t);display:flex;align-items:center;gap:.5rem;margin-top:.2rem}
+.review-stars{color:var(--o);font-size:.9rem}
+.review-text{color:var(--d);line-height:1.7}
+.review-game{font-size:.85rem;color:var(--b);font-weight:600;margin-top:.8rem;display:flex;align-items:center;gap:.3rem}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--d),#1a1a2e);color:var(--w);text-align:center;padding:4rem 0;margin-top:2rem}
+.cta h2{font-size:clamp(1.5rem,4vw,2.5rem);font-weight:900;margin-bottom:1rem}
+.cta p{max-width:500px;margin:0 auto 1.5rem;opacity:.9}
+.cta .btn{display:inline-flex;padding:1rem 2.5rem;font-size:1rem;border-radius:50px}
+.cta .btn-primary{background:linear-gradient(135deg,var(--b),var(--o))}
+
+/* Footer */
+footer{background:var(--d);color:var(--w);padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer-col h4{font-weight:700;margin-bottom:1rem;position:relative;padding-bottom:.5rem}
+.footer-col h4::after{content:'';position:absolute;bottom:0;right:0;width:40px;height:2px;background:linear-gradient(90deg,var(--b),var(--o))}
+.footer-col ul{list-style:none}
+.footer-col li{margin:.5rem 0}
+.footer-col a{color:#ccc;transition:.3s}
+.footer-col a:hover{color:var(--b)}
+.social{display:flex;gap:1rem}
+.social a{width:40px;height:40px;border-radius:50%;background:#333;display:flex;align-items:center;justify-content:center;transition:.3s}
+.social a:hover{background:var(--b);transform:translateY(-2px)}
+.footer-bottom{border-top:1px solid #333;padding-top:1.5rem;text-align:center;color:#888;font-size:.9rem}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(20px);transition:.6s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+
+/* Mobile */
+@media(max-width:768px){
+.menu-btn{display:block}
+.nav-links{position:fixed;top:64px;right:0;background:var(--w);width:100%;flex-direction:column;padding:1.5rem;gap:1rem;box-shadow:0 10px 20px rgba(0,0,0,.1);transform:translateX(100%);transition:.3s}
+.nav-links.open{transform:translateX(0)}
+.section-head{flex-direction:column;align-items:flex-start}
+.game-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+.game-grid{grid-template-columns:1fr}
+.hero{padding:3rem 0}
+section{padding:2rem 0}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav container">
+<a href="index.html" class="logo">جيم زون</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="games.html" class="active">جميع الألعاب</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="قائمة التنقل">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="container">
+<h1>مكتبة الألعاب الكاملة</h1>
+<p>اكتشف أحدث وأروع الألعاب مقسمة بفئات مرتبة، مع تقييمات حقيقية وروابط تحميل مباشرة</p>
+</div>
+</section>
+
+<section class="container">
+<div class="section-head fade-up">
+<h2>أحدث الألعاب</h2>
+<a href="#" class="view-all">عرض الكل →</a>
+</div>
+<div class="game-grid" id="latestGames"></div>
+</section>
+
+<section class="container">
+<div class="section-head fade-up stagger-1">
+<h2>الأكثر مشاهدة هذا الأسبوع</h2>
+<a href="#" class="view-all">عرض الكل →</a>
+</div>
+<div class="game-grid" id="topGames"></div>
+</section>
+
+<section class="container">
+<div class="section-head fade-up stagger-2">
+<h2>الفئات</h2>
+</div>
+<div class="cat-grid" id="categories"></div>
+</section>
+
+<section class="container">
+<div class="section-head fade-up stagger-3">
+<h2>مراجعات المستخدمين</h2>
+</div>
+<div class="reviews-grid" id="reviews"></div>
+</section>
+
+<section class="cta fade-up stagger-4">
+<div class="container">
+<h2>لم تجد لعبتك المفضلة؟</h2>
+<p>أضفها لقائمة أمنياتك وسنبذل جهدنا لتوفيرها بأسرع وقت مع رابط تحميل آمن ومباشر</p>
+<button class="btn btn-primary" onclick="requestGame()">طلب لعبة جديدة</button>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<h4>جيم زون</h4>
+<p style="color:#ccc;font-size:.9rem;line-height:1.8">منصتك العربية الأولى لاكتشاف وتحميل أحدث الألعاب بأمان وسرعة. مراجعات حقيقية، روابط مباشرة، تجربة لا تُنسى.</p>
+</div>
+<div class="footer-col">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="games.html">جميع الألعاب</a></li>
+<li><a href="#">طلب لعبة</a></li>
+<li><a href="#">التواصل</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>الفئات الرئيسية</h4>
+<ul>
+<li><a href="#">أكشن ومغامرات</a></li>
+<li><a href="#">استراتيجية</a></li>
+<li><a href="#">رياضة وسباق</a></li>
+<li><a href="#">ألغاز وذكاء</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>تواصل معنا</h4>
+<ul>
+<li>📧 support@gamezone.ar</li>
+<li>📱 +966 50 123 4567</li>
+<li>📍 الرياض، المملكة العربية السعودية</li>
+</ul>
+<div class="social" style="margin-top:1rem">
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="ديسكورد">💬</a>
+<a href="#" aria-label="يوتيوب">▶️</a>
+<a href="#" aria-label="تيك توك">🎵</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+© 2025 جيم زون. جميع الحقوق محفوظة.
+</div>
+</div>
+</footer>
+
+<div class="fav-toast" id="favToast">تمت الإضافة للمفضلة ❤️</div>
+
+<script>
+// Game Data
+const games = [
+{id:1,title:"إلدن رينج",cat:"أكشن/آر بي جي",rating:4.9,views:12500,icon:"⚔️",new:true},
+{id:2,title:"سايبربانك 2077",cat:"عالم مفتوح",rating:4.6,views:9800,icon:"🌆",new:true},
+{id:3,title:"فيفا 24",cat:"رياضة",rating:4.4,views:15200,icon:"⚽",new:false},
+{id:4,title:"كول أوف ديوتي MW3",cat:"تصويب",rating:4.5,views:18900,icon:"🎯",new:true},
+{id:5,title:"أساسينز كريد ميراج",cat:"مغامرات",rating:4.7,views:8700,icon:"🗡️",new:true},
+{id:6,title:"فورتنايت",cat:"باتل رويال",rating:4.3,views:25600,icon:"🏰",new:false},
+{id:7,title:"جود أوف وور راغناروك",cat:"أكشن",rating:4.9,views:11200,icon:"🔨",new:false},
+{id:8,title:"مينيكرافت",cat:"إبداع",rating:4.8,views:22100,icon:"⛏️",new:false},
+{id:9,title:"فالينورانت",cat:"تصويب تكتيكي",rating:4.6,views:14300,icon:"🎮",new:false},
+{id:10,title:"ريد ديد ريدمبشن 2",cat:"عالم مفتوح",rating:4.9,views:9900,icon:"🤠",new:false},
+{id:11,title:"ذا ويتشر 3",cat:"آر بي جي",rating:5.0,views:8600,icon:"🐺",new:false},
+{id:12,title:"جيتا 5",cat:"عالم مفتوح",rating:4.8,views:20400,icon:"🚗",new:false}
+];
+
+const categories = [
+{name:"أكشن ومغامرات",icon:"⚔️",count:42},
+{name:"استراتيجية",icon:"🧠",count:28},
+{name:"رياضة وسباق",icon:"🏎️",count:19},
+{name:"ألغاز وذكاء",icon:"🧩",count:15},
+{name:"آر بي جي",icon:"📜",count:31},
+{name:"تصويب",icon:"🎯",count:24},
+{name:"رعب وبقاء",icon:"👻",count:12},
+{name:"محاكاة",icon:"🏗️",count:17}
+];
+
+const reviews = [
+{user:"أحمد محمد",avatar:"أ",game:"إلدن رينج",rating:5,text:"أفضل لعبة لعبتها منذ سنوات. عالم مفتوح مذهل، قتال عميق، وقصة تخطف الأنفاس. تستحق كل ريال.",date:"منذ 3 أيام"},
+{user:"سارة العبدالله",avatar:"س",game:"سايبربانك 2077",rating:4,text:"بعد التحديثات الأخيرة أصبحت تحفة فنية. نايت سيتي حية بتفاصيل لا تُصدق. الأداء ممتاز على PS5.",date:"منذ أسبوع"},
+{user:"خالد الغامدي",avatar:"خ",game:"فيفا 24",rating:4,text:"تحسينات ملحوظة في أسلوب اللعب والذكاء الاصطناعي. طور التيمز أصبح أكثر واقعية. أنصح بها لعشاق الكرة.",date:"منذ 5 أيام"},
+{user:"نورة السالم",avatar:"ن",game:"جود أوف وور",rating:5,text:"كريتوس وأتريوس في رحلة أبوية مؤثرة. الرسوم سينمائية، الموسيقى تخطف القلب. تحفة سوني الخالدة.",date:"منذ يومين"},
+{user:"محمد العمري",avatar:"م",game:"فورتنايت",rating:4,text:"موسم جديد خرافي! خريطة متجددة، أسلحة مميزة، وإيفنتات مستمرة. أفضل باتل رويال مجانية بلا منازع.",date:"منذ 4 أيام"},
+{user:"ريم الناصر",avatar:"ر",game:"ذا ويتشر 3",rating:5,text:"حتى بعد سنوات، لا تزال المعيار الذهبي للأر بي جي. قرارات مؤثرة، مهام جانبية أفضل من رئيسية كثيرة.",date:"منذ أسبوعين"}
+];
+
+const favorites = JSON.parse(localStorage.getItem('gz_favs')||'[]');
+
+// Render Functions
+function renderGames(gamesArray, containerId){
+const container=document.getElementById(containerId);
+container.innerHTML=gamesArray.map((g,i)=>`<article class="game-card fade-up stagger-${(i%4)+1}" style="transition-delay:${i*50}ms">
+<div class="game-thumb">${g.icon}</div>
+<div class="game-info">
+<h3 class="game-title">${g.title}</h3>
+<div class="game-meta">
+<span class="category-tag">${g.cat}</span>
+<div class="rating">★ ${g.rating}</div>
+</div>
+</div>
+<div class="game-actions">
+<button class="btn btn-primary" onclick="downloadGame(${g.id},'${g.title}')">⬇ تحميل</button>
+<button class="btn btn-secondary ${favorites.includes(g.id)?'fav-active':''}" onclick="toggleFav(${g.id},this)" data-id="${g.id}">${favorites.includes(g.id)?'❤️':'🤍'} مفضلة</button>
+</div>
+</article>`).join('');
+}
+
+function renderCategories(){
+document.getElementById('categories').innerHTML=categories.map((c,i)=>`<div class="cat-card fade-up stagger-${(i%4)+1}" onclick="filterCategory('${c.name}')">
+<span class="cat-icon">${c.icon}</span>
+<div class="cat-name">${c.name}</div>
+<div class="cat-count">${c.count} لعبة</div>
+</div>`).join('');
+}
+
+function renderReviews(){
+document.getElementById('reviews').innerHTML=reviews.map((r,i)=>`<article class="review-card fade-up stagger-${(i%3)+1}">
+<div class="review-head">
+<div class="review-avatar">${r.avatar}</div>
+<div class="review-user">
+<h4>${r.user}</h4>
+<div class="review-meta">
+<span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+<span>• ${r.date}</span>
+</div>
+</div>
+</div>
+<p class="review-text">${r.text}</p>
+<div class="review-game">🎮 ${r.game}</div>
+</article>`).join('');
+}
+
+// Actions
+function downloadGame(id,title){
+alert(`جاري تجهيز رابط التحميل للعبة: ${title}\nسيتم تحويلك لصفحة التحميل الآمنة...`);
+}
+
+function toggleFav(id,btn){
+const idx=favorites.indexOf(id);
+const toast=document.getElementById('favToast');
+if(idx>-1){
+favorites.splice(idx,1);
+btn.classList.remove('fav-active');
+btn.innerHTML='🤍 مفضلة';
+toast.textContent='تمت الإزالة من المفضلة';
+}else{
+favorites.push(id);
+btn.classList.add('fav-active');
+btn.innerHTML='❤️ مفضلة';
+toast.textContent='تمت الإضافة للمفضلة ❤️';
+}
+localStorage.setItem('gz_favs',JSON.stringify(favorites));
+toast.classList.add('show');
+setTimeout(()=>toast.classList.remove('show'),2000);
+}
+
+function filterCategory(name){
+alert(`تصفية الألعاب بفئة: ${name}\n(في الموقع الكامل ستظهر ألعاب هذه الفئة فقط)`);
+}
+
+function requestGame(){
+const game=prompt('اكتب اسم اللعبة التي تريد طلبها:');
+if(game){alert(`شكراً لطلبك "${game}"! سيقوم فريقنا بمراجعتها وإضافتها إن أمكن.`);}
+}
+
+// Mobile Menu
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.onclick=()=>navLinks.classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+
+// Scroll Animations
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1,rootMargin:'0px 0px -50px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// Init
+renderGames(games.filter(g=>g.new).slice(0,8),'latestGames');
+renderGames(games.sort((a,b)=>b.views-a.views).slice(0,8),'topGames');
+renderCategories();
+renderReviews();
+</script>
+</body>
+</html>
