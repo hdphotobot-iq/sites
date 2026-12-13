@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أعمالنا | استوديو رمادي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--fg:#1a1a1a;--muted:#6b6b6b;--accent:#3a3a3a;--card:#fff;--border:#e5e5e5;--shadow:0 10px 30px rgba(0,0,0,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(92%,1200px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;border-radius:8px;font-weight:700;font-size:.95rem;transition:.2s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#222;transform:translateY(-2px)}
+.btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent}
+.btn-outline:hover{background:var(--accent);color:#fff}
+.section{padding:5rem 0}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;color:var(--fg)}
+.section-title p{color:var(--muted);margin-top:.5rem;font-size:1.05rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-weight:900;font-size:1.3rem;color:var(--accent);display:flex;align-items:center;gap:.4rem}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-weight:600;color:var(--fg);transition:.2s;padding:.3rem 0;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.menu-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--fg)}
+
+/* Hero */
+.hero{position:relative;min-height:70vh;display:flex;align-items:center;background:linear-gradient(135deg,#f5f5f5 0%,#e8e8e8 100%);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none}
+.hero-content{position:relative;z-index:1;text-align:center}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:900;line-height:1.2;margin-bottom:1rem}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--muted);max-width:700px;margin:0 auto 2rem;line-height:1.8}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.feature-card{background:var(--card);padding:2.5rem 2rem;border-radius:16px;border:1px solid var(--border);transition:.3s;text-align:center}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.feature-icon{width:64px;height:64px;margin:0 auto 1.5rem;background:linear-gradient(135deg,var(--accent),#555);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:#fff}
+.feature-card h3{font-size:1.2rem;font-weight:700;margin-bottom:.8rem}
+.feature-card p{color:var(--muted);font-size:.95rem}
+
+/* Gallery */
+.gallery{background:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.gallery-item{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#ddd,#bbb);cursor:pointer}
+.gallery-item::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(58,58,58,.9),rgba(26,26,26,.6));opacity:0;transition:.3s;display:flex;align-items:center;justify-content:center;font-size:2rem;color:#fff}
+.gallery-item:hover::before{opacity:1}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(0,0,0,.8),transparent);transform:translateY(100%);transition:.3s;color:#fff}
+.gallery-item:hover .gallery-info{transform:translateY(0)}
+.gallery-info h4{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.gallery-info span{font-size:.85rem;opacity:.8}
+
+/* Team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.team-card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--border);text-align:center;transition:.3s}
+.team-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}
+.team-img{aspect-ratio:1/1;background:linear-gradient(135deg,#ddd,#bbb);position:relative;overflow:hidden}
+.team-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(58,58,58,.6),transparent)}
+.team-card h4{font-size:1.1rem;font-weight:700;margin:1rem 0 .3rem}
+.team-card .role{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+.team-socials{display:flex;justify-content:center;gap:.8rem;padding-bottom:1.5rem}
+.team-socials a{width:36px;height:36px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s;font-size:.9rem}
+.team-socials a:hover{background:var(--accent);color:#fff}
+
+/* Footer */
+footer{background:var(--fg);color:#fff;padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.5rem;margin-bottom:3rem}
+.footer-brand h3{font-size:1.5rem;font-weight:900;margin-bottom:1rem;color:#fff}
+.footer-brand p{color:#aaa;line-height:1.8}
+.footer-links h4,.footer-contact h4{font-size:1.1rem;font-weight:700;margin-bottom:1.2rem;color:#fff}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{color:#aaa;transition:.2s}
+.footer-links a:hover{color:#fff;padding-right:.5rem}
+.footer-contact p{color:#aaa;margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem}
+.footer-contact .socials{display:flex;gap:.8rem;margin-top:1rem}
+.footer-contact .socials a{width:40px;height:40px;border-radius:50%;background:#2a2a2a;display:flex;align-items:center;justify-content:center;color:#aaa;transition:.2s}
+.footer-contact .socials a:hover{background:var(--accent);color:#fff}
+.footer-bottom{border-top:1px solid #2a2a2a;padding-top:1.5rem;text-align:center;color:#777;font-size:.9rem}
+
+/* Contact Form in Footer */
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.contact-form input,.contact-form textarea{padding:1rem;background:#1a1a1a;border:1px solid #333;border-radius:8px;color:#fff;font-family:inherit;font-size:.95rem;outline:none;transition:.2s}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(58,58,58,.3)}
+.contact-form textarea{min-height:120px;resize:vertical}
+.form-message{display:none;padding:1rem;border-radius:8px;font-size:.9rem;font-weight:600}
+.form-message.success{background:rgba(34,197,94,.2);color:#4ade80;border:1px solid #22c55e;display:block}
+.form-message.error{background:rgba(239,68,68,.2);color:#f87171;border:1px solid #ef4444;display:block}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+
+/* Responsive */
+@media(max-width:768px){
+.menu-toggle{display:block}
+.nav-links{position:fixed;top:70px;right:0;left:0;background:#fff;flex-direction:column;padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);transform:translateY(-100%);opacity:0;visibility:hidden;transition:.3s;box-shadow:var(--shadow)}
+.nav-links.open{transform:translateY(0);opacity:1;visibility:visible}
+.section{padding:3.5rem 0}
+.hero{min-height:60vh}
+.footer-grid{text-align:center}
+.footer-contact .socials{justify-content:center}
+.contact-form{text-align:center}
+}
+@media(max-width:480px){
+.btn{width:100%;justify-content:center}
+.hero-btns{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="container nav">
+<a href="index.html" class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6v6H9z"/></svg>رمادي</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="portfolio.html" class="active">أعمالنا</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" aria-label="أعمالنا">
+<div class="container hero-content fade-up">
+<h1>مشاريعنا <span>المميزة</span></h1>
+<p>مجموعة مختارة من أعمالنا في التصميم، التطوير، والعلامات التجارية. كل مشروع يروي قصة نجاح وشراكة متميزة.</p>
+<div class="hero-btns">
+<a href="#gallery" class="btn btn-primary">استعرض المشاريع</a>
+<a href="contact.html" class="btn btn-outline">ابدأ مشروعك</a>
+</div>
+</div>
+</section>
+
+<section class="section features" aria-label="مجالات خبرتنا">
+<div class="container">
+<div class="section-title fade-up">
+<h2>مجالات خبرتنا</h2>
+<p>نتميز في مجموعة متنوعة من التخصصات الإبداعية والتقنية</p>
+</div>
+<div class="features-grid">
+<article class="feature-card fade-up stagger-1">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+<h3>تصميم واجهات</h3>
+<p>واجهات مستخدم عصرية، سهلة الاستخدام، ومتوافقة مع جميع الأجهزة لتجربة مستخدم استثنائية.</p>
+</article>
+<article class="feature-card fade-up stagger-2">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 18 2 12 8 6"/></svg></div>
+<h3>تطوير ويب</h3>
+<p>مواقع وتطبيقات ويب سريعة، آمنة، وقابلة للتوسع باستخدام أحدث التقنيات وأفضل الممارسات.</p>
+</article>
+<article class="feature-card fade-up stagger-3">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+<h3>هوية بصرية</h3>
+<p>شعارات، أنظمة ألوان، وخطوط مميزة تبني علامات تجارية قوية لا تُنسى في أذهان العملاء.</p>
+</article>
+<article class="feature-card fade-up stagger-4">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+<h3>استراتيجية رقمية</h3>
+<p>خطط شاملة للحضور الرقمي، تحسين محركات البحث، والتسويق بالمحتوى لتحقيق النمو المستدام.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section gallery" id="gallery" aria-label="معرض الأعمال">
+<div class="container">
+<div class="section-title fade-up">
+<h2>معرض المشاريع</h2>
+<p>نماذج من أعمالنا المنجزة لعملاء متنوعين في قطاعات مختلفة</p>
+</div>
+<div class="gallery-grid">
+<article class="gallery-item fade-up stagger-1" tabindex="0" role="button" aria-label="مشروع منصة تجارة إلكترونية">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#2d3748,#1a202c);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem">منصة تجارة</div>
+<div class="gallery-info"><h4>متجر إلكتروني متكامل</h4><span>تطوير ويب • 2024</span></div>
+</article>
+<article class="gallery-item fade-up stagger-2" tabindex="0" role="button" aria-label="مشروع تطبيق حجز مواعيد">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#1e3a8a,#1e40af);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem">تطبيق حجز</div>
+<div class="gallery-info"><h4>تطبيق حجز عيادات</h4><span>تطبيق موبايل • 2024</span></div>
+</article>
+<article class="gallery-item fade-up stagger-3" tabindex="0" role="button" aria-label="مشروع هوية بصرية لمطعم">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#78350f,#92400e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem">هوية مطعم</div>
+<div class="gallery-info"><h4>علامة تجارية لمطعم</h4><span>هوية بصرية • 2023</span></div>
+</article>
+<article class="gallery-item fade-up stagger-4" tabindex="0" role="button" aria-label="مشروع موقع شركة تقنية">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#14532d,#166534);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem">موقع تقني</div>
+<div class="gallery-info"><h4>موقع شركة SaaS</h4><span>تصميم وتطوير • 2023</span></div>
+</article>
+<article class="gallery-item fade-up stagger-1" tabindex="0" role="button" aria-label="مشروع منصة تعليمية">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#4c1d95,#6b21a8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem">منصة تعليم</div>
+<div class="gallery-info"><h4>منصة دورات أونلاين</h4><span>تطوير ويب • 2024</span></div>
+</article>
+<article class="gallery-item fade-up stagger-2" tabindex="0" role="button" aria-label="مشروع تطبيق توصيل">
+<div style="width:100%;height:100%;background:linear-gradient(135deg,#7f1d1d,#991b1b);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.2rem">تطبيق توصيل</div>
+<div class="gallery-info"><h4>تطبيق توصيل طعام</h4><span>تطبيق موبايل • 2023</span></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section team" aria-label="فريق العمل">
+<div class="container">
+<div class="section-title fade-up">
+<h2>فريقنا الإبداعي</h2>
+<p>خبراء متخصصون يجمعهم الشغف بالتميز والابتكار</p>
+</div>
+<div class="team-grid">
+<article class="team-card fade-up stagger-1">
+<div class="team-img" style="background:linear-gradient(135deg,#374151,#1f2937)"></div>
+<h4>سارة أحمد</h4>
+<p class="role">مصممة واجهات رئيسية</p>
+<div class="team-socials">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="بيهانز">🎨</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+</div>
+</article>
+<article class="team-card fade-up stagger-2">
+<div class="team-img" style="background:linear-gradient(135deg,#1e3a8a,#1e40af)"></div>
+<h4>عمر حسن</h4>
+<p class="role">مطور واجهات أمامية</p>
+<div class="team-socials">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="جيت هب">⌘</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+</div>
+</article>
+<article class="team-card fade-up stagger-3">
+<div class="team-img" style="background:linear-gradient(135deg,#78350f,#92400e)"></div>
+<h4>ليلى محمد</h4>
+<p class="role">استراتيجية علامات تجارية</p>
+<div class="team-socials">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="ميديام">M</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+</div>
+</article>
+<article class="team-card fade-up stagger-4">
+<div class="team-img" style="background:linear-gradient(135deg,#14532d,#166534)"></div>
+<h4>خالد علي</h4>
+<p class="role">مطور خلفي ورئيس تقني</p>
+<div class="team-socials">
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="جيت هب">⌘</a>
+<a href="#" aria-label="تويتر">𝕏</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand fade-up">
+<h3>رمادي</h3>
+<p>استوديو إبداعي متكامل نحول الأفكار إلى تجارب رقمية استثنائية. نؤمن بالبساطة، الجودة، والشراكات طويلة الأمد.</p>
+</div>
+<nav class="footer-links fade-up stagger-1" aria-label="روابط سريعة">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="portfolio.html">أعمالنا</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+</nav>
+<div class="footer-contact fade-up stagger-2">
+<h4>تواصل معنا</h4>
+<p>📍 الرياض، المملكة العربية السعودية</p>
+<p>📞 +966 50 123 4567</p>
+<p>✉️ hello@ramadi.studio</p>
+<div class="socials">
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="إنستغرام">📷</a>
+<a href="#" aria-label="بيهانز">🎨</a>
+</div>
+</div>
+<div class="footer-contact fade-up stagger-3">
+<h4>راسلنا مباشرة</h4>
+<form class="contact-form" id="contactForm" action="mailto:hello@ramadi.studio" method="POST" enctype="text/plain">
+<input type="text" name="name" placeholder="الاسم الكامل" required aria-label="الاسم">
+<input type="email" name="email" placeholder="البريد الإلكتروني" required aria-label="البريد الإلكتروني">
+<input type="text" name="subject" placeholder="الموضوع" required aria-label="الموضوع">
+<textarea name="message" placeholder="رسالتك..." required aria-label="الرسالة"></textarea>
+<button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+<div class="form-message" id="formMessage" role="alert" aria-live="polite"></div>
+</form>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 استوديو رمادي. جميع الحقوق محفوظة.</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile Menu Toggle
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{navLinks.classList.toggle('open');menuToggle.textContent=navLinks.classList.contains('open')?'✕':'☰'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuToggle.textContent='☰'}));
+
+// Smooth Scroll for Anchor Links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#')return;const target=document.querySelector(id);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});target.focus({preventScroll:true});}});});
+
+// Scroll Animations
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// Contact Form Validation
+const form=document.getElementById('contactForm');
+const msg=document.getElementById('formMessage');
+form.addEventListener('submit',e=>{e.preventDefault();msg.className='form-message';msg.textContent='';
+const data=new FormData(form);
+const name=data.get('name').trim();
+const email=data.get('email').trim();
+const subject=data.get('subject').trim();
+const message=data.get('message').trim();
+if(!name||!email||!subject||!message){msg.classList.add('error');msg.textContent='يرجى ملء جميع الحقول المطلوبة.';msg.style.display='block';return}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.classList.add('error');msg.textContent='البريد الإلكتروني غير صالح.';msg.style.display='block';return}
+msg.classList.add('success');msg.textContent='تم الإرسال بنجاح! سنتواصل معك قريباً.';msg.style.display='block';
+form.reset();
+setTimeout(()=>{msg.style.display='none';},5000);
+});
+
+// Active Nav Highlight
+const current=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')===current){a.classList.add('active');}else{a.classList.remove('active');}});
+</script>
+</body>
+</html>
