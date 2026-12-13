@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع عشوائي - الصفحة الرئيسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--fg:#eaeaea;--muted:#999;--card:#1e1e1e;--border:#333;--accent:#4a4a4a;--grad:linear-gradient(135deg,#1a1a1a,#252525)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.btn{display:inline-block;padding:.8rem 1.8rem;background:var(--accent);color:#fff;border:none;border-radius:4px;font-weight:600;cursor:pointer;transition:background .3s}
+.btn:hover{background:#5a5a5a}
+header{position:sticky;top:0;z-index:100;background:rgba(18,18,18,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-size:1.4rem;font-weight:700;letter-spacing:.5px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-weight:600;color:var(--muted);transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--fg)}
+.menu-toggle{display:none;background:none;border:none;color:var(--fg);font-size:1.5rem;cursor:pointer}
+@media(max-width:768px){
+.menu-toggle{display:block}
+.nav-links{position:absolute;top:64px;right:0;left:0;background:var(--bg);flex-direction:column;align-items:center;padding:1.5rem 0;gap:1.2rem;border-bottom:1px solid var(--border);transform:translateY(-100%);opacity:0;pointer-events:none;transition:.3s}
+.nav-links.open{transform:translateY(0);opacity:1;pointer-events:auto}
+}
+section{padding:5rem 0}
+h2{font-size:2rem;font-weight:700;margin-bottom:1rem;text-align:center}
+h3{font-size:1.2rem;font-weight:600;margin-bottom:.5rem}
+p{color:var(--muted)}
+.hero{background:var(--grad);text-align:center;padding:7rem 0}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:700;margin-bottom:1rem;background:linear-gradient(90deg,#fff,#aaa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:1.2rem;max-width:600px;margin:0 auto 2rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2rem;text-align:center;transition:transform .3s,box-shadow .3s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.feature-icon{font-size:2.5rem;margin-bottom:1rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.gallery-item{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#2a2a2a,#1a1a1a);position:relative}
+.gallery-item::after{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.03) 50%,transparent 60%);opacity:0;transition:.3s}
+.gallery-item:hover::after{opacity:1}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:center}
+.team-img{aspect-ratio:1/1;background:linear-gradient(135deg,#333,#222);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.team-info{padding:1.5rem}
+footer{background:#0a0a0a;border-top:1px solid var(--border);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:3rem;margin-bottom:3rem}
+.footer-brand p{margin-top:.5rem}
+.footer-links h4,.footer-contact h4{font-size:1.1rem;margin-bottom:1rem;color:#fff}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{color:var(--muted);transition:color .3s}
+.footer-links a:hover{color:var(--fg)}
+.contact-form{display:flex;flex-direction:column;gap:1rem}
+.contact-form input,.contact-form textarea{background:#1a1a1a;border:1px solid var(--border);border-radius:6px;padding:.9rem 1rem;color:var(--fg);font-family:inherit;font-size:1rem}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:#555}
+.contact-form .error{color:#ff6b6b;font-size:.85rem;display:none}
+.contact-form .error.show{display:block}
+.form-status{font-size:.9rem;min-height:1.2em}
+.copyright{text-align:center;padding-top:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<div class="logo">موقع عشوائي</div>
+<button class="menu-toggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+<ul class="nav-links">
+<li><a href="index.html" class="active">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="portfolio.html">أعمالنا</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section id="hero" class="hero fade-in">
+<div class="container">
+<h1>موقع عشوائي بتصميم أنيق</h1>
+<p>نقدم تجربة مستخدم سلسة بتصميم رمادي بارد، متجاوب بالكامل، مع رسوم متحركة ناعمة ونموذج تواصل فعال.</p>
+<a href="#features" class="btn">اكتشف الميزات</a>
+</div>
+</section>
+<section id="features" class="fade-in">
+<div class="container">
+<h2>الميزات الرئيسية</h2>
+<div class="features-grid">
+<article class="feature-card">
+<div class="feature-icon">📱</div>
+<h3>تصميم متجاوب</h3>
+<p>يعمل بسلاسة على جميع الأحجام من الجوال إلى الشاشات الكبيرة.</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">⚡</div>
+<h3>أداء سريع</h3>
+<p>كود محسن، بدون مكتبات خارجية ثقيلة، تحميل فوري.</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">🎨</div>
+<h3>تصميم رمادي بارد</h3>
+<p>لوحة ألوان موحدة، تدرجات ناعمة، وطباعة واضحة.</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">🔧</div>
+<h3>سهولة التخصيص</h3>
+<p>متغيرات CSS منظمة، سهولة تعديل الألوان والمسافات.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="gallery" class="fade-in">
+<div class="container">
+<h2>معرض الصور</h2>
+<div class="gallery-grid">
+<div class="gallery-item" aria-label="صورة توضيحية 1"></div>
+<div class="gallery-item" aria-label="صورة توضيحية 2"></div>
+<div class="gallery-item" aria-label="صورة توضيحية 3"></div>
+<div class="gallery-item" aria-label="صورة توضيحية 4"></div>
+<div class="gallery-item" aria-label="صورة توضيحية 5"></div>
+<div class="gallery-item" aria-label="صورة توضيحية 6"></div>
+</div>
+</div>
+</section>
+<section id="team" class="fade-in">
+<div class="container">
+<h2>فريق العمل</h2>
+<div class="team-grid">
+<article class="team-card">
+<div class="team-img">👤</div>
+<div class="team-info">
+<h3>أحمد علي</h3>
+<p>مطور واجهات أمامية</p>
+</div>
+</article>
+<article class="team-card">
+<div class="team-img">👩‍💻</div>
+<div class="team-info">
+<h3>سارة محمد</h3>
+<p>مصممة تجربة مستخدم</p>
+</div>
+</article>
+<article class="team-card">
+<div class="team-img">🧑‍💼</div>
+<div class="team-info">
+<h3>خالد حسن</h3>
+<p>مدير مشروع</p>
+</div>
+</article>
+<article class="team-card">
+<div class="team-img">👨‍🎨</div>
+<div class="team-info">
+<h3>ليلى سعيد</h3>
+<p>مصممة جرافيك</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<footer class="fade-in">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>موقع عشوائي</h3>
+<p>نموذج لموقع حديث بتصميم رمادي بارد، متجاوب وسريع.</p>
+</div>
+<nav class="footer-links">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="portfolio.html">أعمالنا</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+</nav>
+<div class="footer-contact">
+<h4>تواصل معنا</h4>
+<form class="contact-form" id="contactForm" action="mailto:info@example.com" method="POST" enctype="text/plain">
+<input type="text" name="name" placeholder="الاسم الكامل" required aria-required="true">
+<span class="error" id="nameError">الرجاء إدخال الاسم</span>
+<input type="email" name="email" placeholder="البريد الإلكتروني" required aria-required="true">
+<span class="error" id="emailError">بريد إلكتروني غير صالح</span>
+<textarea name="message" rows="4" placeholder="الرسالة" required aria-required="true"></textarea>
+<span class="error" id="msgError">الرجاء كتابة رسالة</span>
+<button type="submit" class="btn">إرسال</button>
+<div class="form-status" id="formStatus" aria-live="polite"></div>
+</form>
+</div>
+</div>
+<div class="copyright">© 2025 موقع عشوائي. جميع الحقوق محفوظة.</div>
+</div>
+</footer>
+<script>
+const toggle=document.querySelector('.menu-toggle');
+const links=document.querySelector('.nav-links');
+toggle.addEventListener('click',()=>{
+const open=links.classList.toggle('open');
+toggle.setAttribute('aria-expanded',open);
+toggle.textContent=open?'✕':'☰';
+});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+links.classList.remove('open');
+toggle.setAttribute('aria-expanded','false');
+toggle.textContent='☰';
+}));
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+const form=document.getElementById('contactForm');
+const status=document.getElementById('formStatus');
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const name=form.name.value.trim();
+const email=form.email.value.trim();
+const msg=form.message.value.trim();
+let valid=true;
+document.getElementById('nameError').classList.toggle('show',!name);
+document.getElementById('emailError').classList.toggle('show',!email||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email));
+document.getElementById('msgError').classList.toggle('show',!msg);
+valid=name&&email&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)&&msg;
+if(valid){
+status.textContent='جاري الإرسال...';
+setTimeout(()=>{
+status.textContent='تم الإرسال بنجاح! سنرد عليك قريباً.';
+form.reset();
+},1000);
+}
+});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const id=a.getAttribute('href').slice(1);
+const target=document.getElementById(id);
+if(target){
+e.preventDefault();
+target.scrollIntoView({behavior:'smooth'});
+history.pushState(null,null,'#'+id);
+}
+});
+});
+</script>
+</body>
+</html>
