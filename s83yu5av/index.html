@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مستكشف الأفكار - اكتشف مشروعك القادم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0f1a;--bg2:#111827;--fg:#e8eef8;--muted:#8b9abf;--accent:#00d4aa;--accent2:#6366f1;--card:#151d30;--border:#23304d;--glow:rgba(0,212,170,.15)}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:12px;font-weight:700;font-size:1rem;transition:.3s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#00b896);color:#051510;box-shadow:0 8px 30px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px var(--glow)}
+.btn-outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:#051510}
+.section{padding:100px 0}
+.section-alt{background:var(--bg2)}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.2;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:16px}
+h3{font-size:1.25rem;font-weight:700}
+p.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--glow);border:1px solid rgba(0,212,170,.3);border-radius:100px;font-size:.85rem;font-weight:600;color:var(--accent);margin-bottom:24px}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 20%,rgba(99,102,241,.12),transparent),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(0,212,170,.1),transparent);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none}
+.hero-content{position:relative;z-index:1;text-align:center}
+.hero h1{background:linear-gradient(135deg,#fff 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px}
+.hero .lead{margin:0 auto 36px}
+.hero-buttons{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.floating-shapes{position:absolute;inset:0;pointer-events:none;z-index:0}
+.shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:.4;animation:float 20s infinite ease-in-out}
+.shape-1{width:300px;height:300px;background:var(--accent);top:10%;right:5%;animation-delay:0s}
+.shape-2{width:200px;height:200px;background:var(--accent2);bottom:15%;left:5%;animation-delay:-7s}
+.shape-3{width:150px;height:150px;background:#f59e0b;top:40%;left:10%;animation-delay:-14s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-20px) scale(1.05)}50%{transform:translate(-20px,30px) scale(.95)}75%{transform:translate(20px,20px) scale(1.02)}}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,26,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:.3s}
+.nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;color:var(--fg)}
+.logo svg{width:36px;height:36px}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-weight:600;color:var(--muted);transition:.2s;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:right;transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:none;color:var(--fg);font-size:1.5rem;cursor:pointer}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.cat-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px;transition:.3s;position:relative;overflow:hidden}
+.cat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:right;transition:.3s}
+.cat-card:hover{transform:translateY(-6px);border-color:rgba(0,212,170,.4);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.cat-card:hover::before{transform:scaleX(1)}
+.cat-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:20px;background:linear-gradient(135deg,rgba(0,212,170,.2),rgba(99,102,241,.2))}
+.cat-card h3{margin-bottom:10px}
+.cat-card p{color:var(--muted);font-size:.95rem}
+.ideas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.idea-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:.3s}
+.idea-card:hover{transform:translateY(-8px);box-shadow:0 25px 60px rgba(0,0,0,.4);border-color:rgba(0,212,170,.3)}
+.idea-cover{aspect-ratio:16/10;background:linear-gradient(135deg,var(--card),var(--bg2));position:relative;overflow:hidden}
+.idea-cover::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(99,102,241,.15));opacity:0;transition:.3s}
+.idea-card:hover .idea-cover::before{opacity:1}
+.idea-badge{position:absolute;top:16px;right:16px;padding:6px 14px;border-radius:100px;font-size:.75rem;font-weight:700;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);border:1px solid var(--border)}
+.idea-content{padding:24px}
+.idea-meta{display:flex;gap:16px;font-size:.8rem;color:var(--muted);margin-bottom:12px}
+.idea-meta span{display:flex;align-items:center;gap:6px}
+.idea-content h3{margin-bottom:8px;transition:.2s}
+.idea-card:hover h3{color:var(--accent)}
+.idea-content p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+.idea-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border)}
+.author{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#051510}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+.stat{padding:24px}
+.stat-value{font-size:clamp(2.5rem,5vw,3.5rem);font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stat-label{color:var(--muted);font-weight:600;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;position:relative}
+.steps::before{content:'';position:absolute;top:50%;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,var(--border),transparent);transform:translateY(-50%);z-index:0}
+.step{position:relative;z-index:1;text-align:center;padding:40px 24px;background:var(--card);border:1px solid var(--border);border-radius:20px}
+.step-num{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#051510;margin:0 auto 24px;box-shadow:0 10px 30px var(--glow)}
+.step h3{margin-bottom:12px}
+.step p{color:var(--muted)}
+.cta{position:relative;text-align:center;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(99,102,241,.15),transparent);pointer-events:none}
+.cta-content{position:relative;z-index:1}
+.cta h2{margin-bottom:16px}
+.cta .lead{margin:0 auto 32px}
+.footer{background:var(--bg2);border-top:1px solid var(--border);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:40px;margin-bottom:40px}
+.footer-brand p{color:var(--muted);margin-top:16px;max-width:300px}
+.footer-title{font-weight:700;margin-bottom:20px;color:var(--fg)}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{color:var(--muted);transition:.2s}
+.footer-links a:hover{color:var(--accent);padding-right:8px}
+.socials{display:flex;gap:12px;margin-top:20px}
+.socials a{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.3s}
+.socials a:hover{background:var(--accent);border-color:var(--accent);color:#051510;transform:translateY(-2px)}
+.footer-bottom{padding-top:30px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:.9rem}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+.menu-btn{display:block}
+.nav-links{position:fixed;top:68px;right:0;left:0;background:var(--bg);flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid var(--border);transform:translateY(-100%);opacity:0;visibility:hidden;transition:.3s;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.nav-links.open{transform:translateY(0);opacity:1;visibility:visible}
+.nav-links a{font-size:1.1rem;padding:8px 0}
+.footer-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+.steps::before{display:none}
+.section{padding:70px 0}
+}
+.loading{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;transition:.5s}
+.loading.hidden{opacity:0;pointer-events:none}
+.loader{width:50px;height:50px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"><div class="loader"></div></div>
+
+<nav class="nav" id="nav">
+<div class="container nav-inner">
+<a href="#" class="logo" aria-label="مستكشف الأفكار - الرئيسية">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="2"/><path d="M16 8v8l6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+مستكشف الأفكار
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home" class="active" data-section="home">الرئيسية</a></li>
+<li><a href="#categories" data-section="categories">المجالات</a></li>
+<li><a href="#ideas" data-section="ideas">أفكار مميزة</a></li>
+<li><a href="#how" data-section="how">كيف يعمل</a></li>
+<li><a href="#stats" data-section="stats">الإحصائيات</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+<button class="btn btn-primary" style="padding:10px 22px;font-size:.9rem">ابدأ مجاناً</button>
+</div>
+</nav>
+
+<header class="hero section" id="home">
+<div class="floating-shapes" aria-hidden="true">
+<div class="shape shape-1"></div>
+<div class="shape shape-2"></div>
+<div class="shape shape-3"></div>
+</div>
+<div class="container hero-content">
+<span class="badge reveal">🚀 منصة عربية لاكتشاف ومشاركة الأفكار الإبداعية</span>
+<h1 class="reveal stagger-1">اكتشف مشروعك القادم<br>في ثوانٍ</h1>
+<p class="lead reveal stagger-2">أكثر من ١٠،٠٠٠ فكرة مشاريع مبتكرة تنتظرك. من التطبيقات إلى المنتجات المادية، اعثر على الإلهام وابدأ البناء اليوم.</p>
+<div class="hero-buttons reveal stagger-3">
+<a href="#ideas" class="btn btn-primary">استكشف الأفكار <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="#categories" class="btn btn-outline">تصفح المجالات</a>
+</div>
+</div>
+</header>
+
+<section class="section section-alt" id="categories">
+<div class="container">
+<div style="text-align:center;margin-bottom:50px">
+<h2 class="reveal">استكشف حسب المجال</h2>
+<p class="lead reveal stagger-1" style="margin:16px auto 0">اختر المجال الذي يثير شغفك واكتشف أفكاراً مخصصة لك</p>
+</div>
+<div class="categories">
+<article class="cat-card reveal stagger-1"><div class="cat-icon">💻</div><h3>تطبيقات الويب والجوال</h3><p>أفكار لتطبيقات SaaS، أدوات إنتاجية، منصات تواصل، وحلول تقنية مبتكرة</p></article>
+<article class="cat-card reveal stagger-2"><div class="cat-icon">🛍️</div><h3>التجارة الإلكترونية</h3><p>متاجر متخصصة، نماذج اشتراك، أسواق نيتش، ومنتجات رقمية مربحة</p></article>
+<article class="cat-card reveal stagger-3"><div class="cat-icon">🤖</div><h3>الذكاء الاصطناعي والأتمتة</h3><p>أدوات مدعومة بالذكاء الاصطناعي، وكلاء ذكيين، وحلول أتمتة العمليات</p></article>
+<article class="cat-card reveal stagger-4"><div class="cat-icon">📚</div><h3>التعليم والتدريب</h3><p>منصات تعليمية، دورات متخصصة، أدوات تعلم تفاعلية، ومجتمعات ممارسة</p></article>
+<article class="cat-card reveal stagger-5"><div class="cat-icon">🌱</div><h3>الاستدامة والبيئة</h3><p>حلول خضراء، اقتصاد دائري، طاقة متجددة، وتقنيات صديقة للبيئة</p></article>
+<article class="cat-card reveal stagger-6"><div class="cat-icon">🎨</div><h3>الاقتصاد الإبداعي</h3><p>منشئو المحتوى، فن رقمي، NFTs، منصات تمويل جماعي، وأدوات للمبدعين</p></article>
+</div>
+</div>
+</section>
+
+<section class="section" id="ideas">
+<div class="container">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:40px">
+<div>
+<h2 class="reveal">أفكار مميزة هذا الأسبوع</h2>
+<p class="lead reveal stagger-1" style="margin-top:8px">مختارة بعناية من قبل مجتمعنا</p>
+</div>
+<span class="badge reveal stagger-2" style="margin:0">محدث أسبوعياً</span>
+</div>
+<div class="ideas-grid">
+<article class="idea-card reveal stagger-1">
+<div class="idea-cover"></div>
+<span class="idea-badge">تطبيق ويب</span>
+<div class="idea-content">
+<div class="idea-meta"><span>👁️ 2.4K</span><span>💾 312</span><span>💬 45</span></div>
+<h3>منصة إدارة مهام بالذكاء الاصطناعي</h3>
+<p>تطبيق ذكي يقترح أولويات المهام، يكسر المشاريع الكبيرة لخطوات صغيرة، ويتعلم من نمط عملك.</p>
+<div class="idea-footer"><div class="author"><div class="avatar">سـ</div><div><strong>سارة أحمد</strong><br><small style="color:var(--muted)">مطورة منتجات</small></div></div><span style="color:var(--accent);font-weight:700">+12% هذا الأسبوع</span></div>
+</div>
+</article>
+<article class="idea-card reveal stagger-2">
+<div class="idea-cover"></div>
+<span class="idea-badge" style="background:rgba(245,158,11,.2);border-color:#f59e0b;color:#f59e0b">منتج مادي</span>
+<div class="idea-content">
+<div class="idea-meta"><span>👁️ 1.8K</span><span>💾 189</span><span>💬 28</span></div>
+<h3>مكتبة ذكية قابلة للطي</h3>
+<p>تصميم مدمج للمساحات الصغيرة مع إضاءة مدمجة، منافذ شحن، وتطبيق لتتبع الكتب المقروءة.</p>
+<div class="idea-footer"><div class="author"><div class="avatar">مـ</div><div><strong>محمد علي</strong><br><small style="color:var(--muted)">مصمم صناعي</small></div></div><span style="color:var(--accent);font-weight:700">جديد</span></div>
+</div>
+</article>
+<article class="idea-card reveal stagger-3">
+<div class="idea-cover"></div>
+<span class="idea-badge" style="background:rgba(99,102,241,.2);border-color:var(--accent2);color:var(--accent2)">منصة تعليمية</span>
+<div class="idea-content">
+<div class="idea-meta"><span>👁️ 3.1K</span><span>💾 567</span><span>💬 89</span></div>
+<h3>تعلم البرمجة بالمشاريع الحقيقية</h3>
+<p>منصة تعلم تفاعلية تبني مشاريع حقيقية من اليوم الأول، مع مراجعة كود من مطورين محترفين.</p>
+<div class="idea-footer"><div class="author"><div class="avatar">نـ</div><div><strong>نور الدين</strong><br><small style="color:var(--muted)">مهندس برمجيات</small></div></div><span style="color:var(--accent);font-weight:700">الأكثر حفظاً</span></div>
+</div>
+</article>
+<article class="idea-card reveal stagger-4">
+<div class="idea-cover"></div>
+<span class="idea-badge">خدمة اشتراك</span>
+<div class="idea-content">
+<div class="idea-meta"><span>👁️ 980</span><span>💾 145</span><span>💬 22</span></div>
+<h3>صندوق تجارب علمية شهرية للأطفال</h3>
+<p>اشتراك شهري يرسل تجارب STEM آمنة وممتعة مع تطبيق مرافق يشرح العلم وراء كل تجربة.</p>
+<div class="idea-footer"><div class="author"><div class="avatar">لـ</div><div><strong>ليلى حسن</strong><br><small style="color:var(--muted)">معلمة علوم</small></div></div><span style="color:var(--accent);font-weight:700">فكرة ناشئة</span></div>
+</div>
+</article>
+</div>
+<div style="text-align:center;margin-top:40px">
+<a href="#" class="btn btn-outline reveal stagger-5">عرض جميع الأفكار <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+</div>
+</section>
+
+<section class="section section-alt" id="how">
+<div class="container">
+<div style="text-align:center;margin-bottom:60px">
+<h2 class="reveal">كيف يعمل مستكشف الأفكار</h2>
+<p class="lead reveal stagger-1" style="margin:16px auto 0">من الإلهام إلى التنفيذ في ٤ خطوات بسيطة</p>
+</div>
+<div class="steps">
+<div class="step reveal stagger-1"><div class="step-num">١</div><h3>اكتشف واستكشف</h3><p>تصفح آلاف الأفكار مصنفة حسب المجال، الصعوبة، والإمكانات. استخدم الفلاتر الذكية للعثور على ما يناسبك.</p></div>
+<div class="step reveal stagger-2"><div class="step-num">٢</div><h3>احفظ وقارن</h3><p>أنشئ مجموعاتك الخاصة، قارن الأفكار جنباً لجنب، وأضف ملاحظاتك الشخصية لكل فكرة.</p></div>
+<div class="step reveal stagger-3"><div class="step-num">٣</div><h3>تواصل وتعاون</h3><p>تواصل مع أصحاب الأفكار، انضم لفرق، أو ابحث عن شركاء مؤسسين ومستثمرين مهتمين.</p></div>
+<div class="step reveal stagger-4"><div class="step-num">٤</div><h3>انطلق وابنِ</h3><p>احصل على خارطة طريق، موارد، وأدوات لتحويل الفكرة لمشروع حقيقي. تتبع تقدمك واحتفل بالإنجازات.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="stats">
+<div class="container">
+<div class="stats">
+<div class="stat reveal stagger-1"><div class="stat-value" data-count="12500">0</div><div class="stat-label">فكرة مشروع</div></div>
+<div class="stat reveal stagger-2"><div class="stat-value" data-count="8200">0</div><div class="stat-label">عضو نشط</div></div>
+<div class="stat reveal stagger-3"><div class="stat-value" data-count="340">0</div><div class="stat-label">مشروع أطلق</div></div>
+<div class="stat reveal stagger-4"><div class="stat-value" data-count="98">0</div><div class="stat-label">دولة عربية</div></div>
+</div>
+<div style="text-align:center;margin-top:60px">
+<div class="reveal stagger-5" style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;max-width:700px;margin:0 auto">
+<h3 style="margin-bottom:16px">هل لديك فكرة تود مشاركتها؟</h3>
+<p style="color:var(--muted);margin-bottom:24px">انضم لمجتمع المبدعين وشارك فكرتك مع الآلاف. قد يجد شخص ما الإلهام الذي يبحث عنه في فكرتك.</p>
+<a href="mailto:ideas@explorer.example?subject=فكرة%20جديدة%20من%20مستكشف%20الأفكار&body=مرحباً،%20أود%20مشاركة%20فكرة%20جديدة:%0A%0Aعنوان%20الفكرة:%20%0Aالوصف:%20%0Aالمجال:%20%0Aالموارد%20المطلوبة:%20" class="btn btn-primary">شارك فكرتك الآن <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section cta" id="cta">
+<div class="container cta-content">
+<h2 class="reveal">مستعد لبدء رحلتك؟</h2>
+<p class="lead reveal stagger-1">انضم لأكثر من ٨٠٠٠ مستكشف أفكار واكتشف مشروعك القادم اليوم. مجاناً للأبد.</p>
+<div class="reveal stagger-2" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+<a href="#ideas" class="btn btn-primary">ابدأ الاستكشاف مجاناً</a>
+<a href="mailto:hello@explorer.example?subject=استفسار%20عن%20المنصة" class="btn btn-outline">تواصل معنا</a>
+</div>
+<p class="reveal stagger-3" style="margin-top:24px;color:var(--muted);font-size:.9rem">لا بطاقة ائتمان مطلوبة • إلغاء في أي وقت • بياناتك ملكك</p>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="#" class="logo" style="font-size:1.5rem;margin-bottom:8px;display:inline-flex">
+<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="15" stroke="currentColor" stroke-width="2"/><path d="M16 8v8l6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+مستكشف الأفكار
+</a>
+<p>منصة عربية لاكتشاف ومشاركة الأفكار الإبداعية. نؤمن أن كل مشروع عظيم بدأ بفكرة بسيطة.</p>
+<div class="socials">
+<a href="#" aria-label="تويتر"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="#" aria-label="لينكد إن"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="#" aria-label="جيت هب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="#" aria-label="يوتيوب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+</div>
+</div>
+<nav>
+<h4 class="footer-title">المجالات</h4>
+<ul class="footer-links">
+<li><a href="#categories">تطبيقات الويب والجوال</a></li>
+<li><a href="#categories">التجارة الإلكترونية</a></li>
+<li><a href="#categories">الذكاء الاصطناعي</a></li>
+<li><a href="#categories">التعليم والتدريب</a></li>
+<li><a href="#categories">الاستدامة</a></li>
+<li><a href="#categories">الاقتصاد الإبداعي</a></li>
+</ul>
+</nav>
+<nav>
+<h4 class="footer-title">المجتمع</h4>
+<ul class="footer-links">
+<li><a href="#ideas">أفكار مميزة</a></li>
+<li><a href="#how">كيف يعمل</a></li>
+<li><a href="#stats">الإحصائيات</a></li>
+<li><a href="mailto:join@explorer.example">انضم كمساهم</a></li>
+<li><a href="mailto:partner@explorer.example">شراكات</a></li>
+<li><a href="mailto:press@explorer.example">صحافة</a></li>
+</ul>
+</nav>
+<nav>
+<h4 class="footer-title">دعم</h4>
+<ul class="footer-links">
+<li><a href="mailto:help@explorer.example">مركز المساعدة</a></li>
+<li><a href="mailto:terms@explorer.example">شروط الاستخدام</a></li>
+<li><a href="mailto:privacy@explorer.example">سياسة الخصوصية</a></li>
+<li><a href="mailto:cookies@explorer.example">ملفات تعريف الارتباط</a></li>
+<li><a href="mailto:accessibility@explorer.example">إمكانية الوصول</a></li>
+<li><a href="mailto:contact@explorer.example">اتصل بنا</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>© 2025 مستكشف الأفكار. جميع الحقوق محفوظة.</p>
+<p>صنع بـ ❤️ للمبدعين العرب</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Loading screen
+window.addEventListener('load',()=>{document.getElementById('loading').classList.add('hidden');setTimeout(()=>document.getElementById('loading').remove(),500)});
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕':'☰'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);menuBtn.textContent='☰'}));
+
+// Navbar scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>20)},{passive:true});
+
+// Active nav link
+const sections=document.querySelectorAll('section[id]'),navItems=document.querySelectorAll('.nav-links a[data-section]');
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){navItems.forEach(i=>i.classList.toggle('active',i.dataset.section===e.target.id))}})},{rootMargin:'-40% 0px -60% 0px',threshold:0.1});
+sections.forEach(s=>observer.observe(s));
+
+// Reveal on scroll
+const revealEls=document.querySelectorAll('.reveal');
+const revealObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}})},{rootMargin:'0px 0px -50px 0px',threshold:0.1});
+revealEls.forEach(el=>revealObs.observe(el));
+
+// Counter animation
+const counters=document.querySelectorAll('[data-count]');
+const countObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target,target=+el.dataset.count;let cur=0;const step=target/60;const anim=()=>{cur+=step;if(cur<target){el.textContent=Math.floor(cur).toLocaleString();requestAnimationFrame(anim)}else{el.textContent=target.toLocaleString()}};anim();countObs.unobserve(el)}})},{threshold:0.5});
+counters.forEach(c=>countObs.observe(c));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#')return;e.preventDefault();const target=document.querySelector(id);if(target){target.scrollIntoView({behavior:'smooth',block:'start'});history.pushState(null,null,id)}})});
+
+// Parallax hero shapes
+const shapes=document.querySelectorAll('.shape');
+window.addEventListener('scroll',()=>{const scrolled=window.scrollY;shapes.forEach((s,i)=>{s.style.transform=`translateY(${scrolled*(.1+.05*i)}px)`)}),{passive:true});
+
+// Add subtle tilt to cards
+document.querySelectorAll('.cat-card,.idea-card').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;card.style.transform=`perspective(1000px) rotateX(${(y-r.height/2)/20}deg) rotateY(${-(x-r.width/2)/20}deg) translateY(-6px)`});card.addEventListener('mouseleave',()=>{card.style.transform=''});});
+</script>
+</body>
+</html>
