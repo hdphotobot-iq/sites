@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا | موقعنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c1:#ff6f61;--c2:#ffcc5c;--c3:#88b04b;--c4:#3a7bd5;--bg:#fafafa;--txt:#1a1a2e;--muted:#6b7280;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(92%,1200px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:50px;font-weight:700;font-size:.95rem;cursor:pointer;transition:.3s;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--c1),#e85d4d);color:#fff;box-shadow:0 4px 14px rgba(255,111,97,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,111,97,.5)}
+.btn-secondary{background:transparent;color:var(--c4);border:2px solid var(--c4)}
+.btn-secondary:hover{background:var(--c4);color:#fff}
+.section{padding:5rem 0}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+.section-title p{color:var(--muted);font-size:1.1rem}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,0,0,.06)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 0}
+.logo{font-weight:800;font-size:1.4rem;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-weight:600;padding:.5rem 0;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c3));transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover,.nav-links a.active{color:var(--c1)}
+.menu-toggle{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--txt)}
+
+/* Hero */
+.hero{padding:8rem 0 5rem;background:linear-gradient(180deg,rgba(255,111,97,.08),rgba(136,176,75,.05),transparent);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 20%,rgba(255,111,97,.15),transparent 50%),radial-gradient(circle at 70% 80%,rgba(58,123,213,.12),transparent 50%);animation:float 20s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-2%,2%) rotate(1deg)}}
+.hero-content{position:relative;text-align:center;max-width:800px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.2;margin-bottom:1.5rem;background:linear-gradient(135deg,var(--c1),var(--c4));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--muted);margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* Contact Info Cards */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.contact-card{background:var(--card);padding:2.5rem 2rem;border-radius:20px;text-align:center;transition:.3s;box-shadow:0 4px 20px rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.03);position:relative;overflow:hidden}
+.contact-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:linear-gradient(180deg,var(--c1),var(--c3));transform:scaleY(0);transform-origin:top;transition:.3s}
+.contact-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.contact-card:hover::before{transform:scaleY(1)}
+.card-icon{width:70px;height:70px;margin:0 auto 1.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:linear-gradient(135deg,var(--c1),var(--c4));color:#fff;box-shadow:0 4px 14px rgba(255,111,97,.3)}
+.card-icon.alt{background:linear-gradient(135deg,var(--c2),var(--c3))}
+.contact-card h3{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+.contact-card p{color:var(--muted);margin-bottom:.3rem}
+.contact-card a{color:var(--c4);font-weight:600;transition:.2s}
+.contact-card a:hover{color:var(--c1)}
+
+/* Form Section */
+.form-section{background:linear-gradient(135deg,rgba(255,111,97,.05),rgba(58,123,213,.05));border-radius:30px;padding:3rem;margin-top:3rem;position:relative;overflow:hidden}
+.form-section::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4))}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-bottom:1.5rem}
+.form-group{display:flex;flex-direction:column;gap:.5rem}
+.form-group.full-width{grid-column:1/-1}
+label{font-weight:600;color:var(--txt);font-size:.95rem}
+input,textarea,select{padding:1rem 1.2rem;border:2px solid rgba(0,0,0,.08);border-radius:12px;font-family:inherit;font-size:1rem;transition:.3s;background:#fff;color:var(--txt)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--c1);box-shadow:0 0 0 4px rgba(255,111,97,.15)}
+textarea{min-height:160px;resize:vertical}
+.form-submit{text-align:center;margin-top:1rem}
+.form-msg{display:none;padding:1rem;border-radius:10px;margin-top:1rem;font-weight:600;text-align:center}
+.form-msg.success{display:block;background:rgba(136,176,75,.15);color:var(--c3);border:1px solid var(--c3)}
+.form-msg.error{display:block;background:rgba(255,111,97,.15);color:var(--c1);border:1px solid var(--c1)}
+
+/* Map placeholder */
+.map-placeholder{aspect-ratio:16/9;border-radius:20px;background:linear-gradient(135deg,rgba(255,111,97,.1),rgba(58,123,213,.1));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;color:var(--muted);margin-top:2rem}
+.map-placeholder svg{width:60px;height:60px;opacity:.5}
+
+/* FAQ */
+.faq{background:var(--card);border-radius:20px;padding:2rem;margin-top:3rem;box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.faq-item{border-bottom:1px solid rgba(0,0,0,.06)}
+.faq-item:last-child{border-bottom:none}
+.faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 0;background:none;border:none;text-align:right;font-family:inherit;font-size:1.05rem;font-weight:600;color:var(--txt);cursor:pointer;gap:1rem}
+.faq-question svg{transition:.3s;flex-shrink:0;color:var(--c1)}
+.faq-item.active .faq-question svg{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:.3s ease;color:var(--muted);line-height:1.8;padding-right:1rem}
+.faq-item.active .faq-answer{max-height:200px;padding-bottom:1rem}
+
+/* Social */
+.social-links{display:flex;justify-content:center;gap:1rem;margin-top:2rem}
+.social-links a{width:50px;height:50px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.3rem;transition:.3s;box-shadow:0 4px 14px rgba(0,0,0,.08);border:1px solid rgba(0,0,0,.05)}
+.social-links a:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(255,111,97,.3);background:linear-gradient(135deg,var(--c1),var(--c4));color:#fff}
+
+/* Footer */
+footer{background:var(--txt);color:#fff;padding:4rem 0 2rem;margin-top:5rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2.5rem;margin-bottom:3rem}
+.footer-brand h3{font-size:1.5rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1rem}
+.footer-brand p{color:#9ca3af;line-height:1.8}
+.footer-links h4,.footer-contact h4{font-weight:700;margin-bottom:1.2rem;color:var(--c2)}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-links a{color:#9ca3af;transition:.2s}
+.footer-links a:hover{color:var(--c1)}
+.footer-contact p{color:#9ca3af;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;color:#9ca3af;font-size:.9rem}
+.footer-bottom a{color:#9ca3af;transition:.2s}
+.footer-bottom a:hover{color:var(--c1)}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:.6s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+
+/* Responsive */
+@media(max-width:768px){
+.menu-toggle{display:block}
+.nav-links{position:fixed;top:0;right:-100%;width:80%;max-width:300px;height:100vh;background:var(--card);flex-direction:column;padding:5rem 2rem 2rem;gap:1.5rem;box-shadow:-10px 0 40px rgba(0,0,0,.1);transition:.3s}
+.nav-links.open{right:0}
+.nav-links a{font-size:1.1rem}
+.hero{padding:6rem 0 4rem}
+.section{padding:3.5rem 0}
+.form-section{padding:2rem 1.5rem}
+.faq-question{font-size:1rem}
+}
+@media(max-width:480px){
+.hero-btns{flex-direction:column;align-items:center}
+.btn{width:100%;justify-content:center}
+.contact-card{padding:2rem 1.5rem}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+html{scroll-behavior:auto}
+.hero::before{animation:none}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<a href="index.html" class="logo">موقعنا</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="contact.html" class="active">تواصل</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="container">
+<div class="hero-content fade-up">
+<h1 id="hero-title">تواصل معنا</h1>
+<p>نحن هنا للمساعدة. راسلنا وسنرد عليك في أقرب وقت ممكن.</p>
+<div class="hero-btns">
+<a href="#contact-form" class="btn btn-primary">أرسل رسالة</a>
+<a href="mailto:hello@example.com" class="btn btn-secondary">بريد إلكتروني</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="info-title">
+<div class="container">
+<div class="section-title fade-up">
+<h2 id="info-title">معلومات التواصل</h2>
+<p>اختر الطريقة الأنسب لك للتواصل معنا</p>
+</div>
+<div class="contact-grid">
+<article class="contact-card fade-up stagger-1">
+<div class="card-icon" aria-hidden="true">📍</div>
+<h3>مكتبنا</h3>
+<p>شارع الملك فهد، الرياض</p>
+<p>المملكة العربية السعودية</p>
+</article>
+<article class="contact-card fade-up stagger-2">
+<div class="card-icon alt" aria-hidden="true">📞</div>
+<h3>اتصل بنا</h3>
+<p><a href="tel:+966501234567">+966 50 123 4567</a></p>
+<p><a href="tel:+966112345678">+966 11 234 5678</a></p>
+</article>
+<article class="contact-card fade-up stagger-3">
+<div class="card-icon" aria-hidden="true">✉️</div>
+<h3>بريد إلكتروني</h3>
+<p><a href="mailto:info@example.com">info@example.com</a></p>
+<p><a href="mailto:support@example.com">support@example.com</a></p>
+</article>
+<article class="contact-card fade-up stagger-4">
+<div class="card-icon alt" aria-hidden="true">🕐</div>
+<h3>ساعات العمل</h3>
+<p>الأحد - الخميس: 9ص - 6م</p>
+<p>الجمعة - السبت: مغلق</p>
+</article>
+</div>
+</section>
+
+<section class="section" aria-labelledby="form-title">
+<div class="container">
+<div class="section-title fade-up">
+<h2 id="form-title">أرسل لنا رسالة</h2>
+<p>املأ النموذج وسنعود إليك خلال 24 ساعة</p>
+</div>
+<div class="form-section fade-up" id="contact-form">
+<form id="contactForm" novalidate>
+<div class="form-row">
+<div class="form-group">
+<label for="name">الاسم الكامل <span aria-hidden="true">*</span></label>
+<input type="text" id="name" name="name" required autocomplete="name" placeholder="أحمد محمد">
+</div>
+<div class="form-group">
+<label for="email">البريد الإلكتروني <span aria-hidden="true">*</span></label>
+<input type="email" id="email" name="email" required autocomplete="email" placeholder="ahmed@example.com">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="phone">رقم الهاتف</label>
+<input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+966 50 123 4567">
+</div>
+<div class="form-group">
+<label for="subject">الموضوع <span aria-hidden="true">*</span></label>
+<select id="subject" name="subject" required>
+<option value="">اختر الموضوع</option>
+<option value="general">استفسار عام</option>
+<option value="support">الدعم الفني</option>
+<option value="sales">المبيعات والشراكات</option>
+<option value="careers">التوظيف</option>
+<option value="other">أخرى</option>
+</select>
+</div>
+</div>
+<div class="form-row">
+<div class="form-group full-width">
+<label for="message">الرسالة <span aria-hidden="true">*</span></label>
+<textarea id="message" name="message" required placeholder="اكتب رسالتك هنا..."></textarea>
+</div>
+</div>
+<div class="form-submit">
+<button type="submit" class="btn btn-primary" id="submitBtn">إرسال الرسالة</button>
+</div>
+<div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+</form>
+</div>
+
+<div class="map-placeholder fade-up" role="img" aria-label="موقع المكتب على الخريطة">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+<span>موقع مكتبنا - الرياض، شارع الملك فهد</span>
+</div>
+
+<details class="faq fade-up" aria-labelledby="faq-title">
+<summary class="faq-question" aria-expanded="false"><h2 id="faq-title">الأسئلة الشائعة</h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="faq-answer">
+<p>نحن نرد على جميع الرسائل خلال 24 ساعة عمل. للاستفسارات العاجلة، يرجى الاتصال بنا هاتفياً.</p>
+</div>
+</details>
+<details class="faq fade-up stagger-1" aria-labelledby="faq2-title">
+<summary class="faq-question" aria-expanded="false"><h3 id="faq2-title">هل تقدمون استشارات مجانية؟</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="faq-answer">
+<p>نعم، نقدم جلسة استشارية أولية مجانية لمدة 30 دقيقة لفهم احتياجاتك وتقديم الحلول المناسبة.</p>
+</div>
+</details>
+<details class="faq fade-up stagger-2" aria-labelledby="faq3-title">
+<summary class="faq-question" aria-expanded="false"><h3 id="faq3-title">ما هي طرق الدفع المقبولة؟</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="faq-answer">
+<p>نقبل التحويل البنكي، بطاقات الائتمان، Apple Pay، و STC Pay. الفواتير تُصدر إلكترونياً.</p>
+</div>
+</details>
+<details class="faq fade-up stagger-3" aria-labelledby="faq4-title">
+<summary class="faq-question" aria-expanded="false"><h3 id="faq4-title">هل تخدمون مدناً أخرى غير الرياض؟</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></summary>
+<div class="faq-answer">
+<p>نعم، نقدم خدماتنا في جميع أنحاء المملكة عن بعد، ولدينا فريق متنقل للزيارات الميدانية عند الحاجة.</p>
+</div>
+</details>
+</section>
+</main>
+
+<footer role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>موقعنا</h3>
+<p>نقدم حلولاً رقمية مبتكرة تساعد الشركات على النمو والازدهار في العصر الرقمي.</p>
+<div class="social-links">
+<a href="#" aria-label="تويتر">𝕏</a>
+<a href="#" aria-label="لينكد إن">in</a>
+<a href="#" aria-label="إنستغرام">📷</a>
+<a href="#" aria-label="يوتيوب">▶</a>
+</div>
+</div>
+<nav class="footer-links" aria-label="روابط سريعة">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+<li><a href="#">سياسة الخصوصية</a></li>
+<li><a href="#">شروط الاستخدام</a></li>
+</ul>
+</nav>
+<div class="footer-contact">
+<h4>تواصل معنا</h4>
+<p><span aria-hidden="true">📍</span> شارع الملك فهد، الرياض</p>
+<p><span aria-hidden="true">📞</span> <a href="tel:+966501234567">+966 50 123 4567</a></p>
+<p><span aria-hidden="true">✉️</span> <a href="mailto:info@example.com">info@example.com</a></p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 موقعنا. جميع الحقوق محفوظة.</p>
+<div>
+<a href="#">سياسة الخصوصية</a> • <a href="#">شروط الاستخدام</a> • <a href="#">ملفات تعريف الارتباط</a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+const open=navLinks.classList.toggle('open');
+menuToggle.setAttribute('aria-expanded',open);
+menuToggle.textContent=open?'✕':'☰';
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+navLinks.classList.remove('open');
+menuToggle.setAttribute('aria-expanded','false');
+menuToggle.textContent='☰';
+}));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const id=a.getAttribute('href');
+if(id==='#')return;
+const target=document.querySelector(id);
+if(target){
+e.preventDefault();
+target.scrollIntoView({behavior:'smooth',block:'start'});
+target.focus({preventScroll:true});
+}
+});
+});
+
+// Intersection Observer for fade-up
+const obs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('details.faq').forEach(d=>{
+d.addEventListener('toggle',()=>{
+d.querySelector('.faq-question').setAttribute('aria-expanded',d.open);
+});
+});
+
+// Form handling
+const form=document.getElementById('contactForm');
+const msgEl=document.getElementById('formMsg');
+const submitBtn=document.getElementById('submitBtn');
+form.addEventListener('submit',async e=>{
+e.preventDefault();
+submitBtn.disabled=true;
+submitBtn.textContent='جاري الإرسال...';
+msgEl.className='form-msg';
+msgEl.textContent='';
+
+const data=new FormData(form);
+const params=new URLSearchParams();
+for(const [k,v] of data)params.append(k,v);
+
+try{
+const res=await fetch('mailto:info@example.com?'+params.toString(),{method:'POST',mode:'no-cors'});
+msgEl.classList.add('success');
+msgEl.textContent='تم إرسال رسالتك بنجاح! سنتواصل معك قريباً.';
+msgEl.style.display='block';
+form.reset();
+}catch(err){
+msgEl.classList.add('error');
+msgEl.textContent='حدث خطأ. يرجى المحاولة مرة أخرى أو مراسلتنا مباشرة على info@example.com';
+msgEl.style.display='block';
+}finally{
+submitBtn.disabled=false;
+submitBtn.textContent='إرسال الرسالة';
+}
+});
+
+// Active nav link based on current page
+const current=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.nav-links a').forEach(a=>{
+if(a.getAttribute('href')===current)a.classList.add('active');
+else a.classList.remove('active');
+});
+</script>
+</body>
+</html>
