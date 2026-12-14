@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e11d48">
+<meta name="description" content="اختبار بنت محمد المحبوبة - الصفحة الثانية: الأسئلة من 4 إلى 6">
+<title>بنت محمد المحبوبة | أسئلة 4 - 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--rose:#e11d48;--pink:#ff4d7d;--pink2:#ff8fab;--cream:#fff8f0;--gold:#c9971c;--dark:#831843;--mut:#7c5670}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal','Cairo',sans-serif;background:linear-gradient(180deg,#fff1f5,#fff8f0 45%,#ffeef3);color:#4a1230;overflow-x:hidden;line-height:1.8}
+h1,h2,h3{font-family:'Cairo',sans-serif;line-height:1.4}
+a{text-decoration:none;color:inherit}
+#heartsBg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-heart{position:absolute;bottom:-60px;opacity:.35;animation:floatUp linear infinite}
+@keyframes floatUp{to{transform:translateY(-115vh) rotate(35deg)}0%{transform:translateY(0)}}
+header{position:sticky;top:0;z-index:50;background:rgba(255,248,240,.92);backdrop-filter:blur(12px);border-bottom:2px solid #ffd6e0;box-shadow:0 6px 24px rgba(225,29,72,.10)}
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;gap:12px}
+.logo{font-family:'Cairo';font-weight:900;font-size:1.25rem;color:var(--rose)}
+.logo span{color:var(--gold)}
+#menuBtn{display:none;border:2px solid var(--pink2);background:#fff;color:var(--rose);border-radius:12px;padding:6px 14px;font-size:1.2rem;cursor:pointer}
+.links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.links a{padding:8px 14px;border-radius:999px;font-weight:700;font-size:.95rem;color:var(--dark)}
+.links a:hover{background:#ffe4ec}
+.links a.active{background:linear-gradient(135deg,var(--rose),var(--pink));color:#fff;box-shadow:0 6px 16px rgba(225,29,72,.35)}
+.visitor{background:#fff;border:2px dashed var(--pink2);color:var(--dark);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.9rem}
+.visitor b{color:var(--rose)}
+main,footer .wrap{position:relative;z-index:1}
+main{max-width:900px;margin:auto;padding:20px 16px 10px}
+.hero{text-align:center;padding:34px 18px 26px;background:linear-gradient(135deg,#fff,#ffe4ec);border:2px solid #ffd0dd;border-radius:28px;box-shadow:0 18px 40px rgba(225,29,72,.12);overflow:hidden}
+.badge{display:inline-block;background:linear-gradient(135deg,var(--gold),#f3c94c);color:#fff;font-weight:800;padding:5px 18px;border-radius:999px;font-size:.85rem}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:900;margin:12px 0 6px;background:linear-gradient(135deg,var(--rose),var(--pink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .big-name{font-family:'Cairo';font-size:clamp(1.3rem,3.5vw,1.8rem);font-weight:800;color:var(--dark)}
+.hero .big-name b{color:var(--rose);border-bottom:4px solid #ffd166}
+.hero p{color:var(--mut);max-width:560px;margin:8px auto 0}
+.progress-box{max-width:560px;margin:20px auto 0;text-align:right}
+.progress-track{height:16px;background:#fff;border:2px solid #ffd0dd;border-radius:999px;overflow:hidden}
+#progBar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--pink),var(--rose));border-radius:999px;transition:width .7s ease}
+.progress-box small{font-weight:800;color:var(--dark)}
+.progress-box .score{color:var(--rose);font-family:'Cairo';font-size:1.1rem}
+.card{background:#fff;border:2px solid #ffe0ea;border-radius:26px;padding:26px 22px;margin:22px 0;box-shadow:0 14px 34px rgba(225,29,72,.10);opacity:0;transform:translateY(24px);transition:.6s}
+.card.show{opacity:1;transform:none}
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.qnum{flex:0 0 52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--pink));color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cairo';font-size:1.4rem;font-weight:900;box-shadow:0 8px 18px rgba(225,29,72,.35);border:3px solid #ffe4a8}
+.qhead h2{font-size:clamp(1.25rem,3vw,1.7rem);color:var(--dark)}
+.qsub{color:var(--mut);margin:0 4px 16px 4px;font-size:.98rem}
+.opts{display:flex;gap:14px;flex-wrap:wrap}
+.opt{flex:1 1 160px;cursor:pointer;border:3px solid #ffd6e0;background:#fff8f0;border-radius:18px;padding:16px;font-family:'Cairo';font-size:1.15rem;font-weight:800;color:var(--dark);transition:.25s}
+.opt:hover{transform:translateY(-3px);border-color:var(--pink);background:#fff0f4}
+.opt:disabled{cursor:default}
+.opt.good{background:linear-gradient(135deg,#ffe4ec,#fff);border-color:var(--rose);color:var(--rose);box-shadow:0 8px 20px rgba(225,29,72,.25)}
+.opt.bad{background:#f3f4f6;border-color:#9ca3af;color:#6b7280;opacity:.75}
+.grid6{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid6 .opt{flex:none}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.textrow{display:flex;gap:10px;flex-wrap:wrap}
+.textrow input{flex:1 1 240px;padding:15px 18px;border:3px solid #ffd6e0;border-radius:16px;font-family:'Tajawal';font-size:1.05rem;background:#fffcf8;outline:none}
+.textrow input:focus{border-color:var(--pink)}
+.btn{border:none;cursor:pointer;font-family:'Cairo';font-weight:800;border-radius:16px;padding:14px 26px;font-size:1.05rem;transition:.25s;display:inline-block}
+.btn-main{background:linear-gradient(135deg,var(--rose),var(--pink));color:#fff;box-shadow:0 10px 22px rgba(225,29,72,.35)}
+.btn-main:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#eab308);color:#fff}
+.feedback{display:none;margin-top:18px;border-radius:18px;padding:16px 18px;font-weight:800;text-align:center;font-size:1.05rem}
+.feedback.show{display:block;animation:pop .35s}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.feedback.ok{background:#fff0f4;border:2px solid var(--pink);color:var(--rose)}
+.feedback.no{background:#f9fafb;border:2px solid #d1d5db;color:#4b5563}
+.feedback .big{font-size:2.2rem;display:block}
+.ghazal{margin-top:18px;text-align:center;color:#be185d;font-family:'Cairo';font-weight:700;font-size:.98rem;border-top:2px dashed #ffd6e0;padding-top:14px}
+.ghazal::before{content:"🌹 "}
+.finale{text-align:center;background:linear-gradient(135deg,var(--rose),#9d174d);color:#fff;border-radius:28px;padding:34px 22px;border:3px solid #ffe4a8;box-shadow:0 20px 40px rgba(225,29,72,.3)}
+.finale h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+.finale p{opacity:.92;max-width:540px;margin:10px auto 20px}
+.finale .btn{background:#fff;color:var(--rose);font-size:1.15rem;padding:15px 34px}
+#finishMsg{margin-top:14px;font-weight:800;color:#ffe4a8;min-height:28px}
+.navcards{display:flex;gap:12px;margin:20px 0;flex-wrap:wrap}
+.navcards a{flex:1 1 200px;text-align:center;background:#fff;border:2px solid #ffd6e0;border-radius:18px;padding:14px;font-weight:800;font-family:'Cairo';color:var(--dark)}
+.navcards a:hover{border-color:var(--pink);background:#fff0f4}
+.burst-h{position:fixed;z-index:999;pointer-events:none;font-size:24px;animation:burst .95s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(.4) rotate(120deg);opacity:0}}
+footer{background:linear-gradient(135deg,#4a1230,#831843);color:#ffe4ec;margin-top:36px;text-align:center;padding:30px 18px}
+footer .wrap{max-width:900px;margin:auto}
+footer .flogo{font-family:'Cairo';font-weight:900;font-size:1.35rem;color:#fff}
+footer .flinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+footer .flinks a{background:rgba(255,255,255,.12);padding:7px 15px;border-radius:999px;font-weight:700;font-size:.9rem}
+footer .flinks a:hover{background:var(--pink)}
+footer small{opacity:.8}
+@media(max-width:640px){
+#menuBtn{display:block}
+.links{display:none;width:100%;flex-direction:column;align-items:stretch;text-align:center;padding-top:10px}
+.links.open{display:flex}
+.nav{flex-wrap:wrap}
+.grid6{grid-template-columns:1fr 1fr}
+.card{padding:20px 16px}
+}
+</style>
+</head>
+<body>
+<div id="heartsBg"></div>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="index.html">❤️ بنت محمد <span>المحبوبة</span></a>
+    <button id="menuBtn" aria-label="القائمة">☰</button>
+    <div class="links" id="navLinks">
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="quiz.html">💌 الاختبار 1-3</a>
+      <a href="quiz2.html" class="active">💘 أسئلة 4-6</a>
+      <a href="results.html">🏆 النتائج</a>
+      <span class="visitor">👋 أهلاً يا <b id="visitorName">زائرنا الغالي</b></span>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="badge">✨ الصفحة الثانية من الاختبار • الأسئلة 4 إلى 6 ✨</span>
+    <h1>بنت محمد المحبوبة</h1>
+    <div class="big-name">أهلاً يا <b id="heroName">زائرنا الغالي</b> 💖</div>
+    <p>كم تعرف محمد وزهرة؟ جاوب على آخر ثلاثة أسئلة، وإذا جاوبت صح راح تنفجر القلوب من الفرحة... وإذا غلطت؟ بيّن الديسلايك 👎</p>
+    <div class="progress-box">
+      <small>تقدّمك في الاختبار كله: <span class="score"><span id="scoreNow">0</span> من 6</span> &nbsp;•&nbsp; أجبت عن <span id="answeredNow">0</span> أسئلة</small>
+      <div class="progress-track"><div id="progBar"></div></div>
+    </div>
+  </section>
+
+  <section class="card reveal" id="q4card">
+    <div class="qhead"><div class="qnum">٤</div><h2>محمد يحب كوثر؟</h2></div>
+    <p class="qsub">سؤال مباشر وواضح... فكّر زين قبل ما تجاوب يا <b class="who">صديقنا</b> 👀</p>
+    <div class="opts" id="opts4">
+      <button class="opt" data-v="نعم">👍 نعم، يحبها</button>
+      <button class="opt" data-v="لا">❤️ لا، ما يحبها</button>
+    </div>
+    <div class="feedback" id="f4"></div>
+    <p class="ghazal">قلب محمد ما يعرف غير درب واحد... درب زهرة وبس 🌹</p>
+  </section>
+
+  <section class="card reveal" id="q5card">
+    <div class="qhead"><div class="qnum">٥</div><h2>ليش محمد يحبج؟</h2></div>
+    <p class="qsub">اكتب جوابك بكلماتك الخاصة... الجواب الصح معروف عند محمد من أول يوم 💭</p>
+    <div class="textrow">
+      <input type="text" id="q5input" placeholder="اكتب جوابك هنا... مثال: مدري 😊" autocomplete="off">
+      <button class="btn btn-main" id="q5btn">تحقق من الجواب 💘</button>
+    </div>
+    <div class="feedback" id="f5"></div>
+    <p class="ghazal">أحبج لأنك بنته... ولو تسأليني ليش؟ هم أقولج: لأنك بنته، وبس 💕</p>
+  </section>
+
+  <section class="card reveal" id="q6card">
+    <div class="qhead"><div class="qnum">٦</div><h2>منو أكثر شخص يحبه محمد؟</h2></div>
+    <p class="qsub">اختيارات صعبة، بس قلب محمد ما يحتاج تفكير أبداً 👑 اختار واحد فقط:</p>
+    <div class="grid6" id="opts6">
+      <button class="opt" data-v="زهرة">🌸 زهرة</button>
+      <button class="opt" data-v="كوثر">🌼 كوثر</button>
+      <button class="opt" data-v="سوسة">🦋 سوسة</button>
+      <button class="opt" data-v="ثريا">⭐ ثريا</button>
+      <button class="opt" data-v="مريم حامد">🍓 مريم حامد</button>
+    </div>
+    <div class="feedback" id="f6"></div>
+    <p class="ghazal">الكل غالي، بس الأولى بقلبه وحدة ما تتكرر... زهرته اللي ما تنذبل 🌷</p>
+  </section>
+
+  <section class="finale reveal">
+    <div style="font-size:2.4rem">💖 🏆 💖</div>
+    <h2>خلصت الأسئلة الستة؟</h2>
+    <p>اضغط الزر وشوف نتيجتك والأجوبة الصحيحة كلها في صفحة النتائج. اسمك ونتيجتك راح يظهرون هناك بكل فخر!</p>
+    <button class="btn" id="finishBtn">عرض النتيجة والأجوبة الصحيحة 🏆</button>
+    <div id="finishMsg"></div>
+  </section>
+
+  <div class="navcards">
+    <a href="quiz.html">⬅️ رجوع: أسئلة 1-3</a>
+    <a href="index.html">🏠 الصفحة الرئيسية</a>
+    <a href="results.html">🏆 النتائج والأجوبة ➡️</a>
+  </div>
+
+  <p class="ghazal" style="font-size:1.1rem;border:none">من يحب زهرة... يحب الدنيا كلها من خلالها، لأن زهرة هي الدنيا وما فيها 💘</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flogo">❤️ بنت محمد المحبوبة ❤️</div>
+    <div class="flinks">
+      <a href="index.html">الرئيسية</a>
+      <a href="quiz.html">الاختبار 1-3</a>
+      <a href="quiz2.html">أسئلة 4-6</a>
+      <a href="results.html">النتائج</a>
+    </div>
+    <small>صُنع بحب كبير لمحمد وزهرة 🌹 — كل إجابة صحيحة = قلوب، وكل خطأ = ديسلايك 👎</small>
+  </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$('#menuBtn').onclick=()=>$('#navLinks').classList.toggle('open');
+$$('.links a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
+
+// الاسم من localStorage
+const savedName=localStorage.getItem('visitorName')||localStorage.getItem('bentName')||localStorage.getItem('name')||'';
+const displayName=savedName||'زائرنا الغالي';
+$('#visitorName').textContent=displayName;
+$('#heroName').textContent=displayName;
+$$('.who').forEach(e=>e.textContent=displayName);
+
+// خلفية قلوب عائمة
+const bg=$('#heartsBg'),icons=['💗','💖','💕','🌸','❤️','💘'];
+for(let i=0;i<20;i++){let s=document.createElement('span');s.className='bg-heart';s.textContent=icons[i%icons.length];s.style.left=Math.random()*96+'%';s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*14)+'s';bg.appendChild(s);}
+
+// قلوب منفجرة عند الجواب الصح
+function burst(el){
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<18;i++){
+    let h=document.createElement('span');h.className='burst-h';
+    h.textContent=['💖','💗','❤️','💕','🌹'][i%5];
+    h.style.left=cx+'px';h.style.top=cy+'px';
+    h.style.setProperty('--x',(Math.random()*260-130)+'px');
+    h.style.setProperty('--y',(Math.random()*-220-20)+'px');
+    h.style.fontSize=(18+Math.random()*18)+'px';
+    document.body.appendChild(h);setTimeout(()=>h.remove(),1000);
+  }
+}
+
+// حالة الأجوبة
+let answers={},choices={};
+try{answers=JSON.parse(localStorage.getItem('quizAnswers')||'{}')}catch(e){answers={}}
+try{choices=JSON.parse(localStorage.getItem('quizChoices')||'{}')}catch(e){choices={}}
+function saveAll(){
+  localStorage.setItem('quizAnswers',JSON.stringify(answers));
+  localStorage.setItem('quizChoices',JSON.stringify(choices));
+  updateScore();
+}
+function totals(){
+  let ok=0,done=0;
+  for(let i=1;i<=6;i++){if(typeof answers['q'+i]==='boolean'){done++;if(answers['q'+i])ok++;}}
+  return{ok,done};
+}
+function updateScore(){
+  const t=totals();
+  $('#scoreNow').textContent=t.ok;$('#answeredNow').textContent=t.done;
+  $('#progBar').style.width=(t.done/6*100)+'%';
+}
+function showFb(id,ok,html){
+  const f=$(id);f.className='feedback show '+(ok?'ok':'no');
+  f.innerHTML='<span class="big">'+(ok?'💖🎉💖':'👎')+'</span>'+html;
+  if(!ok){f.classList.add('shake');}
+}
+function markOpts(containerId,val,correct,ok){
+  $$(containerId+' .opt').forEach(b=>{
+    b.disabled=true;
+    if(b.dataset.v===correct)b.classList.add('good');
+    else if(b.dataset.v===val&&!ok)b.classList.add('bad');
+  });
+}
+
+// السؤال 4
+function answer4(val,silent){
+  const ok=(val==='لا');answers.q4=ok;choices.q4=val;saveAll();
+  markOpts('#opts4',val,'لا',ok);
+  showFb('#f4',ok, ok
+    ? 'صح يا '+displayName+'! 🥰 محمد ما يحب إلا زهرة، وكوثر ما لها مكان بقلبه أبداً 💘'
+    : 'ديسلايك 👎 أووبس! الجواب الصح: <b>لا</b> — محمد ما يحب كوثر، قلبه محجوز لزهرة وبس 🌹');
+  if(ok&&!silent)burst($('#opts4'));
+}
+$$('#opts4 .opt').forEach(b=>b.onclick=()=>answer4(b.dataset.v,false));
+
+// السؤال 5
+function norm(s){return(s||'').trim().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[^\u0600-\u06FFa-zA-Z0-9 ]/g,' ').replace(/\s+/g,' ');}
+function answer5(fromInput,silent){
+  const val=fromInput?$('#q5input').value:choices.q5||'';
+  const n=norm(val);
+  const ok=n.includes('مدري')||n.includes('بنت');
+  answers.q5=ok;choices.q5=val;saveAll();
+  if(ok){
+    $('#q5input').disabled=true;$('#q5input').style.borderColor='#e11d48';
+    showFb('#f5',true,'صح يا '+displayName+'! 💕 "<b>'+val+'</b>" — لأنك بنته، والبنت أغلى ما عنده بالدنيا كلها 👑');
+    if(!silent)burst($('#q5btn'));
+  }else{
+    $('#q5input').classList.add('shake');setTimeout(()=>$('#q5input').classList.remove('shake'),500);
+    showFb('#f5',false,'ديسلايك 👎 مو هذا الجواب... الجواب الصح: <b>مدري</b> أو <b>لأن بنته</b> 💭 حاول تتذكرها زين!');
+  }
+}
+$('#q5btn').onclick=()=>answer5(true,false);
+$('#q5input').addEventListener('keydown',e=>{if(e.key==='Enter')answer5(true,false)});
+
+// السؤال 6
+function answer6(val,silent){
+  const ok=(val==='زهرة');answers.q6=ok;choices.q6=val;saveAll();
+  markOpts('#opts6',val,'زهرة',ok);
+  showFb('#f6',ok, ok
+    ? 'صح ١٠٠٪ يا '+displayName+'! 👑 أكثر شخص يحبه محمد هو <b>زهرة</b> — الأولى والأخيرة بحياته 🌸💖'
+    : 'ديسلايك 👎 غلط! الجواب الصح: <b>زهرة</b> 🌸 هي أكثر شخص يحبه محمد، وما في أحد قبلها أبداً');
+  if(ok&&!silent)burst($('#opts6'));
+}
+$$('#opts6 .opt').forEach(b=>b.onclick=()=>answer6(b.dataset.v,false));
+
+// استعادة الإجابات السابقة
+if(choices.q4)answer4(choices.q4,true);
+if(choices.q5){$('#q5input').value=choices.q5;answer5(false,true);}
+if(choices.q6)answer6(choices.q6,true);
+updateScore();
+
+// إنهاء الاختبار وحفظ المشارك
+$('#finishBtn').onclick=()=>{
+  if(['q4','q5','q6'].some(k=>typeof answers[k]!=='boolean')){
+    $('#finishMsg').textContent='⏳ لا تستعجل يا '+displayName+'! جاوب على الأسئلة 4 و5 و6 أولاًindex.html'.replace('index.html','')+'حتى تكمل الاختبار 💘';
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+    return;
+  }
+  const t=totals();
+  localStorage.setItem('visitorName',displayName);
+  localStorage.setItem('bentName',displayName);
+  localStorage.setItem('finalScore',t.ok);
+  let parts=[];
+  try{parts=JSON.parse(localStorage.getItem('participants')||'[]')}catch(e){parts=[]}
+  parts=parts.filter(p=>p.name!==displayName);
+  parts.push({name:displayName,score:t.ok,total:6,date:new Date().toISOString()});
+  localStorage.setItem('participants',JSON.stringify(parts));
+  burst($('#finishBtn'));
+  $('#finishMsg').textContent='🎉 أحسنت يا '+displayName+'! نتيجتك: '+t.ok+' من 6 — جاري تحويلك لصفحة النتائج...';
+  setTimeout(()=>location.href='results.html',900);
+};
+
+// ظهور البطاقات عند التمرير
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
