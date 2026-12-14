@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسمي - مطور واجهات أمامية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1F3A93;--primary-light:#E6E6E6;--accent:#FF5733;--accent-light:#FFE0D6;--white:#FFFFFF;--gray:#E6E6E6;--text:#1F3A93;--text-light:#4A4A4A;--font:'Cairo',system-ui,sans-serif;--max:1200px;--space:1rem;--radius:8px;--trans:.3s ease}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);background:var(--white);line-height:1.6}
+img,max-width:100%;height:auto;display:block
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--space)}
+.section{padding:5rem 0}
+.section-title{font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:var(--primary);text-align:center;margin-bottom:3rem;position:relative}
+.section-title::after{content:'';display:block;width:60px;height:4px;background:var(--accent);margin:.75rem auto 0;border-radius:2px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.875rem 1.75rem;border-radius:var(--radius);font-weight:600;font-size:1rem;cursor:pointer;transition:var(--trans);border:none}
+.btn-primary{background:var(--primary);color:var(--white)}
+.btn-primary:hover{background:#162d73;transform:translateY(-2px);box-shadow:0 4px 12px rgba(31,58,147,.3)}
+.btn-secondary{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--primary);color:var(--white)}
+.header{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:1000;border-bottom:1px solid var(--gray)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-weight:700;font-size:1.25rem;color:var(--primary)}
+.nav-menu{display:flex;gap:2rem}
+.nav-link{font-weight:600;color:var(--text);transition:var(--trans);position:relative}
+.nav-link::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:var(--trans)}
+.nav-link:hover::after,.nav-link.active::after{width:100%}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--primary);padding:.5rem}
+.hero{min-height:100vh;display:flex;align-items:center;background:linear-gradient(135deg,var(--primary) 0%,#2d4ea3 100%);color:var(--white);position:relative;overflow:hidden;padding-top:70px}
+.hero-content{position:relative;z-index:1;text-align:center;padding:2rem 0}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.2;margin-bottom:1.5rem}
+.highlight{color:var(--accent)}
+.hero-subtitle{font-size:clamp(1.1rem,2.5vw,1.4rem);max-width:700px;margin:0 auto 2.5rem;opacity:.9}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-shape{position:absolute;inset:0;background:radial-gradient(circle at 20% 80%,rgba(255,87,51,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(255,255,255,.05) 0%,transparent 50%);pointer-events:none}
+.intro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.intro-card{background:var(--white);padding:2rem;border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,.05);text-align:center;transition:var(--trans);border:1px solid var(--gray)}
+.intro-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.intro-card .icon{width:48px;height:48px;margin:0 auto 1rem;color:var(--accent)}
+.intro-card h3{font-size:1.25rem;margin-bottom:.5rem;color:var(--primary)}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.about-text p{margin-bottom:1rem}
+.about-highlights{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1.5rem}
+.about-highlights li{background:var(--primary-light);padding:.75rem 1rem;border-radius:var(--radius);font-size:.95rem}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;text-align:center}
+.stat strong{display:block;font-size:2.5rem;color:var(--primary);line-height:1}
+.stat span{color:var(--text-light);font-size:.95rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.skill-category{background:var(--white);padding:2rem;border-radius:var(--radius);border:1px solid var(--gray)}
+.skill-category h3{font-size:1.1rem;color:var(--primary);margin-bottom:1rem;padding-bottom:.75rem;border-bottom:2px solid var(--accent)}
+.skill-list li{padding:.5rem 0;color:var(--text-light);position:relative;padding-right:1.5rem}
+.skill-list li::before{content:'▹';position:absolute;right:0;color:var(--accent)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem}
+.project-card{background:var(--white);border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.05);border:1px solid var(--gray);transition:var(--trans)}
+.project-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.project-thumb{aspect-ratio:4/3;overflow:hidden}
+.project-thumb svg{width:100%;height:100%;transition:var(--trans)}
+.project-card:hover .project-thumb svg{transform:scale(1.05)}
+.project-info{padding:1.5rem}
+.project-info h3{font-size:1.25rem;color:var(--primary);margin-bottom:.5rem}
+.project-info p{color:var(--text-light);font-size:.95rem;margin-bottom:1rem}
+.project-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.project-tags span{background:var(--primary-light);color:var(--primary);padding:.25rem .75rem;border-radius:20px;font-size:.8rem;font-weight:600}
+.project-link{font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:.25rem}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem}
+.testimonial-card{background:var(--white);padding:2rem;border-radius:var(--radius);border:1px solid var(--gray);position:relative}
+.testimonial-card::before{content:'\201C';position:absolute;top:1rem;right:1.5rem;font-size:4rem;color:var(--accent);opacity:.2;font-family:serif;line-height:1}
+.testimonial-card p{font-size:1.05rem;line-height:1.7;margin-bottom:1rem;position:relative;z-index:1}
+.testimonial-card footer{font-weight:600;color:var(--primary);font-size:.95rem}
+.contact{background:var(--primary-light)}
+.contact-intro{text-align:center;max-width:600px;margin:0 auto 3rem;color:var(--text-light)}
+.contact-form{max-width:600px;margin:0 auto;background:var(--white);padding:2.5rem;border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,.05)}
+.form-row{margin-bottom:1.5rem}
+.form-row.full{margin-bottom:1.5rem}
+.form-row label{display:block;margin-bottom:.5rem;font-weight:600;color:var(--primary)}
+.form-row input,.form-row textarea{width:100%;padding:.875rem 1rem;border:1px solid var(--gray);border-radius:var(--radius);font-family:inherit;font-size:1rem;transition:var(--trans);background:var(--white)}
+.form-row input:focus,.form-row textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(31,58,147,.15)}
+.form-row textarea{resize:vertical;min-height:120px}
+.contact-form .btn{width:100%}
+.form-note{margin-top:1rem;text-align:center;font-size:.9rem;color:var(--text-light);min-height:1.5em}
+.contact-info{display:flex;justify-content:center;gap:2rem;margin-top:3rem;flex-wrap:wrap}
+.contact-item{display:flex;align-items:center;gap:.5rem;color:var(--primary);font-weight:600;transition:var(--trans)}
+.contact-item:hover{color:var(--accent)}
+.contact-item svg{width:20px;height:20px}
+.footer{background:var(--primary);color:var(--white);padding:4rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand .logo{color:var(--white);margin-bottom:1rem;display:inline-block}
+.footer-brand p{opacity:.8;line-height:1.7}
+.footer-nav h4,.footer-social h4{font-size:1.1rem;margin-bottom:1rem;color:var(--accent)}
+.footer-nav ul{display:flex;flex-direction:column;gap:.5rem}
+.footer-nav a{opacity:.8;transition:var(--trans)}
+.footer-nav a:hover{opacity:1;color:var(--accent)}
+.social-links{display:flex;gap:1rem}
+.social-links a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:var(--trans);color:var(--white)}
+.social-links a:hover{background:var(--accent);transform:translateY(-2px)}
+.social-links svg{width:20px;height:20px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;text-align:center;opacity:.6;font-size:.9rem}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+@media (max-width:900px){
+.about-content{grid-template-columns:1fr}
+.about-stats{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:768px){
+.nav-toggle{display:block}
+.nav-menu{position:fixed;top:70px;left:0;right:0;background:var(--white);flex-direction:column;padding:2rem;gap:1.5rem;box-shadow:0 4px 20px rgba(0,0,0,.1);transform:translateY(-100%);opacity:0;visibility:hidden;transition:var(--trans)}
+.nav-menu.active{transform:translateY(0);opacity:1;visibility:visible}
+.section{padding:3.5rem 0}
+.hero{min-height:auto;padding:6rem 0 4rem}
+.hero-actions{flex-direction:column;align-items:center}
+.about-highlights{grid-template-columns:1fr}
+.about-stats{grid-template-columns:1fr;gap:1rem}
+.footer-grid{grid-template-columns:1fr;text-align:center}
+.footer-brand,.footer-nav,.footer-social{margin-bottom:2rem}
+.social-links{justify-content:center}
+.contact-form{padding:1.5rem}
+}
+@media (max-width:480px){
+.about-stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="header" id="header" role="banner">
+<nav class="nav container" aria-label="التنقل الرئيسي">
+<a href="index.html" class="logo" aria-label="الرئيسية">🚀 اسمي</a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="فتح القائمة">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+</button>
+<ul class="nav-menu" id="nav-menu" role="list">
+<li><a href="index.html" class="nav-link active">الرئيسية</a></li>
+<li><a href="about.html" class="nav-link">عني</a></li>
+<li><a href="portfolio.html" class="nav-link">أعمالي</a></li>
+<li><a href="contact.html" class="nav-link">تواصل</a></li>
+</ul>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home" aria-labelledby="hero-title">
+<div class="hero-content container">
+<h1 id="hero-title">مرحباً، أنا <span class="highlight">مطور واجهات أمامية</span> ✨</h1>
+<p class="hero-subtitle">أبني تجارب ويب حديثة، سريعة، وقابلة للوصول باستخدام أحدث التقنيات.</p>
+<div class="hero-actions">
+<a href="#projects" class="btn btn-primary">مشاريعي</a>
+<a href="#contact" class="btn btn-secondary">تواصل معي</a>
+</div>
+</div>
+<div class="hero-shape" aria-hidden="true"></div>
+</section>
+
+<section class="intro section fade-in" id="intro" aria-labelledby="intro-title">
+<div class="container">
+<h2 id="intro-title" class="section-title">نبذة مختصرة</h2>
+<div class="intro-grid">
+<article class="intro-card fade-in">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+<h3>خبرة 5+ سنوات</h3>
+<p>عملت مع شركات ناشئة وكبيرة لبناء منتجات ويب قابلة للتوسع.</p>
+</article>
+<article class="intro-card fade-in">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 18 2 12 8 6"></polyline></svg>
+<h3>شغف بالكود النظيف</h3>
+<p>أتبع أفضل الممارسات: HTML دلالي، CSS حديث، JavaScript معياري.</p>
+</article>
+<article class="intro-card fade-in">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+<h3>تسليم في الموعد</h3>
+<p>ألتزم بالجداول الزمنية وأتواصل بشفافية طوال دورة المشروع.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="about section fade-in" id="about" aria-labelledby="about-title">
+<div class="container">
+<h2 id="about-title" class="section-title">من أنا</h2>
+<div class="about-content">
+<div class="about-text fade-in">
+<p>أنا مطور واجهات أمامية متخصص في بناء واجهات مستخدم تفاعلية وقابلة للوصول. أؤمن بأن الويب يجب أن يكون سريعاً، جميلاً، وشاملاً للجميع.</p>
+<p>عندما لا أبرمج، ستجدني أقرأ عن تقنيات جديدة، أو أمارس الرياضة، أو أساهم في مشاريع مفتوحة المصدر.</p>
+<ul class="about-highlights">
+<li>⚡ أداء وتحسين Core Web Vitals</li>
+<li>♿ إمكانية الوصول (WCAG 2.1 AA)</li>
+<li>📱 تصميم متجاوب Mobile-First</li>
+<li>🔧 أدوات: Vite, TypeScript, Git, CI/CD</li>
+</ul>
+</div>
+<div class="about-stats fade-in" aria-label="إحصائيات">
+<div class="stat"><strong>50+</strong><span>مشروع</span></div>
+<div class="stat"><strong>30+</strong><span>عميل سعيد</span></div>
+<div class="stat"><strong>5</strong><span>سنوات خبرة</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="skills section fade-in" id="skills" aria-labelledby="skills-title">
+<div class="container">
+<h2 id="skills-title" class="section-title">مهاراتي</h2>
+<div class="skills-grid">
+<div class="skill-category fade-in">
+<h3>اللغات والأساسيات</h3>
+<ul class="skill-list">
+<li>HTML5 / CSS3</li>
+<li>JavaScript (ES6+)</li>
+<li>TypeScript</li>
+</ul>
+</div>
+<div class="skill-category fade-in">
+<h3>أطر العمل والمكتبات</h3>
+<ul class="skill-list">
+<li>React / Next.js</li>
+<li>Vue.js / Nuxt</li>
+<li>Tailwind CSS</li>
+</ul>
+</div>
+<div class="skill-category fade-in">
+<h3>أدوات وسير العمل</h3>
+<ul class="skill-list">
+<li>Git / GitHub / GitLab</li>
+<li>Vite / Webpack</li>
+<li>CI/CD (GitHub Actions)</li>
+<li>Testing: Vitest, Playwright</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="projects section fade-in" id="projects" aria-labelledby="projects-title">
+<div class="container">
+<h2 id="projects-title" class="section-title">مشاريع مختارة</h2>
+<div class="projects-grid">
+<article class="project-card fade-in">
+<div class="project-thumb" aria-hidden="true">
+<svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="var(--primary-light)"/><rect x="50" y="80" width="300" height="120" rx="8" fill="var(--primary)" opacity=".2"/><rect x="70" y="100" width="120" height="16" rx="4" fill="var(--primary)"/><rect x="70" y="130" width="200" height="12" rx="3" fill="var(--text-light)" opacity=".4"/></svg></div><div class="project-info"><h3>منصة تعليمية</h3><p>تطبيق ويب تفاعلي للتعلم عن بعد مع لوحات تحكم وتحليلات.</p><div class="project-tags"><span>React</span><span>TypeScript</span><span>Tailwind</span></div><a href="#" class="project-link">عرض المشروع →</a></div></article><article class="project-card fade-in"><div class="project-thumb" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="var(--primary-light)"/><rect x="50" y="80" width="300" height="120" rx="8" fill="var(--accent)" opacity=".2"/><rect x="70" y="100" width="150" height="16" rx="4" fill="var(--accent)"/><rect x="70" y="130" width="180" height="12" rx="3" fill="var(--text-light)" opacity=".4"/></svg></div><div class="project-info"><h3>متجر إلكتروني</h3><p>حل تجارة إلكترونية سريع مع سلة مشتريات ودفع متكامل.</p><div class="project-tags"><span>Next.js</span><span>Stripe</span><span>Vercel</span></div><a href="#" class="project-link">عرض المشروع →</a></div></article><article class="project-card fade-in"><div class="project-thumb" aria-hidden="true"><svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="300" fill="var(--primary-light)"/><rect x="50" y="80" width="300" height="120" rx="8" fill="var(--primary)" opacity=".15"/><rect x="70" y="100" width="100" height="16" rx="4" fill="var(--primary)"/><rect x="70" y="130" width="220" height="12" rx="3" fill="var(--text-light)" opacity=".4"/></svg></div><div class="project-info"><h3>لوحة تحليلات</h3><p>واجهة عرض بيانات حقيقية مع رسوم بيانية تفاعلية.</p><div class="project-tags"><span>Vue</span><span>D3.js</span><span>Pinia</span></div><a href="#" class="project-link">عرض المشروع →</a></div></article></div></section>
+
+<section class="testimonials section fade-in" id="testimonials" aria-labelledby="testimonials-title">
+<div class="container"><h2 id="testimonials-title" class="section-title">آراء العملاء</h2>
+<div class="testimonials-grid">
+<article class="testimonial-card fade-in"><p>“تعاون احترافي وسريع، الكود نظيف وموثق والتسليم قبل الموعد.”</p><footer>سارة محمد — مديرة منتج</footer></article>
+<article class="testimonial-card fade-in"><p>“أفضل مطور واجهات تعاملت معه، يهتم بالتفاصيل وإمكانية الوصول.”</p><footer>أحمد علي — مؤسس شركة ناشئة</footer></article>
+</div></div></section>
+
+<section class="contact section fade-in" id="contact" aria-labelledby="contact-title">
+<div class="container"><h2 id="contact-title" class="section-title">تواصل معي</h2>
+<p class="contact-intro">مستعد لمشروع جديد أو لديك استفسار؟ راسلني وسأرد خلال 24 ساعة.</p>
+<form class="contact-form" action="https://formspree.io/f/yourformid" method="POST" novalidate>
+<div class="form-row"><label for="name">الاسم</label><input type="text" id="name" name="name" required placeholder="اسمك"></div>
+<div class="form-row"><label for="email">البريد الإلكتروني</label><input type="email" id="email" name="email" required placeholder="you@example.com"></div>
+<div class="form-row full"><label for="message">الرسالة</label><textarea id="message" name="message" required placeholder="اكتب رسالتك هنا..."></textarea></div>
+<button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+<p class="form-note" aria-live="polite"></p>
+</form>
+<div class="contact-info">
+<a href="mailto:hello@example.com" class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>hello@example.com</a>
+<a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" class="contact-item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+<a href="https://github.com/yourprofile" target="_blank" rel="noopener" class="contact-item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</a>
+</div></div></section>
+</main>
+
+<footer class="footer" role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand"><div class="logo">🚀 اسمي</div><p>مطور واجهات أمامية شغوف ببناء تجارب ويب سريعة، جميلة، وقابلة للوصول للجميع.</p></div>
+<nav class="footer-nav" aria-label="روابط الموقع"><h4>روابط سريعة</h4><ul><li><a href="index.html">الرئيسية</a></li><li><a href="about.html">عني</a></li><li><a href="portfolio.html">أعمالي</a></li><li><a href="contact.html">تواصل</a></li></ul></nav>
+<div class="footer-social"><h4>تابعني</h4><div class="social-links"><a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://github.com/yourprofile" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a><a href="mailto:hello@example.com" aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a></div></div>
+</div>
+<div class="footer-bottom">© 2025 اسمي. جميع الحقوق محفوظة.</div>
+</div>
+</footer>
+
+<script>
+(()=>{const toggle=document.querySelector('.nav-toggle'),menu=document.getElementById('nav-menu');toggle?.addEventListener('click',()=>{const open=menu.classList.toggle('active');toggle.setAttribute('aria-expanded',open)});menu?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('active');toggle.setAttribute('aria-expanded','false')}))})();
+(()=>{const form=document.querySelector('.contact-form'),note=form?.querySelector('.form-note');form?.addEventListener('submit',async e=>{e.preventDefault();note.textContent='جاري الإرسال...';try{await fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}});note.textContent='✅ تم الإرسال بنجاح!';form.reset()}catch{note.textContent='❌ حدث خطأ، حاول مرة أخرى.'}})})();
+(()=>{const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el)})();
+</script>
+</body>
+</html>
