@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اصدقاء محمد الزبالة 🤎 | انت منو؟</title>
+<meta name="description" content="موقع اصدقاء محمد الزبالة - اختار انت اسمر لو علي وادخل لعبة الاصدقاء">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:#0f0603;color:#fff8f0;overflow-x:hidden;line-height:1.7}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:0}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:linear-gradient(#ff6a00,#8b4513);border-radius:99px}::-webkit-scrollbar-track{background:#180a05}
+/* HEADER */
+header{position:sticky;top:0;z-index:50;background:rgba(18,7,3,.92);backdrop-filter:blur(14px);border-bottom:2px solid #3a1c09}
+.nav{max-width:1150px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px}
+.logo b{width:42px;height:42px;display:grid;place-items:center;font-size:22px;border-radius:13px;background:linear-gradient(135deg,#ffb347,#ff6a00,#7a3a12);box-shadow:0 8px 20px rgba(255,106,0,.4)}
+.logo span{background:linear-gradient(90deg,#ffc107,#ff7a18);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:8px;align-items:center}
+.links a{padding:8px 15px;border-radius:99px;font-weight:800;font-size:15px;transition:.25s}
+.links a:hover,.links a.active{background:linear-gradient(135deg,#ff7a18,#a0522d);transform:translateY(-2px)}
+.menuBtn{display:none;width:44px;height:44px;border-radius:12px;background:#2b1408;color:#fff;font-size:22px;border:1px solid #5a2c10}
+.hero{position:relative;text-align:center;padding:58px 18px 34px;background:radial-gradient(circle at 50% 0%,rgba(255,106,0,.38),transparent 55%),radial-gradient(circle at 85% 30%,rgba(139,69,19,.5),transparent 40%),linear-gradient(180deg,#1a0b04,#0f0603);overflow:hidden}
+.float{position:absolute;font-size:30px;opacity:.75;animation:float 5s ease-in-out infinite}
+.f1{top:45px;right:8%}.f2{top:85px;left:9%;animation-delay:1s}.f3{bottom:35px;right:16%;animation-delay:2s}.f4{bottom:60px;left:15%;animation-delay:.6s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(8deg)}}
+.badge{display:inline-flex;gap:7px;background:#2a1407;border:1px solid #7a3a12;color:#ffcc7a;padding:7px 16px;border-radius:99px;font-weight:800;font-size:14px}
+.bigHeart{font-size:118px;line-height:1;margin:14px 0 4px;display:inline-block;filter:drop-shadow(0 18px 35px rgba(160,82,45,.65));animation:beat 1.25s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.14)}45%{transform:scale(.96)}60%{transform:scale(1.08)}}
+h1{font-size:clamp(38px,8vw,74px);font-weight:900;line-height:1.15}
+h1 .grad{background:linear-gradient(90deg,#ffc107,#ff6a00,#b5651d,#ffcc55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:14px auto 0;color:#f3d7bd;font-size:clamp(16px,3vw,20px);font-weight:700}
+.ticker{margin:26px auto 0;max-width:900px;overflow:hidden;border-block:1px solid #4a2410;padding:10px 0;font-weight:900;color:#ffb15e;white-space:nowrap}
+.ticker div{display:inline-block;animation:tick 16s linear infinite}
+@keyframes tick{from{transform:translateX(40%)}to{transform:translateX(-40%)}}
+/* CHOOSE */
+section{max-width:1150px;margin:auto;padding:38px 18px}
+.choose{background:linear-gradient(145deg,#241006,#170905);border:2px solid #5a2c10;border-radius:28px;padding:30px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.choose:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 0%,rgba(255,150,30,.18),transparent 45%)}
+.choose>*{position:relative}
+h2{font-size:clamp(30px,6vw,48px);font-weight:900}.sub{color:#e8c39a;font-weight:700}
+#welcome{display:none;margin:14px auto 0;max-width:520px;background:#3a1c07;border:1px dashed #ff9a3c;color:#ffd59a;padding:10px 16px;border-radius:14px;font-weight:800}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:24px auto 6px}
+.choice{padding:22px 12px;border-radius:22px;color:#fff;transition:.25s;position:relative}
+.choice:hover{transform:translateY(-6px) scale(1.02)}
+.choice .emo{font-size:52px;display:block;line-height:1.1}
+.choice strong{font-size:clamp(26px,5vw,38px);font-weight:900;display:block}
+.choice small{font-weight:800;opacity:.92}
+.asmar{background:linear-gradient(145deg,#8b4513,#5c2e0e);border:2px solid #c17a3d;box-shadow:0 14px 30px rgba(139,69,19,.45)}
+.ali{background:linear-gradient(145deg,#ff7a18,#d94f00);border:2px solid #ffb347;box-shadow:0 14px 30px rgba(255,106,0,.45)}
+.note{font-size:13px;color:#c9a582;margin-top:12px}
+.lastBox{margin:22px auto 0;max-width:620px;background:#120702;border:1px solid #4a2410;border-radius:16px;padding:13px 16px;font-weight:800;color:#ffd9ad}
+.lastBox b{color:#ff9a3c}
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.card{background:linear-gradient(160deg,#221006,#140803);border:1px solid #4a2410;border-radius:22px;padding:24px 18px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:#ff8a2a}
+.card .ic{font-size:44px}.card h3{font-size:22px;font-weight:900;margin:6px 0}.card p{color:#e3c3a2;font-weight:700;font-size:15px}
+.card a{display:inline-block;margin-top:14px;background:#ff6a00;padding:9px 18px;border-radius:99px;font-weight:900}
+.card a:hover{background:#ffa02e;color:#2a1400}
+.cta{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(255,140,0,.35),transparent 60%),linear-gradient(135deg,#2b1204,#170a04);border:2px solid #6b3410;border-radius:28px;padding:34px 18px}
+.cta p{color:#f0cda6;font-weight:800;max-width:560px;margin:auto}
+.cta a{display:inline-block;margin-top:18px;background:linear-gradient(90deg,#ffc107,#ff6a00);color:#221000;font-weight:900;font-size:19px;padding:13px 30px;border-radius:99px;box-shadow:0 12px 25px rgba(255,140,0,.4)}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.show{opacity:1;transform:none}
+footer{background:#0a0402;border-top:2px solid #3a1c09;padding:26px 18px;text-align:center;color:#d8b48f;font-weight:700}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+footer nav a{border:1px solid #4a2410;padding:7px 14px;border-radius:99px}footer nav a:hover{background:#ff6a00;color:#fff}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);z-index:99;background:linear-gradient(90deg,#ff7a18,#ffb347);color:#221000;font-weight:900;padding:13px 22px;border-radius:99px;box-shadow:0 15px 35px rgba(0,0,0,.5);transition:.4s;white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:760px){.links{display:none;position:absolute;top:68px;right:14px;left:14px;background:#1d0d04;flex-direction:column;padding:12px;border:1px solid #5a2c10;border-radius:18px}.links.open{display:flex}.links a{text-align:center}.menuBtn{display:block}.grid{grid-template-columns:1fr}.bigHeart{font-size:94px}}
+@media(max-width:480px){.choices{gap:11px}.choice{padding:18px 6px}.choice .emo{font-size:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html"><b>🤎</b><span>اصدقاء محمد الزبالة</span></a>
+    <button class="menuBtn" id="menuBtn" aria-label="القائمة">☰</button>
+    <nav class="links" id="links">
+      <a href="index.html" class="active">🏠 الرئيسية</a>
+      <a href="gate.html">🔐 البوابة</a>
+      <a href="game.html">🎮 اللعبة</a>
+      <a href="jokes.html">😂 الضحك</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <span class="float f1">🤎</span><span class="float f2">🔥</span><span class="float f3">😂</span><span class="float f4">👑</span>
+    <span class="badge">🔥 موقع الأصدقاء الرسمي • للضحك بس</span><br>
+    <span class="bigHeart">🤎</span>
+    <h1>اصدقاء <span class="grad">محمد الزبالة</span></h1>
+    <p>أهلاً بيكم بشلة محمد 🤎 هنا الضحك، الأسرار، واللعبة... بس أول شي لازم نعرف انت منو؟ 👀</p>
+    <div class="ticker"><div>🤎 اسمر &nbsp;•&nbsp; 🔥 علي &nbsp;•&nbsp; 🔐 اكو رمز سري &nbsp;•&nbsp; 🎮 اكو لعبة &nbsp;•&nbsp; 😂 اكو ضحك هواي &nbsp;•&nbsp; 🤎 اسمر &nbsp;•&nbsp; 🔥 علي &nbsp;•&nbsp; 🔐 اكو رمز سري &nbsp;•&nbsp; 🎮 اكو لعبة &nbsp;•&nbsp;</div></div>
+  </div>
+
+  <section id="choose">
+    <div class="choose reveal">
+      <div style="font-size:44px">🤔👇</div>
+      <h2>انت منو؟</h2>
+      <p class="sub">اختار اسمك الصح حتى الموقع يعرفك ويفتحلك الباب اللي يخصك 🚪</p>
+      <div id="welcome"></div>
+      <div class="choices">
+        <button class="choice asmar" onclick="chooseFriend('asmar','اسمر 🤎')">
+          <span class="emo">🤎</span><strong>اسمر</strong><small>القلب البني الكبير</small>
+        </button>
+        <button class="choice ali" onclick="chooseFriend('ali','علي 🔥')">
+          <span class="emo">🔥</span><strong>علي</strong><small>الناري مال الشلة</small>
+        </button>
+      </div>
+      <p class="note">👆 دوس على اسمك وراح نوديك لصفحة الرمز السري مباشرة</p>
+      <div class="lastBox" id="lastBox">🔍 <b>آخر دخول:</b> لا يوجد بعد — انت اول واحد يدوس؟</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 style="text-align:center" class="reveal">شنو ناطرك جوه؟ 🎁</h2>
+    <p class="sub" style="text-align:center">ثلاث محطات تخبل بعد اختيارك</p>
+    <div class="grid">
+      <article class="card reveal"><div class="ic">🔐</div><h3>البوابة السرية</h3><p>راح نكولك روح اخذ الرمز السري من محمد... والرمز ما يبين، لازم تكتبه انت 👀</p><a href="gate.html">روح للبوابة ←</a></article>
+      <article class="card reveal"><div class="ic">🎮</div><h3>لعبة الشلة</h3><p>اسئلة مضحكة واجوبة خاصة لكل واحد... اسمر عنده جواب، وعلي عنده جواب ثاني 😂</p><a href="game.html">العب اللعبة ←</a></article>
+      <article class="card reveal"><div class="ic">😂</div><h3>كلمات وضحك</h3><p>كلمات غلط مضحكة ونهاية حلوة للشلة كلها... جاهز تنصدم من الضحك؟</p><a href="jokes.html">اضحك يلا ←</a></article>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta reveal">
+      <div style="font-size:48px">🤎🔥</div>
+      <h2>يلا... لا تتردد!</h2>
+      <p>دوس على اسمك بالأعلى وابدأ الرحلة. محمد ناطر اسمر وعلي، والموقع كله صاير لأجل الضحك وياكم.</p>
+      <a href="#choose">👇 اختار انت منو؟</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="font-size:28px">🤎 🔥 😂</div>
+  <b style="color:#fff">اصدقاء محمد الزبالة</b>
+  <nav>
+    <a href="index.html">🏠 index.html</a><a href="gate.html">🔐 gate.html</a><a href="game.html">🎮 game.html</a><a href="jokes.html">😂 jokes.html</a>
+  </nav>
+  <p>صنع للضحك بين الاصدقاء فقط • آخر اختيار يظهر من ذاكرة هذا المتصفح 📱</p>
+</footer>
+
+<div class="toast" id="toast">✅</div>
+<script>
+const links=document.getElementById('links');
+document.getElementById('menuBtn').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+function showLast(){
+  const f=localStorage.getItem('mzFriend'),t=localStorage.getItem('mzTime'),box=document.getElementById('lastBox'),w=document.getElementById('welcome');
+  if(f){
+    const name=f==='asmar'?'اسمر 🤎':'علي 🔥',emo=f==='asmar'?'🤎':'🔥';
+    box.innerHTML='🕵️ <b>آخر دخول من هذا المتصفح:</b> '+name+' • '+t;
+    w.style.display='block';w.innerHTML=emo+' رجعت يا <b>'+name+'</b>! نعرفك من المرة الفاتت 😎 دوس اسمك حتى تكمل.';
+  }
+}
+function chooseFriend(key,label){
+  localStorage.setItem('mzFriend',key);
+  localStorage.setItem('mzTime',new Date().toLocaleString('ar-IQ'));
+  const toast=document.getElementById('toast');
+  toast.textContent='✅ تم تسجيل دخولك يا '+label+' ... جاي نفتح الباب 🔐';
+  toast.classList.add('show');showLast();
+  setTimeout(()=>location.href='gate.html',900);
+}
+showLast();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
