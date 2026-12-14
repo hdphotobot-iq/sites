@@ -83,6 +83,53 @@ section{padding:56px 0}
 .hero{padding:64px 0 50px}
 }
 </style>
+<style>
+#new-1{padding:72px 0;scroll-margin-top:80px}
+#new-1 .nHead{text-align:center;margin-bottom:30px}
+#new-1 .nBadge{display:inline-block;background:rgba(124,92,255,.15);color:#b7a8ff;border:1px solid rgba(124,92,255,.4);padding:4px 14px;border-radius:30px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+#new-1 h2{font-size:clamp(1.6rem,3.5vw,2.3rem);color:#fff}
+#new-1 h2 span{background:linear-gradient(135deg,var(--p),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+#new-1 .nSub{color:var(--m);max-width:640px;margin:8px auto 0}
+.nGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+.nCard{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.nCard h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
+.nCard>p{color:var(--m);font-size:.92rem;margin-bottom:16px}
+.nInp{width:100%;background:#0b1226;border:1px solid rgba(255,255,255,.13);color:var(--t);border-radius:12px;padding:11px 14px;font-family:inherit;font-size:.95rem;margin-bottom:12px;transition:.2s}
+.nInp:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.nInp::placeholder{color:#6f7a9c}
+select.nInp{appearance:none}
+textarea.nInp{resize:vertical;min-height:96px}
+.nRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:2px dashed rgba(124,92,255,.55);border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;color:var(--m);margin-bottom:12px;transition:.2s;display:block}
+.drop:hover,.drop.over{background:rgba(124,92,255,.12);border-color:var(--c);color:#fff}
+.drop b{color:#fff;display:block;font-size:1.05rem}
+.drop .ic{font-size:2rem;display:block}
+.btnP{width:100%;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--p),var(--c));padding:13px;border-radius:13px;transition:.2s}
+.btnP:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(124,92,255,.4)}
+.nNote{font-size:.82rem;color:var(--m);text-align:center;margin-top:10px}
+.nNote b{color:var(--c)}
+.mailChip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0b1226;border:1px solid rgba(34,211,238,.35);border-radius:13px;padding:10px 14px;margin-bottom:16px;direction:ltr}
+.mailChip a{color:var(--c);font-weight:800;word-break:break-all}
+#copyBtn{background:rgba(124,92,255,.18);color:#fff;border:1px solid rgba(124,92,255,.45);border-radius:9px;padding:6px 12px;cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:var(--t);border-radius:30px;padding:5px 14px;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:700}
+.chip:hover{border-color:var(--p);color:#fff}
+#fileInfo{display:none;align-items:center;justify-content:space-between;gap:10px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:.9rem}
+#fileInfo button{background:none;border:none;color:#ff8f8f;cursor:pointer;font-size:1.1rem}
+.myMods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.modCard{background:#0b1226;border:1px solid rgba(255,255,255,.1);border-radius:15px;padding:15px}
+.modCard .top{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.modCard .ico{width:42px;height:42px;flex:none;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--c));display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.15rem}
+.modCard h4{color:#fff;font-size:.98rem;line-height:1.4}
+.modCard small{color:var(--m)}
+.modCard p{font-size:.85rem;color:var(--m);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pend{display:inline-block;margin-top:8px;background:rgba(250,204,21,.14);color:#facc15;border:1px solid rgba(250,204,21,.4);font-size:.72rem;font-weight:800;border-radius:20px;padding:2px 10px}
+.modCard .fn{display:block;font-size:.75rem;color:var(--c);margin-top:6px;direction:ltr;text-align:right;word-break:break-all}
+#emptyMods{color:var(--m);font-size:.88rem;text-align:center;border:1px dashed rgba(255,255,255,.15);border-radius:13px;padding:16px;margin-top:6px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:#16213f;color:#fff;border:1px solid rgba(34,211,238,.5);padding:12px 22px;border-radius:14px;font-weight:700;z-index:999;transition:.35s;max-width:92%;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:860px){.nGrid,.nRow{grid-template-columns:1fr}.myMods{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -189,6 +236,61 @@ section{padding:56px 0}
 </section>
 
 <!-- FOOTER -->
+<section id="new-1" dir="rtl" lang="ar">
+<div class="wrap">
+<div class="nHead"><span class="nBadge">📤 ارفع مودك • ✉️ تواصل معنا</span>
+<h2>عندك مود؟ <span>شاركه معنا</span> أو راسلنا مباشرة</h2>
+<p class="nSub">أي شخص يقدر يرفع المود الخاص بيه من هنا، وتقدر تراسلني على البريد الإلكتروني وتوصلني رسالتك فوراً.</p></div>
+<div class="nGrid">
+
+<div class="nCard" id="uploadBox">
+<h3>📤 ارفع مودك الخاص</h3>
+<p>املأ البيانات واختر ملف المود، وسيرسل طلبك إلى بريدي للمراجعة قبل النشر.</p>
+<form id="upForm">
+<label class="drop" id="drop" for="fileIn"><span class="ic">🎮</span><b>اسحب ملف المود هنا أو اضغط للاختيار</b><small>ZIP • RAR • JAR • 7ZIP — حتى 200MB</small></label>
+<input type="file" id="fileIn" accept=".zip,.rar,.7z,.jar,.mcpack,.apk" hidden>
+<div id="fileInfo"></div>
+<div class="nRow"><input class="nInp" id="mName" required placeholder="اسم المود *"></div>
+<div class="nRow">
+<input class="nInp" id="mAuthor" placeholder="اسمك / اسم المطور">
+<select class="nInp" id="mGame"><option>ماين كرافت</option><option>GTA</option><option>Roblox</option><option>لعبة أخرى</option></select>
+</div>
+<div class="nRow">
+<input class="nInp" id="mVer" placeholder="إصدار المود (مثال: 1.20)">
+<input class="nInp" id="mLink" type="url" placeholder="رابط تحميل (اختياري)">
+</div>
+<textarea class="nInp" id="mDesc" required placeholder="وصف المود: شنو يسوي؟ شنو الأشياء الجديدة بيه؟ *"></textarea>
+<button class="btnP" type="submit">🚀 إرسال المود للمراجعة عبر البريد</button>
+<p class="nNote">⚠️ الخطوة الأخيرة: سيفتح بريدك جاهزاً إلى <b dir="ltr">Vdhie763tegd@gmail.com</b><br>أرفق ملف المود في الرسالة ثم اضغط إرسال.</p>
+</form>
+<h3 style="font-size:1.05rem;margin-top:22px">🧩 موداتك المرفوعة هنا</h3>
+<div id="myMods" class="myMods"></div>
+<div id="emptyMods">بعد ما ترفع مودك راح يظهر هنا مباشرة ✔️</div>
+</div>
+
+<div class="nCard" id="contactBox">
+<h3>✉️ راسلنا بالبريد الإلكتروني</h3>
+<p>عندك سؤال، طلب مود، أو مشكلة؟ اكتب رسالتك وراح توصلني على هذا البريد:</p>
+<div class="mailChip"><a href="mailto:Vdhie763tegd@gmail.com">Vdhie763tegd@gmail.com</a><button type="button" id="copyBtn">📋 نسخ</button></div>
+<div class="chips">
+<button type="button" class="chip">طلب مود جديد</button>
+<button type="button" class="chip">إبلاغ عن مشكلة</button>
+<button type="button" class="chip">دعم واستفسار</button>
+<button type="button" class="chip">اقتراح</button>
+</div>
+<form id="mailForm">
+<input class="nInp" id="cName" required placeholder="اسمك *">
+<input class="nInp" id="cEmail" type="email" required placeholder="بريدك الإلكتروني للرد عليك *">
+<select class="nInp" id="subj"><option>طلب مود جديد</option><option>إبلاغ عن مشكلة</option><option>دعم واستفسار</option><option>رفع مود خاص</option><option>اقتراح</option></select>
+<textarea class="nInp" id="msg" required placeholder="اكتب رسالتك هنا... *"></textarea>
+<button class="btnP" type="submit">✉️ إرسال الرسالة إلى بريدي</button>
+<p class="nNote">بالضغط على إرسال يفتح تطبيق البريد عندك والرسالة جاهزة — اضغط إرسال هناك وراح توصلني.</p>
+</form>
+</div>
+
+</div></div>
+<div id="toast" role="status"></div>
+</section>
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -219,6 +321,26 @@ document.getElementById('reqForm').addEventListener('submit',function(e){
   document.getElementById('ok').textContent='✅ تم تجهيز طلبك! سيُفتح بريدك لإرساله، وسأرد عليك قريباً.';
   this.reset();
 });
+</script>
+<script>
+const EMAIL='Vdhie763tegd@gmail.com';let curFile=null;
+const $=s=>document.querySelector(s);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3600)}
+function fmt(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB'}
+const links=document.querySelector('.links');if(links)links.insertAdjacentHTML('beforeend','<li><a href="#uploadBox">📤 رفع مود</a></li><li><a href="#contactBox">✉️ راسلنا</a></li>');
+function setFile(f){if(!f)return;if(!/\.(zip|rar|7z|jar|mcpack|apk)$/i.test(f.name)){toast('⚠️ اختر ملف ZIP أو RAR أو JAR');return}curFile=f;const b=$('#fileInfo');b.style.display='flex';b.innerHTML='<span>📦 <b dir="ltr">'+f.name+'</b> • '+fmt(f.size)+'</span><button type="button" onclick="rmFile()" title="إزالة">✖</button>'}
+function rmFile(){curFile=null;$('#fileIn').value='';$('#fileInfo').style.display='none'}
+const drop=$('#drop'),fin=$('#fileIn');
+fin.addEventListener('change',()=>setFile(fin.files[0]));
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',ev=>setFile(ev.dataTransfer.files[0]));
+function addCard(m,save){const d=document.createElement('div');d.className='modCard';d.innerHTML='<div class="top"><span class="ico">'+(m.n.trim()[0]||'م')+'</span><div><h4>'+m.n+'</h4><small>'+m.a+' • '+m.g+' • '+m.v+'</small></div></div><p>'+m.d+'</p><span class="fn">'+m.f+(m.s?' ('+m.s+')':'')+'</span><span class="pend">⏳ قيد المراجعة</span>';$('#myMods').prepend(d);$('#emptyMods').style.display='none';if(save!==false){let a=[];try{a=JSON.parse(localStorage.getItem('myModsV1')||'[]')}catch(e){}a.unshift(m);localStorage.setItem('myModsV1',JSON.stringify(a.slice(0,12)))}}
+try{(JSON.parse(localStorage.getItem('myModsV1')||'[]')).reverse().forEach(m=>addCard(m,false))}catch(e){}
+$('#upForm').addEventListener('submit',e=>{e.preventDefault();const m={n:$('#mName').value.trim(),a:$('#mAuthor').value.trim()||'مطور مجهول',g:$('#mGame').value,v:$('#mVer').value.trim()||'أحدث إصدار',d:$('#mDesc').value.trim(),f:curFile?curFile.name:($('#mLink').value||'بدون ملف مرفق'),s:curFile?fmt(curFile.size):''};addCard(m);toast('✅ تمت إضافة مودك! جاري فتح البريد لإرساله...');const body='اسم المود: '+m.n+'\nالمطور: '+m.a+'\nاللعبة: '+m.g+'\nالإصدار: '+m.v+'\nالملف: '+m.f+' '+m.s+'\nرابط التحميل: '+($('#mLink').value||'-')+'\n\nالوصف:\n'+m.d+'\n\n(يرجى إرفاق ملف المود مع هذه الرسالة)';setTimeout(()=>{location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('مود جديد: '+m.n)+'&body='+encodeURIComponent(body)},700);e.target.reset();rmFile()});
+$('#mailForm').addEventListener('submit',e=>{e.preventDefault();const body='الاسم: '+$('#cName').value+'\nبريدي للرد: '+$('#cEmail').value+'\n\n'+$('#msg').value;toast('✉️ جاري فتح بريدك لإرسال الرسالة إلى '+EMAIL);setTimeout(()=>{location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent($('#subj').value)+' — من '+$('#cName').value)+'&body='+encodeURIComponent(body)},500)});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{$('#subj').value=c.textContent.trim();$('#msg').focus()}));
+$('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);toast('📋 تم نسخ البريد الإلكتروني')}catch(e){toast(EMAIL)}});
 </script>
 </body>
 </html>
