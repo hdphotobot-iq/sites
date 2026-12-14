@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موقع حبيبة محمد ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#ff4d4d;--s:#ffd700;--bg:#fff;--t:#1a1a2e;--m:#fff3f3;--g:#f8f9fa}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--t);line-height:1.6;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{background:linear-gradient(135deg,var(--p),#ff6b6b);padding:1rem;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(255,77,77,.3)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.logo{font-weight:900;font-size:1.4rem;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.nav-links{display:flex;gap:1rem;list-style:none}
+.nav-links a{color:#fff;padding:.5rem 1rem;border-radius:25px;font-weight:600;transition:.3s;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2)}
+.nav-links a:hover,.nav-links a.active{background:#fff;color:var(--p);transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,0,0,.15)}
+main{flex:1;padding:2rem 1rem;display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 140px)}
+.container{max-width:600px;width:100%}
+.page{display:none;animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--bg);border-radius:24px;padding:2.5rem 2rem;box-shadow:0 20px 60px rgba(255,77,77,.15);border:2px solid #ffeaea;position:relative;overflow:hidden;text-align:center}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--p),var(--s),var(--p));background-size:200% 100%;animation:sh 3s linear infinite}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+h1{font-size:clamp(1.6rem,5vw,2.5rem);font-weight:900;color:var(--p);margin-bottom:1rem;line-height:1.3}
+h2{font-size:clamp(1.4rem,4vw,2rem);font-weight:800;color:var(--t);margin-bottom:1rem}
+.subtitle{font-size:1.1rem;color:#666;margin-bottom:2rem;font-weight:500}
+.btn-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
+.btn{padding:1rem 2.5rem;border-radius:50px;font-size:1.1rem;font-weight:700;cursor:pointer;transition:.3s;border:3px solid transparent;min-width:140px}
+.btn-primary{background:linear-gradient(135deg,var(--p),#ff6b6b);color:#fff;border-color:var(--p);box-shadow:0 6px 20px rgba(255,77,77,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,77,77,.5)}
+.btn-secondary{background:#fff;color:var(--p);border-color:var(--p)}
+.btn-secondary:hover{background:var(--m);transform:translateY(-3px)}
+.btn-submit{background:linear-gradient(135deg,#28a745,#20c997);color:#fff;border:none;box-shadow:0 6px 20px rgba(40,167,69,.4)}
+.btn-submit:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(40,167,69,.5)}
+.input-group{margin-bottom:2rem;text-align:right}
+label{display:block;font-weight:700;margin-bottom:.5rem;color:var(--t)}
+textarea{width:100%;min-height:120px;padding:1rem;border:2px solid #ffeaea;border-radius:16px;font-family:'Cairo',sans-serif;font-size:1rem;resize:vertical;transition:.3s;background:var(--g)}
+textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 4px rgba(255,77,77,.15)}
+.result{min-height:80px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:var(--p);opacity:0;transform:translateY(20px);transition:.5s}
+.result.show{opacity:1;transform:translateY(0)}
+.x-mark{font-size:5rem;color:var(--p);animation:pop .5s cubic-bezier(.68,-.55,.27,1.55);display:none}
+.x-mark.show{display:block}
+@keyframes pop{0%{transform:scale(0) rotate(-180deg)}100%{transform:scale(1) rotate(0)}}
+.celebration{display:none;animation:celebrate 1s ease-out}
+.celebration.show{display:block}
+@keyframes celebrate{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:1000;overflow:hidden}
+.heart{position:absolute;font-size:2rem;animation:float 3s ease-out forwards;opacity:0}
+@keyframes float{0%{transform:translate(var(--tx),0) scale(0) rotate(0);opacity:1}100%{transform:translate(var(--tx),-120vh) scale(1) rotate(360deg);opacity:0}}
+footer{background:var(--t);color:#fff;padding:2rem 1rem;text-align:center;margin-top:auto}
+.foot-links{display:flex;justify-content:center;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.foot-links a{color:var(--s);font-weight:600;transition:.3s}
+.foot-links a:hover{color:var(--p)}
+.copy{color:#888;font-size:.9rem}
+.hidden{display:none!important}
+.hero{background:linear-gradient(135deg,#fff 0%,#fff0f0 100%);border-radius:24px;padding:3rem 2rem;margin-bottom:2rem;text-align:center;border:2px solid #ffeaea;position:relative;overflow:hidden}
+.hero::before{content:'❤️';position:absolute;top:1rem;left:1rem;font-size:2rem;opacity:.1}
+.hero::after{content:'💕';position:absolute;bottom:1rem;right:1rem;font-size:2rem;opacity:.1}
+@media(max-width:480px){.card,.hero{padding:2rem 1.5rem}.btn{padding:.8rem 1.5rem;font-size:1rem;min-width:120px}main{padding:1rem}}
+</style>
+</head>
+<body>
+<nav>
+<div class="nav-inner">
+<span class="logo">❤️ حبيبة محمد</span>
+<ul class="nav-links">
+<li><a href="#" data-page="page1" class="active">البداية</a></li>
+<li><a href="#" data-page="page2">السؤال الثاني</a></li>
+<li><a href="#" data-page="page3">التأكيد</a></li>
+</ul>
+</div>
+</nav>
+
+<main>
+<div class="container">
+<!-- الصفحة الأولى -->
+<section class="page active" id="page1" aria-labelledby="page1-title">
+<div class="hero">
+<h1 id="page1-title">هذا الموقع خاص بـ <span style="color:var(--p)">حبيبة محمد</span> ❤️</h1>
+<p class="subtitle">مرحباً بكِ في عالم الحب والمرح 💕</p>
+</div>
+<div class="card">
+<h2>أنتِ حبيبة محمد وبنته؟</h2>
+<p class="subtitle">إجابة صادقة من القلب ❤️</p>
+<div class="btn-group">
+<button class="btn btn-primary" onclick="goPage('page2')">نعم ❤️</button>
+<button class="btn btn-secondary" onclick="showX('xMark1')">لا ❌</button>
+</div>
+<div class="x-mark" id="xMark1" aria-hidden="true">❌</div>
+<div class="result" id="result1" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- الصفحة الثانية -->
+<section class="page" id="page2" aria-labelledby="page2-title">
+<div class="card">
+<h2 id="page2-title">ليش بنت محمد ضايجة اليوم؟ 🤔</h2>
+<p class="subtitle">كتبي السبب بقلب مفتوح 💭</p>
+<div class="input-group">
+<label for="reason">السبب:</label>
+<textarea id="reason" placeholder="اكتبوا هنا... 💖" required></textarea>
+</div>
+<button class="btn btn-submit" onclick="submitReason()">إرسال 💌</button>
+<div class="result" id="result2" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- الصفحة الثالثة -->
+<section class="page" id="page3" aria-labelledby="page3-title">
+<div class="card" role="main">
+<h2 id="page3-title">أنتِ تحبين بابا محمد؟</h2>
+<p class="subtitle">إجابة صادقة من القلب ❤️</p>
+<div class="btn-group" id="btnGroup3">
+<button class="btn btn-primary" onclick="finalAnswer('yes')">نعم ❤️</button>
+<button class="btn btn-secondary" onclick="finalAnswer('no')">لا ❌</button>
+</div>
+<div class="result" id="result3" aria-live="polite"></div>
+<div class="x-mark" id="xMark3" aria-hidden="true">❌</div>
+<div class="celebration" id="celebration">
+<div style="font-size:4rem;margin-bottom:1rem">🎉💕🎊</div>
+<h2 style="font-size:clamp(1.5rem,4vw,2rem);color:var(--p);margin-bottom:1rem">انتييي فزتي بقلب محمد! 🏆💖</h2>
+<p style="font-size:1.2rem;color:#666">أجمل قلب يستحق أجمل حبيبة ❤️</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<footer>
+<div class="foot-links">
+<a href="#" onclick="goPage('page1');return false">البداية</a>
+<a href="#" onclick="goPage('page2');return false">السؤال الثاني</a>
+<a href="#" onclick="goPage('page3');return false">التأكيد</a>
+</div>
+<p class="copy">صنع بـ ❤️ لحبيبة محمد - 2025</p>
+</footer>
+
+<script>
+const pages=['page1','page2','page3'];
+let visitorName='';
+const heartsContainer=document.getElementById('hearts');
+const xMark1=document.getElementById('xMark1');
+const xMark3=document.getElementById('xMark3');
+const celebration=document.getElementById('celebration');
+const btnGroup3=document.getElementById('btnGroup3');
+const result1=document.getElementById('result1');
+const result2=document.getElementById('result2');
+const result3=document.getElementById('result3');
+
+function getName(){
+const urlParams=new URLSearchParams(location.search);
+visitorName=urlParams.get('name')||localStorage.getItem('visitorName')||prompt('ما اسمك يا جميلة؟ 💕')||'حبيبة محمد';
+localStorage.setItem('visitorName',visitorName);
+document.title=`موقع ${visitorName} ❤️`;
+}
+function notify(msg){
+if(Notification.permission==='granted') new Notification(`موقع ${visitorName}`,{body:msg,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">❤️</text></svg>'});
+else if(Notification.permission!=='denied') Notification.requestPermission().then(p=>p==='granted'&&notify(msg));
+}
+function goPage(id){
+pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));
+document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+window.scrollTo(0,0);
+}
+function showX(elId){
+const el=document.getElementById(elId);
+el.classList.add('show');
+const res=elId==='xMark1'?result1:result3;
+res.textContent='💔 إجابة خاطئة! بابا محمد يستحق الحب';
+res.style.color='#ff4d4d';
+res.classList.add('show');
+notify(`${visitorName} أجابت: لا ❌`);
+setTimeout(()=>{el.classList.remove('show');res.classList.remove('show');},3000);
+}
+function submitReason(){
+const reason=document.getElementById('reason').value.trim();
+if(!reason){alert('كتبي السبب يا حلوين! 💕');return;}
+result2.textContent=`✅ تم استلام إجابتك: "${reason}"`;
+result2.style.color='#28a745';
+result2.classList.add('show');
+notify(`${visitorName} قالت: ${reason}`);
+setTimeout(()=>{goPage('page3');result2.classList.remove('show');},1500);
+}
+function finalAnswer(choice){
+btnGroup3.classList.add('hidden');
+result3.classList.remove('show');
+xMark3.classList.remove('show');
+celebration.classList.remove('show');
+if(choice==='no'){
+showX('xMark3');
+}else{
+celebration.classList.add('show');
+spawnHearts();
+result3.textContent='🎉 مبروك! قلب محمد أصبح لكِ للأبد ❤️';
+result3.style.color='#ff4d4d';
+result3.classList.add('show');
+notify(`${visitorName} فازت بقلب محمد! 🏆💖`);
+localStorage.setItem('wonHeart','true');
+localStorage.setItem('winnerName',visitorName);
+}
+}
+function spawnHearts(){
+const emojis=['❤️','💖','💕','💗','💓','💞','💟','❣️'];
+for(let i=0;i<40;i++){
+const h=document.createElement('div');
+h.className='heart';
+h.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+h.style.left=Math.random()*100+'vw';
+h.style.top='100vh';
+h.style.fontSize=(1.5+Math.random()*1.5)+'rem';
+h.style.setProperty('--tx',(Math.random()-0.5)*200+'px');
+h.style.animationDelay=(Math.random()*0.5)+'s';
+heartsContainer.appendChild(h);
+setTimeout(()=>h.remove(),3000);
+}
+}
+document.addEventListener('DOMContentLoaded',()=>{
+getName();
+if(localStorage.getItem('wonHeart')==='true'&&localStorage.getItem('winnerName')===visitorName){
+goPage('page3');
+btnGroup3.classList.add('hidden');
+celebration.classList.add('show');
+result3.textContent='🎉 فزتِ مسبقاً بقلب محمد! ❤️';
+result3.style.color='#ff4d4d';
+result3.classList.add('show');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goPage(a.dataset.page);}));
+});
+</script>
+</body>
+</html>
