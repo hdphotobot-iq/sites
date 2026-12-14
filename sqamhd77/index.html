@@ -130,6 +130,24 @@ textarea.nInp{resize:vertical;min-height:96px}
 #toast.show{transform:translate(-50%,0)}
 @media(max-width:860px){.nGrid,.nRow{grid-template-columns:1fr}.myMods{grid-template-columns:1fr}}
 </style>
+<style>
+.logo i{background:linear-gradient(135deg,#22d3ee,#60a5fa,#7c5cff)!important;box-shadow:0 0 18px rgba(34,211,238,.6);font-size:1.25rem!important}
+.logo b{color:var(--c)}
+#frost-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.frost-brand{text-align:center;background:radial-gradient(circle at 50% -10%,rgba(34,211,238,.22),transparent 55%),radial-gradient(circle at 85% 110%,rgba(124,92,255,.18),transparent 50%),var(--card);border:1px solid rgba(34,211,238,.28);border-radius:26px;padding:36px 20px 32px;margin:26px auto;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.03) inset;position:relative;overflow:hidden}
+.fb-flake{width:62px;height:62px;filter:drop-shadow(0 0 14px rgba(34,211,238,.85));animation:fbSpin 14s linear infinite}
+@keyframes fbSpin{to{transform:rotate(360deg)}}
+.fb-eyebrow{color:var(--c);font-weight:800;font-size:.9rem;letter-spacing:.5px;margin-top:6px}
+.fb-title{font-size:clamp(2.5rem,8vw,4.4rem);line-height:1.05;font-weight:900;color:#fff;margin:4px 0 8px;text-shadow:0 6px 30px rgba(34,211,238,.35)}
+.fb-title span{background:linear-gradient(90deg,var(--c),#a78bfa,var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fb-ar{color:var(--m);max-width:560px;margin:auto;font-size:1.02rem}
+.fb-badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:20px 0 24px}
+.fb-badges span{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);color:#a5f3fc;padding:6px 15px;border-radius:999px;font-size:.85rem;font-weight:700}
+.fb-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.fb-btn{background:linear-gradient(135deg,var(--c),var(--p));color:#fff;padding:11px 26px;border-radius:999px;font-weight:800;box-shadow:0 10px 24px rgba(34,211,238,.35);transition:.25s}
+.fb-btn:hover{transform:translateY(-2px)}
+.fb-ghost{border:1px solid rgba(255,255,255,.22);color:var(--t);padding:11px 26px;border-radius:999px;font-weight:800;background:rgba(255,255,255,.04)}
+</style>
 </head>
 <body>
 
@@ -291,6 +309,18 @@ textarea.nInp{resize:vertical;min-height:96px}
 </div></div>
 <div id="toast" role="status"></div>
 </section>
+<section id="new-1">
+  <div class="wrap">
+    <div class="frost-brand">
+      <svg class="fb-flake" viewBox="0 0 100 100" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"><path d="M50 4v92M13 27l74 46M87 27L13 73M50 4l-11 12M50 4l11 12M50 96l-11-12M50 96l11-12M13 27l16 2M13 27l2 16M87 73l-16-2M87 73l-2-16M87 27l-16 2M87 27l-2 16M13 73l16-2M13 73l2-16"/></svg>
+      <p class="fb-eyebrow">❄ الاسم الجديد الرسمي ❄</p>
+      <h2 class="fb-title" dir="ltr">Frostix <span>Mod</span></h2>
+      <p class="fb-ar">فروستيكس مود — وجهتك الباردة لأقوى المودات المختبرة والآمنة. نفس الجودة اللي تعرفها، بهوية جديدة أبرد وأقوى.</p>
+      <div class="fb-badges"><span>❄ Frostix Mod</span><span>✓ جودة مُختبرة</span><span>⚡ تحميل آمن وسريع</span><span>🔄 تحديثات مستمرة</span></div>
+      <div class="fb-btns"><a class="fb-btn" href="#mods">تصفح أحدث المودات ↓</a><a class="fb-ghost" href="#new-1">شاركنا مودك</a></div>
+    </div>
+  </div>
+</section>
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -341,6 +371,27 @@ $('#upForm').addEventListener('submit',e=>{e.preventDefault();const m={n:$('#mNa
 $('#mailForm').addEventListener('submit',e=>{e.preventDefault();const body='الاسم: '+$('#cName').value+'\nبريدي للرد: '+$('#cEmail').value+'\n\n'+$('#msg').value;toast('✉️ جاري فتح بريدك لإرسال الرسالة إلى '+EMAIL);setTimeout(()=>{location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent($('#subj').value)+' — من '+$('#cName').value)+'&body='+encodeURIComponent(body)},500)});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{$('#subj').value=c.textContent.trim();$('#msg').focus()}));
 $('#copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(EMAIL);toast('📋 تم نسخ البريد الإلكتروني')}catch(e){toast(EMAIL)}});
+</script>
+<script>
+(function(){
+function brand(){
+  document.title='Frostix Mod ❄ | فروستيكس مود — منصة نشر المودات';
+  var ic=document.createElement('link');ic.rel='icon';ic.href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">❄</text></svg>';document.head.appendChild(ic);
+  document.querySelectorAll('.logo').forEach(function(e){e.innerHTML='<i>❄</i><span dir="ltr">Frostix&nbsp;<b>Mod</b></span>'});
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);var n;
+  while(n=w.nextNode()){if(/مودّاتي|موداتي/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/مودّاتي|موداتي/g,'Frostix Mod')}
+  var h=[].slice.call(document.querySelectorAll('h1,h2,h3')).find(function(e){return e.textContent.indexOf('أحدث المودات')>-1});
+  if(h){var s=h.closest('section');if(s)s.id='mods'}
+  var sec=document.getElementById('new-1'),head=document.querySelector('header');
+  if(sec&&head&&head.nextElementSibling!==sec)head.after(sec);
+}
+brand();document.addEventListener('DOMContentLoaded',brand);
+var c=document.createElement('canvas');c.id='frost-snow';document.body.appendChild(c);
+var x=c.getContext('2d'),W,H,f=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener('resize',rs);
+for(var i=0;i<65;i++)f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.6,s:Math.random()*.7+.3,o:Math.random()*.55+.2});
+(function loop(){x.clearRect(0,0,W,H);x.fillStyle='#fff';f.forEach(function(p){x.globalAlpha=p.o;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;p.x+=Math.sin(p.y*.01)*.3;if(p.y>H){p.y=-5;p.x=Math.random()*W}});requestAnimationFrame(loop)})();
+})();
 </script>
 </body>
 </html>
