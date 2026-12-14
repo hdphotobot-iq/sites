@@ -71,6 +71,26 @@ footer nav a{border:1px solid #4a2410;padding:7px 14px;border-radius:99px}footer
 @media(max-width:760px){.links{display:none;position:absolute;top:68px;right:14px;left:14px;background:#1d0d04;flex-direction:column;padding:12px;border:1px solid #5a2c10;border-radius:18px}.links.open{display:flex}.links a{text-align:center}.menuBtn{display:block}.grid{grid-template-columns:1fr}.bigHeart{font-size:94px}}
 @media(max-width:480px){.choices{gap:11px}.choice{padding:18px 6px}.choice .emo{font-size:42px}}
 </style>
+<style>
+#qz{max-width:760px;margin:0 auto;padding:64px 18px 90px;direction:rtl;text-align:right}
+#qz .qpage{display:none;background:linear-gradient(160deg,#1e0e05,#110603);border:2px solid #3a1c09;border-radius:22px;padding:26px 22px;box-shadow:0 18px 45px rgba(0,0,0,.5);text-align:center}
+#qz .qpage.on{display:block;animation:qfade .5s ease}
+@keyframes qfade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.qtag{display:inline-block;padding:6px 15px;border-radius:99px;background:rgba(255,106,0,.14);border:1px solid #5a2c12;color:#ffc107;font-size:13px;font-weight:800;margin-bottom:14px}
+.qtitle{font-size:22px;font-weight:900;margin:6px 0 18px;line-height:1.6}
+.qreply{font-size:16px;color:#ffe0c2;margin:14px 0 20px}
+.qopt{display:block;width:100%;margin:9px 0;padding:14px 16px;border-radius:14px;background:#241106;border:1px solid #4a2410;color:#fff8f0;font-size:16px;font-weight:700;text-align:right;transition:.25s}
+.qopt:hover{background:linear-gradient(90deg,#7a3a12,#ff6a00);border-color:#ffb347;transform:translateX(-6px)}
+.qbtn{background:linear-gradient(135deg,#ffb347,#ff6a00,#7a3a12);color:#1a0a03;font-weight:900;padding:13px 28px;border-radius:99px;font-size:16px;box-shadow:0 10px 24px rgba(255,106,0,.35);transition:.25s}
+.qbtn:hover{transform:translateY(-3px)}
+.qbtn.ghost{background:transparent;border:1px solid #5a2c12;color:#ffc9a0;box-shadow:none}
+.qpick{font-size:17px;font-weight:800;color:#ffc107;background:rgba(255,106,0,.1);border:1px dashed #5a2c12;border-radius:14px;padding:12px 14px;margin:6px 0 4px}
+.qnav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.qbar{height:8px;background:#2a1207;border-radius:99px;overflow:hidden;margin-bottom:16px}
+.qbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffc107,#ff6a00);transition:.5s}
+.qemo{font-size:66px;line-height:1;margin:8px 0}
+.qbtn,.qopt{font-family:inherit;cursor:pointer}
+</style>
 </head>
 <body>
 <header>
@@ -135,6 +155,7 @@ footer nav a{border:1px solid #4a2410;padding:7px 14px;border-radius:99px}footer
   </section>
 </main>
 
+<section id="new-1"><div id="qz"></div></section>
 <footer>
   <div style="font-size:28px">🤎 🔥 😂</div>
   <b style="color:#fff">اصدقاء محمد الزبالة</b>
@@ -169,6 +190,87 @@ function chooseFriend(key,label){
 showLast();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+(function(){
+const Q=[
+"شنو أول شي تسويه إذا وصلت التجمّع؟",
+"محمد الزبالة ينادي عليك فجأة... شنو ردّة فعلك؟",
+"شنو الأكلة اللي ما تصبر عليها؟",
+"صارت مشكلة بين الأصدقاء، انت شنو تسوي؟",
+"آخر سؤال: إذا ضاع تلفونك، شتسوي؟"
+];
+const O=[
+["👑 اجمع الكل وأنظم الجلسة","📣 اعلي صوتي وأضحك الكل","😌 اكعد هادي وأراقب الجو","🍕 أروح عالمطبخ قبل كل شي"],
+["👑 أروح بثقة: نعم؟ شنو تريد","😂 أضحك من قلب وأركض عليه","😌 أرفع راسي بهدوء وأنتظر","🍕 أروح بس الأكل بيدي"],
+["👑 أنا اللي أطلب وأوزع عالكل","😂 آكل وأضحك بنفس الوقت","😌 آكل شوية وبهدوء","🍕 كلشي! أنا أول واحد عالمائدة"],
+["👑 أتدخل وأحلها بسرعة","😂 أضحكهم لين ينسون المشكلة","😌 أسمع الطرفين وأهديهم","🍕 أجيب أكل للكل وتنحل"],
+["👑 أنظم فرقة بحث فورية","😂 أضحك وأصور ستوري","😌 أفكر وين حطيته آخر مرة","🍕 ما يهمني، المهم الأكل بيدي"]
+];
+const R=[
+"جواب زعيم! 👑 واضح إنك القائد اللي الكل يسمع كلمته.",
+"جواب يضحّك 😂 انت روح الجلسة والوناسة.",
+"جواب هادي 😌 عقلك راجح وتحب تسمع قبل تحكي.",
+"جواب جوعان 🍕 الأكل قبل كل شي، ونحترم هذا."
+];
+const C=[
+{e:"👑",n:"الزعيم",d:"كلمة منك الكل يسمعها، وبدونك التجمّع ما يمشي. محمد يعتمد عليك بأصعب المواقف."},
+{e:"😂",n:"الفرفوش",d:"ما يمر تجمّع بيك بدون ضحك. انت السبب اللي يخلي الكل ينسى همه ويرجع لبيته مبسوط."},
+{e:"😌",n:"الهادي",d:"تسمع أكثر ما تتكلم، ولما تحكي كلامك وزن. انت العقل اللي يوازن الجلسة."},
+{e:"🍕",n:"الجوعان",d:"أهم شي عندك الأكل 😂 وصدق، بدونك ما تنعرف الجلسة حلوة لو لا."}
+];
+let sc=[0,0,0,0];
+const qz=document.getElementById('qz');
+let h='<div class="qpage on" data-p="home"><span class="qtag">🎮 تحدي اصدقاء محمد الزبالة</span><h3 class="qtitle">انت منو وسطهم؟</h3><p class="qreply">٥ أسئلة... <b>كل سؤال بصفحة لحاله</b> والجواب بصفحة ثانية 😎<br>وبالنهاية نكشف شخصيتك 🏁</p><button class="qbtn" data-go="q0">يلا ابدي 🚀</button></div>';
+Q.forEach(function(q,i){
+ h+='<div class="qpage" data-p="q'+i+'"><div class="qbar"><i style="width:'+((i+1)/Q.length*100)+'%"></i></div><span class="qtag">السؤال '+(i+1)+' من '+Q.length+'</span><h3 class="qtitle">'+q+'</h3>';
+ O[i].forEach(function(o,j){h+='<button class="qopt" data-q="'+i+'" data-j="'+j+'">'+o+'</button>';});
+ h+='</div>';
+ const nx=(i+1<Q.length)?'q'+(i+1):'res';
+ const lbl=(i+1<Q.length)?'السؤال التالي ➡️':'شوف نتيجتك 🏁';
+ h+='<div class="qpage" data-p="a'+i+'"><span class="qtag">✅ الجواب</span><p class="qpick" id="pk'+i+'"></p><p class="qreply" id="rp'+i+'"></p><div class="qnav"><button class="qbtn" data-go="'+nx+'">'+lbl+'</button><button class="qbtn ghost" data-go="q'+i+'">⬅️ رجوع</button></div></div>';
+});
+h+='<div class="qpage" data-p="res"><span class="qtag">🏁 النتيجة</span><div class="qemo" id="qemo">🎉</div><h3 class="qtitle" id="qname"></h3><p class="qreply" id="qdesc"></p><button class="qbtn ghost" id="qagain" data-go="home">🔄 أعد التحدي</button></div>';
+qz.innerHTML=h;
+let cur='home';
+function show(p,ns){
+ var el=document.querySelector('#qz .qpage[data-p="'+p+'"]');
+ if(!el)return;
+ [].forEach.call(document.querySelectorAll('#qz .qpage'),function(x){x.classList.remove('on');});
+ el.classList.add('on');cur=p;
+ if(location.hash.slice(1)!==p)location.hash=p;
+ if(!ns)window.scrollTo({top:Math.max(0,qz.offsetTop-80),behavior:'smooth'});
+}
+function result(){
+ var m=0,k;
+ for(k=1;k<4;k++)if(sc[k]>sc[m])m=k;
+ document.getElementById('qemo').textContent=C[m].e;
+ document.getElementById('qname').textContent=C[m].n;
+ document.getElementById('qdesc').textContent=C[m].d;
+}
+qz.addEventListener('click',function(e){
+ var o=e.target.closest('.qopt');
+ if(o){
+  var i=+o.dataset.q,j=+o.dataset.j;sc[j]++;
+  document.getElementById('pk'+i).textContent='جوابك: '+O[i][j];
+  document.getElementById('rp'+i).textContent=R[j];
+  show('a'+i);return;
+ }
+ var b=e.target.closest('[data-go]');
+ if(!b)return;
+ if(b.id==='qagain')sc=[0,0,0,0];
+ if(b.dataset.go==='res')result();
+ show(b.dataset.go);
+});
+window.addEventListener('hashchange',function(){
+ var p=location.hash.slice(1);
+ if(p!==cur)show(p);
+});
+var p0=location.hash.slice(1),e0=document.querySelector('#qz .qpage[data-p="'+p0+'"]');
+if(e0){var on=document.querySelector('#qz .qpage.on');if(on)on.classList.remove('on');e0.classList.add('on');cur=p0;if(p0==='res')result();}
+var lk=document.querySelector('.links');
+if(lk&&!lk.querySelector('[href="#qz"]')){var a=document.createElement('a');a.href='#qz';a.textContent='🎮 اللعبة';lk.appendChild(a);}
+})();
 </script>
 </body>
 </html>
