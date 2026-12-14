@@ -38,6 +38,20 @@ input, textarea { width: 100%; max-width: 320px; padding: 11px; border-radius: 1
 .poems { background: rgba(255,255,255,.65); border-radius: 16px; padding: 18px; margin: 18px 0; text-align: right; line-height: 1.9; border: 1px solid #f4c2d8; }
 footer { text-align: center; padding: 18px; font-size: .9rem; color: #881e4d; border-top: 1px solid #f8c8dc; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,.85); backdrop-filter: blur(6px); }
 </style>
+<style>
+.notif-card{background:#fff;border:1px solid #f4c2d8;border-radius:16px;padding:18px;margin:16px 0;text-align:right;box-shadow:0 4px 14px rgba(194,24,91,.08)}
+.notif-card h3{color:#c2185b;margin-bottom:10px;font-size:1.1rem}
+.stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #fce4ec}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:#881e4d;font-weight:700}
+.stat-value{color:#c2185b;font-weight:800;font-size:1.1rem}
+.btn-webhook{display:inline-block;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,#c2185b,#e91e63);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.95rem}
+.btn-webhook:hover{opacity:.9;transform:translateY(-1px)}
+.setup-box{background:#fff5f8;border:1px dashed #f4c2d8;border-radius:12px;padding:14px;margin-top:14px;text-align:right;font-size:.9rem;color:#5a1a3a;line-height:1.7}
+.setup-box code{background:#fce4ec;padding:2px 6px;border-radius:4px;font-family:monospace;direction:ltr}
+.badge{display:inline-block;background:#c2185b;color:#fff;padding:2px 8px;border-radius:20px;font-size:.75rem;font-weight:700;margin-left:8px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+</style>
 </head>
 <body>
 
@@ -113,6 +127,39 @@ footer { text-align: center; padding: 18px; font-size: .9rem; color: #881e4d; bo
   <div id="formMsg" class="msg" style="margin-top: 12px;"></div>
 </section>
 
+<section id="new-1" class="page" style="display:none">
+  <header>
+    <div class="logo">حبيبة محمد</div>
+    <nav id="navMenu">
+      <a href="#" data-page="home">الرئيسية</a>
+      <a href="#" data-page="q1">سؤال مهم</a>
+      <a href="#" data-page="q2">سؤال أخير</a>
+      <a href="#" data-page="win">مبروك</a>
+      <a href="#" data-page="contact">تواصل</a>
+      <a href="#" data-page="stats">إحصائيات</a>
+    </nav>
+    <button id="menuBtn" aria-label="قائمة">☰</button>
+  </header>
+
+  <div class="notif-card">
+    <h3>📊 إحصائيات الزوار <span class="badge" id="liveBadge">مباشر</span></h3>
+    <div class="stat-row"><span class="stat-label">الزيارات اليوم</span><span class="stat-value" id="todayCount">0</span></div>
+    <div class="stat-row"><span class="stat-label">إجمالي الزيارات</span><span class="stat-value" id="totalCount">0</span></div>
+    <div class="stat-row"><span class="stat-label">آخر زيارة</span><span class="stat-value" id="lastVisit">—</span></div>
+    <button class="btn-webhook" id="testNotif">🔔 تجربة إشعار الآن</button>
+  </div>
+
+  <div class="setup-box">
+    <strong>💡 كيف تستقبلين إشعارات حقيقية عند دخول أي شخص؟</strong><br>
+    الموقع الحالي يعمل محلياً (localStorage).<br>
+    للاستقبال الحقيقي، احتاجين <strong>نقطة نهاية (Webhook)</strong> مثل:<br>
+    • <code>EmailJS</code> — يرسل إيميل مباشر<br>
+    • <code>Formspree</code> / <code>Webhook.site</code> — يستقبل POST<br>
+    • <code>Telegram Bot</code> — يرسل رسالة للبوت<br>
+    <br>
+    غيّري رابط <code>WEBHOOK_URL</code> في الكود أدناه برابطك، وسيُرسَل طلب POST عند كل زيارة جديدة.
+  </div>
+</section>
 <footer>
   موقع خاص بحبيبة محمد • جميع الحقوق محفوظة ❤️
 </footer>
@@ -129,5 +176,103 @@ function showWelcome(){ var name=document.getElementById('visitorName').value.tr
 function sendMail(e){ e.preventDefault(); var msg=document.getElementById('formMsg'); msg.textContent='جاري فتح البريد الإلكتروني لإرسال رسالتك...'; setTimeout(function(){ location.href='mailto:example@email.com?subject=رسالة لموقع حبيبة محمد&body=مرحبا، لدي رسالة لحبيبة محمد/Baba محمد.'; }, 700); }
 </script>
 
+<script>
+(() => {
+  const WEBHOOK_URL = ''; // ← ضعي رابط الويب هوك هنا (EmailJS, Formspree, Telegram, etc.)
+  const STORAGE_KEY = 'habiba_visits';
+  const todayKey = 'habiba_today_' + new Date().toISOString().slice(0,10);
+
+  function getData() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {total:0, days:{}, last:''}; }
+    catch { return {total:0, days:{}, last:''}; }
+  }
+  function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+
+  function registerVisit() {
+    const data = getData();
+    const now = new Date().toISOString();
+    const today = now.slice(0,10);
+    data.total = (data.total||0) + 1;
+    data.days[today] = (data.days[today]||0) + 1;
+    data.last = now;
+    saveData(data);
+    updateUI(data);
+    if (WEBHOOK_URL) sendWebhook(now, data);
+  }
+
+  function updateUI(data) {
+    const today = new Date().toISOString().slice(0,10);
+    document.getElementById('todayCount').textContent = data.days[today] || 0;
+    document.getElementById('totalCount').textContent = data.total || 0;
+    document.getElementById('lastVisit').textContent = data.last ? new Date(data.last).toLocaleString('ar-SA') : '—';
+  }
+
+  async function sendWebhook(time, data) {
+    try {
+      await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          event: 'visit',
+          time,
+          totalVisits: data.total,
+          todayVisits: data.days[time.slice(0,10)],
+          page: window.location.pathname
+        })
+      });
+    } catch(e) { console.warn('Webhook failed', e); }
+  }
+
+  // Test notification button
+  document.getElementById('testNotif')?.addEventListener('click', () => {
+    if (!WEBHOOK_URL) { alert('أضيفي WEBHOOK_URL في الكود أولاً'); return; }
+    sendWebhook(new Date().toISOString(), getData());
+    alert('تم إرسال تجربة إشعار ✅');
+  });
+
+  // Register this visit once per session
+  if (!sessionStorage.getItem('visitRegistered')) {
+    sessionStorage.setItem('visitRegistered', '1');
+    registerVisit();
+  } else {
+    updateUI(getData());
+  }
+
+  // Navigation integration
+  const navLinks = document.querySelectorAll('nav a[data-page="stats"]');
+  navLinks.forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    showPage('stats');
+  }));
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById('new-1');
+    if (el) el.classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // Expose for other pages to link to stats
+  window.showStatsPage = showPage;
+})();
+</script>
+<script>
+// Add stats link to existing nav menus
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('nav').forEach(nav => {
+    if (!nav.querySelector('[data-page="stats"]')) {
+      const a = document.createElement('a');
+      a.href = '#';
+      a.dataset.page = 'stats';
+      a.textContent = 'إحصائيات';
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        if (window.showStatsPage) window.showStatsPage();
+      });
+      nav.appendChild(a);
+    }
+  });
+});
+</script>
 </body>
 </html>
