@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع حبيبة محمد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Tajawal', sans-serif; background: linear-gradient(135deg, #ffe6f2, #fff0f5); color: #5a1a3a; min-height: 100vh; padding-bottom: 90px; }
+.page { display: none; max-width: 460px; margin: 0 auto; padding: 24px 18px; text-align: center; animation: fadeIn .5s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+header { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(8px); z-index: 100; border-bottom: 1px solid #f8c8dc; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 700; font-size: 1.25rem; color: #c2185b; }
+nav { display: none; gap: 14px; }
+nav.active { display: flex; flex-direction: column; position: absolute; right: 20px; top: 60px; background: #fff; padding: 14px; border-radius: 14px; box-shadow: 0 10px 26px rgba(0,0,0,.12); border: 1px solid #f4c2d8; }
+nav a { color: #881e4d; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-weight: 700; }
+nav a:hover { background: #fce4ec; }
+.menu-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #c2185b; }
+h1 { font-size: 1.5rem; margin-bottom: 10px; line-height: 1.4; }
+.lead { font-size: 1.1rem; margin-bottom: 20px; opacity: 0.9; line-height: 1.6; }
+.q-text { font-size: 1.35rem; font-weight: 700; margin: 22px 0; }
+.btn-row { display: flex; gap: 12px; justify-content: center; margin: 18px 0; flex-wrap: wrap; }
+button { padding: 12px 22px; border: none; border-radius: 12px; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform .1s, filter .2s; }
+button:active { transform: scale(.95); }
+.btn-yes { background: linear-gradient(135deg, #69f0ae, #5df0b6); color: #1b5e20; box-shadow: 0 4px 14px rgba(105,240,174,.35); }
+.btn-no { background: linear-gradient(135deg, #ff9a9e, #fecfef); color: #b71c1c; box-shadow: 0 4px 14px rgba(255,154,158,.35); }
+.btn-next { background: linear-gradient(135deg, #c2185b, #e91e63); color: #fff; box-shadow: 0 4px 14px rgba(194,24,91,.35); }
+input, textarea { width: 100%; max-width: 320px; padding: 11px; border-radius: 10px; border: 2px solid #f8bbd0; margin: 8px 0; font-family: inherit; font-size: 1rem; text-align: center; }
+.msg { margin: 14px 0; font-size: 1.05rem; font-weight: 700; min-height: 1.5em; }
+.red-x { color: #b71c1c; font-size: 2.4rem; display: block; margin: 6px 0; }
+.hidden { display: none; }
+.hearts { position: relative; height: 220px; overflow: hidden; margin: 18px 0; }
+.heart { position: absolute; font-size: 1.9rem; animation: fall linear infinite; pointer-events: none; }
+@keyframes fall { to { transform: translateY(250px) rotate(360deg); opacity: 0; } }
+.poems { background: rgba(255,255,255,.65); border-radius: 16px; padding: 18px; margin: 18px 0; text-align: right; line-height: 1.9; border: 1px solid #f4c2d8; }
+footer { text-align: center; padding: 18px; font-size: .9rem; color: #881e4d; border-top: 1px solid #f8c8dc; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,.85); backdrop-filter: blur(6px); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">موقع حبيبة محمد 🌹</div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav id="menu">
+    <a href="#" onclick="showPage('home')">الرئيسية</a>
+    <a href="#" onclick="showPage('q2')">السؤال الثاني</a>
+    <a href="#" onclick="showPage('q3')">السؤال الثالث</a>
+    <a href="#" onclick="showPage('win')">النتيجة</a>
+    <a href="#" onclick="showPage('contact')">تواصل</a>
+  </nav>
+</header>
+
+<section id="home" class="page active">
+  <h1>هذا الموقع خاص بحبيبة محمد</h1>
+  <p class="lead">أهلاً بك في هذا المكان الخاص. يرجى الإجابة للسؤال التالي:</p>
+  <p class="q-text">أنت حبيبة محمد وبنته؟</p>
+  <div class="btn-row">
+    <button class="btn-yes" onclick="goQ2()">نعم</button>
+    <button class="btn-no" onclick="showWrong('wrong1')">لا</button>
+  </div>
+  <div id="wrong1" class="msg hidden"><span class="red-x">❌</span>عذراً، هذا الموقع مخصص لحبيبة محمد فقط.</div>
+</section>
+
+<section id="q2" class="page">
+  <h1>سؤال مهم</h1>
+  <p class="lead">ليش بنت محمد ضايجة اليوم؟</p>
+  <input type="text" id="sadAnswer" placeholder="أكتب إجابتك هنا...">
+  <div class="btn-row">
+    <button class="btn-next" onclick="goQ3()">التالي</button>
+  </div>
+</section>
+
+<section id="q3" class="page">
+  <h1>سؤال أخير</h1>
+  <p class="lead">أنتي تحبين بابا محمد؟</p>
+  <div class="btn-row">
+    <button class="btn-yes" onclick="goWin()">نعم</button>
+    <button class="btn-no" onclick="showWrong('wrong3')">لا</button>
+  </div>
+  <div id="wrong3" class="msg hidden"><span class="red-x">❌</span>يجب أن تحبي بابا محمد لدخول الموقع!</div>
+</section>
+
+<section id="win" class="page">
+  <h1 style="font-size: 1.6rem;">مبروك! أنتييي فزتي بقلب محمد 💖</h1>
+  <div class="hearts" id="hearts"></div>
+  <div class="poems">
+    <p>بعض الأشعار لحبيبة محمد:</p>
+    <p>يا حبيبة القلب والروح،</p>
+    <p>يا نور عيني محمد وفرحته.</p>
+    <p>في كل نبضة، اسمك يرنّ،</p>
+    <p>وفي كل لحظة، حبك يزيد.</p>
+  </div>
+  <div style="margin: 16px 0;">
+    <label style="display: block; margin-bottom: 6px; font-weight: 700;">اسم من دخلت للموقع:</label>
+    <input type="text" id="visitorName" placeholder="أكتب اسمك...">
+    <button class="btn-next" onclick="showWelcome()">إظهار الترحيب</button>
+  </div>
+  <div id="welcomeMsg" class="hidden" style="margin-top: 12px; font-size: 1.2rem; color: #c2185b; font-weight: 700;"></div>
+</section>
+
+<section id="contact" class="page">
+  <h1>تواصل مع بابا محمد 📩</h1>
+  <p class="lead">إذا كانت لديك رسالة لحبيبة محمد أو لبابا محمد، راسلنا.</p>
+  <form onsubmit="sendMail(event)">
+    <input type="text" placeholder="اسمك" required style="width:100%;max-width:320px;padding:10px;border-radius:8px;border:2px solid #f8bbd0;margin:8px 0;font-family:inherit;">
+    <input type="email" placeholder="بريدك الإلكتروني" required style="width:100%;max-width:320px;padding:10px;border-radius:8px;border:2px solid #f8bbd0;margin:8px 0;font-family:inherit;">
+    <textarea placeholder="رسالتك..." required style="width:100%;max-width:320px;padding:10px;border-radius:8px;border:2px solid #f8bbd0;margin:8px 0;font-family:inherit;"></textarea>
+    <button class="btn-next" type="submit">إرسال الرسالة</button>
+  </form>
+  <div id="formMsg" class="msg" style="margin-top: 12px;"></div>
+</section>
+
+<footer>
+  موقع خاص بحبيبة محمد • جميع الحقوق محفوظة ❤️
+</footer>
+
+<script>
+function toggleMenu(){ document.getElementById('menu').classList.toggle('active'); }
+function showPage(id){ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); var el=document.getElementById(id); if(el){ el.classList.add('active'); } document.getElementById('menu')?.classList.remove('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+function showWrong(id){ var el=document.getElementById(id); el.classList.remove('hidden'); setTimeout(()=>el.classList.add('hidden'),2600); }
+function goQ2(){ var v=document.getElementById('sadAnswer'); if(v) v.value=''; showPage('q2'); }
+function goQ3(){ var v=document.getElementById('sadAnswer').value.trim(); if(!v){ alert('من فضلك اكتب إجابة قبل المتابعة'); return; } showPage('q3'); }
+function goWin(){ showPage('win'); startHearts(); }
+function startHearts(){ var c=document.getElementById('hearts'); c.innerHTML=''; var emojis=['💖','❤️','💘','🌹']; for(var i=0;i<22;i++){ var h=document.createElement('div'); h.className='heart'; h.textContent=emojis[Math.floor(Math.random()*emojis.length)]; h.style.left=Math.random()*100+'vw'; h.style.animationDuration=(2.5+Math.random()*3)+'s'; h.style.opacity=Math.random(); h.style.fontSize=(1+Math.random()*1.8)+'rem'; c.appendChild(h); } }
+function showWelcome(){ var name=document.getElementById('visitorName').value.trim(); var msg=document.getElementById('welcomeMsg'); if(!name){ alert('من فضلك اكتب اسمك'); return; } msg.textContent='أهلاً بك '+name+'، أنتِ الآن في قلب محمد ❤️'; msg.classList.remove('hidden'); }
+function sendMail(e){ e.preventDefault(); var msg=document.getElementById('formMsg'); msg.textContent='جاري فتح البريد الإلكتروني لإرسال رسالتك...'; setTimeout(function(){ location.href='mailto:example@email.com?subject=رسالة لموقع حبيبة محمد&body=مرحبا، لدي رسالة لحبيبة محمد/Baba محمد.'; }, 700); }
+</script>
+
+</body>
+</html>
