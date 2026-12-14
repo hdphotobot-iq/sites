@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوابة الرمز 🔐 | أصدقاء محمد الزبالة 🖤</title>
+<meta name="description" content="موقع الضحك الرسمي لأصدقاء محمد الزبالة: أسمر وعلي، بوابة الرمز السري واللعبة والختام المضحك">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--neon:#3dff14;--pink:#ff2d55;--mut:#a7b0aa;--card:rgba(255,255,255,.06);--line:rgba(61,255,20,.28)}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(800px 400px at 85% -5%,rgba(61,255,20,.18),transparent 60%),radial-gradient(700px 500px at 10% 20%,rgba(255,45,85,.14),transparent 60%),linear-gradient(180deg,#0b0d0c,#050606);color:#f2f5f3;overflow-x:hidden}
+::selection{background:var(--neon);color:#000}
+a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,8,7,.85);border-bottom:1px solid var(--line)}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900}
+.logo .ico{width:42px;height:42px;display:grid;place-items:center;font-size:22px;border-radius:13px;background:linear-gradient(145deg,#f4f7f9,#8a95a3 45%,#e6ecf1);box-shadow:inset 0 1px 0 #fff}
+.logo b{background:linear-gradient(180deg,#fff,#aeb9c4 55%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo em{font-style:normal;color:var(--neon)}
+nav.main{display:flex;gap:8px;flex-wrap:wrap}
+nav.main a{padding:9px 15px;border-radius:999px;font-weight:800;font-size:.92rem;color:#dfe7e2;border:1px solid transparent}
+nav.main a:hover{border-color:var(--line);background:rgba(61,255,20,.08)}
+nav a.act{background:linear-gradient(135deg,var(--neon),#00c853);color:#041503;box-shadow:0 0 18px rgba(61,255,20,.45)}
+#menuBtn{display:none;background:var(--card);color:#fff;border:1px solid var(--line);width:44px;height:44px;border-radius:12px;font-size:22px;cursor:pointer}
+.hero{text-align:center;padding:50px 0 24px}
+.badge{display:inline-flex;background:rgba(61,255,20,.1);border:1px solid var(--line);color:#b6ff9e;padding:7px 16px;border-radius:999px;font-weight:800;font-size:.85rem}
+.heartBox{position:relative;width:130px;height:130px;margin:16px auto 2px;display:grid;place-items:center}
+.heart{font-size:102px;line-height:1;animation:beat 1.15s infinite;filter:drop-shadow(0 0 22px rgba(255,45,85,.75))}
+.heartBox span{position:absolute;font-size:26px;animation:float 2.6s ease-in-out infinite}
+.heartBox span:nth-child(1){top:4px;right:2px}.heartBox span:nth-child(3){bottom:10px;left:0;animation-delay:.7s}.heartBox span:nth-child(4){top:22px;left:10px;font-size:18px;animation-delay:1.2s}
+@keyframes beat{0%,100%{transform:scale(1)}18%{transform:scale(1.12)}32%{transform:scale(1.02)}48%{transform:scale(1.09)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+h1{font-size:clamp(2.3rem,7.5vw,4.4rem);line-height:1.18;font-weight:900}
+h1 .chrom{background:linear-gradient(180deg,#fff 10%,#9fb0bf 48%,#f7fbff 58%,#7c8a99 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .neon{color:var(--neon);text-shadow:0 0 22px rgba(61,255,20,.65)}
+.hero p{max-width:700px;margin:14px auto 0;color:var(--mut);font-size:1.08rem;line-height:1.9}
+.hero p b{color:#fff}
+.who{max-width:720px;margin:28px auto 0}
+.who h2{font-size:1.35rem;margin-bottom:6px}.who small{color:var(--mut);font-weight:700}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.pickBtn{cursor:pointer;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border-radius:22px;padding:22px 12px;color:#fff;font-family:inherit;transition:.2s}
+.pickBtn:hover{transform:translateY(-3px)}
+.pickBtn.sel{outline:3px solid var(--neon);background:linear-gradient(160deg,rgba(61,255,20,.18),rgba(255,45,85,.12));box-shadow:0 0 24px rgba(61,255,20,.25)}
+.pickBtn i{font-style:normal;font-size:44px;display:block}.pickBtn b{font-size:1.7rem;font-weight:900}.pickBtn span{display:block;color:var(--mut);font-size:.9rem;font-weight:700}
+#helloBox{margin-top:16px;background:rgba(255,45,85,.12);border:1px dashed rgba(255,45,85,.5);border-radius:16px;padding:12px 16px;font-weight:800;line-height:1.8}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.stats span{background:var(--card);border:1px solid rgba(255,255,255,.1);padding:8px 16px;border-radius:999px;font-weight:800;font-size:.88rem}
+.stats b{color:var(--neon)}
+section.blk{padding:34px 0}
+.secTitle{text-align:center;font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;margin-bottom:8px}
+.secSub{text-align:center;color:var(--mut);max-width:640px;margin:0 auto 24px;line-height:1.9;font-weight:600}
+.card{max-width:760px;margin:0 auto 20px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:28px;padding:30px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;overflow:hidden}
+.gateCard:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#ff2d55,#fff,#3dff14,#9fb0bf)}
+.lock{width:78px;height:78px;margin:auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fb0bf 55%,#5f6d7a);font-size:36px;box-shadow:0 0 22px rgba(61,255,20,.35);animation:float 3s ease-in-out infinite}
+.secretMsg{margin:18px auto 6px;background:#000;border:2px dashed var(--neon);border-radius:18px;padding:16px;font-size:1.25rem;font-weight:900;line-height:1.7;color:#d8ffb8}
+.secretMsg span{color:var(--neon)}
+.card>p,.card .desc{color:var(--mut);line-height:1.9;font-weight:600;margin-top:10px}
+form{margin-top:20px}
+.inRow{display:flex;gap:10px;justify-content:center}
+input[type=password],input[type=text]{flex:1;min-width:0;text-align:center;font-family:inherit;font-size:1.5rem;font-weight:900;letter-spacing:8px;padding:15px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.25);background:#050707;color:#fff;outline:none}
+input:focus{border-color:var(--neon);box-shadow:0 0 0 4px rgba(61,255,20,.18)}
+.eye{width:56px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:var(--card);color:#fff;font-size:22px;cursor:pointer}
+.btn{display:inline-block;margin-top:14px;background:linear-gradient(135deg,var(--neon),#00c853);color:#041503;font-weight:900;font-size:1.05rem;padding:14px 32px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 10px 26px rgba(61,255,20,.35);transition:.2s}
+.btn:hover{transform:translateY(-2px) scale(1.02)}
+.btn.pink{background:linear-gradient(135deg,#ff2d55,#ff7a59);color:#fff;box-shadow:0 10px 26px rgba(255,45,85,.35)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line);box-shadow:none}
+.hint{font-size:.85rem;color:#8fa398;font-weight:700;margin-top:12px;line-height:1.8}
+#msg{margin-top:16px;border-radius:16px;padding:13px 16px;font-weight:900;line-height:1.7;display:none}
+#msg.err{display:block;background:rgba(255,45,85,.15);border:1px solid rgba(255,45,85,.55);color:#ffd3dd}
+#msg.ok{display:block;background:rgba(61,255,20,.14);border:1px solid var(--neon);color:#d6ffb8}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}55%{transform:translateX(8px)}80%{transform:translateX(-5px)}}
+.progress{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:18px;font-size:.8rem;font-weight:800;color:var(--mut)}
+.progress span{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
+.progress span.on{background:var(--neon);color:#000;border-color:var(--neon)}
+.qEmoji{font-size:60px;display:block;animation:float 2.4s infinite}
+.bigFinger{font-size:clamp(4rem,14vw,6.5rem);line-height:1.2;animation:beat 1s infinite}
+.yesRow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.optBtn{min-width:150px;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;font-size:1.2rem;font-weight:900;background:linear-gradient(135deg,#fff,#aeb9c4);color:#111;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:.2s}
+.optBtn:hover{transform:scale(1.06)}
+.optBtn.pinkB{background:linear-gradient(135deg,#ff2d55,#ff7a59);color:#fff}
+.answer{margin-top:18px;background:#000;border:2px dashed var(--pink);border-radius:18px;padding:16px;font-weight:900;font-size:1.2rem;line-height:1.8;color:#ffe1e8}
+.answer b{color:var(--neon);font-size:1.45rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:auto}
+.mini{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px 16px;text-align:center}
+.mini:hover{border-color:var(--line);transform:translateY(-3px)}
+.mini{transition:.2s}.mini .ic{font-size:38px}.mini h3{margin:8px 0 6px;line-height:1.6}.mini p{color:var(--mut);font-size:.92rem;line-height:1.8;font-weight:600}
+.cta{max-width:900px;margin:auto;text-align:center;background:linear-gradient(135deg,rgba(61,255,20,.16),rgba(255,45,85,.12));border:1px solid var(--line);border-radius:30px;padding:36px 20px}
+.cta p{color:var(--mut);line-height:1.9;font-weight:700;margin-top:8px}
+footer{border-top:1px solid var(--line);background:#040605;padding:26px 0;margin-top:20px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:.9rem;color:var(--mut);font-weight:700;line-height:1.8}
+.foot nav a{padding:6px 10px;font-size:.85rem}
+.rv{opacity:0;transform:translateY(18px);transition:.6s}.rv.on{opacity:1;transform:none}
+@media(max-width:760px){
+#menuBtn{display:grid;place-items:center}
+nav.main{position:absolute;top:68px;right:14px;left:14px;flex-direction:column;background:#0a0d0c;border:1px solid var(--line);border-radius:18px;padding:12px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.6)}
+nav.main.open{display:flex}nav.main a{text-align:center}
+.pick,.grid3{grid-template-columns:1fr}
+.inRow{flex-wrap:wrap}.eye{width:100%;padding:10px}
+.foot{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#home"><span class="ico">🗑️</span><span><b>أصدقاء محمد</b> <em>الزبالة 🖤</em></span></a>
+  <button id="menuBtn" aria-label="القائمة">☰</button>
+  <nav class="main" id="mainNav">
+   <a href="#home">🏠 الرئيسية</a>
+   <a href="#gate" class="act">🔐 بوابة الرمز</a>
+   <a href="#game">🎮 اللعبة</a>
+   <a href="#finale">🎉 الختام الضحك</a>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <section class="hero rv" id="home">
+  <span class="badge">✨ موقع الضحك الرسمي • يعمل في كروم وعلى الجوال 📱</span>
+  <div class="heartBox"><span>❤️</span><div class="heart">🖤</div><span>💖</span><span>❤️</span></div>
+  <h1><span class="chrom">أصدقاء محمد</span><br><span class="neon">الزبالة</span> 🗑️😂</h1>
+  <p>أهلاً بكم في موقعنا المضحك! هذا الموقع لـ <b>أسمر وعلي</b>، أصحاب القلب الأسود الكبير 🖤 وقلب أحمر وردي من الداخل 💗. اختار اسمك أولاً، وبعدين لازم تعدّي من <b>بوابة الرمز السري</b> حتى تدخل اللعبة!</p>
+  <div class="who">
+   <h2>❓ أول شي... أنت منو؟</h2>
+   <small>اضغط على اسمك، وسيُحفظ في متصفحك حتى نعرف من دخل الموقع ونخصّص لك الأسئلة</small>
+   <div class="pick">
+    <button type="button" class="pickBtn" data-who="أسمر"><i>🖤❤️</i><b>أسمر</b><span>القلب الأسود الملك 👑<br>اضغط هنا إذا أنت أسمر</span></button>
+    <button type="button" class="pickBtn" data-who="علي"><i>❤️🖤</i><b>علي</b><span>القلب الأسود المضحك 😂<br>اضغط هنا إذا أنت علي</span></button>
+   </div>
+   <div id="helloBox" hidden></div>
+  </div>
+  <div class="stats">
+   <span>🔐 رمز من <b>4 أرقام</b></span>
+   <span>🖤 أسمر دخل <b id="cAsmar">0</b> مرة</span>
+   <span>❤️ علي دخل <b id="cAli">0</b> مرة</span>
+   <span>👣 آخر زائر: <b id="lastFoot">—</b></span>
+  </div>
+  <a class="btn pink" href="#gate">يلا نروح للبوابة 👇</a>
+ </section>
+
+ <section class="blk rv" id="gate">
+  <h2 class="secTitle">🔐 بوابة الرمز السري</h2>
+  <p class="secSub">هذه البوابة قبل اللعبة. اكتب الرمز الصحيح — الحقل مخفي مثل الباسوورد — وينفتح لك الباب مباشرة داخل المتصفح، بدون خادم وبدون تسجيل دخول.</p>
+  <div class="card gateCard" id="gateCard">
+   <div class="lock" id="lockIco">🔒</div>
+   <h2 style="margin-top:14px;font-size:1.6rem">قف! ✋ منو يريد يدخل؟</h2>
+   <div class="secretMsg">🗣️ روح اخذ الرمز السري من <span>محمد</span> 🔐<br><small style="font-size:.92rem;color:#fff">لا تتصل بيه، لا تدز له رسالة... روح له وجه بوجه واسأله بنفسك 😂</small></div>
+   <p>يا <b class="pName" style="color:#fff">صاحبي</b>، الرمز السري عند محمد فقط وهو من 4 أرقام. إذا جبته صح، تنفتح لك أسئلة اللعبة كلها تحت: البنطرون، والبدي، والهوجسة، والختام!</p>
+
+   <!-- ✅ الإصلاح: الفورم له action وله handler واضح -->
+   <form id="gateForm" action="#game" onsubmit="return checkGate(event)" method="get" autocomplete="off" novalidate>
+    <div class="inRow">
+     <input type="password" id="code" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="الرمز السري من 4 أرقام" autocomplete="off">
+     <button type="button" class="eye" id="eyeBtn" aria-label="إظهار الرمز">👁️</button>
+    </div>
+    <button class="btn" type="submit" style="width:100%">🚀 افتح الباب وادخل اللعبة</button>
+    <div id="msg" role="alert" aria-live="polite"></div>
+    <p class="hint">🔒 التحقق يتم داخل متصفحك فقط عبر هذا الفورم • ماكو باك إند • الرمز عند محمد لا غير<br>📩 للتواصل مع محمد: <a href="mailto:?subject=أريد%20الرمز%20السري%20يا%20محمد" style="color:#b6ff9e;font-weight:900">اضغط هنا لإرسال إيميل — بس الأفضل تروح له وجه بوجه 😂</a></p>
+   </form>
+
+   <div class="progress">
+    <span>1 • منو أنت؟</span><span class="on">2 • البوابة 🔐</span><span id="prog3">3 • اللعبة 🎮</span><span>4 • الختام 🎉</span>
+   </div>
+  </div>
+ </section>
+
+ <section class="blk rv" id="game" hidden>
+  <h2 class="secTitle">🎮 مبارك يا <span class="pName">صاحبي</span>! انفتح الباب 🎉</h2>
+  <p class="secSub">هسه دخلت رسمياً للعبة. جواب على الأسئلة بالترتيب... وكل الخيارات تقريباً تؤدي لنفس الفضيحة 😂</p>
+
+  <div class="card">
+   <span class="qEmoji">👖😂</span>
+   <h3 style="font-size:1.7rem;margin-top:10px">سؤال البنطرون الرسمي</h3>
+   <p class="desc">تحبون البنطرون؟ اختار الجواب بعناية... كل الخيارات صح 😂</p>
+   <div class="yesRow">
+    <button type="button" class="optBtn pinkB yesB">نعم 👍</button>
+    <button type="button" class="optBtn pinkB yesB">نعم 👍</button>
+   </div>
+   <div id="fingerBox" hidden>
+    <div class="bigFinger">🖕🏻</div>
+    <p style="font-weight:900;font-size:1.25rem">وصلت الرسالة! 😂🖕🏻</p>
+    <p class="desc">أي «نعم» تختارها نفس النتيجة... احنا نعرفكم زين!</p>
+   </div>
+  </div>
+
+  <div class="card">
+   <span class="qEmoji">❤️🖤</span>
+   <h3 style="font-size:1.6rem;margin-top:10px" id="personalQ">شنو أكثر شي تحبه بصاحبك؟</h3>
+   <p class="desc">اختار جوابك بصراحة... ما عندنا وقت للكذب هنا 😂</p>
+   <div class="yesRow">
+    <button type="button" class="optBtn persB">قلبه الأسود 🖤</button>
+    <button type="button" class="optBtn persB">ضحكه الحلو 😂</button>
+   </div>
+   <div class="answer" id="persAns" hidden>الجواب الرسمي المعتمد: <b>طيزه</b> 😂<br><span style="font-size:.95rem;color:#fff">لا تنكر يا <span class="pName">صاحبي</span>، نعرفك أكثر من نفسك!</span></div>
+  </div>
+
+  <div class="card">
+   <span class="qEmoji">🍗😂</span>
+   <h3 style="font-size:1.6rem;margin-top:10px">شنو أكثر شي يحبه البدي؟</h3>
+   <p class="desc">سؤال مهم جداً وعلمي... اختار نعم أو لا، النتيجة وحدة:</p>
+   <div class="yesRow">
+    <button type="button" class="optBtn buddyB">نعم 👍</button>
+    <button type="button" class="optBtn buddyB">لا 👎</button>
+   </div>
+   <div class="answer" id="buddyAns" hidden>الجواب الرسمي: <b>تحب تاكل كلشي طويل</b> 🤣<br><span style="font-size:.95rem;color:#fff">لا تستغرب... البدي معروف من زمان!</span></div>
+  </div>
+
+  <div class="card">
+   <span class="qEmoji">💩🌀</span>
+   <h3 style="font-size:1.6rem;margin-top:10px">شنو نوع الخرة اللي تاكله من تهوجس؟</h3>
+   <p class="desc">سؤال الهوجسة الرسمي. اختار وانت مرتاح البال:</p>
+   <div class="yesRow">
+    <button type="button" class="optBtn shitB" data-txt="سهال 💩 يعني كلشي يطلع بسرعة بسرعة... مثل الهوجسة بالضبط!">سهال 💩</button>
+    <button type="button" class="optBtn shitB" data-txt="قبض 🧱 يعني جامد وثقيل... وتكعد تفكر بيه طول اليوم!">قبض 🧱</button>
+   </div>
+   <div class="answer" id="shitAns" hidden><span id="shitTxt"></span></div>
+  </div>
+ </section>
+
+ <section class="blk rv" id="finale" hidden>
+  <h2 class="secTitle">🎉 الختام: كلمات غلط عليكم 😂</h2>
+  <p class="secSub">وصلنا للنهاية الرسمية. هذه الشهادات الختامية لأصدقاء محمد الزبالة... احتفظوا بها للذكرى 🗑️🖤</p>
+  <div class="grid3">
+   <div class="mini"><div class="ic">🗑️👑</div><h3>زبالة رسمية درجة أولى</h3><p>لقبكم المعتمد رسمياً بموقعنا.<br>أنتم أصل الزبالة وملوكها 😂</p></div>
+   <div class="mini"><div class="ic">🍑😂</div><h3>فريق الطياز الذهبي</h3><p>أسمر وعلي...<br>الجواب على كل الأسئلة كان واحد! 😂</p></div>
+   <div class="mini"><div class="ic">🖤❤️</div><h3>قلب أسود... من جوه طيب</h3><p>رغم كل الغلط والضحك،<br>أنتم أصدقاء ما يتعوضون 🖤</p></div>
+  </div>
+  <div class="cta" style="margin-top:22px">
+   <div style="font-size:44px">🗑️🖤❤️😂🖕🏻</div>
+   <h2 class="secTitle" style="margin-bottom:2px">خلصت اللعبة يا <span class="pName">صاحبي</span>!</h2>
+   <p>إذا عجبتك اللعبة، العبها مرة ثانية... وإذا ما عجبتك، ترا محمد راح يزعل عليك 😂<br>روح سلم على محمد واخذ الرمز منه بنفسك المرة الجاية!</p>
+   <button type="button" class="btn pink" onclick="resetAll()">🔄 العب مرة ثانية</button>
+   <a class="btn ghost" href="#gate">🔐 ارجع للبوابة</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap foot">
+  <span>🗑️ <b style="color:#fff">أصدقاء محمد الزبالة</b> 🖤 © 2026 • موقع ضحك بين أصدقاء فقط 😂</span>
+  <span>👣 آخر زائر على هذا الجهاز: <b id="lastFoot2" style="color:var(--neon)">—</b><br><small id="lastTime">—</small></span>
+  <nav><a href="#home">الرئيسية</a><a href="#gate">البوابة</a><a href="#game">اللعبة</a><a href="#finale">الختام</a></nav>
+ </div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let who=get('visitorName')||'',tries=0;
+const CODE='8888';
+const jokes=[
+ "❌ غلط غلط! هذا الرمز مال جاركم مو مال محمد 😂 روح اسأله زين!",
+ "❌ أووه لا! محمد يكول: منو علمه يكتب هيج؟ 🤣 جرّب مرة ثانية!",
+ "❌ خلاص صارت 3 مرات... ترا الرمز 4 أرقام بس، لا تسوي ذكي وتخربها 🌚",
+ "❌ محمد هسه كاعد يضحك عليك من بعيد 😂 روح خذ الرمز منه صح!"
+];
+function upd(){
+ $$('.pName').forEach(e=>e.textContent=who||'صاحبي');
+ $$('.pickBtn').forEach(b=>b.classList.toggle('sel',b.dataset.who===who));
+ const last=get('lastVisitor')||who,time=get('lastTime')||'';
+ const box=$('#helloBox');
+ if(who){
+  box.hidden=false;
+  box.innerHTML='👋 أهلاً يا <b style="color:var(--neon)">'+who+'</b>! 🖤 هسه روح خذ الرمز السري من محمد وجه بوجه 🔐'+(last&&last!==who?'<br><small>آخر زائر على هذا الجهاز كان: '+last+'</small>':'');
+ }else box.hidden=true;
+ $('#lastFoot').textContent=last||'—';
+ $('#lastFoot2').textContent=last||'—';
+ $('#lastTime').textContent=time?('🕐 آخر دخول: '+time):'';
+ $('#cAsmar').textContent=get('vAsmar')||0;
+ $('#cAli').textContent=get('vAli')||0;
+ $('#personalQ').textContent=who==='أسمر'?'شنو أكثر شي تحبه بعلي؟':who==='علي'?'شنو أكثر شي تحبه بأسمر؟':'شنو أكثر شي تحبه بصاحبك؟';
+}
+function unlockUI(silent){
+ $('#lockIco').textContent='🔓';
+ $('#game').hidden=false;$('#finale').hidden=false;
+ $('#prog3').textContent='3 • اللعبة ✅';$('#prog3').classList.add('on');
+ if(!silent) setTimeout(()=>$('#game').scrollIntoView({behavior:'smooth'}),250);
+}
+/* ✅ Handler الفورم — مربوط بـ onsubmit="return checkGate(event)" و action="#game" */
+function checkGate(e){
+ if(e) e.preventDefault();
+ const v=$('#code').value.trim(),m=$('#msg'),card=$('#gateCard');
+ if(v===CODE){
+  set('unlocked','1');tries=0;
+  m.className='ok';
+  m.textContent='✅ صح يا '+(who||'بطل')+'! انفتح الباب 🖤😂 هسه جهّز نفسك لأسئلة البنطرون والبدي والهوجسة تحت 👇';
+  unlockUI(false);
+ }else{
+  tries++;
+  m.className='err';
+  m.textContent=(v?'':'⚠️ اكتب الرمز أولاً! ')+jokes[Math.min(tries-1,jokes.length-1)]+' — محاولة '+tries;
+  card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+  $('#code').value='';$('#code').focus();
+ }
+ return false;
+}
+function resetAll(){
+ ['fingerBox','persAns','buddyAns','shitAns'].forEach(id=>{$('#'+id).hidden=true});
+ $('#gate').scrollIntoView({behavior:'smooth'});
+}
+$$('.pickBtn').forEach(b=>b.onclick=()=>{
+ const prev=who;who=b.dataset.who;
+ set('visitorName',who);set('lastVisitor',who);
+ set('lastTime',new Date().toLocaleString('ar-EG'));
+ if(prev!==who){const k=who==='أسمر'?'vAsmar':'vAli';set(k,(+get(k)||0)+1);}
+ upd();$('#gate').scrollIntoView({behavior:'smooth'});
+});
+$('#menuBtn').onclick=()=>$('#mainNav').classList.toggle('open');
+$$('#mainNav a').forEach(a=>a.onclick=()=>$('#mainNav').classList.remove('open'));
+$('#eyeBtn').onclick=e=>{const i=$('#code'),t=i.type==='password'?'text':'password';i.type=t;e.currentTarget.textContent=t==='password'?'👁️':'🙈';i.focus();};
+$('#code').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4);});
+$$('.yesB').forEach(b=>b.onclick=()=>{const f=$('#fingerBox');f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'center'});});
+$$('.persB').forEach(b=>b.onclick=()=>{$('#persAns').hidden=false;$('#persAns').scrollIntoView({behavior:'smooth',block:'center'});});
+$$('.buddyB').forEach(b=>b.onclick=()=>{$('#buddyAns').hidden=false;$('#buddyAns').scrollIntoView({behavior:'smooth',block:'center'});});
+$$('.shitB').forEach(b=>b.onclick=()=>{$('#shitTxt').textContent=b.dataset.txt;$('#shitAns').hidden=false;$('#shitAns').scrollIntoView({behavior:'smooth',block:'center'});});
+upd();
+if(get('unlocked')==='1') unlockUI(true);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.06});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
