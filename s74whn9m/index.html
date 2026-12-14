@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DZMHA | الرئيسية - موقع حديث وسريع ومتجاوب</title>
+<meta name="description" content="DZMHA - موقع حديث سريع ومتجاوب بالكامل، مصمم بأحدث الأساليب، متوافق مع SEO، ويعمل بدون قاعدة بيانات.">
+<meta name="keywords" content="DZMHA, تصميم مواقع, مواقع حديثة, SEO, مواقع متجاوبة">
+<meta property="og:title" content="DZMHA">
+<meta property="og:description" content="موقع حديث، سريع ومتجاوب بالكامل باسم DZMHA">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a1a1a'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23e63946' font-family='Arial' font-weight='bold'>D</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1a1a1a;--red:#e63946;--light:#f1faee;--aqua:#a8dadc;--blue:#457b9d;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--dark);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.wrap{width:min(1150px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--red),#c9182e);color:#fff;font-weight:800;padding:13px 28px;border-radius:50px;border:0;cursor:pointer;font-family:inherit;font-size:16px;transition:.3s;box-shadow:0 10px 25px rgba(230,57,70,.35)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(230,57,70,.45)}
+.btn.ghost{background:transparent;border:2px solid var(--aqua);color:#fff;box-shadow:none}
+.btn.ghost:hover{background:var(--aqua);color:var(--dark)}
+/* Header - identical site header */
+header{position:sticky;top:0;z-index:100;background:rgba(26,26,26,.96);backdrop-filter:blur(10px);transition:.3s}
+header.sc{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.head{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-size:30px;font-weight:900;letter-spacing:1px;color:#fff;line-height:1}
+.logo span{color:var(--red)}
+.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--aqua);font-weight:700;margin-top:3px}
+nav{display:flex;gap:30px;align-items:center}
+nav a{color:#eee;font-weight:700;font-size:15px;position:relative;padding:6px 0}
+nav a:after{content:"";position:absolute;bottom:0;right:0;width:0;height:3px;border-radius:10px;background:var(--red);transition:.3s}
+nav a:hover:after,nav a.act:after{width:100%}
+nav a.act{color:var(--aqua)}
+.navcta{background:var(--red)!important;color:#fff!important;padding:9px 20px!important;border-radius:50px}
+.navcta:after{display:none}
+#burger{display:none;background:none;border:2px solid var(--aqua);color:#fff;width:44px;height:44px;border-radius:12px;font-size:20px;cursor:pointer}
+/* Hero */
+.hero{background:linear-gradient(135deg,#1a1a1a 0%,#1d3a4d 48%,var(--blue) 100%);color:#fff;padding:78px 0 86px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(168,218,220,.35),transparent 65%);top:-180px;left:-120px}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(230,57,70,.4),transparent 65%);bottom:-200px;right:5%}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.badge{display:inline-block;background:rgba(168,218,220,.18);border:1px solid var(--aqua);color:var(--aqua);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:800;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:900;line-height:1.35}
+.brand{font-size:clamp(58px,10vw,98px);letter-spacing:3px;line-height:1.05;display:inline-block;background:linear-gradient(90deg,#fff,var(--aqua) 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-weight:900}
+.hero p.lead{color:#d9eef0;font-size:18px;margin:16px 0 28px;max-width:560px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+.stats div{text-align:center}
+.stats strong{display:block;font-size:26px;color:var(--aqua);line-height:1.2}
+.stats span{font-size:13px;color:#cfe5e8}
+.mock{background:#fff;color:var(--dark);border-radius:24px;box-shadow:0 30px 60px rgba(0,0,0,.4);position:relative;transform:rotate(-1deg)}
+.mock-top{display:flex;align-items:center;gap:7px;padding:15px 18px;border-bottom:1px solid #eee}
+.mock-top i{width:12px;height:12px;border-radius:50%;background:var(--red)}
+.mock-top i:nth-child(2){background:#ffb703}.mock-top i:nth-child(3){background:#2a9d8f}
+.mock-top span{margin-inline-start:8px;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+.mock-in{padding:28px}
+.mock-in strong{font-size:44px;letter-spacing:2px;color:var(--dark)}
+.mock-in strong em{font-style:normal;color:var(--red)}
+.mock-in p{color:#555;font-size:15px;margin-bottom:18px}
+.bar{height:12px;background:#e9f2f2;border-radius:20px;margin:12px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--blue))}
+.bar.red i{background:linear-gradient(90deg,var(--red),#ff7b85)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tags span{background:var(--light);border:1px solid var(--aqua);color:var(--blue);font-size:12px;font-weight:800;padding:4px 12px;border-radius:50px}
+.float{position:absolute;background:var(--dark);color:#fff;padding:10px 16px;border-radius:16px;font-weight:800;font-size:14px;box-shadow:0 15px 30px rgba(0,0,0,.3);animation:up 3s ease-in-out infinite}
+.float.a{top:22px;left:-22px}.float.b{bottom:24px;right:-18px;background:var(--red);animation-delay:1s}
+@keyframes up{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* Sections */
+section.blk{padding:76px 0}
+.sec-head{text-align:center;max-width:650px;margin:0 auto 42px}
+.sec-head small{color:var(--red);font-weight:900;letter-spacing:1px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin:6px 0}
+.sec-head h2 i{font-style:normal;color:var(--red)}
+.sec-head p{color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:22px}
+.card{background:#fff;border-radius:22px;padding:30px 24px;box-shadow:0 12px 30px rgba(27,60,80,.08);transition:.35s;border-top:5px solid transparent}
+.card:hover{transform:translateY(-8px);border-top-color:var(--red);box-shadow:0 22px 40px rgba(27,60,80,.15)}
+.ic{width:66px;height:66px;border-radius:20px;background:linear-gradient(135deg,var(--aqua),#d8f3dc);display:grid;place-items:center;font-size:32px;margin-bottom:16px}
+.card h3{font-size:20px;font-weight:800;margin-bottom:8px}
+.card p{font-size:15px;color:#555}
+.white{background:#fff}
+.srv .ic{background:linear-gradient(135deg,var(--dark),var(--blue));color:#fff}
+.srv ul{list-style:none;margin-top:12px;font-size:14px;color:#444}
+.srv li:before{content:"✓ ";color:var(--red);font-weight:900}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;text-align:center}
+.step{padding:10px}
+.num{width:64px;height:64px;margin:auto;border-radius:50%;background:var(--red);color:#fff;font-size:24px;font-weight:900;display:grid;place-items:center;box-shadow:0 12px 25px rgba(230,57,70,.35);border:5px solid var(--aqua)}
+.step h3{margin:16px 0 6px;font-size:20px}
+.step p{color:#555;font-size:15px}
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--blue),var(--dark));color:#fff;border-radius:0}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.cta h2{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.4}
+.cta h2 span{color:var(--aqua)}
+.cta p{color:#d9eef0;margin:14px 0 20px}
+.cta .pts{display:flex;gap:10px;flex-wrap:wrap}
+.cta .pts span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:50px;font-size:13px;font-weight:700}
+form{background:#fff;color:var(--dark);border-radius:24px;padding:30px;box-shadow:0 25px 50px rgba(0,0,0,.3)}
+form h3{font-size:22px;font-weight:800;margin-bottom:16px}
+form label{font-size:13px;font-weight:800;color:var(--blue);display:block;margin-top:12px}
+form input,form textarea,form select{width:100%;padding:13px 15px;border:2px solid #e3eeee;border-radius:13px;font-family:inherit;font-size:15px;margin-top:5px;background:#fbfdfb}
+form input:focus,form textarea:focus,form select:focus{outline:none;border-color:var(--aqua)}
+form .btn{width:100%;justify-content:center;margin-top:18px}
+#msg{display:none;background:#eafaf1;border:1px solid #2a9d8f;color:#14532d;border-radius:12px;padding:12px 15px;margin-top:16px;font-size:14px}
+#msg a{color:var(--red);font-weight:800}
+/* Footer - identical site footer */
+footer{background:var(--dark);color:#cfd8d8;padding:58px 0 0}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+.foot p{font-size:14px;margin-top:12px;max-width:340px}
+.foot h4{color:#fff;margin-bottom:14px;font-size:18px}
+.foot a{display:block;font-size:14px;padding:5px 0}
+.foot a:hover{color:var(--aqua)}
+.copy{border-top:1px solid #333;margin-top:38px;padding:18px 0;text-align:center;font-size:14px}
+.copy b{color:var(--red);letter-spacing:1px}
+.rv{opacity:0;transform:translateY(26px);transition:.7s ease}
+.rv.on{opacity:1;transform:none}
+@media(max-width:820px){
+.hero .wrap,.cta-grid{grid-template-columns:1fr}
+.float.a{left:8px}.float.b{right:8px}
+#burger{display:block}
+nav{position:absolute;top:100%;right:0;left:0;background:var(--dark);flex-direction:column;align-items:stretch;padding:18px 5%;gap:8px;display:none;border-top:1px solid #333}
+nav.open{display:flex}
+nav a{padding:10px 6px;border-bottom:1px solid #2b2b2b}
+.navcta{text-align:center;margin-top:8px}
+.foot{grid-template-columns:1fr}
+section.blk{padding:56px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header / Nav - identical on all pages ===== -->
+<header id="hdr">
+  <div class="wrap head">
+    <a class="logo" href="index.html" dir="ltr" aria-label="DZMHA">DZ<span>MHA</span><small>STUDIO</small></a>
+    <button id="burger" aria-label="فتح القائمة">☰</button>
+    <nav id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" class="act">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a href="#why">لماذا DZMHA</a>
+      <a href="#contact" class="navcta">اطلب موقعك</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="rv on">
+        <span class="badge">✦ موقع رسمي حديث • سريع • متجاوب</span>
+        <h1>مرحباً بك في<br><span class="brand" dir="ltr">DZMHA</span></h1>
+        <p class="lead">نصمّم لك موقعاً عصرياً يحمل اسمك بفخر، يفتح بسرعة، ويظهر بشكل مثالي على الهاتف والحاسوب. اسم <b dir="ltr">DZMHA</b> هو هويتك الرقمية — ونحن نجعلها تبدو رائعة.</p>
+        <div class="hero-btns">
+          <a class="btn" href="#services">اكتشف خدماتنا ←</a>
+          <a class="btn ghost" href="about.html">تعرف على DZMHA</a>
+        </div>
+        <div class="stats">
+          <div><strong>100%</strong><span>متجاوب مع الشاشات</span></div>
+          <div><strong>أقل من ثانية</strong><span>سرعة تحميل الصفحة</span></div>
+          <div><strong>24/7</strong><span>تواجد ودعم دائم</span></div>
+        </div>
+      </div>
+      <div class="mock rv on" aria-hidden="true">
+        <div class="mock-top"><i></i><i></i><i></i><span dir="ltr">DZMHA.COM</span></div>
+        <div class="mock-in">
+          <strong dir="ltr">DZ<em>MHA</em></strong>
+          <p>موقعك الحديث جاهز — تصميم نظيف، ألوان متناسقة، وتجربة استخدام مريحة لكل زائر.</p>
+          <div class="bar red"><i style="width:88%"></i></div>
+          <div class="bar"><i style="width:68%"></i></div>
+          <div class="bar"><i style="width:80%"></i></div>
+          <div class="tags"><span>⚡ Fast</span><span>📱 Responsive</span><span>🔍 SEO</span><span>🎨 Modern</span></div>
+        </div>
+        <div class="float a">🚀 انطلاق سريع</div>
+        <div class="float b">✓ بدون Backend</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="blk" id="why">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <small>لماذا نحن؟</small>
+        <h2>لماذا تختار <i dir="ltr">DZMHA</i> ؟</h2>
+        <p>نركّز على الأشياء التي تهم زوّارك فعلاً: السرعة، الوضوح، والشكل الجميل على كل جهاز.</p>
+      </div>
+      <div class="grid">
+        <article class="card rv"><div class="ic">⚡</div><h3>سرعة فائقة</h3><p>صفحات خفيفة بدون مكتبات ثقيلة، تُحمَّل في أقل من ثانية حتى على الاتصال الضعيف.</p></article>
+        <article class="card rv"><div class="ic">📱</div><h3>متجاوب تماماً</h3><p>تصميم Mobile-First يبدو مثالياً على الهاتف، التابلت، والحاسوب مهما تغيّر حجم الشاشة.</p></article>
+        <article class="card rv"><div class="ic">🔍</div><h3>متوافق مع SEO</h3><p>عناوين ووصف مهيّأ لمحركات البحث، وبنية واضحة تساعد موقعك على الظهور في نتائج جوجل.</p></article>
+        <article class="card rv"><div class="ic">🛡️</div><h3>آمن وبسيط</h3><p>موقع ثابت Static بدون قاعدة بيانات — سطح هجوم أقل، وصيانة أسهل، وتكلفة استضافة أقل.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="blk white" id="services">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <small>خدماتنا</small>
+        <h2>ماذا نقدّم في <i dir="ltr">DZMHA</i> ؟</h2>
+        <p>حلول رقمية بسيطة وواضحة تناسب الأفراد والشركات الناشئة وأصحاب المشاريع.</p>
+      </div>
+      <div class="grid">
+        <article class="card srv rv"><div class="ic">💻</div><h3>تصميم مواقع</h3><p>مواقع تعريفية وشخصية بأحدث التصاميم، بالعربية وبالإنجليزية.</p><ul><li>صفحة رئيسية قوية</li><li>أقسام واضحة ومتناسقة</li><li>أزرار تواصل مباشرة</li></ul></article>
+        <article class="card srv rv"><div class="ic">🚀</div><h3>صفحات هبوط</h3><p>صفحة واحدة تركّز على هدف واحد: تحويل الزائر إلى عميل.</p><ul><li>عنوان يجذب الانتباه</li><li>نموذج طلب بسيط</li><li>دعوة قوية لاتخاذ إجراء</li></ul></article>
+        <article class="card srv rv"><div class="ic">🎨</div><h3>هوية بصرية</h3><p>شعار وألوان وخطوط تعبّر عن علامتك مثل <b dir="ltr">DZMHA</b> تماماً.</p><ul><li>لوغو مميز لا يُنسى</li><li>لوحة ألوان متناسقة</li><li>أسلوب موحّد لكل الصفحات</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="blk">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <small>كيف نعمل؟</small>
+        <h2>ثلاث خطوات فقط</h2>
+        <p>من الفكرة إلى موقعك المنشور على الإنترنت، بطريقة سهلة وواضحة.</p>
+      </div>
+      <div class="steps">
+        <div class="step rv"><div class="num">1</div><h3>شاركنا فكرتك</h3><p>أخبرنا باسم مشروعك وهدف موقعك — مثلاً موقع يحمل اسم DZMHA.</p></div>
+        <div class="step rv"><div class="num">2</div><h3>نصمّم ونبني</h3><p>نبني صفحات سريعة ومتجاوبة بألوانك وخطوطك ونصوصك الحقيقية.</p></div>
+        <div class="step rv"><div class="num">3</div><h3>نطلق موقعك</h3><p>ننشر الموقع وتربطه بنطاقك، ويصبح جاهزاً لاستقبال زوّارك.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Contact -->
+  <section class="blk cta" id="contact">
+    <div class="wrap cta-grid">
+      <div class="rv">
+        <h2>جاهز تطلق موقعك<br>باسم <span dir="ltr">DZMHA</span> ؟</h2>
+        <p>املأ النموذج وسيتم تجهيز رسالتك فوراً. بدون تسجيل معقّد وبدون انتظار — خطوة واحدة تفصلك عن موقعك الجديد.</p>
+        <div class="pts"><span>⚡ رد سريع</span><span>📱 تصميم متجاوب</span><span>🔍 SEO جاهز</span><span>💰 تكلفة بسيطة</span></div>
+        <p style="margin-top:22px">📧 <a href="mailto:hello@dzmha.com" dir="ltr">hello@dzmha.com</a></p>
+      </div>
+      <form id="f" class="rv">
+        <h3>✉️ اطلب موقعك الآن</h3>
+        <label for="nm">الاسم الكامل</label>
+        <input id="nm" name="name" required placeholder="مثال: محمد الأمين">
+        <label for="em">البريد الإلكتروني</label>
+        <input id="em" name="email" type="email" required placeholder="you@email.com" dir="ltr" style="text-align:left">
+        <label for="tp">نوع المشروع</label>
+        <select id="tp" name="type"><option>موقع تعريفي</option><option>صفحة هبوط</option><option>موقع شخصي</option><option>أخرى</option></select>
+        <label for="ms">رسالتك</label>
+        <textarea id="ms" name="msg" rows="3" required placeholder="أريد موقعاً باسم DZMHA يتكون من..."></textarea>
+        <button class="btn" type="submit">إرسال الطلب ←</button>
+        <div id="msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer - identical on all pages ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="index.html" dir="ltr">DZ<span>MHA</span><small>STUDIO</small></a>
+        <p>موقع DZMHA الرسمي — تصميم حديث، سرعة عالية، وتجربة مريحة على كل الأجهزة. نصنع مواقع بسيطة تترك انطباعاً كبيراً.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="about.html">👥 من نحن</a>
+        <a href="#services">🛠️ خدماتنا</a>
+        <a href="#contact">✉️ تواصل معنا</a>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <a href="mailto:hello@dzmha.com" dir="ltr">hello@dzmha.com 📧</a>
+        <a href="#home">🌐 DZMHA.COM</a>
+        <a href="#why">⭐ لماذا DZMHA؟</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 <b dir="ltr">DZMHA</b> — جميع الحقوق محفوظة • صُنع بـ ❤️ وبسرعة ⚡</div>
+  </div>
+</footer>
+
+<script>
+const b=document.getElementById('burger'),n=document.getElementById('nav'),h=document.getElementById('hdr');
+b.onclick=()=>{n.classList.toggle('open');b.textContent=n.classList.contains('open')?'✕':'☰'};
+n.querySelectorAll('a').forEach(a=>a.onclick=()=>{n.classList.remove('open');b.textContent='☰'});
+addEventListener('scroll',()=>h.classList.toggle('sc',scrollY>10));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();const t=new FormData(e.target),m=document.getElementById('msg');
+  const body=encodeURIComponent('الاسم: '+t.get('name')+'\nالبريد: '+t.get('email')+'\nنوع المشروع: '+t.get('type')+'\n\n'+t.get('msg'));
+  m.style.display='block';
+  m.innerHTML='✅ شكراً <b>'+t.get('name')+'</b>! تم تجهيز طلبك.<br><a href="mailto:hello@dzmha.com?subject='+encodeURIComponent('طلب موقع جديد - '+t.get('name'))+'&body='+body+'">👉 اضغط هنا لإرسال الطلب عبر البريد</a>';
+  e.target.reset();
+};
+</script>
+</body>
+</html>
