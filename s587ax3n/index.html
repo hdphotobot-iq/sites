@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محدد المواقع - تتبع الأشخاص بأمان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--accent:#22d3ee;--accent2:#a855f7;--text:#f1f5f9;--muted:#94a3b8;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer;transition:.3s;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#0f172a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--accent)}
+.btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent}
+.btn-outline:hover{background:var(--accent);color:#0f172a}
+.section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-title p{color:var(--muted);margin-top:8px;font-size:1.1rem}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,23,42,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(148,163,184,.1)}
+nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem;color:var(--text)}
+.logo svg{width:36px;height:36px;color:var(--accent)}
+.nav-links{display:none;gap:30px;list-style:none}
+.nav-links a{color:var(--muted);font-weight:600;transition:.3s}
+.nav-links a:hover{color:var(--accent)}
+.menu-btn{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.menu-btn span{width:24px;height:2px;background:var(--text);transition:.3s;display:block}
+@media(min-width:768px){.nav-links{display:flex}.menu-btn{display:none}}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-10%;width:600px;height:600px;background:radial-gradient(circle,rgba(34,211,238,.15),transparent);border-radius:50%;animation:float 20s infinite ease-in-out}
+.hero::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(168,85,247,.15),transparent);border-radius:50%;animation:float 25s infinite ease-in-out reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+.hero-content{position:relative;z-index:1;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.2;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1.1rem,2.5vw,1.3rem);color:var(--muted);max-width:600px;margin:0 auto 30px}
+.hero-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.trust-badge{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-size:.9rem}
+.trust-badge svg{color:var(--accent)}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.feature-card{background:var(--card);border:1px solid rgba(148,163,184,.1);border-radius:var(--radius);padding:30px;transition:.3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.3s}
+.feature-card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.3)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.2),rgba(168,85,247,.2));display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--accent)}
+.feature-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.feature-card p{color:var(--muted);font-size:.95rem}
+
+/* How it works */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;position:relative}
+.steps::before{content:'';position:absolute;top:40px;right:10%;left:10%;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:0}
+@media(max-width:767px){.steps::before{display:none}}
+.step{position:relative;z-index:1;text-align:center;padding:20px}
+.step-number{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:900;color:#0f172a;margin:0 auto 20px;box-shadow:0 10px 30px -10px var(--accent)}
+.step h3{font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.step p{color:var(--muted)}
+
+/* Demo/Map Section */
+.demo-section{background:linear-gradient(180deg,transparent,rgba(34,211,238,.03))}
+.demo-card{background:var(--card);border:1px solid rgba(148,163,184,.1);border-radius:var(--radius);overflow:hidden;position:relative}
+.demo-header{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid rgba(148,163,184,.1);background:rgba(148,163,184,.05)}
+.demo-dot{width:12px;height:12px;border-radius:50%;background:#ef4444}
+.demo-dot:nth-child(2){background:#f59e0b}
+.demo-dot:nth-child(3){background:#22c55e}
+.map-placeholder{aspect-ratio:16/9;background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative;overflow:hidden}
+.map-placeholder::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322d3ee' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5}
+.map-pin{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;color:#0f172a;font-size:1.2rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:rotate(-45deg) translateY(0)}50%{transform:rotate(-45deg) translateY(-10px)}}
+.map-pin svg{transform:rotate(45deg)}
+.map-info{text-align:center;padding:20px;color:var(--muted)}
+.map-info strong{color:var(--text);display:block;margin-bottom:8px}
+.live-indicator{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(34,197,94,.1);border-radius:50px;color:#22c55e;font-size:.9rem;font-weight:600}
+.live-indicator::before{content:'';width:8px;height:8px;background:#22c55e;border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* Testimonials */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.testimonial{background:var(--card);border:1px solid rgba(148,163,184,.1);border-radius:var(--radius);padding:30px}
+.testimonial-header{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.testimonial-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;color:#0f172a}
+.stars{color:#f59e0b;letter-spacing:2px}
+.testimonial p{color:var(--muted);font-size:.95rem;line-height:1.8}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(168,85,247,.1));border:1px solid rgba(34,211,238,.2);border-radius:var(--radius);padding:60px 30px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(34,211,238,.05),transparent);animation:rotate 20s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.cta-content{position:relative;z-index:1}
+.cta h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:16px}
+.cta p{color:var(--muted);max-width:500px;margin:0 auto 30px}
+.cta-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+footer{background:#0a0f1a;border-top:1px solid rgba(148,163,184,.1);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px}
+.footer-brand .logo{margin-bottom:16px}
+.footer-brand p{color:var(--muted);font-size:.95rem;line-height:1.8}
+.footer-links h4{font-weight:700;margin-bottom:16px;color:var(--text)}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{color:var(--muted);transition:.3s}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:30px;border-top:1px solid rgba(148,163,184,.1);color:var(--muted);font-size:.9rem}
+.footer-bottom a{color:var(--accent)}
+.social{display:flex;gap:16px}
+.social a{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid rgba(148,163,184,.1);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.3s}
+.social a:hover{background:var(--accent);color:#0f172a;border-color:var(--accent)}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:100ms}.delay-2{transition-delay:200ms}.delay-3{transition-delay:300ms}.delay-4{transition-delay:400ms}
+
+/* Mobile Menu */
+.mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:300px;height:100vh;background:var(--card);z-index:200;padding:100px 30px 30px;display:flex;flex-direction:column;gap:30px;transition:.3s;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.mobile-menu.open{right:0}
+.mobile-menu a{font-size:1.2rem;font-weight:600;color:var(--text)}
+.mobile-menu .btn{width:100%;justify-content:center}
+.overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:150;opacity:0;visibility:hidden;transition:.3s}
+.overlay.open{opacity:1;visibility:visible}
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<div class="logo">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M12 2a10 10 0 0 1 0 20"/><path d="M2 12h20"/></svg>
+محدد المواقع
+</div>
+<ul class="nav-links">
+<li><a href="#features">المميزات</a></li>
+<li><a href="#how">كيف يعمل</a></li>
+<li><a href="#demo">عرض حي</a></li>
+<li><a href="#testimonials">آراء المستخدمين</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+</nav>
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+<a href="#features">المميزات</a>
+<a href="#how">كيف يعمل</a>
+<a href="#demo">عرض حي</a>
+<a href="#testimonials">آراء المستخدمين</a>
+<a href="#cta" class="btn btn-primary">ابدأ الآن</a>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-content">
+<h1 id="hero-title">اعثر على أحبائك <span>بأمان وسرعة</span></h1>
+<p>تتبع موقع العائلة والأصدقاء في الوقت الفعلي مع احترام كامل للخصوصية. تنبيهات ذكية، مناطق آمنة، وتقارير تفصيلية.</p>
+<div class="hero-buttons">
+<a href="#cta" class="btn btn-primary">ابدأ مجاناً <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="#demo" class="btn btn-outline">شاهد العرض التوضيحي</a>
+</div>
+<div class="trust-badge">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+<span>موثوق من أكثر من 50,000 عائلة</span>
+</div>
+</div>
+</section>
+
+<section id="features" class="section" aria-labelledby="features-title">
+<div class="container">
+<div class="section-title fade-up">
+<h2 id="features-title">مميزات قوية لحمايتك</h2>
+<p>كل ما تحتاجه للاطمئنان على من تحب في تطبيق واحد</p>
+</div>
+<div class="features-grid">
+<article class="feature-card fade-up delay-1">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+<h3>تتبع فوري</h3>
+<p>شاهد الموقع بدقة مترية مع تحديث كل 10 ثوانٍ، حتى في وضع توفير البطارية.</p>
+</article>
+<article class="feature-card fade-up delay-2">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+<h3>مناطق آمنة</h3>
+<p>أنشئ سياجات جغرافية واحصل على تنبيهات فورية عند الدخول أو الخروج منها.</p>
+</article>
+<article class="feature-card fade-up delay-3">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+<h3>سجل المواقع</h3>
+<p>احصل على تقارير يومية وأسبوعية مفصلة مع خرائط حرارية للمسارات المعتادة.</p>
+</article>
+<article class="feature-card fade-up delay-4">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+<h3>مشاركة آمنة</h3>
+<p>تحكم كامل في من يرى موقعك ولأي مدة، مع تشفير من طرف إلى طرف.</p>
+</article>
+<article class="feature-card fade-up delay-1">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+<h3>طوارئ SOS</h3>
+<p>زر طوارئ يرسل الموقع لجهات الاتصال المحددة والخدمات المحلية فوراً.</p>
+</article>
+<article class="feature-card fade-up delay-2">
+<div class="feature-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+<h3>وضع البطارية الذكي</h3>
+<p>يقلل التحديثات تلقائياً عند ثبات الموقع، مما يوفر 60% من استهلاك البطارية.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="how" class="section" style="background:rgba(34,211,238,.02)" aria-labelledby="how-title">
+<div class="container">
+<div class="section-title fade-up">
+<h2 id="how-title">كيف يعمل في 3 خطوات</h2>
+<p>إعداد بسيط يبدأ بحماية عائلتك خلال دقائق</p>
+</div>
+<div class="steps">
+<div class="step fade-up">
+<div class="step-number">1</div>
+<h3>تحميل وإنشاء حساب</h3>
+<p>حمل التطبيق من المتجر، سجل برقم الهاتف وأضف أفراد العائلة بدعوة واحدة.</p>
+</div>
+<div class="step fade-up delay-1">
+<div class="step-number">2</div>
+<h3>إعداد المناطق والتنبيهات</h3>
+<p>ارسم المناطق الآمنة (المنزل، المدرسة، العمل) واختر أنواع التنبيهات المفضلة.</p>
+</div>
+<div class="step fade-up delay-2">
+<div class="step-number">3</div>
+<h3>مراقبة واطمئنان</h3>
+<p>شاهد المواقع الحية على الخريطة، استقبل التقارير التلقائية، ونم براحة بال.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="demo" class="section demo-section" aria-labelledby="demo-title">
+<div class="container">
+<div class="section-title fade-up">
+<h2 id="demo-title">عرض حي للواجهة</h2>
+<p>جرب كيف يبدو تتبع الموقع في الوقت الفعلي</p>
+</div>
+<div class="demo-card fade-up">
+<div class="demo-header">
+<div class="demo-dot"></div>
+<div class="demo-dot"></div>
+<div class="demo-dot"></div>
+</div>
+<div class="map-placeholder">
+<div class="map-pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg></div>
+<div class="map-info">
+<strong>أحمد محمد</strong>
+<span>آخر تحديث: الآن • المنزل، الرياض</span>
+<div class="live-indicator">مباشر 🔴</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="testimonials" class="section" aria-labelledby="testimonials-title">
+<div class="container">
+<div class="section-title fade-up">
+<h2 id="testimonials-title">ماذا يقول المستخدمون</h2>
+<p>ثقة آلاف العائلات في المملكة والعالم العربي</p>
+</div>
+<div class="testimonials-grid">
+<article class="testimonial fade-up">
+<div class="testimonial-header">
+<div class="testimonial-avatar">س</div>
+<div>
+<strong>سارة العتيبي</strong>
+<div class="stars">★★★★★</div>
+</div>
+</div>
+<p>"أستخدمه لمتابعة أطفالي في طريق المدرسة. التنبيهات فورية والبطارية تدوم يومين كاملين. أنصح به لكل أم."</p>
+</article>
+<article class="testimonial fade-up delay-1">
+<div class="testimonial-header">
+<div class="testimonial-avatar">خ</div>
+<div>
+<strong>خالد الشمري</strong>
+<div class="stars">★★★★★</div>
+</div>
+</div>
+<p>"ميزة المناطق الآمنة أنقذت ابني عندما ضل الطريق. وصلتني رسالة فورية وتوجهت له خلال دقائق. يستحق كل ريال."</p>
+</article>
+<article class="testimonial fade-up delay-2">
+<div class="testimonial-header">
+<div class="testimonial-avatar">ن</div>
+<div>
+<strong>نورة القحطاني</strong>
+<div class="stars">★★★★★</div>
+</div>
+</div>
+<p>"التطبيق بالعربي بالكامل والدعم يرد خلال ساعات. الخصوصية محترمة ولا توجد إعلانات. تجربة ممتازة لعائلتي."</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="cta" class="section" aria-labelledby="cta-title">
+<div class="container">
+<div class="cta fade-up">
+<div class="cta-content">
+<h2 id="cta-title">ابدأ حماية عائلتك اليوم</h2>
+<p>انضم لأكثر من 50,000 عائلة تثق بمحدد المواقع. تجربة مجانية 14 يوماً، لا حاجة لبطاقة ائتمان.</p>
+<div class="cta-buttons">
+<a href="mailto:start@locator.example?subject=طلب%20تجربة%20مجانية&body=أريد%20بدء%20التجربة%20المجانية%20لمدة%2014%20يوماً" class="btn btn-primary">احصل على تجربتك المجانية <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="#features" class="btn btn-outline">تعرف على المزيد</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M12 2a10 10 0 0 1 0 20"/><path d="M2 12h20"/></svg>
+محدد المواقع
+</div>
+<p>تطبيق عربي موثوق لتتبع مواقع العائلة والأصدقاء بأمان وخصوصية تامة. متوفر على iOS و Android.</p>
+</div>
+<nav class="footer-links">
+<h4>المميزات</h4>
+<ul>
+<li><a href="#features">تتبع فوري</a></li>
+<li><a href="#features">مناطق آمنة</a></li>
+<li><a href="#features">سجل المواقع</a></li>
+<li><a href="#features">طوارئ SOS</a></li>
+</ul>
+</nav>
+<nav class="footer-links">
+<h4>الدعم</h4>
+<ul>
+<li><a href="mailto:support@locator.example">مركز المساعدة</a></li>
+<li><a href="mailto:privacy@locator.example">الخصوصية</a></li>
+<li><a href="mailto:terms@locator.example">شروط الاستخدام</a></li>
+<li><a href="mailto:contact@locator.example">تواصل معنا</a></li>
+</ul>
+</nav>
+<nav class="footer-links">
+<h4>التحميل</h4>
+<ul>
+<li><a href="#">App Store</a></li>
+<li><a href="#">Google Play</a></li>
+<li><a href="#">Huawei AppGallery</a></li>
+<li><a href="#">APK مباشر</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>© 2024 محدد المواقع. جميع الحقوق محفوظة.</p>
+<div class="social">
+<a href="#" aria-label="تويتر"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+<a href="#" aria-label="إنستغرام"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+<a href="#" aria-label="يوتيوب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="#" aria-label="سناب شات"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.007c0 5.523 4.477 10.007 10 10.007 5.523 0 10-4.484 10-10.007C22 6.484 17.523 2 12 2zm5.323 15.652c-.333.082-.683.116-1.02.08-1.73-.18-3.208-.778-4.39-1.778-.166-.137-.366-.192-.526-.138-.302.105-.57.304-.772.597.228.922.638 1.78 1.233 2.43.155.17.235.39.235.612 0 1.195-.573 2.156-1.418 2.156-.798 0-1.407-.542-1.407-1.485 0-.323.13-.63.355-.842.21-.19.453-.34.73-.453.36-.146.827-.34 1.323-.34.45 0 .907.178 1.26.505.286.266.453.74.453 1.28 0 .743-.306 1.417-.885 1.417-.372 0-.71-.125-.972-.337l-.182-.15c-.525.425-1.13.757-1.815.757-.953 0-1.747-.58-1.747-1.44 0-.66.333-1.177.85-1.47.168-.102.332-.178.5-.24.213-.082.47-.18.75-.293.272-.11.573-.255.89-.422.25-.13.49-.305.698-.51.182-.175.323-.385.425-.62.102-.23.153-.51.153-.832 0-.698-.26-1.29-.723-1.696-.32-.285-.743-.475-1.235-.475-.733 0-1.293.432-1.293 1.35 0 .57.28 1.017.723 1.275.238.14.49.27.765.363.26.085.53.153.8.19.35.047.71.08 1.08.08.72 0 1.297-.38 1.297-1.17 0-.577-.335-1.005-.872-1.28-.255-.133-.52-.265-.795-.38-.29-.12-.627-.25-.985-.363-.387-.125-.807-.24-1.25-.24-.72 0-1.275.33-1.275 1.215 0 .69.313 1.23.852 1.487l.185.082c.16.125.32.24.49.33.16.09.335.162.51.21.237.063.507.09.78.09.343 0 .71-.098 1.01-.283.405-.25.713-.687.888-1.202.167-.488.243-1.05.243-1.655 0-.907-.36-1.632-1.008-1.632-.687 0-1.24.478-1.24 1.46 0 .61.29 1.073.732 1.29.26.13.547.245.848.33.28.08.587.148.905.195.332.045.703.068 1.095.068.77 0 1.37-.36 1.37-1.23 0-.71-.36-1.282-.93-1.582zm-7.277-7.123c0 1.195.573 2.156 1.418 2.156.797 0 1.406-.542 1.406-1.485 0-.323-.13-.63-.355-.842-.21-.19-.453-.34-.73-.453-.36-.146-.827-.34-1.323-.34-.45 0-.907.178-1.26.505-.286.266-.453.74-.453 1.28zm0 0"/></svg></a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const menuBtn=document.getElementById('menuBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+const overlay=document.getElementById('overlay');
+function toggleMenu(){const open=mobileMenu.classList.toggle('open');overlay.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':''}
+menuBtn.addEventListener('click',toggleMenu);
+overlay.addEventListener('click',toggleMenu);
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',toggleMenu));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#')return;const el=document.querySelector(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}});});
+
+// Intersection Observer for fade-up animations
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// Header scroll effect
+let lastScroll=0;
+window.addEventListener('scroll',()=>{const header=document.querySelector('header');const curr=window.scrollY;if(curr>100){header.style.boxShadow='0 4px 20px rgba(0,0,0,.3)'}else{header.style.boxShadow='none'}lastScroll=curr},{passive:true});
+
+// Simple map pin pulse on hover
+const pin=document.querySelector('.map-pin');
+if(pin){pin.addEventListener('mouseenter',()=>pin.style.animation='bounce .5s infinite');pin.addEventListener('mouseleave',()=>pin.style.animation='bounce 2s infinite');}
+</script>
+</body>
+</html>
