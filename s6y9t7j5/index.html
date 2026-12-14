@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>موقع حبيبة محمد 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--p:#ff69b4;--p2:#e91e63;--l:#ffb6c1;--d:#1a1a2e;--r:#e74c3c}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#fff0f5,#ffe4f0 50%,#fff5f8);color:var(--d);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.container{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid #ffd3e2}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:900;font-size:1.35rem;color:var(--p)}
+.nav-links{display:flex;gap:8px;list-style:none}.nav-links a{font-weight:700;padding:8px 16px;border-radius:30px;transition:.3s}
+.nav-links a:hover{background:var(--p);color:#fff}.toggle{display:none;background:none;border:none;font-size:1.7rem;color:var(--p);cursor:pointer}
+section{padding:70px 20px;text-align:center;position:relative}
+.hero{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center}
+.badge{display:inline-block;background:#fff;color:var(--p2);font-weight:800;padding:7px 18px;border-radius:30px;box-shadow:0 6px 20px rgba(255,105,180,.2);margin-bottom:18px;border:1px solid var(--l)}
+h1{font-size:clamp(2rem,6vw,3.6rem);font-weight:900;line-height:1.25;margin-bottom:14px}
+.grad{background:linear-gradient(135deg,var(--p),var(--p2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:clamp(1rem,3vw,1.3rem);color:#666;font-weight:600;max-width:640px;margin:0 auto 28px}
+.card{background:#fff;max-width:680px;margin:auto;border-radius:26px;padding:34px 28px;box-shadow:0 20px 60px rgba(255,105,180,.18);border:2px solid #ffd9e8;position:relative}
+.card:before{content:'💖';position:absolute;top:-16px;right:28px;font-size:1.9rem;animation:b 2s infinite}
+@keyframes b{50%{transform:translateY(-8px)}}
+.steps{display:flex;justify-content:center;gap:8px;margin-bottom:18px}.dot{width:34px;height:8px;border-radius:10px;background:#ffd9e8}.dot.on{background:linear-gradient(90deg,var(--p),var(--p2))}
+.q{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:900;margin-bottom:10px}.hint{color:#777;font-weight:600;margin-bottom:16px}
+input,textarea{width:100%;padding:14px 16px;border:2px solid var(--l);border-radius:16px;font-family:inherit;font-size:1rem;font-weight:600;margin:10px 0 18px;background:#fff9fb;outline:none}
+input:focus,textarea:focus{border-color:var(--p);background:#fff}textarea{min-height:110px;resize:vertical}
+.btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 38px;border-radius:50px;font-size:1.05rem;font-weight:800;cursor:pointer;border:none;transition:.3s;font-family:inherit;min-width:145px}
+.yes{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 10px 26px rgba(255,105,180,.4)}.yes:hover{transform:translateY(-3px)}
+.no{background:#fff;color:var(--p);border:2px solid var(--l)}.no:hover{background:#fff0f5;transform:translateY(-3px)}
+.wide{width:100%;margin-top:6px}.small{font-size:.85rem;color:#999;margin-top:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:6px}
+.chip{background:#fff0f5;border:1.5px solid var(--l);color:var(--p2);padding:8px 15px;border-radius:30px;font-weight:700;cursor:pointer;font-family:inherit;transition:.25s}
+.chip:hover{background:var(--p);color:#fff}.locked{display:none!important}
+h2{font-size:clamp(1.7rem,5vw,2.6rem);font-weight:900;margin-bottom:12px}
+.logcard{background:#1a1a2e;color:#fff;max-width:680px;margin:26px auto 0;border-radius:22px;padding:24px;text-align:right}
+.logcard h3{color:var(--l);margin-bottom:12px;text-align:center}
+.logitem{background:rgba(255,255,255,.09);border-right:4px solid var(--p);padding:12px 14px;border-radius:12px;margin-bottom:10px;font-size:.92rem;font-weight:600}
+.logbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.lbtn{background:var(--p);color:#fff;border:none;padding:11px 20px;border-radius:30px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;font-size:.92rem}
+.lbtn.alt{background:#fff;color:var(--d)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:300;opacity:0;visibility:hidden;transition:.3s;padding:20px}
+.overlay.show{opacity:1;visibility:visible}
+.oc{background:#fff;border-radius:26px;padding:38px 30px;text-align:center;max-width:340px;width:100%;transform:scale(.8);transition:.3s;border-top:8px solid var(--r)}
+.overlay.show .oc{transform:scale(1)}.x{font-size:5.5rem;color:var(--r);line-height:1;animation:s .5s}
+@keyframes s{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.ot{font-size:1.25rem;font-weight:900;margin:14px 0 22px}
+.closeb{background:var(--r);color:#fff;border:none;padding:13px 34px;border-radius:30px;font-weight:800;cursor:pointer;font-family:inherit}
+#toast{position:fixed;top:82px;left:18px;z-index:400;background:#1a1a2e;color:#fff;padding:15px 18px;border-radius:16px;font-weight:700;max-width:320px;box-shadow:0 15px 40px rgba(0,0,0,.3);border-right:5px solid var(--p);transform:translateX(-130%);transition:.45s;font-size:.92rem}
+#toast.show{transform:translateX(0)}
+.heart{position:fixed;top:-40px;z-index:250;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(340deg)}}
+footer{background:var(--d);color:#fff;padding:36px 20px;text-align:center}
+footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:12px 0}footer a{color:var(--l);font-weight:700}footer a:hover{color:var(--p)}
+.copy{color:#999;font-size:.88rem}.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.show{opacity:1;transform:none}
+.err{color:var(--r);font-weight:800;min-height:26px;margin-bottom:8px}
+@media(max-width:768px){.toggle{display:block}.nav-links{position:fixed;top:66px;right:0;width:100%;background:#fff;flex-direction:column;padding:18px;border-bottom:1px solid #ffd3e2;transform:translateX(100%);transition:.3s}.nav-links.open{transform:none}section{padding:52px 16px}.card{padding:28px 20px}}
+</style>
+</head>
+<body>
+<header><nav class="container">
+<a href="#home" class="logo">💖 حبيبة محمد</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">الرئيسية</a></li><li><a href="#q2">السؤال الثاني</a></li><li><a href="#q3">السؤال الثالث</a></li><li><a href="#finale">النتيجة 🏆</a></li>
+</ul><button class="toggle" id="toggle" aria-label="القائمة">☰</button>
+</nav></header>
+
+<div id="toast"></div>
+
+<!-- 1 -->
+<section class="hero" id="home"><div class="container reveal">
+<span class="badge">✨ موقع خاص جداً • للشخص الأغلى ✨</span>
+<h1>هذا الموقع خاص<br><span class="grad">بحبيبة محمد ❤️</span></h1>
+<p class="sub">مكان صغير مليان حب ومشاعر جميلة، صنعته خصيصاً لكِ يا أغلى الناس... جربي جاوبي على الأسئلة ونشوف شنو يصير 👀</p>
+<div class="card">
+<div class="steps"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+<p class="q">هل أنتِ حبيبة محمد وبنته؟ 🥰</p>
+<p class="hint">اكتبي اسمك أولاً، وبعدها اختاري إجابتك — وراح يوصل إشعار لصاحب الموقع بدخولك 🔔</p>
+<input id="vname" type="text" placeholder="✍️ اكتبي اسمك هنا يا حبيبة محمد..." autocomplete="name">
+<div class="btns"><button class="btn yes" id="yes1">✨ نعم، أنا هي</button><button class="btn no" id="no1">❌ لا</button></div>
+<p class="small">🔒 اسمك وإجاباتك تتحفظ في متصفحك وتظهر في صندوق إشعارات محمد بالأسفل</p>
+</div></div></section>
+
+<!-- 2 -->
+<section id="q2" class="locked"><div class="container reveal">
+<span class="badge">السؤال الثاني 💌</span>
+<h2>ليش بنت محمد <span class="grad">ضايجة اليوم؟</span> 😔</h2>
+<p class="sub">بابا محمد قلقان عليكِ... قولي له الحقيقة، شنو اللي مضايقك؟</p>
+<div class="card">
+<div class="steps"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+<div class="chips">
+<button class="chip">زعلانة من بابا 🥺</button><button class="chip">مشتاقة له 💖</button><button class="chip">يوم صعب ومتعبة 😮‍💨</button><button class="chip">أريد اهتمام أكثر ✨</button><button class="chip">لا شيء، بس دلع بنات 👑</button>
+</div>
+<textarea id="mood" placeholder="✍️ اكتبي هنا ليش ضايجة اليوم... بابا يسمعك ❤️"></textarea>
+<div class="err" id="moodErr"></div>
+<button class="btn yes wide" id="moodNext">إرسال لبابا محمد والسؤال الأخير ←</button>
+<p class="small">🔔 عند الإرسال راح يوصل إشعار فوري لصاحب الموقع بكلامك</p>
+</div></div></section>
+
+<!-- 3 -->
+<section id="q3" class="locked"><div class="container reveal">
+<span class="badge">السؤال الأخير والأهم 💖</span>
+<h2>انتي تحبين <span class="grad">بابا محمد؟</span></h2>
+<p class="sub">فكري زين قبل ما تجاوبين... لأن جوابك راح يحدد نتيجتك 🏆</p>
+<div class="card">
+<div class="steps"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+<p class="q">هل تحبين بابا محمد من كل قلبك؟ 🥰</p>
+<p class="hint">كوني صادقة... بابا يعرف كل شيء 👀</p>
+<div class="btns"><button class="btn yes" id="yes2">💖 نعم، أحبه</button><button class="btn no" id="no2">❌ لا</button></div>
+</div></div></section>
+
+<!-- 4 -->
+<section id="finale" class="locked"><div class="container reveal">
+<span class="badge">🏆 مبروك! النتيجة النهائية</span>
+<h1>انتيييي <span class="grad">فزتي بقلب محمد</span> 💖👑</h1>
+<p class="sub" id="finalTxt">لأنكِ حبيبة محمد وبنته، ولأنكِ تحبين بابا محمد من كل قلبك — فزتي بأكبر قلب بالدنيا، قلب بابا اللي يحبك أكثر من أي شيء ❤️</p>
+<div class="card">
+<p style="font-size:3rem">💖 👑 💖</p>
+<p class="q" id="finalName">مبروك يا حبيبة محمد!</p>
+<p class="hint">وعد من بابا محمد: الفرحة تظل على وجهك دائماً، والضيق ممنوع بعد اليوم ✨</p>
+<div class="btns"><button class="btn yes" onclick="burst(45)">💕 مطري قلوب</button><button class="btn no" onclick="location.reload()">↺ العب مرة ثانية</button></div>
+</div>
+<div class="logcard">
+<h3>🔔 صندوق إشعارات صاحب الموقع — محمد</h3>
+<p style="text-align:center;color:#ccc;font-size:.88rem;margin-bottom:14px">كل دخول وإجابة توصلك هنا فوراً مع اسم الزائرة</p>
+<div id="logList"></div>
+<div class="logbtns">
+<a class="lbtn" id="mailBtn" href="mailto:?subject=إشعار%20من%20موقع%20حبيبة%20محمد">📩 إرسال الإشعارات للإيميل</a>
+<button class="lbtn alt" id="notifyBtn">🔔 تفعيل إشعارات المتصفح</button>
+<button class="lbtn alt" id="clearBtn">مسح السجل</button>
+</div></div>
+</div></section>
+
+<footer>
+<p style="font-size:1.4rem">💖 حبيبة محمد 💖</p>
+<div class="links"><a href="#home">الرئيسية</a><a href="#q2">السؤال الثاني</a><a href="#q3">السؤال الثالث</a><a href="#finale">النتيجة</a></div>
+<p class="copy">صنع بحب كبير لـ حبيبة محمد ❤️ — بواسطة بابا محمد</p>
+</footer>
+
+<div class="overlay" id="overlay"><div class="oc">
+<div class="x">✖️</div><p class="ot" id="wrongTxt">إجابة خاطئة! هذا الموقع مش لكِ 😤</p>
+<button class="closeb" id="closeBtn">محاولة ثانية</button>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let visitor='حبيبة محمد';
+try{visitor=localStorage.getItem('visitor')||visitor;$('vname').value=localStorage.getItem('visitor')||''}catch(e){}
+// menu
+$('toggle').onclick=()=>$('navLinks').classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>$('navLinks').classList.remove('open'));
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// logs + notification
+function getLogs(){try{return JSON.parse(localStorage.getItem('habibaLogs')||'[]')}catch(e){return[]}}
+function renderLog(){
+ let logs=getLogs(),box=$('logList');
+ box.innerHTML=logs.length?logs.map(l=>`<div class="logitem">🔔 <b>${l.name}</b> — ${l.msg}<br><small style="color:#aaa">${l.time}</small></div>`).join(''):'<div class="logitem">لسا ماكو إشعارات... أول دخول راح يظهر هنا ✨</div>';
+ let txt=logs.map(l=>`${l.time} | ${l.name}: ${l.msg}`).join('\n');
+ $('mailBtn').href=`mailto:?subject=${encodeURIComponent('🔔 إشعار جديد من موقع حبيبة محمد')}&body=${encodeURIComponent('إشعارات موقع حبيبة محمد:\n\n'+txt)}`;
+}
+function notify(msg){
+ let t=new Date().toLocaleString('ar-EG');
+ try{let l=getLogs();l.unshift({name:visitor,msg,time:t});localStorage.setItem('habibaLogs',JSON.stringify(l.slice(0,20)));localStorage.setItem('visitor',visitor)}catch(e){}
+ renderLog();
+ $('toast').innerHTML=`🔔 <b>إشعار لمحمد:</b><br>${visitor} — ${msg}`;$('toast').classList.add('show');
+ setTimeout(()=>$('toast').classList.remove('show'),4500);
+ if('Notification' in window&&Notification.permission==='granted')new Notification('💖 موقع حبيبة محمد',{body:visitor+': '+msg});
+}
+renderLog();
+// overlay
+function wrong(txt){$('wrongTxt').textContent=txt;$('overlay').classList.add('show');document.body.style.overflow='hidden'}
+$('closeBtn').onclick=()=>{$('overlay').classList.remove('show');document.body.style.overflow=''};
+$('overlay').onclick=e=>{if(e.target.id==='overlay')$('closeBtn').click()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('closeBtn').click()});
+// unlock helper
+function unlock(id){let el=$(id);el.classList.remove('locked');el.querySelector('.reveal').classList.add('show');setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),80)}
+// hearts
+function burst(n){let h=['💖','💕','❤️','🌸','💗','✨'];for(let i=0;i<n;i++){let s=document.createElement('span');s.className='heart';s.textContent=h[Math.floor(Math.random()*h.length)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(18+Math.random()*28)+'px';s.style.animationDuration=(2.5+Math.random()*3)+'s';s.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),6500)}}
+// Q1
+$('no1').onclick=()=>wrong('إجابة خاطئة! هذا الموقع مش لكِ 😤');
+$('yes1').onclick=()=>{
+ visitor=$('vname').value.trim()||'حبيبة محمد';$('vname').value=visitor;
+ notify('دخلت الموقع وقالت: نعم، أنا حبيبة محمد وبنته 💖');burst(22);unlock('q2');
+};
+// chips
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('mood').value=c.textContent.trim();$('moodErr').textContent=''});
+// Q2
+$('moodNext').onclick=()=>{
+ let v=$('mood').value.trim();
+ if(!v){$('moodErr').textContent='🥺 اكتبي ليش ضايجة أولاً يا حبيبة بابا...';$('mood').focus();return}
+ notify('سبب ضيقتها اليوم: '+v);unlock('q3');
+};
+// Q3
+$('no2').onclick=()=>wrong('لااا؟! 💔 بابا محمد راح يزعل... حاولي مرة ثانية!');
+$('yes2').onclick=()=>{
+ notify('قالت: نعم، أحب بابا محمد 💖 وفازت بقلبه!');
+ $('finalName').textContent=`مبروك يا ${visitor} 👑`;
+ $('finalTxt').textContent=`يا ${visitor}، لأنكِ حبيبة محمد وبنته وتحبين بابا محمد من كل قلبك — انتييي فزتي بقلب محمد 🏆💖`;
+ unlock('finale');burst(80);setTimeout(()=>burst(50),900);
+};
+// owner tools
+$('clearBtn').onclick=()=>{try{localStorage.removeItem('habibaLogs')}catch(e){}renderLog()};
+$('notifyBtn').onclick=async()=>{
+ if(!('Notification' in window)){alert('متصفحك لا يدعم الإشعارات');return}
+ let p=await Notification.requestPermission();
+ if(p==='granted'){new Notification('💖 تم تفعيل الإشعارات',{body:'راح توصلك إشعارات بدخول حبيبة محمد للموقع 🔔'});alert('✅ تم تفعيل إشعارات المتصفح لصاحب الموقع')}
+ else alert('تم رفض إذن الإشعارات من المتصفح');
+};
+</script>
+</body>
+</html>
