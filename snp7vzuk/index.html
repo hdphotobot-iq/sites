@@ -141,13 +141,35 @@ footer a:hover{color:var(--c1)}
 }
 </style>
 <style>
-.code-block{background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:16px 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left}
-.code-block .kw{color:var(--c3)}.code-block .fn{color:var(--c2)}.code-block .str{color:var(--c1)}.code-block .com{color:var(--mut)}.code-block .num{color:#ffcc00}
-.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
-.tech-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .2s,border-color .2s}
-.tech-card:hover{transform:translateY(-4px);border-color:var(--c1)}
-.tech-card h4{color:var(--c1);margin-bottom:8px;font-size:16px}
-.tech-card p{color:var(--mut);font-size:14px;line-height:1.7}
+#new-1{padding:92px 0 30px}
+.sq-head{max-width:660px;margin-bottom:34px}
+.sq-tag{display:inline-block;font-size:.78rem;letter-spacing:.4px;color:var(--c1);border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.08);padding:5px 14px;border-radius:999px;margin-bottom:14px}
+.sq-head h2{font-size:clamp(1.55rem,4vw,2.35rem)}
+.sq-head p{color:var(--mut);margin-top:10px;font-size:.95rem}
+.sq-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.sq-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.sq-card h3{font-size:.95rem;margin-bottom:18px;color:var(--mut);font-weight:600}
+.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:15px;font-size:.84rem}
+.bt{height:9px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
+.bt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c3),var(--c2));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.bar.good .bt i{background:linear-gradient(90deg,var(--c2),var(--c1))}
+.bv{color:var(--mut);font-variant-numeric:tabular-nums}
+.bar.good .bv{color:var(--c1);font-weight:700}
+.ringwrap{display:flex;justify-content:center;padding:4px 0 12px;position:relative}
+.ring{width:148px;height:148px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ring .tk{stroke:rgba(255,255,255,.08)}
+.ring .pg{stroke:url(#sqg);stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.6s ease}
+.sq-open .ring .pg{stroke-dashoffset:6.5}
+.ringlbl{position:absolute;inset:0 0 12px;display:grid;place-items:center;font-size:1.85rem;font-weight:800;font-variant-numeric:tabular-nums}
+.sq-list{list-style:none;display:grid;gap:8px;font-size:.86rem;color:var(--mut)}
+.sq-list li{display:flex;gap:9px;align-items:flex-start;line-height:1.6}
+.sq-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c1);margin-top:8px;flex:0 0 auto}
+.sq-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.sq-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
+.sq-stat b{display:block;font-size:clamp(1.3rem,3vw,1.85rem);font-weight:800;line-height:1.3;background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sq-stat span{font-size:.74rem;color:var(--mut);display:block;line-height:1.5}
+@media(max-width:760px){.sq-grid{grid-template-columns:1fr}.sq-stats{grid-template-columns:repeat(2,1fr)}#new-1{padding-top:64px}}
 </style>
 </head>
 <body>
@@ -325,39 +347,49 @@ footer a:hover{color:var(--c1)}
 
 </main>
 
-<section id="new-1" style="padding:80px 0">
-<div class="wrap">
-<h2 style="font-size:32px;margin-bottom:12px;text-align:center">أدوات سطر أوامر نثق فيها</h2>
-<p style="color:var(--mut);text-align:center;max-width:700px;margin:0 auto 40px">مجموعة مختارة من أدوات التطوير والاختبار التي نستخدمها يومياً — مفتوحة المصدر، موثقة، ومصممة للأداء.</p>
+<section id="new-1">
+  <div class="wrap">
+    <div class="sq-head">
+      <span class="sq-tag">قياس، مو وعود</span>
+      <h2>أرقام <span class="grad">نقيسها</span> قبل التسليم</h2>
+      <p>كل مشروع يطلع مع تقرير أداء بسيط: زمن التحميل، حجم الصفحة، ودرجة الجاهزية على الجوال. تفتح التقرير وتشوف بنفسك.</p>
+    </div>
 
-<div class="tech-grid">
-<article class="tech-card">
-<h4>zaka-storm</h4>
-<p>محرك تحميل تكيفي بـ 7 نواقل (HTTP/2, TLS, UDP, RAW…) مع متحكم UCB1 يوزع الحمل بذكاء. يدعم البروكسيات، حدود RPS، ووضع استطلاع ذكي.</p>
-</article>
-<article class="tech-card">
-<h4>probe-cli</h4>
-<p>فحص سريع للاستجابة،.headers، TLS، و H2 settings — يخرج بقرار فوري: هل الهدف يتحمل أم نعيد التصميم؟</p>
-</article>
-<article class="tech-card">
-<h4>cdn-check</h4>
-<p>يتحقق من توزيع الحافة، يختبر كاش HIT/MISS، يقيس زمن الاستجابة من 6 مناطق جغرافية في أمر واحد.</p>
-</article>
-</div>
+    <div class="sq-grid">
+      <div class="sq-card">
+        <h3>متوسط زمن فتح الصفحة (ثانية)</h3>
+        <div class="bar"><span>موقع قديم</span><div class="bt"><i data-w="100"></i></div><span class="bv">6.4s</span></div>
+        <div class="bar"><span>قالب جاهز</span><div class="bt"><i data-w="62"></i></div><span class="bv">4.1s</span></div>
+        <div class="bar"><span>بناء مخصص</span><div class="bt"><i data-w="26"></i></div><span class="bv">1.7s</span></div>
+        <div class="bar good"><span>رِواق ستوديو</span><div class="bt"><i data-w="10"></i></div><span class="bv">0.9s</span></div>
+      </div>
 
-<h3 style="margin:48px 0 16px;font-size:22px;text-align:center">مثال تشغيل — وضع AI تكيفي</h3>
-<pre class="code-block"><span class="com"># استطلاع أولي (30ث، 30 عامل)</span>
-python zaka-storm.py -t https://target.com -m probe -d 30 -w 30
+      <div class="sq-card">
+        <div class="ringwrap">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><linearGradient id="sqg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3ddc97"/><stop offset=".55" stop-color="#4aa8ff"/><stop offset="1" stop-color="#a06bff"/>
+            </linearGradient></defs>
+            <circle class="tk" cx="60" cy="60" r="52"/>
+            <circle class="pg" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="ringlbl"><span class="grad">98</span></div>
+        </div>
+        <ul class="sq-list">
+          <li>صور مضغوطة وخطوط محلية بدل الخارجية</li>
+          <li>كود نظيف بدون مكتبات زايدة</li>
+          <li>يعمل على الجوال واللابتوب من أول ضغطة</li>
+        </ul>
+      </div>
+    </div>
 
-<span class="com"># تشغيل تكيفي طويل (15د، 150 عامل، بروكسيات)</span>
-python zaka-storm.py -t https://target.com -m ai -d 900 -w 150 --proxies proxies.txt
-
-<span class="com"># ضغط H2 مباشر: 400 ستريم على 3 اتصالات</span>
-python zaka-storm.py -t https://target.com -m h2 -d 600 -w 60 --h2-streams 400 --h2-conns 3
-</pre>
-
-<p style="color:var(--mut);text-align:center;margin-top:24px;font-size:14px">⚠️ للأغراض التعليمية واختبار أنظمتك الخاصة فقط. أي استخدام ضد أهداف غير مصرح بها غير قانوني.</p>
-</div>
+    <div class="sq-stats">
+      <div class="sq-stat"><b><i data-num="0.9" data-dec="1">0</i></b><span>ثانية متوسط التحميل</span></div>
+      <div class="sq-stat"><b><i data-num="98">0</i></b><span>درجة الأداء على الجوال</span></div>
+      <div class="sq-stat"><b><i data-num="47">0</i></b><span>مشروع مسلّم</span></div>
+      <div class="sq-stat"><b><i data-num="12">0</i></b><span>شهر بدون توقف</span></div>
+    </div>
+  </div>
 </section>
 <footer>
   <div class="wrap">
@@ -445,10 +477,33 @@ python zaka-storm.py -t https://target.com -m h2 -d 600 -w 60 --h2-streams 400 -
 })();
 </script>
 <script>
-document.addEventListener('DOMContentLoaded',()=>{
-const blocks=document.querySelectorAll('.code-block');
-blocks.forEach(b=>{b.addEventListener('click',()=>{navigator.clipboard.writeText(b.innerText).then(()=>{const t=b.title||'نسخ';b.title='تم النسخ ✓';setTimeout(()=>b.title=t,1500)})});b.title='انقر للنسخ';b.style.cursor='pointer'});
-});
+(function(){
+  var sec=document.getElementById('new-1'); if(!sec) return;
+  var bars=sec.querySelectorAll('.bt i'), nums=sec.querySelectorAll('[data-num]');
+  function ease(p){return 1-Math.pow(1-p,3);}
+  function count(el){
+    var target=parseFloat(el.dataset.num), dec=el.dataset.dec?1:0, t0=performance.now(), dur=1400;
+    requestAnimationFrame(function step(now){
+      var p=Math.min(1,(now-t0)/dur);
+      el.textContent=(target*ease(p)).toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent=target.toFixed(dec);
+    });
+  }
+  var done=false;
+  function run(){
+    if(done) return; done=true;
+    sec.classList.add('sq-open');
+    Array.prototype.forEach.call(bars,function(b){b.style.width=b.dataset.w+'%';});
+    Array.prototype.forEach.call(nums,count);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ run(); io.disconnect(); } });
+    },{threshold:.22});
+    io.observe(sec);
+  } else { run(); }
+})();
 </script>
 </body>
 </html>
