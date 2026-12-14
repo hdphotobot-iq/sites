@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسئلة | أصدقاء محمد الزبالة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,sans-serif;background:#0a0a0a;color:#fff;line-height:1.75}
+a{color:inherit;text-decoration:none}
+.stripe{height:14px;background:repeating-linear-gradient(45deg,#ffd400 0 16px,#111 16px 32px)}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.95);border-bottom:2px solid #ffd400;backdrop-filter:blur(6px)}
+.nav{max-width:920px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px}
+.brand{font-weight:900;color:#ffd400;font-size:1.05rem}
+.brand span{color:#ff2b2b}
+.links{display:flex;gap:6px;flex-wrap:wrap;font-size:.82rem;font-weight:700}
+.links a{padding:6px 11px;border:1px solid #333;border-radius:999px;transition:.2s}
+.links a:hover{border-color:#ffd400;color:#ffd400}
+.links a[aria-current]{border-color:#ff2b2b;color:#ff2b2b;background:rgba(255,43,43,.12)}
+main{max-width:820px;margin:auto;padding:22px 14px 40px}
+.top{text-align:center;padding:10px 0 6px}
+h1{margin:0 0 6px;font-size:clamp(1.5rem,6vw,2.3rem);font-weight:900;background:linear-gradient(90deg,#ffd400,#ff2b2b 70%,#ffd400);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#bdbdbd;font-size:.9rem;margin:0 0 10px}
+.badge{display:inline-block;background:#1a1a1a;border:1px solid #ffd400;color:#ffd400;border-radius:999px;padding:4px 14px;font-size:.82rem;font-weight:700}
+.picker{display:flex;gap:10px;justify-content:center;margin:16px 0 0;flex-wrap:wrap}
+.picker button{cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;padding:10px 26px;border-radius:12px;border:2px solid #ffd400;background:#1a1a1a;color:#fff;transition:.2s}
+.picker button:hover{background:#ffd400;color:#111}
+.pick-label{width:100%;text-align:center;font-size:.85rem;color:#bdbdbd;margin:0}
+.bar-wrap{height:10px;background:#1c1c1c;border-radius:999px;overflow:hidden;margin:18px 0 8px;border:1px solid #2b2b2b}
+.bar-wrap span{display:block;height:100%;width:25%;background:linear-gradient(90deg,#ff2b2b,#ffd400);transition:width .4s ease}
+.count{text-align:center;font-size:.82rem;color:#8f8f8f;margin:0 0 14px}
+.screen{display:none;background:#141414;border:1px solid #2b2b2b;border-radius:20px;padding:20px 16px;box-shadow:0 0 0 1px rgba(255,212,0,.05),0 18px 40px -20px #000;animation:fade .35s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{margin:0 0 16px;font-size:clamp(1.1rem,4.6vw,1.5rem);font-weight:900;color:#ffd400;text-align:center;line-height:1.5}
+.opts{display:grid;gap:12px}
+.opt{cursor:pointer;font-family:inherit;font-weight:900;font-size:1.15rem;padding:16px;border-radius:14px;border:2px solid #ff2b2b;background:linear-gradient(180deg,#ff2b2b,#b31010);color:#fff;transition:transform .15s,box-shadow .2s;box-shadow:0 8px 0 #6b0a0a}
+.opt:hover{transform:translateY(-2px)}
+.opt:active{transform:translateY(4px);box-shadow:0 2px 0 #6b0a0a}
+.opt:disabled{opacity:.55;cursor:not-allowed;box-shadow:0 4px 0 #4a0707}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-2deg)}40%{transform:translateX(8px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.fb{display:none;margin-top:16px;text-align:center}
+.fb.on{display:block;animation:fade .3s ease}
+.msg{font-weight:900;color:#fff;font-size:1.15rem;background:#1d1d1d;border:1px dashed #ffd400;border-radius:14px;padding:12px;margin-bottom:10px}
+.msg.big{font-size:74px;line-height:1.1;padding:6px;border:none;background:none}
+.tag{display:inline-block;border-radius:999px;padding:4px 16px;font-weight:900;font-size:.9rem;margin:2px}
+.tag.ok{background:rgba(0,204,102,.15);color:#2ee68a;border:1px solid #2ee68a}
+.tag.no{background:rgba(255,43,43,.15);color:#ff6b6b;border:1px solid #ff6b6b}
+.cor{margin-top:8px;color:#ffd400;font-weight:700;font-size:.95rem}
+.next{display:none;cursor:pointer;font-family:inherit;font-weight:900;font-size:1rem;margin:16px auto 0;padding:12px 30px;border-radius:12px;border:none;background:linear-gradient(90deg,#ffd400,#ffe873);color:#111;box-shadow:0 6px 0 #8a7300}
+.next.on{display:block;animation:fade .3s ease}
+.next:active{transform:translateY(3px);box-shadow:0 3px 0 #8a7300}
+footer{background:#0d0d0d;border-top:2px solid #ffd400;padding:20px 14px;text-align:center;color:#9a9a9a;font-size:.85rem}
+footer strong{color:#ffd400}
+footer .fl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer .fl a{padding:5px 12px;border:1px solid #2b2b2b;border-radius:999px;font-size:.78rem}
+footer .fl a:hover{border-color:#ffd400;color:#ffd400}
+.note{font-size:.78rem;color:#6f6f6f;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+
+<header>
+  <nav class="nav">
+    <div class="brand">أصدقاء محمد <span>الزبالة</span> 🗑️</div>
+    <div class="links">
+      <a href="index.html">الرئيسية</a>
+      <a href="code.html">الرمز السري</a>
+      <a href="quiz.html" aria-current="page">الأسئلة</a>
+      <a href="final.html">الكلمات الغلط</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="top">
+    <h1>الأسئلة المضحكة 😈</h1>
+    <p class="sub">كل سؤال بشاشة لحاله، والجواب الصحيح يطلع بس بعد ما تختار!</p>
+    <div class="badge" id="who">أنت: غير محدد</div>
+    <div class="picker" id="picker">
+      <p class="pick-label">اختر منو أنت حتى نخصص لك الأسئلة:</p>
+      <button data-f="اسمر">اسمر 🖤</button>
+      <button data-f="علي">علي 💛</button>
+    </div>
+  </section>
+
+  <div class="bar-wrap"><span id="bar"></span></div>
+  <p class="count" id="count">سؤال 1 من 4</p>
+
+  <!-- سؤال 1 -->
+  <section class="screen active" data-correct="">
+    <h2>تحبون البنطرون؟ 🤔</h2>
+    <div class="opts">
+      <button class="opt" data-msg="🖕🏻" data-big="1" data-ok="x">نعم</button>
+      <button class="opt" data-msg="🖕🏻" data-big="1" data-ok="x">نعم</button>
+    </div>
+    <div class="fb"></div>
+    <button class="next">السؤال التالي ←</button>
+  </section>
+
+  <!-- سؤال 2 -->
+  <section class="screen" data-correct="طيزة 🍑">
+    <h2 id="q2title">لعبة: شنو أكثر شي تحبه بـاسمر؟ 😏</h2>
+    <div class="opts">
+      <button class="opt" data-msg="برافو! عرفت الجواب 🍑😂" data-ok="1">طيزة</button>
+      <button class="opt" data-msg="لا يا حبيبي، مو البنطرون!" data-ok="0">البنطرون</button>
+    </div>
+    <div class="fb"></div>
+    <button class="next">السؤال التالي ←</button>
+  </section>
+
+  <!-- سؤال 3 -->
+  <section class="screen" data-correct="تحب تاكل كلشي طويل 😂">
+    <h2>شنو أكثر شي يحبه البدي؟ 🍽️</h2>
+    <div class="opts">
+      <button class="opt" data-msg="أكيد! البدي يحب يآكل كلشي طويل 😂" data-ok="1">نعم</button>
+      <button class="opt" data-msg="غلط يا معود، البدي ما يقول لا للأكل!" data-ok="0">لا</button>
+    </div>
+    <div class="fb"></div>
+    <button class="next">السؤال التالي ←</button>
+  </section>
+
+  <!-- سؤال 4 -->
+  <section class="screen" data-correct="قبض 💩">
+    <h2>شنو نوع الخرة التاكلة من تهوجس؟ 💩</h2>
+    <div class="opts">
+      <button class="opt" data-msg="سهال؟ لا لا، الخرة الأصلية قبلية!" data-ok="0">سهال</button>
+      <button class="opt" data-msg="صح! قبض مثل الطابوقة 💩😂" data-ok="1">قبض</button>
+    </div>
+    <div class="fb"></div>
+    <button class="next">النهائي 😈</button>
+  </section>
+</main>
+
+<footer>
+  <div class="fl">
+    <a href="index.html">الرئيسية</a>
+    <a href="code.html">الرمز السري</a>
+    <a href="quiz.html">الأسئلة</a>
+    <a href="final.html">الكلمات الغلط</a>
+  </div>
+  <div><strong>أصدقاء محمد الزبالة</strong> © 2025 — موقع للضحك بين الأصدقاء فقط 🗑️</div>
+  <p class="note">ما كو سيرفر ولا بيانات تنحفظ، كل شي يصير بمتصفحك على كروم.</p>
+</footer>
+
+<script>
+(function(){
+  var K='mj_friend';
+  var friend=localStorage.getItem(K)||'';
+  var picker=document.getElementById('picker');
+  var badge=document.getElementById('who');
+  var q2=document.getElementById('q2title');
+  var screens=[].slice.call(document.querySelectorAll('.screen'));
+  var bar=document.getElementById('bar');
+  var count=document.getElementById('count');
+  var idx=0;
+
+  function render(){
+    badge.textContent='أنت: '+(friend||'غير محدد');
+    picker.style.display=friend?'none':'flex';
+    q2.textContent='لعبة: شنو أكثر شي تحبه بـ'+(friend||'اسمر')+'؟ 😏';
+  }
+
+  picker.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-f]');
+    if(!b)return;
+    friend=b.getAttribute('data-f');
+    localStorage.setItem(K,friend);
+    render();
+  });
+
+  function show(n){
+    idx=n;
+    screens.forEach(function(s,i){s.classList.toggle('active',i===n);});
+    bar.style.width=((n+1)/screens.length*100)+'%';
+    count.textContent='سؤال '+(n+1)+' من '+screens.length;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.querySelectorAll('.opt').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var s=btn.closest('.screen');
+      if(s.getAttribute('data-done')==='1')return;
+      s.setAttribute('data-done','1');
+      btn.classList.add('shake');
+      setTimeout(function(){btn.classList.remove('shake');},460);
+
+      var ok=btn.getAttribute('data-ok');
+      var html='<div class="msg'+(btn.getAttribute('data-big')?' big':'')+'">'+btn.getAttribute('data-msg')+'</div>';
+      if(ok==='1'){
+        html+='<span class="tag ok">إجابة صحيحة ✔</span>';
+      }else if(ok==='0'){
+        html+='<span class="tag no">غلط ✘</span><div class="cor">الجواب الصحيح: '+s.getAttribute('data-correct')+'</div>';
+      }
+      var fb=s.querySelector('.fb');
+      fb.innerHTML=html;
+      fb.classList.add('on');
+
+      s.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+      s.querySelector('.next').classList.add('on');
+    });
+  });
+
+  document.querySelectorAll('.next').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(idx<screens.length-1){show(idx+1);}
+      else{window.location.href='final.html';}
+    });
+  });
+
+  render();
+  show(0);
+})();
+</script>
+</body>
+</html>
