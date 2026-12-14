@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض أعمالي | مطور واجهات أمامية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1F3A93;--primary-dark:#162d73;--accent:#FF5733;--bg:#FAFAFA;--card:#FFFFFF;--border:#E6E6E6;--text:#1F3A93;--text-light:#555;--shadow:0 4px 20px rgba(31,58,147,.08);--shadow-lg:0 8px 30px rgba(31,58,147,.12);--radius:16px;--radius-sm:10px;--transition:.3s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:16px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:var(--radius-sm);font-weight:600;font-size:1rem;transition:var(--transition);border:none;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:#e04a2d;transform:translateY(-2px);box-shadow:0 4px 15px rgba(255,87,51,.4)}
+.btn-outline{border:2px solid var(--primary);color:var(--primary);background:transparent}
+.btn-outline:hover{background:var(--primary);color:#fff}
+.section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;color:var(--primary);position:relative;display:inline-block;padding-bottom:12px}
+.section-title h2::after{content:'';position:absolute;bottom:0;right:50%;transform:translateX(50%);width:60px;height:4px;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px}
+.section-title p{color:var(--text-light);margin-top:10px;font-size:1.1rem}
+
+/* Header */
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:var(--transition)}
+.header.scrolled{box-shadow:var(--shadow)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-weight:900;font-size:1.5rem;color:var(--primary);display:flex;align-items:center;gap:8px}
+.logo svg{width:36px;height:36px}
+.nav-links{display:none;gap:32px}
+.nav-links a{font-weight:600;color:var(--text);position:relative;padding:8px 0;transition:var(--transition)}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:3px;background:var(--accent);border-radius:2px;transition:var(--transition)}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--primary)}
+.nav-actions{display:flex;align-items:center;gap:16px}
+.menu-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px}
+.menu-toggle span{width:24px;height:2px;background:var(--primary);border-radius:2px;transition:var(--transition)}
+@media(min-width:768px){.nav-links{display:flex}.menu-toggle{display:none}}
+
+/* Hero */
+.hero{padding:160px 0 100px;background:linear-gradient(135deg,rgba(31,58,147,.05) 0%,rgba(255,87,51,.05) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:60%;height:120%;background:radial-gradient(circle,rgba(31,58,147,.08) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;text-align:center;max-width:800px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(31,58,147,.1);color:var(--primary);padding:8px 20px;border-radius:50px;font-weight:600;font-size:.9rem;margin-bottom:24px}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.2;margin-bottom:20px;background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--text-light);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* Projects Grid */
+.projects-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:640px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.projects-grid{grid-template-columns:repeat(3,1fr)}}
+.project-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:var(--transition);border:1px solid var(--border)}
+.project-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.project-thumb{aspect-ratio:16/10;background:linear-gradient(135deg,var(--primary) 0%,#2a4fc0 100%);position:relative;overflow:hidden}
+.project-thumb::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.1) 50%,transparent 60%);transform:translateX(-100%);transition:transform .6s ease}
+.project-card:hover .project-thumb::before{transform:translateX(100%)}
+.project-thumb svg{width:100%;height:100%;object-fit:cover}
+.project-info{padding:24px}
+.project-meta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.project-tag{font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:20px;background:rgba(31,58,147,.1);color:var(--primary)}
+.project-tag.accent{background:rgba(255,87,51,.1);color:var(--accent)}
+.project-card h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;color:var(--text);transition:var(--transition)}
+.project-card:hover h3{color:var(--primary)}
+.project-card p{color:var(--text-light);font-size:.95rem;margin-bottom:16px;line-height:1.6}
+.project-links{display:flex;gap:12px;flex-wrap:wrap}
+.project-link{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--primary);transition:var(--transition)}
+.project-link:hover{color:var(--accent);gap:10px}
+.project-link svg{width:18px;height:18px}
+
+/* CTA Section */
+.cta{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;text-align:center;padding:80px 0;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5}
+.cta-content{position:relative;max-width:700px;margin:0 auto}
+.cta h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:16px}
+.cta p{font-size:1.1rem;opacity:.9;margin-bottom:28px}
+.cta .btn-primary{background:#fff;color:var(--primary)}
+.cta .btn-primary:hover{background:#f0f0f0}
+
+/* Footer */
+.footer{background:var(--text);color:#fff;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:40px;margin-bottom:40px}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr repeat(3,1fr)}}
+.footer-brand p{color:rgba(255,255,255,.7);margin-top:16px;font-size:.95rem;line-height:1.8}
+.footer-title{font-weight:700;margin-bottom:20px;font-size:1.1rem;position:relative;padding-bottom:10px}
+.footer-title::after{content:'';position:absolute;bottom:0;right:0;width:40px;height:3px;background:var(--accent);border-radius:2px}
+.footer-links li{margin-bottom:12px}
+.footer-links a{color:rgba(255,255,255,.7);transition:var(--transition);font-size:.95rem}
+.footer-links a:hover{color:var(--accent);padding-right:8px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:30px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
+.footer-bottom p{color:rgba(255,255,255,.5);font-size:.9rem}
+.social-links{display:flex;gap:16px}
+.social-links a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;transition:var(--transition);color:#fff}
+.social-links a:hover{background:var(--accent);transform:translateY(-3px)}
+.social-links svg{width:20px;height:20px}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}.stagger-6{transition-delay:.6s}
+
+/* Mobile Menu */
+.mobile-menu{position:fixed;top:0;right:-100%;width:100%;max-width:320px;height:100vh;background:var(--card);z-index:1001;padding:100px 30px 30px;transition:right .3s ease;box-shadow:var(--shadow-lg);overflow-y:auto}
+.mobile-menu.open{right:0}
+.mobile-menu .nav-links{display:flex;flex-direction:column;gap:0}
+.mobile-menu .nav-links a{display:block;padding:18px 0;border-bottom:1px solid var(--border);font-size:1.1rem}
+.mobile-menu .nav-links a:last-child{border-bottom:none}
+.menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;opacity:0;visibility:hidden;transition:var(--transition)}
+.menu-overlay.open{opacity:1;visibility:visible}
+
+/* Current page indicator */
+.nav-links a[aria-current="page"]{color:var(--primary)}
+.nav-links a[aria-current="page"]::after{width:100%}
+</style>
+</head>
+<body>
+<header class="header" id="header">
+<nav class="nav container">
+<a href="index.html" class="logo" aria-label="الرئيسية">
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+<span>مطور</span>
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">عني</a></li>
+<li><a href="portfolio.html" aria-current="page">أعمالي</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+<div class="nav-actions">
+<a href="contact.html" class="btn btn-primary" style="display:none;padding:10px 20px;font-size:.9rem" id="navCta">تواصل معي</a>
+<button class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+</nav>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+<ul class="nav-links">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">عني</a></li>
+<li><a href="portfolio.html" aria-current="page">أعمالي</a></li>
+<li><a href="contact.html">تواصل معي</a></li>
+</ul>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="container">
+<div class="hero-content fade-up">
+<span class="hero-badge">🚀 مشاريع مختارة</span>
+<h1 id="hero-title">معرض أعمالي المميزة</h1>
+<p>مجموعة من المشاريع التي عملت عليها، تظهر مهاراتي في بناء واجهات مستخدم حديثة، تطبيقات ويب متجاوبة، وحلول تقنية مبتكرة.</p>
+<div class="hero-actions">
+<a href="#projects" class="btn btn-primary">استعرض المشاريع</a>
+<a href="contact.html" class="btn btn-outline" style="border-color:#fff;color:#fff">لنتعاون</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="projects" aria-labelledby="projects-title">
+<div class="container">
+<header class="section-title fade-up">
+<h2 id="projects-title">مشاريعي الحديثة</h2>
+<p>كل مشروع يمثل تحدياً فريداً وحلاً مخصصاً لعملائي</p>
+</header>
+<div class="projects-grid" id="projectsGrid"></div>
+</div>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+<div class="container">
+<div class="cta-content fade-up">
+<h2 id="cta-title">لديك مشروع في ذهنك؟</h2>
+<p>سأكون سعيداً بالعمل معك لتحويل أفكارك إلى واقع رقمي مميز</p>
+<a href="contact.html" class="btn btn-primary">ابدأ مشروعك الآن</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer" role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="logo" style="margin-bottom:16px;display:inline-flex">
+<svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+<span style="color:#fff">مطور</span>
+</a>
+<p>مطور واجهات أمامية شغوف ببناء تجارب مستخدم استثنائية وحلول ويب حديثة.</p>
+</div>
+<nav class="footer-nav" aria-label="روابط سريعة">
+<h3 class="footer-title">روابط سريعة</h3>
+<ul class="footer-links">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">عني</a></li>
+<li><a href="portfolio.html">أعمالي</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+</nav>
+<nav class="footer-nav" aria-label="التقنيات">
+<h3 class="footer-title">التقنيات</h3>
+<ul class="footer-links">
+<li><a href="#">React & Next.js</a></li>
+<li><a href="#">Vue & Nuxt</a></li>
+<li><a href="#">TypeScript</a></li>
+<li><a href="#">Tailwind CSS</a></li>
+</ul>
+</nav>
+<nav class="footer-nav" aria-label="تواصل">
+<h3 class="footer-title">تواصل معي</h3>
+<ul class="footer-links">
+<li><a href="mailto:hello@developer.com">📧 hello@developer.com</a></li>
+<li><a href="tel:+966500000000">📞 +966 50 000 0000</a></li>
+<li><a href="#">💼 LinkedIn</a></li>
+<li><a href="#">🐙 GitHub</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 مطور واجهات أمامية. جميع الحقوق محفوظة.</p>
+<div class="social-links">
+<a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+<a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg></a>
+<a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Projects Data
+const projects = [
+{
+title: "منصة تعليمية تفاعلية",
+desc: "تطبيق ويب شامل للتعلم الإلكتروني مع فصول افتراضية، اختبارات تفاعلية، وتتبع التقدم. يدعم RTL بشكل كامل.",
+tags: ["React", "TypeScript", "Node.js", "PostgreSQL"],
+thumb: "edu",
+links: [{label: "عرض مباشر", url: "#"}, {label: "الكود", url: "#"}]
+},
+{
+title: "نظام إدارة المشاريع",
+desc: "أداة تعاون فريق مع لوحات كانبان، تتبع الوقت، تقارير مفصلة، وإشعارات فورية. واجهة سحب وإفلات سلسة.",
+tags: ["Vue 3", "Pinia", "Firebase", "Tailwind"],
+thumb: "pm",
+links: [{label: "عرض مباشر", url: "#"}, {label: "الكود", url: "#"}]
+},
+{
+title: "متجر إلكتروني حديث",
+desc: "منصة تجارة إلكترونية مع سلة تسوق ذكية، بوابات دفع متعددة، لوحة تحكم تاجر، وتحسينات SEO متقدمة.",
+tags: ["Next.js", "Stripe", "Prisma", "Vercel"],
+thumb: "shop",
+links: [{label: "عرض مباشر", url: "#"}, {label: "الكود", url: "#"}]
+},
+{
+title: "تطبيق طقس ذكي",
+desc: "تطبيق طقس بتحديثات لحظية، خرائط تفاعلية، تنبيهات مخصصة، ووضع عدم اتصال. PWA قابل للتثبيت.",
+tags: ["React", "PWA", "OpenWeather", "Workbox"],
+thumb: "weather",
+links: [{label: "عرض مباشر", url: "#"}, {label: "الكود", url: "#"}]
+},
+{
+title: "لوحة تحليلات بيانات",
+desc: "Dashboard تفاعلي مع رسوم بيانية ديناميكية، تصفية متقدمة، تصدير تقارير، وتحديثات لحظية عبر WebSockets.",
+tags: ["Vue", "D3.js", "Socket.io", "Express"],
+thumb: "analytics",
+links: [{label: "عرض مباشر", url: "#"}, {label: "الكود", url: "#"}]
+},
+{
+title: "منصة حجز مواعيد",
+desc: "نظام حجز لعيادات وصالونات مع تقويم ذكي، تذكيرات SMS/Email، إدارة مقدمي الخدمة، وتقارير مالية.",
+tags: ["Laravel", "Livewire", "MySQL", "Twilio"],
+thumb: "booking",
+links: [{label: "عرض مباشر", url: "#"}, {label: "الكود", url: "#"}]
+}
+];
+
+// SVG Thumbnails Generator
+function getProjectSVG(type) {
+const svgs = {
+edu: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1F3A93"/><stop offset="1" stop-color="#2a4fc0"/></linearGradient></defs><circle cx="200" cy="100" r="40" fill="rgba(255,255,255,.1)"/><path d="M170 100h60M200 70v60" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/><rect x="80" y="170" width="240" height="50" rx="8" fill="rgba(255,255,255,.1)"/><rect x="100" y="182" width="80" height="26" rx="4" fill="rgba(255,255,255,.3)"/><rect x="220" y="182" width="60" height="26" rx="4" fill="rgba(255,255,255,.2)"/></svg>`,
+pm: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1F3A93"/><stop offset="1" stop-color="#2a4fc0"/></linearGradient></defs><rect x="40" y="50" width="100" height="140" rx="8" fill="rgba(255,255,255,.1)"/><rect x="160" y="50" width="100" height="140" rx="8" fill="rgba(255,255,255,.1)"/><rect x="280" y="50" width="100" height="140" rx="8" fill="rgba(255,255,255,.1)"/><circle cx="90" cy="80" r="12" fill="rgba(255,87,51,.8)"/><circle cx="210" cy="80" r="12" fill="rgba(255,87,51,.8)"/><circle cx="330" cy="80" r="12" fill="rgba(255,87,51,.8)"/><rect x="70" y="120" width="40" height="8" rx="2" fill="rgba(255,255,255,.3)"/><rect x="70" y="140" width="60" height="8" rx="2" fill="rgba(255,255,255,.2)"/><rect x="190" y="120" width="40" height="8" rx="2" fill="rgba(255,255,255,.3)"/></svg>`,
+shop: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1F3A93"/><stop offset="1" stop-color="#2a4fc0"/></linearGradient></defs><path d="M80 180L100 80h200l20 100H80z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="2"/><circle cx="130" cy="190" r="12" fill="rgba(255,255,255,.2)"/><circle cx="270" cy="190" r="12" fill="rgba(255,255,255,.2)"/><rect x="160" y="60" width="80" height="20" rx="4" fill="rgba(255,87,51,.8)"/><rect x="170" y="100" width="60" height="8" rx="2" fill="rgba(255,255,255,.3)"/><rect x="170" y="120" width="40" height="8" rx="2" fill="rgba(255,255,255,.2)"/></svg>`,
+weather: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1F3A93"/><stop offset="1" stop-color="#2a4fc0"/></linearGradient></defs><circle cx="280" cy="70" r="50" fill="rgba(255,255,255,.15)"/><g fill="rgba(255,255,255,.8)"><path d="M280 30v-10M280 130v10M240 70h-10M320 70h10M257 47l-7 7M303 93l7 7"/></g><path d="M80 180Q80 140 120 140T200 140T280 140T320 180" stroke="rgba(255,255,255,.5)" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="120" cy="150" r="8" fill="rgba(255,87,51,.8)"/><circle cx="200" cy="130" r="8" fill="rgba(255,87,51,.8)"/><circle cx="280" cy="150" r="8" fill="rgba(255,87,51,.8)"/></svg>`,
+analytics: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1F3A93"/><stop offset="1" stop-color="#2a4fc0"/></linearGradient></defs><path d="M60 200L120 120L180 160L240 80L300 140L360 60" stroke="rgba(255,87,51,.8)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="120" cy="120" r="6" fill="rgba(255,87,51,.8)"/><circle cx="180" cy="160" r="6" fill="rgba(255,87,51,.8)"/><circle cx="240" cy="80" r="6" fill="rgba(255,87,51,.8)"/><circle cx="300" cy="140" r="6" fill="rgba(255,87,51,.8)"/><circle cx="360" cy="60" r="6" fill="rgba(255,87,51,.8)"/><rect x="60" y="200" width="300" height="2" fill="rgba(255,255,255,.2)"/><text x="60" y="230" fill="rgba(255,255,255,.5)" font-size="14" font-family="system-ui">شهر</text><text x="360" y="230" fill="rgba(255,255,255,.5)" font-size="14" font-family="system-ui" text-anchor="end">قيمة</text></svg>`,
+booking: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="250" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="400" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#1F3A93"/><stop offset="1" stop-color="#2a4fc0"/></linearGradient></defs><rect x="100" y="40" width="200" height="160" rx="12" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.2)" stroke-width="2"/><text x="200" y="75" fill="rgba(255,255,255,.8)" font-size="16" font-family="system-ui" text-anchor="middle" font-weight="bold">أبريل 2025</text><g stroke="rgba(255,255,255,.3)" stroke-width="1"><line x1="115" y1="95" x2="285" y2="95"/><line x1="115" y1="125" x2="285" y2="125"/><line x1="115" y1="155" x2="285" y2="155"/></g><circle cx="160" cy="110" r="18" fill="rgba(255,87,51,.8)"/><text x="160" y="115" fill="white" font-size="14" text-anchor="middle" font-weight="bold">15</text><circle cx="240" cy="110" r="18" fill="rgba(255,255,255,.2)"/><text x="240" y="115" fill="rgba(255,255,255,.8)" font-size="14" text-anchor="middle">22</text></svg>`
+};
+return svgs[type] || svgs.edu;
+}
+
+// Render Projects
+const grid = document.getElementById('projectsGrid');
+projects.forEach((project, i) => {
+const card = document.createElement('article');
+card.className = `project-card fade-up stagger-${i+1}`;
+card.innerHTML = `
+<div class="project-thumb" aria-hidden="true">${getProjectSVG(project.thumb)}</div>
+<div class="project-info">
+<div class="project-meta">
+${project.tags.map((tag, idx) => `<span class="project-tag ${idx===project.tags.length-1?'accent':''}">${tag}</span>`).join('')}
+</div>
+<h3>${project.title}</h3>
+<p>${project.desc}</p>
+<div class="project-links">
+${project.links.map(l => `<a href="${l.url}" class="project-link">${l.label} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>`).join('')}
+</div>
+</div>
+`;
+grid.appendChild(card);
+});
+
+// Scroll Animations
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+}, {threshold: 0.1, rootMargin: '0px 0px -50px'});
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Header Scroll Effect
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+header.classList.toggle('scrolled', window.scrollY > 20);
+}, {passive: true});
+
+// Mobile Menu
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuOverlay = document.getElementById('menuOverlay');
+const navLinks = mobileMenu.querySelectorAll('a');
+
+function toggleMenu(open) {
+menuToggle.setAttribute('aria-expanded', open);
+mobileMenu.setAttribute('aria-hidden', !open);
+menuOverlay.setAttribute('aria-hidden', !open);
+mobileMenu.classList.toggle('open', open);
+menuOverlay.classList.toggle('open', open);
+document.body.style.overflow = open ? 'hidden' : '';
+}
+
+menuToggle.addEventListener('click', () => toggleMenu(!mobileMenu.classList.contains('open')));
+menuOverlay.addEventListener('click', () => toggleMenu(false));
+navLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+
+// Smooth Scroll for Anchor Links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+anchor.addEventListener('click', function(e) {
+const target = document.querySelector(this.getAttribute('href'));
+if (target) {
+e.preventDefault();
+target.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+});
+});
+
+// Active Nav on Scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinksDesktop = document.querySelectorAll('.nav-links a[href^="#"]');
+window.addEventListener('scroll', () => {
+let current = '';
+sections.forEach(section => {
+const top = section.offsetTop - 100;
+if (scrollY >= top) current = section.getAttribute('id');
+});
+navLinksDesktop.forEach(link => {
+link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+});
+}, {passive: true});
+</script>
+</body>
+</html>
