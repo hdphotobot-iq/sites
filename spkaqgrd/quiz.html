@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الأسئلة | أصدقاء محمد الزبالة</title>
+<meta name="description" content="لعبة أسئلة كوميدية للأصدقاء: أسمر وعلي، البنطرون، والجواب الصحيح بعد الإجابة فقط.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#FFD60A;--p:#FF2E88;--r:#FF3355;--g:#00E676}
+body{font-family:'Cairo',sans-serif;background:#050505;color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:'Cairo',sans-serif;cursor:pointer}
+header{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.92);backdrop-filter:blur(10px);border-bottom:2px solid #24101c}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.hearts{display:flex;gap:4px}
+.hearts span{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;font-size:20px}
+.hearts .b{background:#222;border:1px solid #555}.hearts .r2{background:#2a0712;border:1px solid #ff3355}
+.logo small{display:block;font-size:11px;color:#ff8fbc;font-weight:800}
+nav{display:flex;gap:6px;align-items:center}
+nav a{padding:9px 14px;border-radius:99px;font-weight:900;font-size:15px;color:#ddd}
+nav a:hover{background:#1c1c26;color:#fff}
+nav a.act{background:linear-gradient(135deg,var(--p),var(--r));color:#fff;box-shadow:0 4px 18px #ff2e8866}
+.burger{display:none;background:#1c1c26;color:#fff;border:1px solid #333;border-radius:12px;padding:9px 13px;font-size:20px}
+.hero{position:relative;text-align:center;padding:42px 16px 20px;background:radial-gradient(600px 300px at 20% 0%,#ff2e8833,transparent 60%),radial-gradient(600px 300px at 85% 10%,#ffd60a22,transparent 60%)}
+.floatH{position:absolute;font-size:34px;animation:float 3.5s ease-in-out infinite;opacity:.9}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.badge{display:inline-block;background:#1d1d28;border:1px solid #ff2e88;color:#ffb9d6;padding:7px 16px;border-radius:99px;font-weight:900;font-size:13px;margin-bottom:14px}
+h1{font-size:clamp(32px,7vw,58px);line-height:1.15;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--y),var(--p),#ff6b35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:14px auto 0;color:#cfcfd8;font-size:18px;font-weight:700;line-height:1.8}
+.stats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.stats span{background:#15151f;border:1px solid #2c2c3a;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:900}
+.stats b{color:var(--y)}
+main{max-width:860px;margin:auto;padding:10px 16px 40px}
+.progWrap{background:#13131d;border:1px solid #2a2a38;border-radius:18px;padding:12px 16px;margin:14px 0}
+.progTop{display:flex;justify-content:space-between;font-size:13px;font-weight:900;color:#ffb9d6;margin-bottom:8px}
+.track{height:13px;background:#262633;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,var(--y),var(--p));border-radius:99px;transition:.5s}
+.card{position:relative;background:linear-gradient(150deg,#171721,#0b0b11);border:1px solid #2e2e3e;border-top:5px solid var(--p);border-radius:28px;padding:30px 22px;text-align:center;box-shadow:0 20px 60px #000,0 0 0 1px #ff2e8811,0 10px 40px #ff2e8822;overflow:hidden;min-height:430px}
+.step{display:none}.step.on{display:block;animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.kick{color:var(--y);font-weight:900;font-size:14px;letter-spacing:.5px}
+h2{font-size:clamp(26px,6vw,42px);line-height:1.3;font-weight:900;margin:10px 0}
+.sub{color:#bdbdc9;font-weight:700;line-height:1.8;margin-bottom:20px}
+.mega{font-size:clamp(76px,18vw,125px);line-height:1;display:block;margin:6px 0 12px;animation:bounce 1.1s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:18px auto}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:18px auto}
+.big{border:0;border-radius:20px;padding:20px 14px;font-size:24px;font-weight:900;min-height:72px;transition:.2s;box-shadow:0 8px 0 #00000055}
+.big:active{transform:translateY(4px) scale(.98)}
+.y{background:linear-gradient(180deg,#ffe94d,var(--y) 55%,#ffaa00);color:#161100}
+.pk{background:linear-gradient(180deg,#ff6bb3,var(--p) 55%,#d6005f);color:#fff}
+.opt{background:#1e1e2b;border:2px solid #34344a;color:#fff;border-radius:18px;padding:18px 10px;font-size:20px;font-weight:900;min-height:68px;transition:.2s}
+.opt:hover{border-color:var(--p);transform:translateY(-2px)}
+.opt.good{border-color:var(--g);background:#073d22;box-shadow:0 0 22px #00e67655}
+.opt.bad{border-color:#ff1744;background:#3d0714;animation:shake .4s}
+.opt.dim{opacity:.45}
+.opt.selWho{border-color:var(--y);background:#3a3003;box-shadow:0 0 22px #ffd60a55}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-1deg)}75%{transform:translateX(8px) rotate(1deg)}}
+.ans{display:none;margin:20px auto 0;max-width:560px;background:#22102b;border:2px dashed var(--p);border-radius:20px;padding:18px;animation:pop .4s ease}
+.ans.show{display:block}
+.ans .ansT{display:block;font-size:24px;font-weight:900;color:#fff;line-height:1.6}
+.ans .ansT b{color:var(--y)}
+.ans p{color:#e6c9d8;font-weight:700;margin-top:6px;line-height:1.8}
+.next{margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:99px;padding:14px 28px;font-size:19px;font-weight:900;min-height:56px}
+.btnY{background:linear-gradient(180deg,#ffe94d,var(--y));color:#111;box-shadow:0 6px 0 #8a6d00}
+.btnP{background:linear-gradient(180deg,#ff6bb3,var(--p));color:#fff;box-shadow:0 6px 0 #7a0038}
+.ghost{background:#171724;color:#fff;border:1px solid #3a3a52}
+.warn{max-width:560px;margin:0 auto 16px;background:#332200;border:1px solid var(--y);color:#ffe9a8;border-radius:16px;padding:12px 14px;font-size:14px;font-weight:800;line-height:1.7}
+.warn a{color:var(--y);text-decoration:underline}
+.pickNote{font-size:13px;color:#aaa;font-weight:800;margin-top:8px}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.tip{background:#12121c;border:1px solid #2a2a3a;border-radius:20px;padding:18px;text-align:center}
+.tip .ic{font-size:34px;display:block;margin-bottom:8px}
+.tip h3{font-size:17px;margin-bottom:6px}
+.tip p{color:#aaa;font-size:13.5px;font-weight:700;line-height:1.7}
+.cta{margin-top:18px;background:linear-gradient(135deg,#2b0718,#171200);border:1px solid #ff2e8855;border-radius:26px;padding:28px 20px;text-align:center}
+.cta h3{font-size:26px;margin-bottom:8px}
+.cta p{color:#cfcfd8;font-weight:700;line-height:1.8;margin-bottom:16px}
+.burst{position:absolute;font-size:28px;pointer-events:none;animation:burst 1s ease-out forwards;z-index:5}
+@keyframes burst{to{transform:translateY(-90px) rotate(30deg);opacity:0}}
+footer{border-top:1px solid #241722;background:#08080d;text-align:center;padding:28px 16px;color:#9a9aa8;font-weight:700;line-height:2}
+footer nav{justify-content:center;flex-wrap:wrap;margin:10px 0}
+footer .whoLine{color:var(--y);font-weight:900}
+@media(max-width:680px){
+.burger{display:block}
+nav.main{display:none;position:absolute;top:66px;left:12px;right:12px;background:#101018;border:1px solid #333;border-radius:18px;padding:10px;flex-direction:column}
+nav.main.open{display:flex}
+.logo{font-size:17px}
+.tips{grid-template-columns:1fr}
+.big{font-size:21px}
+.card{padding:24px 14px;min-height:400px}
+.floatH{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="bar">
+<a class="logo" href="index.html"><span class="hearts"><span class="b">🖤</span><span class="r2">❤️</span></span><span>أصدقاء محمد الزبالة<small>لعبة أسئلة كوميدية بين الأصدقاء</small></span></a>
+<button class="burger" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="القائمة">☰</button>
+<nav class="main" id="nav">
+<a href="index.html">🏠 الرئيسية</a>
+<a href="gate.html">🔐 بوابة الرمز</a>
+<a href="quiz.html" class="act">🎮 اللعبة</a>
+<a href="finale.html">🎉 النهاية</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<span class="floatH" style="top:34px;right:8%">❤️</span>
+<span class="floatH" style="top:90px;left:9%;animation-delay:.7s">🖤</span>
+<span class="floatH" style="top:150px;right:16%;animation-delay:1.2s">💖</span>
+<span class="badge">🎮 صفحة اللعبة • quiz.html • كل سؤال بشاشة وحدة</span>
+<h1>يلا نلعب! <em>شنو الجواب؟</em> 😂</h1>
+<p>أهلاً بيك يا <b class="me" style="color:#FFD60A">بطل</b>! هاي لعبة أسئلة مضحكة بين أسمر وعلي. جاوب أولاً… وبعدين يطلع الجواب الصحيح الكوميدي. ممنوع تغش 👀</p>
+<div class="stats">
+<span>❤️🖤 <b>أسمر × علي</b></span>
+<span>🔢 <b>4 أسئلة</b></span>
+<span>👀 <b>الجواب بعد الإجابة</b></span>
+<span>🔐 الرمز مخفي <b>••••</b></span>
+<span>📱 ينفتح بـ <b>كروم</b> بسهولة</span>
+</div>
+</section>
+
+<main>
+<div class="progWrap">
+<div class="progTop"><span id="progTxt">👋 البداية — منو انت؟</span><span id="progPct">0%</span></div>
+<div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="card" id="card">
+
+<!-- S0 -->
+<section class="step on" id="s0">
+<span class="mega">🖤❤️</span>
+<div class="kick">أول شي… خل نعرف منو دخل لموقعنا</div>
+<h2>انت منو؟ 🤔</h2>
+<p class="sub">أهلا بيك يا <b class="me" style="color:#FFD60A">بطل</b>! اختار اسمك حتى الأسئلة تتغير حسبك، ونعرف منو دخل من هذا المتصفح.</p>
+<div class="warn" id="gateWarn">⚠️ لازم تعدي بوابة الرمز أولاً من صفحة <a href="gate.html">gate.html</a> — روح اخذ الرمز السري من محمد، واكتبه هناك (الحقل مخفي بالنقاط ••••).</div>
+<div class="grid2">
+<button class="big y pickBtn" data-who="أسمر" onclick="choose('أسمر')">🖤 أنا أسمر</button>
+<button class="big pk pickBtn" data-who="علي" onclick="choose('علي')">❤️ أنا علي</button>
+</div>
+<p class="pickNote">اختيارك ينحفظ بهذا المتصفح (localStorage) ويبين بالنهاية.</p>
+<div class="next"><button class="btn btnY" onclick="go(1)">يلا نبدي اللعبة 🎮 ←</button></div>
+</section>
+
+<!-- S1 -->
+<section class="step" id="s1">
+<span class="mega">👖😂</span>
+<div class="kick">السؤال 1 من 4 • خيارين… وماكو مفر</div>
+<h2>تحبون البنطرون؟</h2>
+<p class="sub">سؤال بسيط وجوابه أسهل منه بكثير. فكّر زين قبل ما تدوس… ترى اثنينهم نفس الشي 🤣</p>
+<div class="grid2">
+<button class="big y o1" onclick="ans1(this)">نعم 😎</button>
+<button class="big pk o1" onclick="ans1(this)">نعم 🖕🏻</button>
+</div>
+<div class="ans" id="a1">
+<span class="mega" style="animation:shake .5s ease infinite">🖕🏻</span>
+<span class="ansT">ههههههه كشفتكم! 😂🖕🏻</span>
+<p>نعم؟ نعم؟ ماكو فرق… الجواب واحد والـ 🖕🏻 إلكم اثنينكم! يلا للسؤال اللي بعده.</p>
+<button class="btn btnP next" onclick="go(2)">السؤال الثاني ←</button>
+</div>
+</section>
+
+<!-- S2 -->
+<section class="step" id="s2">
+<span class="mega">🎲🍑</span>
+<div class="kick">السؤال 2 من 4 • حيلعبكم لعبة!</div>
+<h2>شنو أكثر شي تحبه بـ<span class="oth">علي</span>؟</h2>
+<p class="sub">يا <b class="me" style="color:#FFD60A">بطل</b>، اختار جوابك أولاً… وبعدين نكشف الجواب الصحيح الكوميدي. لا تغش 👀</p>
+<div class="grid4">
+<button class="opt o2" data-ok="0" onclick="pick2(this)">😂 ضحكته</button>
+<button class="opt o2" data-ok="0" onclick="pick2(this)">👃 ريحته</button>
+<button class="opt o2" data-ok="1" onclick="pick2(this)">🍑 طيزه</button>
+<button class="opt o2" data-ok="0" onclick="pick2(this)">💸 فلوسه</button>
+</div>
+<div class="ans" id="a2">
+<span class="ansT" id="a2t">الجواب: <b>طيزه</b> 🍑😂</span>
+<p>اي نعم… هذا الجواب الصحيح الكوميدي! خلاص لا تنكر، الكل يعرف الحقيقة 🤣</p>
+<button class="btn btnP next" onclick="go(3)">السؤال الثالث ←</button>
+</div>
+</section>
+
+<!-- S3 -->
+<section class="step" id="s3">
+<span class="mega">🤣🍌</span>
+<div class="kick">السؤال 3 من 4 • نعم أو لا؟</div>
+<h2>شنو أكثر شي يحبه البدي؟</h2>
+<p class="sub">جوابك سهل: <b>نعم</b> أو <b>لا</b>… بس الجواب الحقيقي يطلع بعد ما تختار. جاهز؟ 😆</p>
+<div class="grid2">
+<button class="big y o3" onclick="ans3(this)">نعم 👍</button>
+<button class="big pk o3" onclick="ans3(this)">لا 🙈</button>
+</div>
+<div class="ans" id="a3">
+<span class="ansT">الجواب: <b>تحب تاكل كلشي طويل</b> 😂🌭</span>
+<p>نعم ولا… النتيجة وحدة! ههههههه البدي معروف وما يحتاج شرح أكثر 🤣</p>
+<button class="btn btnP next" onclick="go(4)">آخر سؤال ←</button>
+</div>
+</section>
+
+<!-- S4 -->
+<section class="step" id="s4">
+<span class="mega">💩🤢</span>
+<div class="kick">السؤال 4 من 4 • سؤال… ثقيل شوية</div>
+<h2>شنو نوع الخرة التاكلو من تهوجس؟</h2>
+<p class="sub">اختر نوعك الكريم… سهال لو قبض؟ الجواب الكوميدي يطلع بعد اختيارك مباشرة 😂</p>
+<div class="grid2">
+<button class="big y o4" onclick="ans4(this,'سهال')">💩 سهال</button>
+<button class="big pk o4" onclick="ans4(this,'قبض')">🧱 قبض</button>
+</div>
+<div class="ans" id="a4">
+<span class="ansT" id="a4t">ههههههه!</span>
+<p id="a4p">على كيفك ويانا يا بطل… هاي النكتة بين الأصدقاء بس! 😂</p>
+<button class="btn btnP next" onclick="go(5)">خلصت! روح للنهاية 🎉 ←</button>
+</div>
+</section>
+
+<!-- S5 -->
+<section class="step" id="s5">
+<span class="mega">🎉😂</span>
+<div class="kick">خلصت اللعبة يا بطل!</div>
+<h2>انت طلعت… <span class="me" style="color:#FFD60A">بطل</span>! 🏆</h2>
+<p class="sub">جاوبت على كل الأسئلة، وانكشفت كل الأجوبة الكوميدية. هسه جاهز للنهاية الساخرة بكلمات غلط عليكم؟</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px">
+<a class="btn btnP" href="finale.html">🎉 روح للنهاية</a>
+<button class="btn btnY" onclick="restart()">🔁 العب من جديد</button>
+<a class="btn ghost" href="index.html">🏠 ارجع للبداية</a>
+</div>
+</section>
+
+</div>
+
+<div class="tips">
+<div class="tip"><span class="ic">🔐</span><h3>الرمز السري</h3><p>البوابة بـ <a href="gate.html" style="color:#FFD60A;text-decoration:underline">gate.html</a> والرمز عند محمد. الحقل مخفي بالنقاط •••• وقبوله وحده هو الصح.</p></div>
+<div class="tip"><span class="ic">👀</span><h3>الجواب بعد الإجابة</h3><p>ما يبين أي جواب صحيح قبل ما تختار. دوس جوابك أولاً، وبعدين ينكشف الجواب الكوميدي.</p></div>
+<div class="tip"><span class="ic">📄</span><h3>كل سؤال بشاشة</h3><p>كل سؤال بصفحة وحدة داخل اللعبة، حتى تحسها صفحات حقيقية: بنطرون ← طيزه ← كلشي طويل ← النهاية.</p></div>
+</div>
+
+<div class="cta">
+<h3>جاهز للكلمات الغلط؟ 😈</h3>
+<p>بالصفحة الأخيرة finale.html راح تلگه النهاية الساخرة بكلمات غلط عليكم، واسم اللي دخل من هذا المتصفح.</p>
+<a class="btn btnP" href="finale.html">كمّل للنهاية 🎉 ←</a>
+</div>
+</main>
+
+<footer>
+<div style="font-size:22px">🖤❤️ أصدقاء محمد الزبالة ❤️🖤</div>
+<div class="whoLine" id="footWho">لسا ما اخترت منو انت</div>
+<nav>
+<a href="index.html">الرئيسية</a><a href="gate.html">بوابة الرمز</a><a href="quiz.html">اللعبة</a><a href="finale.html">النهاية</a>
+</nav>
+<div>موقع نكت بين الأصدقاء • أسمر × علي • اضحك وارجع العب من جديد 😂</div>
+<div style="font-size:13px">© <span id="yr"></span> أصدقاء محمد الزبالة — كل سؤال بصفحة وحدة</div>
+</footer>
+
+<script>
+const CODE='8888';
+let who=localStorage.getItem('zabala_who')||localStorage.getItem('who')||'';
+let cur=0;const TOTAL=[0,25,50,75,100,100];
+const labels=['👋 البداية — منو انت؟','🧦 السؤال 1 — البنطرون','🍑 السؤال 2 — شنو تحبه بالثاني؟','🤣 السؤال 3 — شي يحبه البدي','💩 السؤال 4 — نوع الخرة','🎉 خلصت اللعبة!'];
+function applyWho(){
+ let other=who==='علي'?'أسمر':'علي';
+ document.querySelectorAll('.me').forEach(e=>e.textContent=who||'بطل');
+ document.querySelectorAll('.oth').forEach(e=>e.textContent=other);
+ document.querySelectorAll('.pickBtn').forEach(b=>b.classList.toggle('selWho',b.dataset.who===who));
+ document.getElementById('footWho').textContent=who?('اللي دخل من هذا المتصفح: '+(who==='أسمر'?'🖤 أسمر':'❤️ علي')):'لسا ما اخترت منو انت — اختار بالسؤال الأول';
+ if(localStorage.getItem('zabala_gate')==='ok')document.getElementById('gateWarn').style.display='none';
+}
+function choose(w){who=w;localStorage.setItem('zabala_who',w);localStorage.setItem('who',w);applyWho();burst();}
+function go(n){
+ cur=n;
+ document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===n));
+ document.getElementById('fill').style.width=TOTAL[n]+'%';
+ document.getElementById('progPct').textContent=TOTAL[n]+'%';
+ document.getElementById('progTxt').textContent=labels[n];
+ window.scrollTo({top:document.getElementById('card').offsetTop-90,behavior:'smooth'});
+}
+function show(id){document.getElementById(id).classList.add('show')}
+function lock(cls,btn){document.querySelectorAll('.'+cls).forEach(b=>{b.disabled=true;if(b!==btn)b.classList.add('dim')})}
+function ans1(btn){lock('o1',btn);btn.classList.add('good');show('a1');burst();}
+function pick2(btn){
+ let ok=btn.dataset.ok==='1',other=who==='علي'?'أسمر':'علي';
+ document.querySelectorAll('.o2').forEach(b=>{b.disabled=true;if(b.dataset.ok==='1')b.classList.add('good');else if(b===btn)b.classList.add('bad');else b.classList.add('dim')});
+ document.getElementById('a2t').innerHTML=ok?('صححح! 🎉 الجواب: <b>طيزه</b> 🍑😂'):(('غلط! 😜 الجواب الصحيح: <b>طيزه</b> 🍑 — هذا أكثر شي تحبه بـ'+other+'!'));
+ show('a2');burst();
+}
+function ans3(btn){lock('o3',btn);btn.classList.add('good');show('a3');burst();}
+function ans4(btn,t){
+ lock('o4',btn);btn.classList.add('good');
+ document.getElementById('a4t').innerHTML=t==='سهال'?'ههههههه سهال! 💩😂':'ههههههه قبض! 🧱😂';
+ document.getElementById('a4p').textContent=t==='سهال'?'يييي سايل كلش… من تهوجس تصير الوضعية سهال! على كيفك ويانا 🤣':'مقبوضة ومتلحگ… قبض من تهوجس، الله يعين البدي 💩😂';
+ show('a4');burst();
+}
+function restart(){
+ document.querySelectorAll('.ans').forEach(a=>a.classList.remove('show'));
+ document.querySelectorAll('.opt,.big').forEach(b=>{b.disabled=false;b.classList.remove('good','bad','dim')});
+ applyWho();go(0);
+}
+function burst(){
+ const c=document.getElementById('card'),em=['❤️','🖤','😂','🎉','💖'];
+ for(let i=0;i<10;i++){let s=document.createElement('span');s.className='burst';s.textContent=em[i%em.length];s.style.left=(15+Math.random()*70)+'%';s.style.top='55%';c.appendChild(s);setTimeout(()=>s.remove(),1050);}
+}
+document.getElementById('yr').textContent=new Date().getFullYear();
+applyWho();
+</script>
+</body>
+</html>
