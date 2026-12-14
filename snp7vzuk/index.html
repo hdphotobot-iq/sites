@@ -141,35 +141,18 @@ footer a:hover{color:var(--c1)}
 }
 </style>
 <style>
-#new-1{padding:92px 0 30px}
-.sq-head{max-width:660px;margin-bottom:34px}
-.sq-tag{display:inline-block;font-size:.78rem;letter-spacing:.4px;color:var(--c1);border:1px solid rgba(61,220,151,.35);background:rgba(61,220,151,.08);padding:5px 14px;border-radius:999px;margin-bottom:14px}
-.sq-head h2{font-size:clamp(1.55rem,4vw,2.35rem)}
-.sq-head p{color:var(--mut);margin-top:10px;font-size:.95rem}
-.sq-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
-.sq-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
-.sq-card h3{font-size:.95rem;margin-bottom:18px;color:var(--mut);font-weight:600}
-.bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:15px;font-size:.84rem}
-.bt{height:9px;border-radius:99px;background:rgba(255,255,255,.075);overflow:hidden}
-.bt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c3),var(--c2));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
-.bar.good .bt i{background:linear-gradient(90deg,var(--c2),var(--c1))}
-.bv{color:var(--mut);font-variant-numeric:tabular-nums}
-.bar.good .bv{color:var(--c1);font-weight:700}
-.ringwrap{display:flex;justify-content:center;padding:4px 0 12px;position:relative}
-.ring{width:148px;height:148px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9;stroke-linecap:round}
-.ring .tk{stroke:rgba(255,255,255,.08)}
-.ring .pg{stroke:url(#sqg);stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset 1.6s ease}
-.sq-open .ring .pg{stroke-dashoffset:6.5}
-.ringlbl{position:absolute;inset:0 0 12px;display:grid;place-items:center;font-size:1.85rem;font-weight:800;font-variant-numeric:tabular-nums}
-.sq-list{list-style:none;display:grid;gap:8px;font-size:.86rem;color:var(--mut)}
-.sq-list li{display:flex;gap:9px;align-items:flex-start;line-height:1.6}
-.sq-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c1);margin-top:8px;flex:0 0 auto}
-.sq-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
-.sq-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
-.sq-stat b{display:block;font-size:clamp(1.3rem,3vw,1.85rem);font-weight:800;line-height:1.3;background:linear-gradient(100deg,var(--c1),var(--c2) 55%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sq-stat span{font-size:.74rem;color:var(--mut);display:block;line-height:1.5}
-@media(max-width:760px){.sq-grid{grid-template-columns:1fr}.sq-stats{grid-template-columns:repeat(2,1fr)}#new-1{padding-top:64px}}
+  #projects{padding:80px 0}
+  .proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+  .proj-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.3s}
+  .proj-card:hover{border-color:var(--c1);transform:translateY(-4px)}
+  .proj-tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:rgba(61,220,151,.15);color:var(--c1);margin-bottom:12px}
+  .proj-title{font-size:1.2rem;margin-bottom:8px}
+  .proj-desc{color:var(--mut);font-size:.95rem;margin-bottom:16px;line-height:1.7}
+  .code-preview{direction:ltr;text-align:left;background:#050812;border:1px solid var(--line);border-radius:12px;padding:16px;max-height:300px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.6;position:relative}
+  .code-preview .kw{color:#c792ea}.code-preview .fn{color:#82aaff}.code-preview .str{color:#c3e88d}.code-preview .cmt{color:#546e7a}.code-preview .num{color:#f78c6c}.code-preview .op{color:#89ddff}
+  .proj-links{display:flex;gap:12px;margin-top:16px}
+  .btn-ghost{padding:8px 16px;border:1px solid var(--line);border-radius:10px;font-size:.85rem;color:var(--mut);transition:.2s}
+  .btn-ghost:hover{border-color:var(--c1);color:var(--c1)}
 </style>
 </head>
 <body>
@@ -347,47 +330,21 @@ footer a:hover{color:var(--c1)}
 
 </main>
 
-<section id="new-1">
+<section id="projects">
   <div class="wrap">
-    <div class="sq-head">
-      <span class="sq-tag">قياس، مو وعود</span>
-      <h2>أرقام <span class="grad">نقيسها</span> قبل التسليم</h2>
-      <p>كل مشروع يطلع مع تقرير أداء بسيط: زمن التحميل، حجم الصفحة، ودرجة الجاهزية على الجوال. تفتح التقرير وتشوف بنفسك.</p>
-    </div>
-
-    <div class="sq-grid">
-      <div class="sq-card">
-        <h3>متوسط زمن فتح الصفحة (ثانية)</h3>
-        <div class="bar"><span>موقع قديم</span><div class="bt"><i data-w="100"></i></div><span class="bv">6.4s</span></div>
-        <div class="bar"><span>قالب جاهز</span><div class="bt"><i data-w="62"></i></div><span class="bv">4.1s</span></div>
-        <div class="bar"><span>بناء مخصص</span><div class="bt"><i data-w="26"></i></div><span class="bv">1.7s</span></div>
-        <div class="bar good"><span>رِواق ستوديو</span><div class="bt"><i data-w="10"></i></div><span class="bv">0.9s</span></div>
-      </div>
-
-      <div class="sq-card">
-        <div class="ringwrap">
-          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-            <defs><linearGradient id="sqg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#3ddc97"/><stop offset=".55" stop-color="#4aa8ff"/><stop offset="1" stop-color="#a06bff"/>
-            </linearGradient></defs>
-            <circle class="tk" cx="60" cy="60" r="52"/>
-            <circle class="pg" cx="60" cy="60" r="52"/>
-          </svg>
-          <div class="ringlbl"><span class="grad">98</span></div>
+    <h2 style="font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:8px">مشاريع مختارة</h2>
+    <p style="color:var(--mut);margin-bottom:40px;max-width:60ch">أدوات ومكتبات مفتوحة المصدر — للبحث والتعليم فقط</p>
+    <div class="proj-grid">
+      <article class="proj-card">
+        <span class="proj-tag">Security Research · Python</span>
+        <h3 class="proj-title">zaka-storm v3.0</h3>
+        <p class="proj-desc">محرك اختبار حمل/إجهاد متقدم مع متحكم تكيفي (UCB1 bandit + FSM). يدعم 7 متجهات هجوم بينها HTTP/2 rapid-reset يدوي، وpool بروكسي مع تقييم صحة، وتقارير صادقة بلا ادعاءات مبالغ فيها.</p>
+        <div class="code-preview" id="codeView"></div>
+        <div class="proj-links">
+          <a href="#" class="btn-ghost" onclick="event.preventDefault();copyCode()">نسخ الكود</a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn-ghost">GitHub</a>
         </div>
-        <ul class="sq-list">
-          <li>صور مضغوطة وخطوط محلية بدل الخارجية</li>
-          <li>كود نظيف بدون مكتبات زايدة</li>
-          <li>يعمل على الجوال واللابتوب من أول ضغطة</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="sq-stats">
-      <div class="sq-stat"><b><i data-num="0.9" data-dec="1">0</i></b><span>ثانية متوسط التحميل</span></div>
-      <div class="sq-stat"><b><i data-num="98">0</i></b><span>درجة الأداء على الجوال</span></div>
-      <div class="sq-stat"><b><i data-num="47">0</i></b><span>مشروع مسلّم</span></div>
-      <div class="sq-stat"><b><i data-num="12">0</i></b><span>شهر بدون توقف</span></div>
+      </article>
     </div>
   </div>
 </section>
@@ -477,33 +434,112 @@ footer a:hover{color:var(--c1)}
 })();
 </script>
 <script>
-(function(){
-  var sec=document.getElementById('new-1'); if(!sec) return;
-  var bars=sec.querySelectorAll('.bt i'), nums=sec.querySelectorAll('[data-num]');
-  function ease(p){return 1-Math.pow(1-p,3);}
-  function count(el){
-    var target=parseFloat(el.dataset.num), dec=el.dataset.dec?1:0, t0=performance.now(), dur=1400;
-    requestAnimationFrame(function step(now){
-      var p=Math.min(1,(now-t0)/dur);
-      el.textContent=(target*ease(p)).toFixed(dec);
-      if(p<1) requestAnimationFrame(step);
-      else el.textContent=target.toFixed(dec);
+  const src = `#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+zaka-storm.py  v3.0
+Load / stress engine with an adaptive controller (UCB1 bandit + phase FSM).
+Design goals:
+real measurements, no magic claims  -- every vector reports its own
+hit/block/timeout counters and the controller only trusts numbers it
+actually observed
+7 vectors, incl. a hand-rolled HTTP/2 rapid-reset implementation that
+needs NO external library (pure struct + asyncio TLS)
+kill-chain sequencing: probe -> pressure -> escalate -> sustain,
+plus automatic veto of vectors that stop working
+proxy pool with health scoring (http vector only)
+honest end-of-run verdict
+Run on Android/Termux:
+pkg install -y python
+pip install aiohttp
+termux-wake-lock
+python zaka-storm.py -t https://host -m ai -d 900 -w 150
+NOTE ON REALITY
+Throughput is bounded by your uplink. A single mobile connection can
+saturate a badly-configured single VPS. It cannot saturate a CDN edge
+(Cloudflare/Akamai/Fastly/CloudFront) - those are engineered for Tbps.
+This tool measures and tells you the truth instead of pretending.
+"""
+import argparse, asyncio, json, math, os, random, socket, ssl
+import struct, sys, threading, time
+from collections import deque
+from urllib.parse import urlparse, quote
+try:
+    import aiohttp
+except ImportError:
+    aiohttp = None
+VERSION = "3.0"
+
+UA_POOL = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15",
+    "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:128.0) Gecko/20100101 Firefox/128.0",
+    "Mozilla/5.0 (iPad; CPU OS 17_4 like Mac OS X) AppleWebKit/605.1.15",
+]
+CIPHERS = (
+    "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:"
+    "ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:"
+    "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384"
+)
+ALNUM = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+def rnd(n=12): return "".join(random.choice(ALNUM) for _ in range(n))
+def now(): return time.time()
+def c(s, code):
+    if os.environ.get("NO_COLOR") or not sys.stdout.isatty(): return s
+    return f"\\033[{code}m{s}\\033[0m"
+def bold(s): return c(s, "1")
+def red(s): return c(s, "31")
+def green(s): return c(s, "32")
+def yellow(s): return c(s, "33")
+def cyan(s): return c(s, "36")
+def dim(s): return c(s, "2")
+
+class Stats:
+    """Per-vector counters. Everything here is measured, nothing estimated."""
+    def __init__(self, names):
+        self.lock = threading.Lock()
+        self.data = {}
+        for n in names:
+            self.data[n] = {"sent": 0, "ok": 0, "block": 0, "timeout": 0, "err": 0, "bytes": 0}
+        self.lat = {n: deque(maxlen=200) for n in names}
+        self.t0 = now()
+        self.total_sent = self.total_ok = self.total_block = 0
+        self.total_timeout = self.total_err = 0
+
+    def hit(self, name, kind, latency=0.0, nbytes=0):
+        with self.lock:
+            d = self.data[name]
+            d["sent"] += 1; self.total_sent += 1
+            if kind == "ok": d["ok"] += 1; self.total_ok += 1
+            elif kind == "block": d["block"] += 1; self.total_block += 1
+            elif kind == "timeout": d["timeout"] += 1; self.total_timeout += 1
+            else: d["err"] += 1; self.total_err += 1
+            if latency: self.lat[name].append(latency)
+            if nbytes: d["bytes"] += nbytes`;
+
+  const el = document.getElementById('codeView');
+  function highlight(code) {
+    return code
+      .replace(/("""[\s\S]*?"""|#[^\n]*)/g, '<span class="cmt">$1</span>')
+      .replace(/(def|class|import|from|as|try|except|if|else|elif|for|while|return|with|in|is|not|and|or|async|await|lambda|yield|raise|pass|break|continue|global|nonlocal)\b/g, '<span class="kw">$1</span>')
+      .replace(/(self|__init__|__name__|__main__)\b/g, '<span class="fn">$1</span>')
+      .replace(/("([^"\\]|\\.)*"|'([^'\\]|\\.)*')/g, '<span class="str">$1</span>')
+      .replace(/\b(\d+\.?\d*)\b/g, '<span class="num">$1</span>')
+      .replace(/([=+\-*/%<>!&|^~?:])/g, '<span class="op">$1</span>');
+  }
+  el.innerHTML = highlight(src);
+
+  function copyCode() {
+    navigator.clipboard.writeText(src).then(() => {
+      const btn = event.target;
+      const old = btn.textContent;
+      btn.textContent = '✓ تم النسخ';
+      setTimeout(() => btn.textContent = old, 1500);
     });
   }
-  var done=false;
-  function run(){
-    if(done) return; done=true;
-    sec.classList.add('sq-open');
-    Array.prototype.forEach.call(bars,function(b){b.style.width=b.dataset.w+'%';});
-    Array.prototype.forEach.call(nums,count);
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ run(); io.disconnect(); } });
-    },{threshold:.22});
-    io.observe(sec);
-  } else { run(); }
-})();
 </script>
 </body>
 </html>
