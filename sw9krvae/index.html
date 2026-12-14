@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أصدقاء محمد الزبالة 🤎 | أنت منو؟</title>
+<meta name="description" content="موقع الضحك لأصدقاء محمد الزبالة - أسمر وعلي - اختار اسمك وادخل الرمز السري">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#ffc107;--o:#ff7a00;--dark:#140b06}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(800px 400px at 80% -5%,#5a2d0c55,transparent),linear-gradient(180deg,#1a0e05,#0a0503 55%,#140b06);color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+.wrap{width:min(1100px,92%);margin:auto}
+header{position:sticky;top:0;z-index:50;background:rgba(18,9,4,.93);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff1a}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.logo{font-weight:900;font-size:1.12rem;display:flex;gap:8px;align-items:center}.logo b{background:linear-gradient(90deg,var(--y),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:8px;align-items:center}nav.main a{padding:9px 14px;border-radius:999px;font-weight:800;font-size:.92rem;background:#ffffff10;border:1px solid #ffffff14}
+nav.main a:hover,nav.main a.active{background:linear-gradient(90deg,var(--y),var(--o));color:#201005}
+#menuBtn{display:none;background:linear-gradient(90deg,var(--y),var(--o));border:0;width:44px;height:44px;border-radius:12px;font-size:22px;cursor:pointer;color:#221100}
+.hero{text-align:center;padding:44px 0 22px}
+.badge{display:inline-block;background:#ffc10722;border:1px solid #ffc10766;color:var(--y);padding:7px 16px;border-radius:999px;font-weight:800;font-size:.85rem}
+.heart{font-size:3.8rem;display:block;animation:beat 1.2s infinite;margin-top:8px}@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.15)}}
+h1{font-size:clamp(2.1rem,7vw,4.2rem);line-height:1.15;font-weight:900;margin:10px 0}
+h1 span{background:linear-gradient(90deg,var(--y),var(--o),#b87333);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:auto;color:#ffe8c8;font-size:1.03rem;line-height:1.9}
+.pills{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:18px}.pills span{background:#fff1;border:1px solid #ffffff22;padding:8px 13px;border-radius:999px;font-weight:800;font-size:.86rem}
+section{padding:22px 0}
+.card{background:linear-gradient(145deg,#2b1708e6,#180c04);border:1px solid #ffc10733;border-radius:26px;padding:26px;box-shadow:0 20px 50px #0008}
+.progWrap{max-width:640px;margin:0 auto 18px}
+.progTop{display:flex;justify-content:space-between;font-size:.85rem;font-weight:800;color:#ffdfae;margin-bottom:7px}
+.prog{height:10px;background:#ffffff18;border-radius:999px;overflow:hidden}.prog i{display:block;height:100%;width:14%;background:linear-gradient(90deg,var(--y),var(--o));transition:.5s;border-radius:999px}
+.step{display:none;text-align:center;animation:in .45s}@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.step.active{display:block}
+.step h2{font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900}.step h2 em{font-style:normal;color:var(--y)}
+.step>p{color:#ffdfae;margin:10px auto 20px;max-width:600px;line-height:1.9}
+.choices,.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:auto}
+.opts{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.choice,.opt{cursor:pointer;border-radius:20px;padding:22px 12px;font-weight:900;font-size:1.35rem;color:#fff;background:#ffffff10;border:2px solid #ffffff22;transition:.2s}
+.choice small{display:block;font-size:.88rem;font-weight:700;opacity:.92;margin-top:5px}
+.c-asmar{background:linear-gradient(135deg,#7a3f10,#4a2205)}.c-ali{background:linear-gradient(135deg,#ffb300,#ff6a00);color:#231000}
+.choice:hover,.opt:hover{transform:translateY(-3px)}
+.choice.sel,.opt.sel{border-color:#fff;transform:scale(1.03);box-shadow:0 0 0 4px #ffc10755,0 16px 30px #0009}
+.opt{font-size:1.05rem;line-height:1.7}.opt.good{border-color:#7dff9a;background:#7dff9a22}.opt.bad{border-color:#ff8a7a;background:#ff8a7a22}
+.codeBox{max-width:560px;margin:auto;background:#00000055;border:2px dashed #ffc10788;border-radius:20px;padding:20px}
+.codeBox p{color:#ffe1a8;line-height:1.85;margin:8px 0 14px;font-size:.95rem}
+.code-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#codeInput{width:190px;text-align:center;letter-spacing:8px;font-size:1.35rem;font-weight:900;padding:13px;border-radius:14px;border:2px solid var(--y);background:#fff;color:#111}
+.btn{border:0;cursor:pointer;font-weight:900;padding:14px 24px;border-radius:14px;font-size:1rem;background:linear-gradient(90deg,var(--y),var(--o));color:#221100;transition:.2s;display:inline-block;margin-top:16px}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff33}
+.fb{max-width:620px;margin:18px auto 0;padding:14px 16px;border-radius:16px;font-weight:800;line-height:1.8;background:#0007;border:1px solid #ffffff22}
+.fb.ok{color:#8dffab;border-color:#7dff9a66}.fb.err{color:#ffb3a6;border-color:#ff8a7a66}
+#msg{min-height:28px;margin-top:13px;font-weight:800;line-height:1.7}.err{color:#ff9a88}.ok{color:#7dff9a}
+.shake{animation:sh .4s}@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.finger{font-size:5.5rem;line-height:1;margin:14px 0 4px;animation:beat 1s infinite}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.stat{background:linear-gradient(135deg,var(--y),var(--o));color:#231000;border-radius:18px;padding:16px;text-align:center}.stat b{display:block;font-size:1.15rem}.stat span{font-size:.84rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+.mini{background:#ffffff0d;border:1px solid #ffffff18;border-radius:20px;padding:20px;text-align:center}.mini .ic{font-size:2.1rem}.mini h3{margin:8px 0 6px}.mini p{color:#ffe3b3;line-height:1.8;font-size:.93rem}
+.roast{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:auto;text-align:right}
+.roast div{background:#0008;border:1px solid #ffc10744;border-radius:18px;padding:18px;line-height:1.9}.roast b{color:var(--y)}
+.reveal{opacity:0;transform:translateY(22px);transition:.6s}.reveal.show{opacity:1;transform:none}
+footer{border-top:1px solid #ffffff1a;margin-top:26px;padding:28px 0 34px;text-align:center;color:#ffdfae}
+footer nav{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:13px 0;font-weight:800}
+@media(max-width:720px){#menuBtn{display:block}nav.main{display:none;position:absolute;top:72px;right:4%;left:4%;flex-direction:column;background:#1e1005;border:1px solid #ffc10744;padding:14px;border-radius:18px}nav.main.open{display:flex}.choices,.roast{grid-template-columns:1fr}.code-row{flex-direction:column;align-items:center}#codeInput{width:100%;max-width:280px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top">🤎 <span>أصدقاء <b>محمد الزبالة</b></span></a>
+<button id="menuBtn" aria-label="القائمة">☰</button>
+<nav class="main" id="mainNav"><a href="#top" class="active">🏠 الرئيسية</a><a href="#gate">👖 اللعبة</a><a href="#how">ℹ️ شلون تلعب؟</a><a href="#gate" onclick="go(7);return false;">🏁 النهاية</a></nav>
+</div></header>
+
+<main class="wrap" id="top">
+<section class="hero">
+<span class="badge">🔥 موقع الضحك الرسمي • كل سؤال بصفحة وحدة</span>
+<span class="heart">🤎</span>
+<h1>أصدقاء <span>محمد الزبالة</span></h1>
+<p>أهلاً بيك بموقعنا المضحوك! أسمر صاحب القلب البني 🤎 وعلي 💛 — اختار اسمك، روح اخذ الرمز ممن محمد بنفسه، وبعدين نلعبك أسئلة كلش مضحكة. الجواب الصحيح ما يبين إلا بعد ما تجاوب 😂</p>
+<div class="pills"><span>🤎 أسمر</span><span>💛 علي</span><span>🔐 الرمز عند محمد بس</span><span>👖 البنطرون</span><span>🎮 لعبة</span></div>
+</section>
+
+<section id="gate" class="reveal"><div class="card">
+<div class="progWrap"><div class="progTop"><span id="stepTxt">خطوة 1 من 7</span><span>أصدقاء محمد الزبالة 🤎</span></div><div class="prog"><i id="progBar"></i></div></div>
+
+<!-- 1 -->
+<div class="step active" id="s1">
+<h2>أنت منو؟ <em>👀</em></h2>
+<p>قبل كل شي كلّي منو انت؟ اختار اسمك حتى نعرف منو دخل لموقع محمد. الاختيار ينحفظ بمتصفحك بس.</p>
+<div class="choices">
+<button class="choice c-asmar" data-name="أسمر">🤎 أسمر<small>القلب البني • صاحبنا الأسمر</small></button>
+<button class="choice c-ali" data-name="علي">💛 علي<small>البرتقالي • الحارس الثاني</small></button>
+</div>
+<div id="msg1" style="margin-top:14px;font-weight:800;color:#ffe1a8"></div>
+</div>
+
+<!-- 2 : الفورم له action و handler واضح -->
+<div class="step" id="s2">
+<h2>روح اخذ الرمز السري <em>من محمد</em> 🔐</h2>
+<div class="codeBox">
+<h3 id="welcomeTxt">أهلاً بيك!</h3>
+<p>الرمز ما يبين هنا أبداً! روح اسأله بنفسك على الخاص، من يكولّك الرمز تعال اكتبه جوه وادخل. الرمز ٤ أرقام بس.</p>
+<form id="codeForm" action="#" method="post" onsubmit="return handleCode(event)">
+<div class="code-row" id="codeRow">
+<input id="codeInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••" dir="ltr" aria-label="الرمز السري" required>
+<button class="btn" type="submit" style="margin-top:0">دخول 🚪</button>
+</div>
+</form>
+<div id="msg"></div>
+<button class="btn" id="directBtn" hidden onclick="go(3)">أنت داخل قبل؟ ادخل لصفحة البنطرون 👖</button><br>
+<button class="btn ghost" onclick="go(1)">↩ الرجوع</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="step" id="s3">
+<span class="badge">👖 صفحة البنطرون</span>
+<h2 style="margin-top:12px">تحبون البنطرون؟</h2>
+<p>سؤال واحد وواضح... تحبون البنطرون لو لا؟ الخيارات اثنينهن نعم، اختار ودوس 😂</p>
+<div class="opts">
+<button class="opt" data-correct="1" data-ok="إيه! أعرفك تحب البنطرون 😂🖕🏻" data-bad="">نعم 👖</button>
+<button class="opt" data-correct="1" data-ok="إيه! أعرفك تحب البنطرون 😂🖕🏻" data-bad="">نعم، وجداً 👖🔥</button>
+</div>
+<div id="finger" hidden><div class="finger">🖕🏻</div><b>هاي إلك! لأنك تحب البنطرون 😂</b></div>
+<div class="fb" hidden></div>
+<button class="btn nextBtn" hidden onclick="go(4)">التالي: نلعب لعبة 🎮 ←</button>
+</div>
+
+<!-- 4 -->
+<div class="step" id="s4">
+<span class="badge">🎮 اللعبة</span>
+<h2 style="margin-top:12px">هسه نلعبك لعبة!</h2>
+<p id="loveQ">شنو أكثر شي تحبه بصاحبك؟</p>
+<div class="opts">
+<button class="opt" data-correct="1" data-ok="✅ صح!! الجواب الصحيح: طيزة 😂🔥" data-bad="">طيزة 😂</button>
+<button class="opt" data-correct="0" data-ok="" data-bad="❌ غلط! أخلاقه شنو؟ الجواب الصحيح بعد ما جاوبت: <b>طيزة 😂</b>">أخلاقه 🕊️</button>
+</div>
+<div class="fb" hidden></div>
+<button class="btn nextBtn" hidden onclick="go(5)">التالي ←</button>
+</div>
+
+<!-- 5 -->
+<div class="step" id="s5">
+<span class="badge">🍌 سؤال البدي</span>
+<h2 style="margin-top:12px">شنو أكثر شي يحبه البدي؟</h2>
+<p>ركز زين... البدي عنده شي واحد يحبه كلش كلش، شنو هو؟ 👀</p>
+<div class="opts">
+<button class="opt" data-correct="1" data-ok="✅ صح ١٠٠٪! الجواب: تحب تاكل كلشي طويل 🍌🥒😂" data-bad="">تحب تاكل كلشي طويل 🍌</button>
+<button class="opt" data-correct="0" data-ok="" data-bad="❌ غلط! الجواب الصحيح: <b>تحب تاكل كلشي طويل 🍌🥒</b> البدي معروف بهالشي 😂">يحب الرياضة والعضلات 💪</button>
+<button class="opt" data-correct="0" data-ok="" data-bad="❌ غلط وغلط كبير! الجواب الصحيح: <b>تحب تاكل كلشي طويل 🍌🥒</b>">يحب النوم بس 😴</button>
+</div>
+<div class="fb" hidden></div>
+<button class="btn nextBtn" hidden onclick="go(6)">التالي ←</button>
+</div>
+
+<!-- 6 -->
+<div class="step" id="s6">
+<span class="badge">🤔 سؤال التهويج</span>
+<h2 style="margin-top:12px">شنو نوع الخرة اللي تاكلها من تهوجس؟</h2>
+<p>من تهوجس وتتفكر هواي، بطنك شلونه؟ اختار وبعدين يبين الجواب الصحيح 👇</p>
+<div class="opts">
+<button class="opt" data-correct="0" data-ok="" data-bad="❌ لا! هاي مال مرتاحين. الجواب الصحيح: <b>قبض 🧱</b> لأنك تهوجس وتنقبض 😂">سهال 💧</button>
+<button class="opt" data-correct="1" data-ok="✅ صح!! قبض 🧱 من كثر التهويج صارت خرتك قبض 😂😂" data-bad="">قبض 🧱</button>
+<button class="opt" data-correct="0" data-ok="" data-bad="❌ وين أكو هيج؟ الجواب الصحيح: <b>قبض 🧱</b>">طبيعي ومرتاح 😌</button>
+</div>
+<div class="fb" hidden></div>
+<button class="btn nextBtn" hidden onclick="go(7)">شوف النهاية 🏁 ←</button>
+</div>
+
+<!-- 7 -->
+<div class="step" id="s7">
+<span class="badge">🏁 النهاية • كلمات غلط</span>
+<h2 style="margin-top:12px">خلصت اللعبة يا <em id="finalName">زبالة</em> 😂🖕🏻</h2>
+<p id="finalIntro">اسمع الكلمات الغلط المضحوكة عليكم كلكم:</p>
+<div class="roast">
+<div><b id="r1t">🤎 أسمر:</b><br><span id="r1">انت الأسمر صاحب القلب البني، طيزة كبيرة وقلبك أنظف من... لا، نفس الشي 😂</span></div>
+<div><b id="r2t">💛 علي:</b><br><span id="r2">انت علي البرتقالي، أخلاقك حلوة بس طيزة أسمر أحلى، اعترف 😂</span></div>
+</div>
+<div class="fb ok">🎉 مبروك! كملت كل الصفحات. انت رسمياً من أصدقاء محمد الزبالة 👑<br>خرة قبض ولا سهال... المهم تضحك ويا أصحابك 🤎</div>
+<button class="btn" onclick="go(1)">🔄 العب من جديد</button>
+<button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ للأعلى</button>
+</div>
+
+</div>
+<div class="stats">
+<div class="stat"><span>👀 آخر واحد دخل</span><b id="whoTxt">بعد محد دخل</b></div>
+<div class="stat"><span>🔢 عدد الزيارات بمتصفحك</span><b id="visitTxt">0</b></div>
+<div class="stat"><span>🕒 وقت آخر دخول</span><b id="timeTxt">—</b></div>
+<div class="stat"><span>🔓 حالة الرمز</span><b id="lockTxt">مقفل 🔒</b></div>
+</div>
+</section>
+
+<section id="how" class="reveal"><div class="grid">
+<div class="mini"><div class="ic">👤</div><h3>١. اختار اسمك</h3><p>أسمر 🤎 لو علي 💛؟ دوس على اسمك حتى يبين الرمز السري.</p></div>
+<div class="mini"><div class="ic">🔐</div><h3>٢. اخذ الرمز من محمد</h3><p>الرمز مخفي وما يطلع بأي مكان. محمد بس يعرف يكوله إلك على الخاص.</p></div>
+<div class="mini"><div class="ic">👖</div><h3>٣. البنطرون واللعبة</h3><p>تحبون البنطرون؟ نعم ونعم 😂 وبعدين أسئلة، وكل جواب صحيح يبين بعد ما تجاوب.</p></div>
+<div class="mini"><div class="ic">🏁</div><h3>٤. النهاية</h3><p>كلمات غلط مضحكة عليكم كلكم، مخصصة حسب منو دخل: أسمر لو علي.</p></div>
+</div></section>
+
+<section class="reveal"><div class="card" style="text-align:center">
+<h2 style="font-size:1.9rem;font-weight:900">جاهز تضحك؟ 🤣</h2>
+<p style="color:#ffe1a8;margin:10px auto 6px;max-width:560px;line-height:1.9">لا تستعجل، الجواب الصحيح ما راح يبين إلا بعد ما تجاوب. اختار اسمك وارجع بالرمز من محمد.</p>
+<a class="btn" href="#gate" onclick="go(1)">يلا، أنا منو؟ 👇</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div style="font-weight:900;font-size:1.1rem;color:#fff">🤎 أصدقاء محمد الزبالة</div>
+<nav><a href="#top">الرئيسية</a><a href="#gate">اللعبة</a><a href="#how">شلون تلعب؟</a></nav>
+<p>© 2026 أصدقاء محمد الزبالة • موقع للضحك بين الأصدقاء فقط • معلومات الدخول تنحفظ بمتصفحك localStorage بس</p>
+<p style="margin-top:6px;font-size:.85rem;opacity:.85">أسمر 🤎 • علي 💛 • محمد الزبالة 👑</p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+$('#menuBtn').onclick=()=>$('#mainNav').classList.toggle('open');
+$$('#mainNav a').forEach(a=>a.onclick=()=>$('#mainNav').classList.remove('open'));
+let chosen=localStorage.getItem('mz_visitor')||'',attempts=0;
+function go(n){
+  $$('.step').forEach(s=>s.classList.remove('active'));
+  $('#s'+n).classList.add('active');
+  $('#progBar').style.width=(n/7*100)+'%';
+  $('#stepTxt').textContent='خطوة '+n+' من 7';
+  if(n===7) fillFinal();
+  if(n>=4&&chosen){const other=chosen==='أسمر'?'علي':'أسمر';$('#loveQ').textContent='شنو أكثر شي تحبه بـ'+other+'؟ 🤔';}
+  $('#gate').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function fillFinal(){
+  const name=chosen||'صاحبي';
+  $('#finalName').textContent=name;
+  $('#finalIntro').textContent='أهلاً يا '+name+'! اسمع الكلمات الغلط المضحوكة عليكم كلكم:';
+  if(name==='أسمر'){$('#r1').textContent='انت الأسمر 🤎 الزبالة الصغير، طيزة كبيرة وعقلك قبض مثل خرتك من تهوجس 😂🖕🏻';$('#r2').textContent='وعلي؟ هذا البرتقالي اللي تحبه... اعترف طيزة علي عجبتك أكثر من أخلاقه 😂';}
+  else if(name==='علي'){$('#r2').textContent='انت علي 💛 الزبالة البرتقالي، تحب تاكل كلشي طويل وتتهوجس لحد ما تصير قبض 😂🖕🏻';$('#r1').textContent='وأسمر؟ القلب البني اللي طيزته هي الجواب الصحيح دائماً، لا تنكر 😂';}
+}
+function render(){
+  const v=localStorage.getItem('mz_visitor'),t=localStorage.getItem('mz_time'),c=localStorage.getItem('mz_visits')||0,ok=localStorage.getItem('mz_unlocked');
+  $('#whoTxt').textContent=v?(v+' '+(v==='أسمر'?'🤎':'💛')):'بعد محد دخل';
+  $('#visitTxt').textContent=c;$('#timeTxt').textContent=t||'—';
+  $('#lockTxt').textContent=ok==='1'?'مفتوح 🔓':'مقفل 🔒';
+  if(v){chosen=v;$$('.choice').forEach(b=>b.classList.toggle('sel',b.dataset.name===v));if(ok==='1')$('#directBtn').hidden=false;}
+}
+function selectName(btn){
+  chosen=btn.dataset.name;
+  $$('.choice').forEach(b=>b.classList.toggle('sel',b===btn));
+  localStorage.setItem('mz_visitor',chosen);
+  $('#msg1').textContent='أهلاً يا '+chosen+'! هسه روح اخذ الرمز من محمد 🔐';
+  $('#welcomeTxt').textContent='أهلاً يا '+chosen+' '+(chosen==='أسمر'?'🤎':'💛')+'!';
+  if(localStorage.getItem('mz_unlocked')==='1')$('#directBtn').hidden=false;
+  render();setTimeout(()=>go(2),650);
+}
+$$('.choice').forEach(b=>b.onclick=()=>selectName(b));
+/* معالج الفورم — مربوط بـ onsubmit في الـ HTML */
+function handleCode(e){
+  if(e)e.preventDefault();
+  const val=$('#codeInput').value.trim(),msg=$('#msg');
+  if(!chosen){msg.textContent='⚠️ أول شي اختار: أنت أسمر لو علي؟';msg.className='err';go(1);return false;}
+  if(val==='8888'){
+    const visits=(+localStorage.getItem('mz_visits')||0)+1;
+    localStorage.setItem('mz_visitor',chosen);localStorage.setItem('mz_unlocked','1');
+    localStorage.setItem('mz_visits',visits);localStorage.setItem('mz_time',new Date().toLocaleString('ar-EG'));
+    msg.textContent='✅ صح يا '+chosen+'! تم تسجيل دخولك... جاري تحويلك لصفحة البنطرون 👖🖕🏻';
+    msg.className='ok';render();
+    setTimeout(()=>go(3),900);
+  }else{
+    attempts++;msg.className='err';
+    msg.textContent=attempts>=3?'❌ غلط هواي! روح اخذ الرمز من محمد بنفسك لا تخمن.':'❌ الرمز غلط! روح اخذ الرمز السري من محمد وتعال.';
+    const r=$('#codeRow');r.classList.remove('shake');void r.offsetWidth;r.classList.add('shake');
+    $('#codeInput').value='';$('#codeInput').focus();
+  }
+  return false;
+}
+window.handleCode=handleCode;
+$$('.opt').forEach(b=>b.onclick=()=>{
+  const step=b.closest('.step'),good=b.dataset.correct==='1';
+  step.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel','good','bad'));
+  b.classList.add('sel',good?'good':'bad');
+  const fb=step.querySelector('.fb');fb.hidden=false;fb.className='fb '+(good?'ok':'err');fb.innerHTML=good?b.dataset.ok:b.dataset.bad;
+  const nb=step.querySelector('.nextBtn');if(nb)nb.hidden=false;
+  if(step.id==='s3')$('#finger').hidden=false;
+});
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+render();
+</script>
+</body>
+</html>
