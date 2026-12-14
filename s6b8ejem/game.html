@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أصدقاء محمد الزبالة 🤎 | اللعبة</title>
+<meta name="description" content="لعبة أصدقاء محمد الزبالة - تحبون البنطرون؟ وشنو أكثر شي يحبه أسمر وعلي">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤎</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:#0f0905;color:#fff;overflow-x:hidden;background-image:radial-gradient(circle at 15% 0%,#5a2c0a66,transparent 35%),radial-gradient(circle at 90% 20%,#ff7a0022,transparent 30%),linear-gradient(#120b06,#090605)}
+.wrap{width:min(1120px,92%);margin:auto}
+a{text-decoration:none;color:inherit}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:50;background:rgba(15,9,5,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ff8c2a2e}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;position:relative}
+.logo{display:flex;gap:10px;align-items:center;line-height:1.15;font-weight:800}
+.logo .heart{width:52px;height:52px;display:grid;place-items:center;font-size:30px;background:linear-gradient(145deg,#3a1e08,#1c1006);border:1px solid #ff8c2a55;border-radius:16px;animation:float 3s ease-in-out infinite}
+.logo b{color:#ffb347;font-size:18px}
+.logo small{color:#ffd9a0;font-size:13px}
+.links{display:none;position:absolute;top:78px;right:0;left:0;background:#1d1208;border:1px solid #ff8c2a44;border-radius:20px;padding:12px;flex-direction:column;gap:6px;box-shadow:0 20px 40px #0009}
+.links.open{display:flex}
+.links a{padding:13px 16px;border-radius:14px;font-weight:800}
+.links a:hover,.links a.active{background:linear-gradient(90deg,#ff7a00,#ffb300);color:#201005}
+#menuBtn{width:48px;height:48px;border-radius:14px;border:1px solid #ff8c2a66;background:#2a180a;color:#fff;font-size:24px;cursor:pointer}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+@keyframes pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}70%{transform:scale(1.15) rotate(5deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.hero{text-align:center;padding:52px 0 26px}
+.badge{display:inline-block;background:#ff7a0022;border:1px solid #ffb34766;color:#ffcf87;padding:8px 16px;border-radius:999px;font-weight:900;font-size:14px}
+.hero h1{font-size:clamp(38px,8vw,72px);line-height:1.15;font-weight:900;margin:18px 0}
+.hero h1 span{background:linear-gradient(90deg,#ffb300,#ff6a00,#ffd93d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#e8d5bd;font-size:18px;line-height:1.9;max-width:720px;margin:auto}
+.stats{display:grid;grid-template-columns:1fr;gap:12px;margin:28px auto;max-width:760px}
+.stat{background:linear-gradient(145deg,#2a180acc,#150d06);border:1px solid #ff8c2a33;border-radius:20px;padding:16px}
+.stat small{display:block;color:#ffb87a;font-weight:800}
+.stat b{font-size:19px}
+.whoBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.btn{font-family:'Cairo';border:0;cursor:pointer;font-weight:900;border-radius:999px;padding:15px 28px;font-size:18px;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97)}
+.btn.yellow{background:linear-gradient(90deg,#ffd93d,#ff8c00);color:#2b1500;box-shadow:0 10px 25px #ff7a0033}
+.btn.fire{background:linear-gradient(90deg,#ff6a00,#ff2e00);color:#fff;box-shadow:0 10px 25px #ff450055}
+.btn.dark{background:#2e1c0d;color:#ffd9a0;border:1px solid #ff8c2a55}
+.btn.sel{background:#fff;color:#7a2e00;outline:3px solid #ffb300}
+.note{font-size:14px!important;color:#c9a77e!important;margin-top:14px!important}
+section.block{padding:26px 0}
+.card{background:linear-gradient(150deg,#2b1a0c,#140d07);border:1px solid #ff8c2a38;border-radius:30px;padding:30px 20px;text-align:center;box-shadow:0 25px 50px #0008;position:relative;overflow:hidden}
+.card:before{content:"🤎";position:absolute;left:14px;top:10px;font-size:28px;opacity:.5}
+.step{display:inline-block;background:#ffb300;color:#3a1c00;font-weight:900;padding:7px 16px;border-radius:999px;font-size:14px}
+.big{font-size:88px;margin:14px 0 4px;animation:float 2.6s ease-in-out infinite}
+.card h2{font-size:clamp(30px,6vw,48px);font-weight:900;line-height:1.3}
+.card p{color:#ecd8bb;line-height:1.9;font-size:17px;max-width:640px;margin:10px auto}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.yes{font-size:24px;padding:18px 44px}
+.finger{margin-top:26px;background:#00000055;border:2px dashed #ffb30088;border-radius:24px;padding:24px;animation:pop .5s ease}
+.fingerEmoji{font-size:clamp(90px,20vw,140px);line-height:1.1;filter:drop-shadow(0 15px 20px #ff7a0044)}
+.finger h3{font-size:30px;color:#ffd93d}
+.opts{display:grid;gap:14px;margin-top:24px}
+.opt{font-family:'Cairo';background:#1f1308;border:2px solid #ff8c2a44;color:#fff;border-radius:22px;padding:20px;font-size:22px;font-weight:900;cursor:pointer;transition:.2s}
+.opt:hover{border-color:#ffb300;transform:translateY(-3px)}
+.opt.correct{background:linear-gradient(90deg,#ffb300,#ff7a00);color:#2a1500;border-color:#fff;animation:pop .4s ease}
+.opt.wrong{background:#5a1111;border-color:#ff4d4d;animation:shake .4s ease}
+.msg{margin-top:20px;min-height:56px;background:#ffb30018;border:1px solid #ffb30044;border-radius:18px;padding:15px;line-height:1.8;font-weight:800;color:#ffe2ae}
+.result{margin-top:20px;background:linear-gradient(90deg,#ff7a00,#ffb300);color:#2b1500;border-radius:24px;padding:22px;animation:pop .5s ease}
+.result b{font-size:26px}
+.cta{text-align:center;padding:34px 0 60px}
+.cta h2{font-size:clamp(30px,6vw,46px);font-weight:900}
+.cta p{color:#e8d5bd;line-height:1.9;margin:12px auto 22px;max-width:620px}
+.cta .row{margin-top:16px}
+.how{display:grid;gap:12px;margin-top:24px;text-align:right}
+.how div{background:#ffffff0d;border:1px solid #ffffff18;border-radius:18px;padding:16px;line-height:1.8}
+footer{border-top:1px solid #ff8c2a33;background:#0a0603;padding:36px 0 18px;color:#d8bd98}
+.foot{display:grid;gap:24px}
+footer b{color:#fff}
+.flinks{display:flex;flex-direction:column;gap:9px}
+.flinks a:hover{color:#ffb300}
+.copy{text-align:center;border-top:1px solid #ffffff14;margin-top:26px;padding-top:16px;font-size:14px}
+@media(min-width:768px){
+#menuBtn{display:none}
+.links{display:flex!important;position:static;background:none;border:0;box-shadow:none;flex-direction:row;padding:0}
+.stats{grid-template-columns:repeat(3,1fr)}
+.opts{grid-template-columns:repeat(3,1fr)}
+.card{padding:44px}
+.how{grid-template-columns:repeat(3,1fr)}
+.foot{grid-template-columns:1.4fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav wrap">
+<a class="logo" href="index.html"><span class="heart">🤎</span><span><small>أصدقاء</small><br><b>محمد الزبالة</b></span></a>
+<button id="menuBtn" aria-label="القائمة">☰</button>
+<div class="links" id="links">
+<a href="index.html">🏠 الرئيسية</a>
+<a href="gate.html">🔐 بوابة الرمز</a>
+<a href="game.html" class="active">🎮 اللعبة</a>
+<a href="jokes.html">😂 النكت</a>
+</div>
+</nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero wrap">
+<div class="badge">الصفحة الثالثة • game.html 🎮</div>
+<h1>تحبون <span>البنطرون؟</span> 👖<br>يلا نلعب ونشوف!</h1>
+<p>هاي صفحة اللعبة لأصدقاء محمد الزبالة 🤎<br>جاوب على السؤال الأول، وبعدين العب لعبة <b>«شنو أكثر شي يحبه؟»</b> وجوابك راح يتغير حسب أنت أسمر لو علي!</p>
+
+<div class="stats">
+<div class="stat"><small>🧑 اللاعب الحالي</small><b id="who">ما مختار بعد</b></div>
+<div class="stat"><small>👀 عدد زياراتك لهاي الصفحة</small><b id="visits">1</b></div>
+<div class="stat"><small>🕰️ آخر دخول</small><b id="lastVisit">—</b></div>
+</div>
+
+<p style="font-weight:900;font-size:20px">أنت منو؟ اختار حتى نعرف جوابك:</p>
+<div class="whoBtns">
+<button class="btn dark" id="pickAsmar" data-p="asmar">🙋🏽‍♂️ أنا أسمر</button>
+<button class="btn dark" id="pickAli" data-p="ali">🙋🏽‍♂️ أنا علي</button>
+</div>
+<p class="note">اختيارك ينحفظ في متصفحك فقط (localStorage) حتى الصفحات كلها تعرف انت منو.</p>
+</section>
+
+<!-- STEP 1 PANTS -->
+<section class="block wrap" id="step1">
+<div class="card">
+<div class="step">الخطوة ١ من اللعبة</div>
+<div class="big">👖</div>
+<h2>تحبون البنطرون؟</h2>
+<p>سؤال سهل وما بيه تفكير 😂<br>الخيارين نفس الشي... اختار واحد وشوف المفاجأة!</p>
+<div class="row">
+<button class="btn yellow yes">نعم 👍</button>
+<button class="btn fire yes">نعم 😎</button>
+</div>
+
+<div id="finger" class="finger" hidden>
+<div class="fingerEmoji">🖕🏻</div>
+<h3>هاهاها! هاي إلكم! 😂🖕🏻</h3>
+<p>محمد الزبالة يكول: <b>"تحبون البنطرون؟ شوفوا هذا الجواب!"</b><br>ضحكوا شوية... وبعدين كملوا للعبة الجاية 👇</p>
+<a href="#step2" class="btn yellow">يلا للعبة الثانية ↓</a>
+</div>
+</div>
+</section>
+
+<!-- STEP 2 GAME -->
+<section class="block wrap" id="step2">
+<div class="card">
+<div class="step">الخطوة ٢ • اللعبة</div>
+<div class="big">🎲</div>
+<h2>شنو أكثر شي يحبه؟ 🤔</h2>
+<p id="gameHint">اختار أنت منو من الأعلى 👆 وبعدين اختار جوابك.<br>إذا أنت <b>أسمر</b> الجواب يخص علي، وإذا أنت <b>علي</b> الجواب يخص أسمر!</p>
+
+<div class="opts">
+<button class="opt" data-val="ali">طيز علي 🍑</button>
+<button class="opt" data-val="asmar">طيز أسمر 🍑</button>
+<button class="opt" data-val="none">لا شي... بطن محمد 😂</button>
+</div>
+
+<div class="msg" id="msg">👆 دوس على واحد من الأجوبة وشوف إذا صح لو غلط!</div>
+
+<div class="row">
+<button class="btn dark" id="revealBtn">👀 انطيني الجواب الصح</button>
+</div>
+
+<div id="result" class="result" hidden>
+<div style="font-size:42px">🎉🏆🎉</div>
+<b id="correctAnswer">الجواب الصحيح: —</b>
+<p style="color:#5a2c00;margin-top:6px">صح عليك! أنت ذكي وذاكرتك قوية 😂🤎</p>
+</div>
+
+<div class="how">
+<div><b>🟠 إذا أنت أسمر</b><br>جوابك الصحيح هو: <b>طيز علي</b></div>
+<div><b>🟡 إذا أنت علي</b><br>جوابك الصحيح هو: <b>طيز أسمر</b></div>
+<div><b>🔄 غيرت رأيك؟</b><br>دوس «أنا أسمر» أو «أنا علي» من الأعلى ويتبدل الجواب فوراً.</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta wrap">
+<div class="badge">باقي الضحك بالقادم 😂</div>
+<h2 style="margin-top:14px">خلصت اللعبة؟ لا توكف هنا!</h2>
+<p>بالصفحة الرابعة jokes.html راح تلگى أسئلة البدي والخرة والكلمات الغلط...<br>جهز روحك للضحك الممنوع 😂🤎</p>
+<div class="row">
+<a href="jokes.html" class="btn fire" style="font-size:20px;padding:18px 36px">روح لصفحة النكت 😂 ←</a>
+<button class="btn dark" id="restartBtn">🔄 إعادة اللعب من البداية</button>
+</div>
+<p class="note">منو دخل؟ الموقع ساكن، فما يكدر يعرف الزوار الحقيقيين من بعيد. اللي يظهر هنا هو آخر اختيار ووقت الزيارة المحفوظ على نفس هذا الجهاز والمتصفح.</p>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="logo" href="index.html"><span class="heart">🤎</span><span><small>أصدقاء</small><br><b>محمد الزبالة</b></span></a>
+<p style="margin-top:12px;line-height:1.8">موقع ضحك بين الأصدقاء فقط.<br>لا زعل، لا مشاكل... بس وناسة 🤎</p>
+</div>
+<div>
+<b>صفحات الموقع</b>
+<div class="flinks" style="margin-top:12px">
+<a href="index.html">🏠 الرئيسية - index.html</a>
+<a href="gate.html">🔐 بوابة الرمز - gate.html</a>
+<a href="game.html">🎮 اللعبة - game.html</a>
+<a href="jokes.html">😂 النكت - jokes.html</a>
+</div>
+</div>
+<div>
+<b>📱 منو دخل على هذا الجهاز؟</b>
+<p style="margin-top:12px;line-height:1.9">اللاعب: <b id="footWho">—</b><br>آخر دخول: <b id="footTime">—</b><br><small>محفوظ في متصفحك (localStorage) فقط.</small></p>
+</div>
+</div>
+<div class="copy">🤎 أصدقاء محمد الزبالة © 2025 • صنع للضحك مو للزعل 😂🖕🏻</div>
+</div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+$("#menuBtn").onclick=()=>$("#links").classList.toggle("open");
+$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+
+// زيارة وحفظ اللاعب
+let visits=(parseInt(localStorage.getItem("visits")||0)+1);
+localStorage.setItem("visits",visits);
+let now=new Date().toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"});
+localStorage.setItem("lastVisit",now);
+let player=localStorage.getItem("player")||"";
+const names={asmar:"أسمر",ali:"علي"};
+
+function render(){
+  let other=player==="asmar"?"ali":player==="ali"?"asmar":"";
+  let label=player?names[player]:"ما مختار بعد";
+  $("#who").textContent=player?(player==="asmar"?"🙋🏽‍♂️ أسمر":"🙋🏽‍♂️ علي"):"ما مختار بعد";
+  $("#visits").textContent=visits;
+  $("#lastVisit").textContent=now;
+  $("#footWho").textContent=label;
+  $("#footTime").textContent=now;
+  $("#pickAsmar").classList.toggle("sel",player==="asmar");
+  $("#pickAli").classList.toggle("sel",player==="ali");
+  if(player){
+    $("#gameHint").innerHTML=`أنت <b style="color:#ffd93d">${names[player]}</b> 🤎<br>أكثر شي تحبه هو جواب يخص <b style="color:#ffd93d">${names[other]}</b>... اختاره إذا تعرف!`;
+    $("#correctAnswer").textContent="الجواب الصحيح: طيز "+names[other]+" 🍑";
+  }else{
+    $("#gameHint").innerHTML=`اختار أنت منو من الأعلى 👆 وبعدين اختار جوابك.<br>إذا أنت <b>أسمر</b> الجواب يخص علي، وإذا أنت <b>علي</b> الجواب يخص أسمر!`;
+  }
+}
+function setPlayer(p){
+  player=p;localStorage.setItem("player",p);localStorage.setItem("lastVisit",new Date().toLocaleString("ar-EG",{dateStyle:"medium",timeStyle:"short"}));
+  $$(".opt").forEach(b=>b.classList.remove("correct","wrong"));
+  $("#result").hidden=true;$("#msg").textContent=`تمام! أنت ${names[p]} 🤎 هسه اختار جوابك باللعبة 👇`;
+  render();
+}
+$("#pickAsmar").onclick=()=>setPlayer("asmar");
+$("#pickAli").onclick=()=>setPlayer("ali");
+render();
+
+// الخطوة 1: البنطرون
+$$(".yes").forEach(b=>b.onclick=()=>{
+  let f=$("#finger");f.hidden=false;
+  f.scrollIntoView({behavior:"smooth",block:"center"});
+  $("#msg").textContent="😂 شفت الجواب؟ هسه يلا للعبة الثانية: شنو أكثر شي يحبه؟";
+});
+
+// الخطوة 2: اللعبة
+$$(".opt").forEach(btn=>btn.onclick=()=>{
+  if(!player){$("#msg").innerHTML="⚠️ أول شي اختار أنت منو من الأعلى: <b>أسمر</b> لو <b>علي</b>؟ حتى نعرف جوابك الصحيح!";window.scrollTo({top:0,behavior:"smooth"});return;}
+  let correct=player==="asmar"?"ali":"asmar";
+  $$(".opt").forEach(b=>b.classList.remove("correct","wrong"));
+  if(btn.dataset.val===correct){
+    btn.classList.add("correct");$("#result").hidden=false;
+    $("#msg").innerHTML=`🎉 صححح! الجواب الصحيح <b>طيز ${names[correct]}</b>... شلون عرفت؟ 😂🍑`;
+  }else{
+    btn.classList.add("wrong");
+    $("#msg").innerHTML=`❌ غلط يا ${names[player]}! 😂 مو هذا... الجواب يخص <b>${names[correct]}</b> مو ${btn.textContent.trim()} حاول مرة ثانية!`;
+  }
+});
+$("#revealBtn").onclick=()=>{
+  if(!player){$("#msg").textContent="⚠️ اختار أول شي أنت منو: أسمر لو علي 👆";return;}
+  let correct=player==="asmar"?"ali":"asmar";
+  $$(".opt").forEach(b=>b.classList.toggle("correct",b.dataset.val===correct));
+  $("#result").hidden=false;
+  $("#msg").innerHTML=`👀 الجواب الصحيح إلك يا <b>${names[player]}</b> هو: <b>طيز ${names[correct]}</b> 🍑`;
+};
+$("#restartBtn").onclick=()=>{
+  $("#finger").hidden=true;$("#result").hidden=true;
+  $$(".opt").forEach(b=>b.classList.remove("correct","wrong"));
+  $("#msg").textContent="👆 دوس على واحد من الأجوبة وشوف إذا صح لو غلط!";
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+</body>
+</html>
