@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>أصدقاء محمد الزبالة | أسمر ❤️ علي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#FFD600;--r:#FF1E2D;--bg:#050505;--card:#111;--line:#2a2a2a}
+html{scroll-behavior:smooth}body{font-family:'Cairo',sans-serif;background:radial-gradient(800px 400px at 50% -50px,#3a3000 0%,transparent 60%),radial-gradient(600px 300px at 90% 30%,#3d0008 0%,transparent 60%),var(--bg);color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font-family:inherit}
+.warn{height:14px;background:repeating-linear-gradient(-45deg,var(--y) 0 18px,#0a0a0a 18px 36px);border-block:2px solid #000}
+header{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.94);backdrop-filter:blur(10px);border-bottom:2px solid var(--y)}
+.nav{max-width:1120px;margin:auto;padding:11px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.1rem}.logo i{font-style:normal;background:var(--y);width:43px;height:43px;display:grid;place-items:center;border-radius:12px;font-size:23px;transform:rotate(-4deg)}
+.logo small{display:block;color:var(--y);font-size:.65rem}
+.links{display:flex;gap:7px;flex-wrap:wrap}.links a{padding:8px 13px;border-radius:999px;border:1px solid var(--line);font-weight:800;font-size:.88rem;background:#101010;cursor:pointer}
+.links a:hover{border-color:var(--y);color:var(--y)}.links a.active{background:var(--y);color:#000}
+.menuBtn{display:none;background:var(--r);color:#fff;border:0;width:45px;height:41px;border-radius:11px;font-size:21px;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+.view{display:none}.view.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:42px 0 16px}
+.badge{display:inline-flex;background:#1a1a1a;border:2px dashed var(--y);color:var(--y);padding:7px 15px;border-radius:999px;font-weight:900;font-size:.88rem;transform:rotate(-1deg)}
+h1{font-size:clamp(2.3rem,9vw,5rem);line-height:1.08;font-weight:900;margin:16px 0 8px;text-shadow:0 0 28px rgba(255,214,0,.3)}
+h1 .yl{color:var(--y)}h1 .rd{color:var(--r)}
+.sub{max-width:680px;margin:10px auto;color:#ddd;font-size:clamp(1rem,3vw,1.22rem);font-weight:700;line-height:1.9}
+.duo{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 6px;max-width:720px}
+.person{flex:1;background:linear-gradient(180deg,#1b1b1b,#0d0d0d);border:3px solid #2b2b2b;border-radius:24px;padding:19px 8px 13px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.p1{transform:rotate(-3deg);border-color:var(--y)}.p2{transform:rotate(3deg);border-color:var(--r)}
+.person .av{font-size:3.1rem;display:block}.person b{font-size:clamp(1.5rem,6vw,2.4rem);font-weight:900;display:block;line-height:1.2}
+.p1 b{color:var(--y)}.p2 b{color:#ff5b6a}.person small{color:#aaa;font-weight:800}
+.heartW{text-align:center;min-width:90px}.heart{font-size:clamp(3.6rem,13vw,5.8rem);display:block;filter:drop-shadow(0 0 17px #ff1e2d);animation:beat 1s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.17) rotate(-4deg)}75%{transform:scale(1.2) rotate(4deg)}}
+.heartW span{background:var(--r);padding:5px 11px;border-radius:999px;font-weight:900;font-size:.82rem;white-space:nowrap}
+.eternal{font-weight:900;color:#ffb3ba;margin-top:7px;line-height:1.8}
+.saved{display:none;max-width:560px;margin:16px auto 0;background:#141000;border:2px solid var(--y);color:var(--y);border-radius:16px;padding:12px;font-weight:900}.saved.show{display:block}
+section{padding:20px 0}
+.qbox{background:linear-gradient(180deg,#151515,#090909);border:3px solid var(--y);border-radius:27px;padding:27px 17px;text-align:center;box-shadow:0 0 0 5px #000,0 20px 50px rgba(255,214,0,.12)}
+.qbox h2{font-size:clamp(1.9rem,7vw,3.1rem);font-weight:900}.qbox h2 em{font-style:normal;color:var(--y)}.qbox p{color:#ccc;font-weight:700;margin:8px 0 18px;line-height:1.85}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:15px;max-width:760px;margin:auto}
+.choice{border:0;cursor:pointer;border-radius:21px;padding:21px 11px;color:#fff;font-weight:900;transition:.2s;box-shadow:0 9px 0 rgba(0,0,0,.55)}
+.choice:hover{transform:translateY(-3px) scale(1.02)}.choice:active{transform:translateY(5px);box-shadow:0 4px 0 rgba(0,0,0,.55)}
+.c1{background:linear-gradient(180deg,#FFE84D,var(--y));color:#000}.c2{background:linear-gradient(180deg,#FF3B4E,#C8102E)}
+.choice .ico{font-size:2.5rem;display:block}.choice b{font-size:clamp(1.5rem,6vw,2.3rem);display:block}.choice small{font-weight:800;opacity:.88}
+.hint{margin-top:13px;font-size:.88rem;color:#999;font-weight:700}
+.grid3,.grid4{display:grid;gap:13px;margin-top:15px}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:19px;padding:18px 13px;text-align:center;transition:.2s;display:block}
+.card:hover{border-color:var(--y);transform:translateY(-3px)}.card .ic{font-size:2.3rem;display:block;margin-bottom:7px}
+.card h3{font-size:1.12rem;font-weight:900;margin-bottom:5px}.card p{color:#bbb;font-size:.9rem;line-height:1.8;font-weight:700}
+.num{width:37px;height:37px;margin:0 auto 9px;background:var(--r);border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:1.15rem;border:3px solid var(--y)}
+.secTitle{text-align:center;font-size:clamp(1.65rem,6vw,2.45rem);font-weight:900}.secTitle span{color:var(--y)}.secSub{text-align:center;color:#bbb;font-weight:700;margin-top:5px}
+.cta{text-align:center;background:radial-gradient(500px 220px at 50% 0%,#4a0008,transparent),#0d0d0d;border:2px solid #331016;border-radius:25px;padding:28px 15px;margin:8px 0 30px}
+.cta h2{font-size:clamp(1.75rem,6vw,2.5rem);font-weight:900}.cta p{color:#ccc;font-weight:700;margin:7px 0 16px}
+.btn{display:inline-block;background:var(--r);color:#fff;font-weight:900;padding:13px 26px;border-radius:999px;border:2px solid var(--y);box-shadow:0 6px 0 #7a000d;cursor:pointer;font-size:1.02rem}.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--y);color:#000;box-shadow:0 6px 0 #7a6400}.btn.dark{background:#161616;box-shadow:0 6px 0 #000}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+footer{background:#080808;border-top:2px solid var(--y);padding:24px 0 18px}.foot{max-width:1120px;margin:auto;padding:0 16px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:7px;flex-wrap:wrap}.foot nav a{border:1px solid #2a2a2a;padding:7px 12px;border-radius:999px;font-weight:800;font-size:.86rem;cursor:pointer}.foot nav a:hover{color:var(--y);border-color:var(--y)}
+.copy{text-align:center;color:#777;font-size:.83rem;font-weight:700;margin-top:15px;padding:0 16px}
+.toast{position:fixed;bottom:16px;left:50%;transform:translate(-50%,120px);background:var(--y);color:#000;font-weight:900;padding:13px 19px;border-radius:999px;z-index:99;transition:.35s;box-shadow:0 12px 30px rgba(0,0,0,.6);text-align:center;max-width:93vw}
+.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(22px);transition:.55s}.reveal.show{opacity:1;transform:none}
+.shake{animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-5px)}}
+.codeRow{display:flex;gap:9px;max-width:420px;margin:16px auto 6px}
+.codeRow input{flex:1;min-width:0;text-align:center;font-size:1.7rem;font-weight:900;letter-spacing:8px;padding:13px;border-radius:16px;border:3px solid var(--y);background:#000;color:var(--y);font-family:inherit;outline:none}
+.eye{background:#1c1c1c;color:#fff;border:2px solid var(--line);border-radius:16px;padding:0 15px;font-size:1.25rem;cursor:pointer}
+.progress{height:13px;background:#222;border-radius:999px;border:2px solid #333;overflow:hidden;max-width:520px;margin:14px auto 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--r),var(--y));width:25%;transition:.4s}
+.opts{display:grid;gap:12px;max-width:560px;margin:16px auto 0}
+.opt{border:3px solid var(--line);background:#171717;color:#fff;border-radius:17px;padding:16px;font-size:1.2rem;font-weight:900;cursor:pointer;transition:.18s}
+.opt:hover{border-color:var(--y);transform:scale(1.02)}.opt.correct{border-color:#22ff88;background:#062b18;color:#7dffb0}.opt.wrong{border-color:var(--r);background:#330008;color:#ff8f9a;opacity:.75}
+.opt:disabled{cursor:default}
+.answerBox{display:none;max-width:560px;margin:16px auto 0;background:#141000;border:2px dashed var(--y);border-radius:18px;padding:17px;font-weight:800;line-height:1.9;color:#ffe98a}
+.answerBox.show{display:block;animation:fade .3s}.finger{font-size:6rem;line-height:1.1;animation:beat .7s infinite}
+.logBox{background:#0d0d0d;border:2px solid var(--line);border-radius:20px;padding:18px}
+.logBox h3{font-weight:900;font-size:1.25rem}.logItem{border-top:1px dashed #2a2a2a;padding:8px 2px;color:#ccc;font-weight:700;font-size:.9rem}
+.miniBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+@media(max-width:760px){.menuBtn{display:block}.links{display:none;width:100%;flex-direction:column}.links.open{display:flex}.links a{text-align:center;padding:11px}.grid3,.grid4,.choices{grid-template-columns:1fr}.duo{gap:4px}.heartW{min-width:74px}}
+</style>
+</head>
+<body>
+<div class="warn"></div>
+<header><div class="nav">
+<a class="logo" href="#" onclick="go('home');return false"><i>🗑️</i><span>أصدقاء محمد الزبالة<small>ASMAR ❤️ ALI FOREVER</small></span></a>
+<button class="menuBtn" id="menuBtn" aria-label="القائمة">☰</button>
+<nav class="links" id="links">
+<a data-v="home" class="active" onclick="go('home')">🏠 الرئيسية</a>
+<a data-v="code" onclick="go('code')">🔒 الرمز السري</a>
+<a data-v="quiz" onclick="go('quiz')">🎮 الأسئلة</a>
+<a data-v="final" onclick="go('final')">💩 النهاية</a>
+</nav></div></header>
+
+<main class="wrap">
+<!-- ===== الصفحة الأولى ===== -->
+<div class="view on" id="v-home">
+<section class="hero reveal show">
+<div class="badge">⚠️ منطقة زبالة رسمية ⚠️ اضحك على مسؤوليتك 😂</div>
+<h1>أصدقاء <span class="yl">محمد</span><br><span class="rd">الزبالة</span> 🗑️</h1>
+<p class="sub">هذا مو موقع عادي... هذا موقع العصابة كلها! أسمر وعلي ومحمد، قلب واحد وضحك ما يخلص. دوس صح حتى نعرف انت منو بالضبط 👀</p>
+<div class="duo">
+<div class="person p1"><span class="av">😎</span><b>أسمر</b><small>الأسمر الرسمي ⭐</small></div>
+<div class="heartW"><span class="heart">❤️</span><span>أسمر ❤️ علي</span><div class="eternal">للأبد!</div></div>
+<div class="person p2"><span class="av">🕶️</span><b>علي</b><small>علي العظيم 🔥</small></div>
+</div>
+<p class="eternal">🖤 قلب كبير بين أسمر وعلي 🖤<br>الحب بينهم أقوى من ريحة الزبالة نفسها!</p>
+<div class="saved" id="savedBox"></div>
+</section>
+
+<section id="who" class="reveal"><div class="qbox" id="qbox">
+<div style="font-size:2.9rem">🤔</div><h2>انت <em>منو؟</em></h2>
+<p>اختار اسمك الصح، لا تكذب علينا... إحنا نعرف كلشي 😏<br>بعد الاختيار نوديك لصفحة الرمز السري فوراً.</p>
+<div class="choices">
+<button class="choice c1" onclick="pick('أسمر',this)"><span class="ico">😎</span><b>أنا أسمر</b><small>دوس هنا إذا انت أسمر</small></button>
+<button class="choice c2" onclick="pick('علي',this)"><span class="ico">🕶️</span><b>أنا علي</b><small>دوس هنا إذا انت علي</small></button>
+</div><p class="hint">اختيارك ينحفظ بهذا الجهاز حتى الأسئلة الجاية تصير إلك وحدك 🎯</p>
+</div></section>
+
+<section class="reveal"><h2 class="secTitle">شلون <span>تلعب؟</span> 🎲</h2><p class="secSub">٣ خطوات وتدخل عالم الزبالة الرسمي</p>
+<div class="grid3">
+<div class="card"><div class="num">1</div><span class="ic">👀</span><h3>اختار شخصيتك</h3><p>أسمر لو علي؟ كل واحد إله أسئلته الخاصة.</p></div>
+<div class="card"><div class="num">2</div><span class="ic">🔒</span><h3>خذ الرمز من محمد</h3><p>روح اسأل محمد عن الرمز السري وتعال اكتبه.</p></div>
+<div class="card"><div class="num">3</div><span class="ic">🎮</span><h3>جاوب وانفضح</h3><p>الجواب الصحيح يطلع بس بعد ما تجاوب. كل سؤال بصفحة!</p></div>
+</div></section>
+
+<section class="reveal"><h2 class="secTitle">شنو <span>بالداخل؟</span> 🗑️</h2><p class="secSub">كل صفحة أضحك من القبلها... استعد</p>
+<div class="grid4">
+<a class="card" onclick="go('code')"><span class="ic">🔐</span><h3>الرمز السري</h3><p>روح اخذ الرمز من محمد وتعال اكتبه هنا.</p></a>
+<a class="card" onclick="go('quiz')"><span class="ic">👖</span><h3>سؤال البنطرون</h3><p>تحبون البنطرون؟ نعم ونعم... والجواب مفاجأة 🖕🏻</p></a>
+<a class="card" onclick="go('quiz')"><span class="ic">🎮</span><h3>لعبة الأسئلة</h3><p>أسئلة خاصة بأسمر وعلي، والجواب بعد اختيارك.</p></a>
+<a class="card" onclick="go('final')"><span class="ic">💩</span><h3>النهاية</h3><p>كلمات غلط عليهم وضحك للنهاية. الختام الرسمي.</p></a>
+</div></section>
+
+<section class="cta reveal"><div style="font-size:2.5rem">🗑️❤️</div><h2>يلا... اعترف، انت منو؟</h2><p>لا تهرب. أسمر وعلي منتظريك بالصفحة الجاية مع الرمز السري 🔒</p><a class="btn" href="#who">أنا جاهز! اختار اسمي 👇</a></section>
+
+<section class="reveal"><div class="logBox">
+<h3>👀 سجل الزوار — حتى تعرف منو دخل لموقعك</h3>
+<p style="color:#aaa;font-weight:700;margin:6px 0 10px;line-height:1.8">الموقع ثابت بدون خادم، فالسجل ينحفظ بهذا الجهاز (الاسم، وقت الدخول، وشنو سوى). انسخه وابعته لمحمد واتساب أو ايميل حتى يوصله.</p>
+<div id="logMeta" style="color:var(--y);font-weight:900"></div><div id="logList"></div>
+<div class="miniBtns">
+<button class="btn y" onclick="copyLog()">📋 انسخ السجل</button>
+<button class="btn" onclick="sendLog()">✉️ ابعته لمحمد</button>
+<button class="btn dark" onclick="clearLog()">🗑️ امسح السجل</button>
+</div></div></section>
+</div>
+
+<!-- ===== الصفحة الثانية: الرمز السري ===== -->
+<div class="view" id="v-code"><section><div class="qbox" id="codeBox">
+<div style="font-size:3.4rem">🔒</div>
+<h2>الرمز <em>السري</em></h2>
+<p id="codeHello">روح اخذ الرمز السري من محمد<br>وتعال اكتبه هنا... الرمز ما يبين وانت تكتب 👀</p>
+<div class="codeRow">
+<input id="codeIn" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="الرمز السري">
+<button class="eye" onclick="toggleEye()" aria-label="إظهار الرمز">👁️</button>
+</div>
+<button class="btn" onclick="enterCode()">دخول 🚪</button>
+<p class="hint" id="codeHint">تلميح: اسأل محمد... هو عنده الرمز بس 😏</p>
+<button class="btn dark" onclick="go('home')" style="margin-top:10px">↩️ رجوع</button>
+</div></section></div>
+
+<!-- ===== صفحات الأسئلة (كل سؤال بصفحة وحده داخل الموقع) ===== -->
+<div class="view" id="v-quiz"><section><div class="qbox">
+<div id="qStep" style="color:var(--y);font-weight:900"></div>
+<div class="progress"><i id="qBar"></i></div>
+<div id="qIcon" style="font-size:3rem;margin-top:12px"></div>
+<h2 id="qTitle"></h2><p id="qSub"></p>
+<div class="opts" id="qOpts"></div>
+<div class="answerBox" id="answerBox"></div>
+<div style="margin-top:16px"><button class="btn y" id="nextBtn" style="display:none" onclick="nextQ()">السؤال الجاي 👇</button></div>
+<div class="miniBtns"><button class="btn dark" onclick="restartQ()">🔄 ابدأ من جديد</button><button class="btn dark" onclick="go('home')">🏠 الرئيسية</button></div>
+</div></section></div>
+
+<!-- ===== الصفحة السادسة: النهاية ===== -->
+<div class="view" id="v-final"><section>
+<h2 class="secTitle">النهاية <span>الرسمية</span> 💩</h2>
+<p class="secSub" id="finalSub">كلمات غلط عليهم... بس للضحك بين الأصدقاء 😂</p>
+<div class="grid3" id="roastGrid"></div>
+<div class="cta" style="margin-top:18px">
+<div style="font-size:2.4rem">🎤</div><h2>مولّد الشتيمة الرسمي</h2><p>دوس وخذ كلمة غلط جديدة عليك فوراً</p>
+<div id="roastOut" style="font-weight:900;font-size:1.35rem;color:var(--y);min-height:44px;margin-bottom:14px">جاهز؟ 😏</div>
+<button class="btn" onclick="roast()">شتيمة جديدة 🎲</button>
+<button class="btn y" onclick="qi=0;go('quiz')" style="margin-top:10px">🔄 العب الأسئلة من جديد</button>
+<button class="btn dark" onclick="go('home')" style="margin-top:10px">🏠 الرئيسية</button>
+</div></section></div>
+</main>
+
+<div class="warn"></div>
+<footer><div class="foot">
+<a class="logo" href="#" onclick="go('home');return false"><i>🗑️</i><span>أصدقاء محمد الزبالة<small>أسمر ❤️ علي</small></span></a>
+<nav><a onclick="go('home')">الرئيسية</a><a onclick="go('code')">الرمز</a><a onclick="go('quiz')">الأسئلة</a><a onclick="go('final')">النهاية</a></nav>
+<span style="color:var(--y);font-weight:900">صنع للضحك بين الأصدقاء فقط 😂</span>
+</div><p class="copy">© 2026 أصدقاء محمد الزبالة • أسمر ❤️ علي • ملف واحد يشتغل على كروم بالموبايل بدون أي خادم</p></footer>
+<div class="toast" id="toast">🎉 تم!</div>
+
+<script>
+const toast=document.getElementById('toast'),saved=document.getElementById('savedBox');
+let qi=0,attempts=0,current='home';
+const $=id=>document.getElementById(id);
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(window._t);window._t=setTimeout(()=>toast.classList.remove('show'),3400)}
+function burst(){for(let i=0;i<22;i++){let s=document.createElement('span');s.textContent=['❤️','🗑️','😂','⭐'][i%4];s.style.cssText='position:fixed;left:50%;top:40%;z-index:100;font-size:24px;pointer-events:none;transition:1s';document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform='translate('+(Math.random()*360-180)+'px,'+(Math.random()*320-160)+'px) rotate('+(Math.random()*360)+'deg) scale(0)';s.style.opacity='0'});setTimeout(()=>s.remove(),1050)}}
+/* --- تتبع الزوار (محلي، بدون خادم) --- */
+function getLog(){try{return JSON.parse(localStorage.getItem('vlog')||'[]')}catch(e){return[]}}
+function logEv(e){let a=getLog();a.push({e:e,t:new Date().toLocaleString('ar-IQ'),n:localStorage.getItem('friend')||'زائر مجهول',dev:navigator.platform||''});localStorage.setItem('vlog',JSON.stringify(a.slice(-40)));renderLog()}
+function renderLog(){let a=getLog(),v=localStorage.getItem('visits')||0;
+$('logMeta').textContent='👣 عدد مرات فتح الموقع: '+v+'  •  عدد الأحداث المسجلة: '+a.length;
+$('logList').innerHTML=a.length?a.slice(-8).reverse().map(x=>'<div class="logItem">🕒 '+x.t+' — <b style="color:#fff">'+x.n+'</b> : '+x.e+'</div>').join(''):'<div class="logItem">لسا ما في سجل... أول زائر راح يبين هنا 👀</div>'}
+function logText(){return '🗑️ سجل زوار أصدقاء محمد الزبالة\nعدد الزيارات: '+(localStorage.getItem('visits')||0)+'\n'+getLog().map(x=>x.t+' | '+x.n+' | '+x.e).join('\n')}
+function copyLog(){let t=logText();if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>showToast('📋 انسخ السجل وانرسل لمحمد واتساب ✅'))}else{prompt('انسخ السجل:',t)}}
+function sendLog(){location.href='mailto:?subject='+encodeURIComponent('زوار موقع أصدقاء محمد الزبالة')+'&body='+encodeURIComponent(logText())}
+function clearLog(){localStorage.removeItem('vlog');renderLog();showToast('🗑️ انمسح السجل')}
+/* --- الانتقال بين الصفحات (SPA داخل ملف واحد) --- */
+function go(v){
+ if((v==='quiz'||v==='final')&&!localStorage.getItem('friend')){showToast('🤔 أول شي اختار انت منو: أسمر لو علي؟');v='home';setTimeout(()=>$('who').scrollIntoView({behavior:'smooth'}),80)}
+ if(v==='quiz'&&!localStorage.getItem('codeOk')&&localStorage.getItem('friend')){showToast('🔒 لازم تدخل الرمز السري أولاً! اسأل محمد');v='code'}
+ current=v;
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+ $('v-'+v).classList.add('on');
+ document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.dataset.v===v));
+ $('links').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});
+ if(v==='code'){let n=localStorage.getItem('friend');if(n)$('codeHello').innerHTML='هلا '+n+' 👋<br>روح اخذ الرمز السري من محمد وتعال اكتبه هنا...'}
+ if(v==='quiz')renderQ();
+ if(v==='final'){let n=localStorage.getItem('friend')||'';$('finalSub').textContent=n?'كلمات غلط عليك يا '+n+'... بس للضحك بين الأصدقاء 😂':'كلمات غلط عليهم... بس للضحك بين الأصدقاء 😂'}
+ logEv('فتح صفحة: '+v);
+}
+/* --- اختيار أسمر / علي --- */
+function showSaved(){const n=localStorage.getItem('friend');if(n){saved.innerHTML='👀 رجعت؟ تم التعرف عليك: <b style="color:#fff">'+n+'</b> ❤️<br>تقدر تختار غير اسمك أو تكمل للرمز السري 🔒 <a href="#" onclick="go(\'code\');return false" style="text-decoration:underline">يلا نكمل 👇</a>';saved.classList.add('show')}}
+function pick(name,el){el.classList.add('shake');localStorage.setItem('friend',name);localStorage.removeItem('codeOk');attempts=0;qi=0;
+showToast('🎉 هلا بـ '+name+'! يلا نروح للرمز السري عند محمد 🔒');showSaved();burst();logEv('اختار شخصيته: '+name);
+setTimeout(()=>go('code'),900)}
+/* --- الرمز السري 8888 (مخفي) --- */
+function toggleEye(){let i=$('codeIn');i.type=i.type==='password'?'text':'password'}
+function enterCode(){let v=$('codeIn').value.trim();
+if(v==='8888'){localStorage.setItem('codeOk','1');$('codeBox').classList.remove('shake');showToast('🎉 صح! الرمز صحيح، أهلاً بيك بالموقع الرسمي');burst();logEv('دخل الرمز السري بنجاح');qi=0;setTimeout(()=>go('quiz'),850)}
+else{attempts++;$('codeBox').classList.add('shake');setTimeout(()=>$('codeBox').classList.remove('shake'),400);
+$('codeHint').textContent=attempts>=3?'تلميح قوي: ٤ أرقام متطابقة، واسأل محمد بعد 😏':'غلط! حاول مرة ثانية... الرمز يم محمد 🔒 ('+attempts+')';
+showToast('❌ الرمز غلط! روح اسأل محمد');logEv('حاول يدخل رمز غلط ('+attempts+')')}}
+$('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')enterCode()});
+/* --- الأسئلة: كل سؤال بصفحة، والجواب الصح يطلع بعد ما يجاوبون --- */
+function getSteps(){let n=localStorage.getItem('friend')||'أسمر';
+return[
+{ico:'👖',t:'تحبون البنطرون؟',s:'عندك خيارين... واثنينهم نفس الشي 😂',o:['نعم','نعم'],c:[1,1],r:'<div class="finger">🖕🏻</div><b>هذا هو الجواب الرسمي!</b><br>ماكو خيار ثاني، هاي هي الحقيقة.'},
+{ico:'🎮',t:'شنو أكثر شي تحبه بـ'+(n==='أسمر'?'أسمر':'علي')+'؟',s:'جاوب أول، وبعدها يطلع الجواب الصحيح 👀',o:['ضحكته الحلوة 😂','طيزة 🍑','فلوسه 💸','أكله 🍔'],c:[0,1,0,0],r:'<b>الجواب الصح: طيزة!</b><br>انكشفت خلاص... لا تنكر يا '+(n==='أسمر'?'أسمر':'علي')+' 😂'},
+{ico:'💪',t:'شنو أكثر شي يحبه البدي؟',s:'نعم لو لا؟ اختار، والجواب الصح يبين بعد اختيارك',o:['نعم','لا'],c:[1,0],r:'<b>الجواب الصح: نعم!</b><br>تحب تاكل كلشي طويل 😂 اعترف وخلاص'},
+{ico:'💩',t:'شنو نوع الخرة التاكلو من تهوجس؟',s:'كن صريح... الموقع يحفظ جوابك 👀',o:['سهال 💧','قبض 🪨'],c:[1,1],dyn:1}
+]}
+function renderQ(){let s=getSteps(),q=s[qi];if(!q)return;
+$('qStep').textContent='سؤال '+(qi+1)+' من '+s.length+' — '+(localStorage.getItem('friend')||'');
+$('qBar').style.width=((qi+1)/s.length*100)+'%';
+$('qIcon').textContent=q.ico;$('qTitle').textContent=q.t;$('qSub').textContent=q.s;$('answerBox').className='answerBox';$('answerBox').innerHTML='';$('nextBtn').style.display='none';$('qOpts').innerHTML=q.o.map((o,i)=>'<button class="opt" onclick="answer('+i+',this)">'+o+'</button>').join('')}
+function answer(i,el){let s=getSteps(),q=s[qi];document.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(q.c.includes(j))b.classList.add('correct');else if(j===i)b.classList.add('wrong')});let r=q.r;if(q.dyn)r='<b>جوابك الرسمي: '+q.o[i]+'</b><br>'+(i===0?'سهال سهال... لا تنكر، الكل يعرف 😂':'قبض قبض... شكلك صاير صلب هالأيام 😂');let ab=$('answerBox');ab.innerHTML=r;ab.classList.add('show');let nb=$('nextBtn');nb.style.display='inline-block';nb.textContent=qi===s.length-1?'روح للنهاية 💩👇':'السؤال الجاي 👇';burst();logEv('جاوب السؤال '+(qi+1)+': '+q.o[i])}
+function nextQ(){qi++;if(qi>=getSteps().length){fillFinal();go('final')}else renderQ()}
+function restartQ(){qi=0;renderQ();showToast('🔄 رجعنا من البداية!')}
+const ROASTS=['يا {n} يا زبالة رسمية... الموقع باسمك والريحة ختمك 😂','{n} مو انسان، {n} حالة زبالة ماشية على رجليها 🗑️','يا {n}، طيزة لوحدها إلها موقع خاص 😂','{n} يدخل الغرفة، الكل يفتح الشباك قبله 💨','والله يا {n} انت اختراع... مخترعينك بس للضحك 😂','{n} + بنطرون = كارثة رسمية 👖🖕🏻','لا تزعل يا {n}، هاي شتيمة محبة من العصابة ❤️'];
+function roast(){let n=localStorage.getItem('friend')||'صديقنا';$('roastOut').textContent=ROASTS[Math.floor(Math.random()*ROASTS.length)].replace(/{n}/g,n);burst()}
+function fillFinal(){let n=localStorage.getItem('friend')||'صديقنا';$('roastGrid').innerHTML=[['💩','الزبالة الرسمية','يا '+n+'... ريحة الموقع تشبهك بالضبط 😂'],['🗑️','كيس زبالة متنقل','وين ما تروح، الوسخ يلحقك وراك 🗑️'],['👑','ملك الزبالة','تاجك من القمامة وعرشك حاوية رسمية 👑']].map(x=>'<div class="card"><span class="ic">'+x[0]+'</span><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>').join('')}
+$('menuBtn').onclick=()=>$('links').classList.toggle('open');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+localStorage.setItem('visits',parseInt(localStorage.getItem('visits')||0)+1);showSaved();renderLog();logEv('دخل الموقع');fillFinal();
+</script>
+</body>
+</html>
