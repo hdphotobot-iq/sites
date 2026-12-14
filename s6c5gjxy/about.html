@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>من أنا | كروم — مصمم ومطوّر واجهات أمامية</title>
+<meta name="description" content="تعرّف على كروم: مصمم ومطوّر واجهات أمامية بخبرة تتجاوز ثماني سنوات في بناء مواقع سريعة، متجاوبة، وصديقة لمحركات البحث.">
+<meta name="keywords" content="كروم, تصميم مواقع, تطوير واجهات, HTML, CSS, JavaScript, SEO">
+<meta name="author" content="كروم">
+<meta property="og:title" content="من أنا | كروم">
+<meta property="og:description" content="ثماني سنوات في تصميم وتطوير مواقع سريعة ومتجاوبة.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="about.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#1a1a2e;--red:#b22222;--red2:#e03a3a;--light:#f5f5f5;--muted:#5c5c73}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--light);color:var(--dark);line-height:1.9;overflow-x:hidden}
+a{text-decoration:none}
+ul{list-style:none}
+.wrap{width:min(1100px,92%);margin-inline:auto}
+.burger{display:none}
+header{position:sticky;top:0;z-index:60;background:rgba(26,26,46,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.logo{color:#fff;font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:9px}
+.logo i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--red2),#7a1616);display:grid;place-items:center;font-style:normal;font-size:1.05rem}
+.logo b{color:var(--red2)}
+.menu{display:flex;gap:28px}
+.menu a{color:#cfcfe0;font-size:.98rem;font-weight:600;position:relative;padding:4px 0;transition:.3s}
+.menu a:hover,.menu a.on{color:#fff}
+.menu a::after{content:"";position:absolute;bottom:-2px;right:0;width:0;height:2px;background:var(--red2);transition:.3s}
+.menu a:hover::after,.menu a.on::after{width:100%}
+.hero{background:radial-gradient(circle at 82% 8%,rgba(178,34,34,.5),transparent 55%),linear-gradient(160deg,#1a1a2e,#0f0f1e);color:#fff;padding:78px 0 70px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}
+.tag{display:inline-block;background:rgba(178,34,34,.18);border:1px solid rgba(224,58,58,.5);color:#ffb3b3;padding:6px 18px;border-radius:99px;font-size:.84rem;font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.42;font-weight:800;margin-bottom:16px}
+h1 b{color:var(--red2)}
+.hero p{color:#b9b9cf;max-width:52ch;font-size:1.02rem}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:13px 30px;border-radius:12px;font-weight:700;font-size:.97rem;transition:.3s;border:2px solid transparent;cursor:pointer}
+.btn-red{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;box-shadow:0 12px 26px -12px rgba(178,34,34,.95)}
+.btn-red:hover{transform:translateY(-3px)}
+.btn-gh{border-color:rgba(255,255,255,.32);color:#fff}
+.btn-gh:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.avatar{width:220px;height:220px;margin-inline:auto;border-radius:50%;background:linear-gradient(135deg,var(--red),#3b0d0d);display:grid;place-items:center;font-size:4.6rem;box-shadow:0 0 0 10px rgba(178,34,34,.15),0 0 0 22px rgba(178,34,34,.07);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+section{padding:70px 0}
+.s-title{text-align:center;margin-bottom:44px}
+.s-title span{color:var(--red);font-weight:700;font-size:.88rem;letter-spacing:1px}
+.s-title h2{font-size:clamp(1.5rem,4vw,2.1rem);font-weight:800;margin:6px 0 10px}
+.s-title p{color:var(--muted);max-width:62ch;margin:auto;font-size:.96rem}
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+.about h3{font-size:1.3rem;margin-bottom:14px}
+.about p{color:#4a4a60;margin-bottom:14px;font-size:.98rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stat{background:#fff;border-radius:16px;padding:22px 14px;text-align:center;border:1px solid #ececf2;box-shadow:0 14px 34px -26px rgba(26,26,46,.8)}
+.stat b{display:block;font-size:1.8rem;color:var(--red);font-weight:800}
+.stat span{font-size:.85rem;color:#6b6b80}
+.skills{background:linear-gradient(180deg,#1a1a2e,#131326);color:#fff}
+.skills .s-title h2{color:#fff}
+.skills .s-title p{color:#a9a9c0}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 46px}
+.skill{margin-bottom:20px}
+.skill .top{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600;margin-bottom:8px}
+.skill .top em{color:#b9b9cf;font-style:normal;font-size:.85rem}
+.bar{height:9px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--red2));transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.time{position:relative;padding-inline-start:30px}
+.time::before{content:"";position:absolute;inset-block:8px;inset-inline-start:6px;width:2px;background:linear-gradient(#b22222,rgba(178,34,34,.06))}
+.item{position:relative;margin-bottom:26px;background:#fff;border-radius:14px;padding:20px 22px;border:1px solid #ececf2;box-shadow:0 16px 36px -28px rgba(26,26,46,.9)}
+.item::before{content:"";position:absolute;inset-inline-start:-30px;top:26px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid var(--light)}
+.item time{font-size:.79rem;font-weight:700;color:var(--red)}
+.item h4{margin:4px 0 6px;font-size:1.04rem}
+.item p{color:var(--muted);font-size:.92rem}
+.cta{background:linear-gradient(135deg,#b22222,#7a1616);color:#fff;text-align:center;border-radius:26px;padding:52px 26px;box-shadow:0 30px 60px -40px rgba(26,26,46,.95)}
+.cta h2{font-size:clamp(1.4rem,4vw,2rem);margin-bottom:12px}
+.cta p{color:#ffdede;max-width:56ch;margin:0 auto 26px;font-size:.98rem}
+.cta .btn{background:#fff;color:var(--red)}
+.cta .btn:hover{transform:translateY(-3px)}
+footer{background:#0f0f1e;color:#a5a5bd;padding:50px 0 20px;font-size:.92rem;margin-top:70px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer h5{color:#fff;font-size:1rem;margin-bottom:14px}
+footer li{margin-bottom:8px}
+footer a{color:#a5a5bd;transition:.3s}
+footer a:hover{color:var(--red2)}
+footer .logo{margin-bottom:12px}
+.copy{text-align:center;padding-top:18px;font-size:.84rem;color:#70708a}
+.rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:820px){
+.hero .wrap,.about,.skills-grid{grid-template-columns:1fr}
+.hero{padding:58px 0;text-align:center}
+.hero p{margin-inline:auto}
+.hero-btns{justify-content:center}
+.avatar{width:165px;height:165px;font-size:3.3rem;margin-top:6px}
+section{padding:52px 0}
+footer .cols{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:760px){
+.burger{display:block;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:26px;height:3px;background:#fff;border-radius:3px;margin:5px 0;transition:.3s}
+.menu{position:absolute;top:100%;inset-inline:0;background:#15152a;flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:.4s;border-top:1px solid rgba(255,255,255,.08)}
+.menu.open{max-height:300px;padding:12px 0}
+.menu li{padding:10px 5%}
+.menu a::after{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><i>🚀</i>كروم<b>.</b></a>
+    <button class="burger" id="burger" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="about.html" class="on">من أنا</a></li>
+      <li><a href="contact.html">تواصل</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">من أنا</span>
+      <h1>أنا <b>كروم</b>، أصنع مواقع سريعة وواضحة</h1>
+      <p>مصمم ومطوّر واجهات أمامية، أعمل منذ أكثر من ثماني سنوات على تحويل الأفكار إلى مواقع متجاوبة، خفيفة التحميل، ومتوافقة مع محركات البحث.</p>
+      <div class="hero-btns">
+        <a href="contact.html" class="btn btn-red">لنعمل معًا</a>
+        <a href="#skills" class="btn btn-gh">شاهد مهاراتي</a>
+      </div>
+    </div>
+    <div class="avatar">👨‍💻</div>
+  </div>
+</section>
+
+<!-- ===== نبذة ===== -->
+<section id="about">
+  <div class="wrap">
+    <div class="s-title rv">
+      <span>نبذة</span>
+      <h2>خلفية عملية لا نظريات فقط</h2>
+      <p>أعمل مع الشركات الناشئة والعلامات التجارية الصغيرة والمتوسطة، من أول رسم للفكرة حتى النشر والدعم بعد التسليم.</p>
+    </div>
+    <div class="about">
+      <div class="rv">
+        <h3>رحلتي في سطور</h3>
+        <p>بدأت بتصميم صفحات ثابتة بـ HTML و CSS، ثم انتقلت إلى بناء واجهات تفاعلية بـ JavaScript الحديثة، وعملت خلالها على مواقع تعليمية ومتاجر إلكترونية ولوحات تحكم.</p>
+        <p>أؤمن أن الموقع الجيد يبدأ من السرعة: كل ١٠٠ مللي ثانية تأخير تعني عميلًا محتملًا ضائعًا. لذلك أبني صفحات خفيفة بلا مكتبات ثقيلة، وأقيس الأداء قبل التسليم.</p>
+        <p>أعمل اليوم عن بُعد مع عملاء من الخليج ومصر وأوروبا، وأتابع مقاييس الزيارات بعد الإطلاق لأحوّل الأرقام إلى تحسينات حقيقية.</p>
+      </div>
+      <div class="stats rv">
+        <div class="stat"><b data-n="8" data-s="+">0</b><span>سنوات خبرة</span></div>
+        <div class="stat"><b data-n="120" data-s="+">0</b><span>مشروع مُسلَّم</span></div>
+        <div class="stat"><b data-n="45" data-s="+">0</b><span>عميل سعيد</span></div>
+        <div class="stat"><b data-n="98" data-s="%">0</b><span>نسبة الرضا</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المهارات ===== -->
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="s-title rv">
+      <span>المهارات</span>
+      <h2>أدوات أعمل بها كل يوم</h2>
+      <p>مزيج من التصميم والبرمجة وتحسين الأداء، يجعل التسليم أسرع والنتيجة أكثر استقرارًا.</p>
+    </div>
+    <div class="skills-grid rv">
+      <div class="skill"><div class="top"><span>HTML5 والبنية الدلالية</span><em>٩٦٪</em></div><div class="bar"><i data-w="96%"></i></div></div>
+      <div class="skill"><div class="top"><span>CSS3 والتخطيط المتجاوب</span><em>٩٤٪</em></div><div class="bar"><i data-w="94%"></i></div></div>
+      <div class="skill"><div class="top"><span>JavaScript الحديثة</span><em>٩٠٪</em></div><div class="bar"><i data-w="90%"></i></div></div>
+      <div class="skill"><div class="top"><span>تحسين محركات البحث التقني</span><em>٨٨٪</em></div><div class="bar"><i data-w="88%"></i></div></div>
+      <div class="skill"><div class="top"><span>الأداء وتحسين السرعة</span><em>٩٢٪</em></div><div class="bar"><i data-w="92%"></i></div></div>
+      <div class="skill"><div class="top"><span>Figma وتجربة المستخدم</span><em>٨٥٪</em></div><div class="bar"><i data-w="85%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== المسار المهني ===== -->
+<section id="journey">
+  <div class="wrap">
+    <div class="s-title rv">
+      <span>المسار</span>
+      <h2>محطات مهنية مختصرة</h2>
+      <p>كل مرحلة أضافت شيئًا جديدًا: من إتقان الأساسيات، إلى قيادة مشاريع كاملة.</p>
+    </div>
+    <div class="time rv">
+      <div class="item">
+        <time>٢٠٢١ — الآن</time>
+        <h4>مستقل: تصميم وتطوير مواقع كاملة</h4>
+        <p>إدارة مشاريع من الفكرة إلى الإطلاق، مع تركيز على سرعة التحميل وسهولة الاستخدام وتحسين الظهور في نتائج البحث.</p>
+      </div>
+      <div class="item">
+        <time>٢٠١٨ — ٢٠٢١</time>
+        <h4>مطوّر واجهات أمامية في وكالة رقمية</h4>
+        <p>تنفيذ أكثر من ٤٠ واجهة لعملاء في التجارة الإلكترونية والتعليم، والعمل ضمن فريق تصميم بمنهجية تسليم أسبوعية.</p>
+      </div>
+      <div class="item">
+        <time>٢٠١٦ — ٢٠١٨</time>
+        <h4>البداية: صفحات ثابتة وتحسين الأداء</h4>
+        <p>تعلّم HTML و CSS بعمق، وبناء أول مواقع تعريفية للشركات الصغيرة، مع أول تجربة في قياس الأداء وتحسينه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section>
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>هل مشروعك القادم يحتاج واجهة بهذا المستوى؟</h2>
+      <p>أخبرني بفكرتك وسأرد عليك خلال يوم عمل واحد بخطة مبدئية ووقت تقديري واضح.</p>
+      <a href="contact.html" class="btn">ابدأ الحديث الآن</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="logo"><i>🚀</i>كروم<b>.</b></div>
+        <p>تصميم وتطوير مواقع سريعة ومتجاوبة، بتركيز على تجربة المستخدم ونتائج البحث.</p>
+      </div>
+      <div>
+        <h5>روابط سريعة</h5>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من أنا</a></li>
+          <li><a href="contact.html">تواصل معي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>تواصل</h5>
+        <ul>
+          <li><a href="mailto:hello@chrome.dev">hello@chrome.dev</a></li>
+          <li><a href="tel:+966500000000">‎+966 50 000 0000</a></li>
+          <li>العمل عن بُعد — من الأحد إلى الخميس</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© ٢٠٢٥ كروم. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<script>
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>m.classList.toggle('open'));
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>m.classList.remove('open')));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.querySelectorAll('.bar i').forEach((bar,i)=>setTimeout(()=>bar.style.width=bar.dataset.w,140*i));
+    so.unobserve(e.target);
+  }
+}),{threshold:.25});
+document.querySelectorAll('.skills-grid').forEach(el=>so.observe(el));
+
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,t=+el.dataset.n,s=el.dataset.s||'';let n=0;
+  const step=Math.max(1,Math.round(t/40));
+  const id=setInterval(()=>{n+=step;if(n>=t){n=t;clearInterval(id);}el.textContent=n+s;},28);
+  co.unobserve(el);
+}),{threshold:.5});
+document.querySelectorAll('.stat b[data-n]').forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
