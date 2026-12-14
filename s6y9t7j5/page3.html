@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع حبيبة محمد ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF69B4;--light:#FFB6C1;--white:#fff;--dark:#2d2d2d;--red:#e74c3c;--gold:#FFD700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(135deg,#fff0f5 0%,#ffe4ec 50%,#fff 100%);min-height:100vh;color:var(--dark);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.container{max-width:600px;margin:0 auto;padding:20px}
+header{background:linear-gradient(135deg,var(--pink),var(--light));color:var(--white);padding:15px 20px;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(255,105,180,.3)}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:600px;margin:0 auto}
+.logo{font-weight:900;font-size:1.3rem;letter-spacing:.5px}
+.nav-links{display:flex;gap:12px}
+.nav-links a{background:rgba(255,255,255,.2);padding:8px 16px;border-radius:25px;font-weight:600;font-size:.9rem;transition:.3s;backdrop-filter:blur(5px)}
+.nav-links a:hover,.nav-links a.active{background:var(--white);color:var(--pink)}
+main{padding:40px 0;min-height:calc(100vh - 140px)}
+.page{display:none;animation:slideUp .5s ease-out}
+.page.active{display:block}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+section{background:var(--white);border-radius:24px;padding:40px 30px;box-shadow:0 20px 60px rgba(255,105,180,.15);border:2px solid rgba(255,182,193,.3);text-align:center}
+h1{font-size:1.8rem;font-weight:800;color:var(--pink);margin-bottom:10px;line-height:1.4}
+h2{font-size:1.5rem;font-weight:700;color:var(--dark);margin-bottom:20px;line-height:1.4}
+.subtitle{color:#666;font-size:1.1rem;margin-bottom:30px;font-weight:500}
+.btn-group{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{padding:16px 40px;border-radius:50px;font-size:1.1rem;font-weight:700;border:none;cursor:pointer;transition:.3s;min-width:120px}
+.btn-yes{background:linear-gradient(135deg,var(--pink),#ff85c0);color:var(--white);box-shadow:0 6px 20px rgba(255,105,180,.4)}
+.btn-yes:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,105,180,.5)}
+.btn-no{background:var(--white);color:var(--pink);border:2px solid var(--light);box-shadow:0 6px 20px rgba(255,182,193,.3)}
+.btn-no:hover{background:#fff0f5;border-color:var(--pink);transform:translateY(-3px)}
+.btn-next{background:linear-gradient(135deg,var(--gold),#ffb300);color:var(--dark);box-shadow:0 6px 20px rgba(255,215,0,.4)}
+.btn-next:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,215,0,.5)}
+.input-group{margin:20px 0;text-align:right}
+.input-group label{display:block;margin-bottom:10px;font-weight:600;color:var(--dark)}
+.input-group textarea{width:100%;min-height:120px;padding:15px;border:2px solid rgba(255,182,193,.5);border-radius:16px;font-family:'Cairo',sans-serif;font-size:1rem;resize:vertical;transition:.3s;background:#fafafa}
+.input-group textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,105,180,.15);background:var(--white)}
+.x-mark{display:none;font-size:5rem;color:var(--red);font-weight:900;line-height:1;margin:20px 0;animation:shake .5s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.success{animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(0)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.hearts-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:200;overflow:hidden}
+.heart{position:absolute;font-size:2rem;animation:floatUp 3s ease-out forwards;opacity:0}
+@keyframes floatUp{0%{transform:translateY(100vh) scale(0) rotate(0);opacity:1}100%{transform:translateY(-100px) scale(1.5) rotate(360deg);opacity:0}}
+.notification{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--pink),var(--light));color:var(--white);padding:18px 30px;border-radius:50px;box-shadow:0 10px 40px rgba(255,105,180,.5);z-index:300;font-weight:700;font-size:1.1rem;opacity:0;transition:.5s;white-space:nowrap}
+.notification.show{transform:translateX(-50%) translateY(0);opacity:1}
+footer{background:var(--dark);color:rgba(255,255,255,.7);padding:30px 20px;text-align:center;font-size:.9rem}
+footer a{color:var(--light);font-weight:600}
+.hidden{display:none!important}
+.celebration{font-size:2.5rem;margin:20px 0;animation:bounce 1s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@media(max-width:480px){section{padding:30px 20px}h1{font-size:1.5rem}h2{font-size:1.3rem}.btn{padding:14px 30px;font-size:1rem}.nav-links{gap:8px}.nav-links a{padding:6px 12px;font-size:.8rem}.celebration{font-size:2rem}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">❤️ حبيبة محمد</div>
+<div class="nav-links">
+<a href="#" data-page="page1" class="active">الرئيسية</a>
+<a href="#" data-page="page2">الصفحة 2</a>
+<a href="#" data-page="page3">الصفحة 3</a>
+</div>
+</nav>
+</header>
+
+<main>
+<div class="container">
+<!-- Page 1: Home -->
+<section id="page1" class="page active" aria-labelledby="page1-title">
+<h1 id="page1-title">هذا الموقع خاص بحبيبة محمد ❤️</h1>
+<p class="subtitle">مرحباً يا جميلة، عندي سؤال مهم لكِ...</p>
+<h2>أنتِ حبيبة محمد وبنتُه؟</h2>
+<div class="btn-group" id="page1Btns">
+<button class="btn btn-yes" onclick="goPage2()">نعم 💕</button>
+<button class="btn btn-no" onclick="showXMark('xMark1')">لا ❌</button>
+</div>
+<div class="x-mark" id="xMark1">✗</div>
+</section>
+
+<!-- Page 2: Why upset today -->
+<section id="page2" class="page" aria-labelledby="page2-title">
+<h1 id="page2-title">صفحة 2 💕</h1>
+<p class="subtitle">إجابة صحيحة! تابعي معنا...</p>
+<h2>ليش بنت محمد ضايجة اليوم؟</h2>
+<div class="input-group">
+<label for="reasonInput">اكتبي السبب هنا 👇</label>
+<textarea id="reasonInput" placeholder="اكتشفي لي السبب... 💭" required></textarea>
+</div>
+<div class="btn-group">
+<button class="btn btn-next" onclick="goPage3()">التالي ➡️</button>
+</div>
+</section>
+
+<!-- Page 3: Love Baba Mohamed -->
+<section id="page3" class="page" aria-labelledby="page3-title">
+<h1 id="page3-title">صفحة 3 💕</h1>
+<p class="subtitle">السؤال الأخير والأهم...</p>
+<h2>أنتِ تحبين بابا محمد؟</h2>
+<div class="btn-group" id="page3Btns">
+<button class="btn btn-yes" onclick="showSuccess()">نعم 💕</button>
+<button class="btn btn-no" onclick="showXMark('xMark3')">لا ❌</button>
+</div>
+<div class="x-mark" id="xMark3">✗</div>
+
+<!-- Success Message (hidden initially) -->
+<div id="successSection" class="hidden">
+<div class="celebration">🎉💖🎉</div>
+<h1>انتتييي فزتي بقلب محمد! 🎉</h1>
+<p style="font-size:1.3rem;color:var(--pink);font-weight:700;margin:20px 0">مبروووك يا حبيبتي ❤️</p>
+<p style="color:#666;font-size:1rem">أنتِ الآن رسمياً تملكين قلب محمد للأبد 💕</p>
+<div class="celebration">💕💖💗💓💘</div>
+</div>
+</section>
+</div>
+</main>
+
+<div class="hearts-container" id="heartsContainer" aria-hidden="true"></div>
+<div class="notification" id="notification" role="alert" aria-live="polite"></div>
+
+<footer>
+<p>موقع خاص بحبيبة محمد ❤️ | صُنع بالحب</p>
+<p><a href="#" onclick="showPage('page1');return false">الرئيسية</a> • <a href="#" onclick="showPage('page2');return false">الصفحة 2</a> • <a href="#" onclick="showPage('page3');return false">الصفحة 3</a></p>
+</footer>
+
+<script>
+const visitorName = localStorage.getItem('visitorName') || prompt('ما اسمك يا جميلة؟ 💕') || 'حبيبة محمد';
+localStorage.setItem('visitorName', visitorName);
+document.querySelector('.logo').textContent = `❤️ ${visitorName}`;
+
+function showPage(pageId) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById(pageId).classList.add('active');
+document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+document.querySelector(`.nav-links a[data-page="${pageId}"]`)?.classList.add('active');
+window.scrollTo(0,0);
+}
+
+function goPage2() {
+showPage('page2');
+}
+
+function goPage3() {
+const reason = document.getElementById('reasonInput').value.trim();
+if (!reason) {
+alert('اكتبي السبب أولاً يا حلوة! 💕');
+return;
+}
+localStorage.setItem('upsetReason', reason);
+showPage('page3');
+}
+
+function showXMark(id) {
+const x = document.getElementById(id);
+x.style.display = 'block';
+x.style.animation = 'shake .5s ease-in-out';
+setTimeout(() => x.style.animation = '', 500);
+}
+
+function showSuccess() {
+document.getElementById('page3Btns').classList.add('hidden');
+document.querySelector('#page3 h2').classList.add('hidden');
+document.querySelector('#page3 .subtitle').classList.add('hidden');
+const success = document.getElementById('successSection');
+success.classList.remove('hidden');
+success.classList.add('success');
+spawnHearts();
+setTimeout(() => showNotification(), 800);
+}
+
+function spawnHearts() {
+const container = document.getElementById('heartsContainer');
+const hearts = ['❤️','💕','💖','💗','💓','💘','💝','💟','🧡','💛','💚','💙','💜'];
+for (let i = 0; i < 40; i++) {
+setTimeout(() => {
+const h = document.createElement('div');
+h.className = 'heart';
+h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+h.style.left = Math.random() * 100 + 'vw';
+h.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
+h.style.animationDuration = (2.5 + Math.random() * 1.5) + 's';
+container.appendChild(h);
+setTimeout(() => h.remove(), 4000);
+}, i * 60);
+}
+}
+
+function showNotification() {
+const n = document.getElementById('notification');
+n.textContent = `🎉 مبروك ${visitorName}! فزتي بقلب محمد ❤️`;
+n.classList.add('show');
+setTimeout(() => n.classList.remove('show'), 6000);
+}
+
+document.addEventListener('keydown', e => {
+if (e.key === 'Enter' && !e.shiftKey) {
+const activePage = document.querySelector('.page.active');
+if (activePage.id === 'page1') goPage2();
+else if (activePage.id === 'page2') goPage3();
+else if (activePage.id === 'page3') showSuccess();
+}
+if (e.key === 'Escape') {
+const activePage = document.querySelector('.page.active');
+if (activePage.id === 'page1') showXMark('xMark1');
+else if (activePage.id === 'page3') showXMark('xMark3');
+}
+});
+</script>
+</body>
+</html>
