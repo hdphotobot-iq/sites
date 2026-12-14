@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الملازم الدراسية - ملازم الطلبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#2c3e50;--light:#ecf0f1;--accent:#e67e22;--white:#fff;--text:#2c3e50;--muted:#7f8c8d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.btn{display:inline-block;padding:.8rem 1.8rem;border-radius:8px;font-weight:600;transition:.3s;cursor:pointer;border:none;font-family:inherit;font-size:1rem}
+.btn-primary{background:var(--accent);color:var(--white)}
+.btn-primary:hover{background:#d35400;transform:translateY(-2px);box-shadow:0 4px 12px rgba(230,126,34,.4)}
+.btn-outline{border:2px solid var(--accent);color:var(--accent);background:transparent}
+.btn-outline:hover{background:var(--accent);color:var(--white)}
+/* Header */
+header{background:var(--white);box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-size:1.5rem;font-weight:700;color:var(--dark);display:flex;align-items:center;gap:.5rem}
+.logo svg{width:36px;height:36px}
+.nav-links{display:none;list-style:none;gap:2rem}
+.nav-links a{font-weight:600;padding:.5rem 0;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--accent);transition:.3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a.active{color:var(--accent)}
+.menu-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.5rem}
+.menu-toggle span{width:24px;height:2px;background:var(--dark);transition:.3s}
+@media(min-width:768px){.nav-links{display:flex}.menu-toggle{display:none}}
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#34495e 100%);color:var(--white);padding:4rem 0;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem;font-weight:700}
+.hero p{font-size:1.1rem;opacity:.9;max-width:600px;margin:0 auto 2rem}
+.hero .btn{animation:fadeUp .6s ease forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+/* Search */
+.search-section{padding:2rem 0;background:var(--white)}
+.search-box{position:relative;max-width:600px;margin:0 auto}
+.search-box svg{position:absolute;right:1rem;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--muted);pointer-events:none}
+#resourceSearch{width:100%;padding:1rem 3rem 1rem 1.5rem;border:2px solid #e0e0e0;border-radius:10px;font-size:1rem;font-family:inherit;transition:.3s}
+#resourceSearch:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,126,34,.15)}
+#resourceSearch::placeholder{color:var(--muted)}
+/* Resources Grid */
+.resources{padding:3rem 0}
+.section-title{text-align:center;margin-bottom:2.5rem}
+.section-title h2{font-size:clamp(1.5rem,3vw,2.2rem);color:var(--dark);display:inline-block;position:relative;padding-bottom:.5rem}
+.section-title h2::after{content:'';position:absolute;bottom:0;right:50%;transform:translateX(50%);width:60px;height:3px;background:var(--accent);border-radius:2px}
+.resource-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:640px){.resource-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.resource-grid{grid-template-columns:repeat(3,1fr)}}
+.resource-card{background:var(--white);border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.06);transition:.3s;display:flex;flex-direction:column}
+.resource-card:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
+.card-thumb{height:160px;background:linear-gradient(135deg,var(--accent),#f39c12);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.card-thumb::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='none' stroke='%23fff' stroke-width='.5' opacity='.1'/%3E%3C/svg%3E") center/cover}
+.card-thumb svg{width:50px;height:50px;color:var(--white);opacity:.9;z-index:1}
+.card-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.card-body h3{font-size:1.1rem;margin-bottom:.5rem;color:var(--dark)}
+.card-body p{color:var(--muted);font-size:.9rem;flex:1;margin-bottom:1rem}
+.card-meta{display:flex;gap:1rem;font-size:.8rem;color:var(--muted);margin-bottom:1rem;padding-top:1rem;border-top:1px solid #f0f0f0}
+.card-meta span{display:flex;align-items:center;gap:.3rem}
+.card-actions{display:flex;gap:.5rem}
+.card-actions .btn{flex:1;text-align:center;padding:.6rem 1rem;font-size:.9rem}
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:1000;display:none;align-items:center;justify-content:center;padding:2rem;opacity:0;transition:.3s}
+.lightbox.active{display:flex;opacity:1}
+.lightbox-content{max-width:90vw;max-height:90vh;position:relative}
+.lightbox-content img,.lightbox-content iframe{max-width:100%;max-height:80vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lightbox-close{position:absolute;top:-50px;left:0;width:40px;height:40px;background:var(--accent);border:none;border-radius:50%;color:var(--white);font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s}
+.lightbox-close:hover{background:#d35400;transform:rotate(90deg)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;background:rgba(255,255,255,.2);border:none;border-radius:50%;color:var(--white);font-size:1.5rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.3s}
+.lightbox-nav:hover{background:var(--accent)}
+.lightbox-prev{right:calc(100% + 20px)}
+.lightbox-next{left:calc(100% + 20px)}
+.lightbox-caption{text-align:center;color:var(--white);margin-top:1rem;font-size:1rem}
+@media(max-width:768px){.lightbox-nav{display:none}}
+/* PDF Viewer Modal */
+.pdf-modal{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:1000;display:none;flex-direction:column}
+.pdf-modal.active{display:flex}
+.pdf-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;background:var(--dark);color:var(--white)}
+.pdf-header h3{font-size:1.1rem;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdf-close{background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer;padding:.5rem;line-height:1}
+#pdfViewer{flex:1;background:#1a1a1a}
+/* Footer */
+footer{background:var(--dark);color:var(--white);padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:2rem;margin-bottom:2rem}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr repeat(3,1fr)}}
+.footer-brand p{opacity:.7;margin-top:1rem;line-height:1.8}
+.footer-links h4{font-size:1rem;margin-bottom:1rem;color:var(--accent)}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a{opacity:.7;transition:.3s}
+.footer-links a:hover{opacity:1;color:var(--accent)}
+.footer-bottom{text-align:center;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);opacity:.6;font-size:.9rem}
+/* Animations */
+.fade-in{opacity:0;transform:translateY(20px);transition:.6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+/* Hidden state for filtered cards */
+.resource-card.hidden{display:none}
+/* No results */
+.no-results{text-align:center;padding:3rem;display:none;grid-column:1/-1}
+.no-results svg{width:80px;height:80px;color:var(--muted);margin-bottom:1rem}
+.no-results h3{color:var(--dark);margin-bottom:.5rem}
+.no-results p{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<nav class="container nav">
+<a href="index.html" class="logo" aria-label="الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+ملازم الطلبة
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="resources.html" class="active">الملازم</a></li>
+<li><a href="contact.html">تواصل</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+</header>
+
+<section class="hero">
+<div class="container">
+<h1>الملازم والمصادر الدراسية</h1>
+<p>مكتبة شاملة من الملازم، المحاضرات، والمراجع المنظمة حسب التخصص والمستوى الدراسي</p>
+<a href="#resources" class="btn btn-primary">تصفح الملازم</a>
+</div>
+</section>
+
+<section class="search-section">
+<div class="container">
+<div class="search-box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+<input type="search" id="resourceSearch" placeholder="ابحث عن ملزمة، مادة، أو كلمة مفتاحية..." aria-label="البحث في الملازم">
+</div>
+</div>
+</section>
+
+<section class="resources" id="resources">
+<div class="container">
+<div class="section-title fade-in">
+<h2>الملازم المتاحة</h2>
+</div>
+<div class="resource-grid" id="resourceGrid">
+<!-- Cards injected by JS -->
+</div>
+<div class="no-results fade-in" id="noResults">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 8l6 6M14 8l-6 6"/></svg>
+<h3>لا توجد نتائج</h3>
+<p>جرب كلمات مفتاحية أخرى أو تصفح التصنيفات</p>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>ملازم الطلبة</h3>
+<p>منصة عربية مخصصة لتوفير الملازم الدراسية، محاضرات مسجلة، ومراجع أكاديمية موثوقة للطلبة في مختلف المراحل والتخصصات.</p>
+</div>
+<nav class="footer-links">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="resources.html">الملازم</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+</nav>
+<nav class="footer-links">
+<h4>التخصصات</h4>
+<ul>
+<li><a href="#">علوم الحاسوب</a></li>
+<li><a href="#">الهندسة</a></li>
+<li><a href="#">الطب والعلوم الصحية</a></li>
+<li><a href="#">إدارة الأعمال</a></li>
+</ul>
+</nav>
+<nav class="footer-links">
+<h4>تواصل</h4>
+<ul>
+<li><a href="mailto:info@malazim.example">info@malazim.example</a></li>
+<li><a href="tel:+966501234567">+966 50 123 4567</a></li>
+<li><a href="#">الرياض، المملكة العربية السعودية</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 ملازم الطلبة. جميع الحقوق محفوظة.</p>
+</div>
+</div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+<div class="lightbox-content">
+<button class="lightbox-close" id="lightboxClose" aria-label="إغلاق">&times;</button>
+<button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="السابق">&#8249;</button>
+<img id="lightboxImg" src="" alt="">
+<button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="التالي">&#8250;</button>
+</div>
+<p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- PDF Modal -->
+<div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-label="عارض PDF">
+<div class="pdf-header">
+<h3 id="pdfTitle">عرض المستند</h3>
+<button class="pdf-close" id="pdfClose" aria-label="إغلاق">&times;</button>
+</div>
+<iframe id="pdfViewer" src="" title="معاينة PDF"></iframe>
+</div>
+
+<script>
+// Data
+const resources = [
+{id:1,title:"أساسيات البرمجة بلغة Python",category:"علوم الحاسوب",level:"مبتدئ",type:"pdf",icon:"📄",desc:"ملزمة شاملة تغطي المتغيرات، الحلقات، الدوال، والبرمجة الكائنية مع تمارين عملية.",tags:["Python","برمجة","أساسيات"],thumb:"python",file:"python_basics.pdf"},
+{id:2,title:"هياكل البيانات والخوارزميات",category:"علوم الحاسوب",level:"متوسط",type:"pdf",icon:"📄",desc:"شرح مفصل للمصفوفات، القوائم المرتبطة، الأشجار، الرسوم البيانية، وخوارزميات الفرز والبحث.",tags:["هياكل بيانات","خوارزميات","تعقيد"],thumb:"dsa",file:"data_structures.pdf"},
+{id:3,title:"قواعد البيانات - SQL متقدم",category:"علوم الحاسوب",level:"متقدم",type:"pdf",icon:"📄",desc:"استعلامات معقدة، الفهارس، الإجراءات المخزنة، المحفزات، وتحسين الأداء.",tags:["SQL","قواعد بيانات","تحسين"],thumb:"sql",file:"advanced_sql.pdf"},
+{id:4,title:"الدوائر الإلكترونية - محاضرات مسجلة",category:"الهندسة",level:"مبتدئ",type:"video",icon:"🎬",desc:"سلسلة محاضرات فيديو تغطي قانون أوم، قوانين كيرشوف، وتحليل الدوائر DC/AC.",tags:["دوائر","إلكترونيات","محاضرات"],thumb:"circuits",file:"https://example.com/circuits"},
+{id:5,title:"ميكانيكا الموائع - ملزمة شاملة",category:"الهندسة",level:"متوسط",type:"pdf",icon:"📄",desc:"الساكنة والديناميكا، معادلة برنولي، التدفق في الأنابيب، والطبقات الحدّية.",tags:["ميكانيكا","موائع","هندسة"],thumb:"fluids",file:"fluid_mechanics.pdf"},
+{id:6,title:"التشريح العام - صور توضيحية",category:"الطب",level:"مبتدئ",type:"image",icon:"🖼️",desc:"أطلس تشريحي بصور عالية الجودة لأنظمة الجسم مع تسميات بالعربية والإنجليزية.",tags:["تشريح","طب","أطلس"],thumb:"anatomy",file:"anatomy_atlas.jpg"},
+{id:7,title:"الصيدلة السريرية - مرجع سريع",category:"الطب",level:"متقدم",type:"pdf",icon:"📄",desc:"آليات الدواء، التداخلات الدوائية، الجرعات، والآثار الجانبية للأدوية الشائعة.",tags:["صيدلة","أدوية","سريرية"],thumb:"pharma",file:"clinical_pharma.pdf"},
+{id:8,title:"مبادئ المحاسبة المالية",category:"إدارة الأعمال",level:"مبتدئ",type:"pdf",icon:"📄",desc:"دورة المحاسبة، القيود اليومية، الميزانية، قائمة الدخل، والتحليل المالي الأساسي.",tags:["محاسبة","مالية","أعمال"],thumb:"accounting",file:"financial_accounting.pdf"},
+{id:9,title:"إدارة المشاريع - PMP ملخص",category:"إدارة الأعمال",level:"متوسط",type:"pdf",icon:"📄",desc:"مجموعات العمليات، مناطق المعرفة، الأدوات والتقنيات لاجتياز امتحان PMP.",tags:["إدارة","مشاريع","PMP"],thumb:"pmp",file:"pmp_summary.pdf"},
+{id:10,title:"الكيمياء العضوية - تفاعلات مسماة",category:"العلوم",level:"متوسط",type:"image",icon:"🖼️",desc:"مخططات تفاعلية لأهم التفاعلات المسماة في الكيمياء العضوية مع الآليات.",tags:["كيمياء","عضوية","تفاعلات"],thumb:"organic",file:"named_reactions.jpg"},
+{id:11,title:"الفيزياء الحديثة - كم ونسبية",category:"العلوم",level:"متقدم",type:"pdf",icon:"📄",desc:"مبادئ ميكانيكا الكم، النسبية الخاصة والعامة، وتطبيقات في التكنولوجيا الحديثة.",tags:["فيزياء","كم","نسبية"],thumb:"modern_physics",file:"modern_physics.pdf"},
+{id:12,title:"الإحصاء الحيوي للبحوث الطبية",category:"الطب",level:"متوسط",type:"pdf",icon:"📄",desc:"الإحصاء الوصفي والاستدلالي، اختبار الفرضيات، الانحدار، وتحليل البقاء.",tags:["إحصاء","حيوي","بحوث"],thumb:"biostats",file:"biostatistics.pdf"}
+];
+
+// Icons for thumbnails
+const thumbIcons = {
+python:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5"/></svg>',
+dsa:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 9h6M9 9v6M9 15h6"/></svg>',
+sql:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+circuits:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+fluids:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2zm0 2c-4.4 0-8 3.6-8 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8z"/></svg>',
+anatomy:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm0 18c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"/></svg>',
+pharma:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+accounting:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>',
+pmp:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 6v6l4 2"/></svg>',
+organic:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+modern_physics:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+biostats:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18M3 12h18M3 6h18"/></svg>'
+};
+
+// DOM
+const grid = document.getElementById('resourceGrid');
+const searchInput = document.getElementById('resourceSearch');
+const noResults = document.getElementById('noResults');
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+const pdfModal = document.getElementById('pdfModal');
+const pdfViewer = document.getElementById('pdfViewer');
+const pdfTitle = document.getElementById('pdfTitle');
+const pdfClose = document.getElementById('pdfClose');
+
+let currentLightboxIndex = 0;
+let imageResources = [];
+
+// Render cards
+function renderResources(filter=''){
+grid.innerHTML='';
+const filtered = resources.filter(r=>{
+const text = `${r.title} ${r.category} ${r.level} ${r.tags.join(' ')}`.toLowerCase();
+return text.includes(filter.toLowerCase());
+});
+if(filtered.length===0){
+noResults.style.display='block';
+grid.style.display='none';
+return;
+}
+noResults.style.display='none';
+grid.style.display='grid';
+filtered.forEach((r,i)=>{
+const card = document.createElement('article');
+card.className = `resource-card fade-in stagger-${(i%4)+1}`;
+card.dataset.id = r.id;
+const isImage = r.type==='image';
+const isPdf = r.type==='pdf';
+card.innerHTML = `
+<div class="card-thumb" tabindex="0" role="button" aria-label="${isImage?'معاينة الصورة':isPdf?'فتح PDF':'تشغيل الفيديو'}">
+${thumbIcons[r.thumb]||'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>'}
+</div>
+<div class="card-body">
+<h3>${r.title}</h3>
+<p>${r.desc}</p>
+<div class="card-meta">
+<span>📂 ${r.category}</span>
+<span>📊 ${r.level}</span>
+</div>
+<div class="card-actions">
+<button class="btn ${isPdf?'btn-primary':'btn-outline'}" data-action="${isPdf?'pdf':isImage?'image':'video'}" data-file="${r.file}" data-title="${r.title}">${isPdf?'عرض PDF':isImage?'معاينة':'مشاهدة'}</button>
+<button class="btn btn-outline" onclick="downloadResource('${r.file}','${r.title}')">تحميل</button>
+</div>
+</div>`;
+grid.appendChild(card);
+});
+observeElements();
+}
+
+// Intersection Observer for animations
+function observeElements(){
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+}
+
+// Search
+let searchTimeout;
+searchInput.addEventListener('input',e=>{
+clearTimeout(searchTimeout);
+searchTimeout=setTimeout(()=>renderResources(e.target.value),150);
+});
+
+// Card actions delegation
+grid.addEventListener('click',e=>{
+const btn = e.target.closest('button[data-action]');
+if(!btn) return;
+const action = btn.dataset.action;
+const file = btn.dataset.file;
+const title = btn.dataset.title;
+if(action==='pdf') openPdf(file,title);
+else if(action==='image') openLightbox(file,title);
+else if(action==='video') alert('سيتم فتح الفيديو في صفحة جديدة: '+file);
+});
+
+function openPdf(file,title){
+pdfTitle.textContent = title;
+pdfViewer.src = 'https://docs.google.com/gview?url='+encodeURIComponent('https://example.com/'+file)+'&embedded=true';
+pdfModal.classList.add('active');
+document.body.style.overflow='hidden';
+}
+pdfClose.addEventListener('click',()=>{pdfModal.classList.remove('active');pdfViewer.src='';document.body.style.overflow='';});
+pdfModal.addEventListener('click',e=>{if(e.target===pdfModal){pdfModal.classList.remove('active');pdfViewer.src='';document.body.style.overflow='';}});
+
+// Lightbox
+function openLightbox(file,title){
+imageResources = resources.filter(r=>r.type==='image');
+currentLightboxIndex = imageResources.findIndex(r=>r.file===file);
+if(currentLightboxIndex===-1) return;
+showLightboxImage();
+lightbox.classList.add('active');
+document.body.style.overflow='hidden';
+}
+function showLightboxImage(){
+const r = imageResources[currentLightboxIndex];
+lightboxImg.src = 'https://source.unsplash.com/800x600/?'+encodeURIComponent(r.thumb);
+lightboxImg.alt = r.title;
+lightboxCaption.textContent = r.title;
+}
+lightboxClose.addEventListener('click',()=>{lightbox.classList.remove('active');document.body.style.overflow='';});
+lightbox.addEventListener('click',e=>{if(e.target===lightbox){lightbox.classList.remove('active');document.body.style.overflow='';}});
+lightboxPrev.addEventListener('click',()=>{currentLightboxIndex=(currentLightboxIndex-1+imageResources.length)%imageResources.length;showLightboxImage();});
+lightboxNext.addEventListener('click',()=>{currentLightboxIndex=(currentLightboxIndex+1)%imageResources.length;showLightboxImage();});
+document.addEventListener('keydown',e=>{
+if(!lightbox.classList.contains('active')) return;
+if(e.key==='ArrowLeft') lightboxPrev.click();
+else if(e.key==='ArrowRight') lightboxNext.click();
+else if(e.key==='Escape') lightboxClose.click();
+});
+
+// Download (simulate)
+function downloadResource(file,title){
+const a = document.createElement('a');
+a.href = 'https://example.com/'+file;
+a.download = title+'.'+file.split('.').pop();
+a.target = '_blank';
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+}
+
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{
+const open = navLinks.classList.toggle('active');
+menuToggle.setAttribute('aria-expanded',open);
+menuToggle.querySelectorAll('span').forEach((s,i)=>{
+if(open){
+if(i===0) s.style.transform='rotate(45deg) translate(5px,5px)';
+if(i===1) s.style.opacity='0';
+if(i===2) s.style.transform='rotate(-45deg) translate(5px,-5px)';
+}else{s.style.transform='';s.style.opacity='';}
+});
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+e.preventDefault();
+document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+});
+});
+
+// Initial render
+renderResources();
+</script>
+</body>
+</html>
