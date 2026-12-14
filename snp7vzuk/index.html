@@ -140,6 +140,15 @@ footer a:hover{color:var(--c1)}
 .sec{padding:76px 0}
 }
 </style>
+<style>
+.code-block{background:rgba(0,0,0,.6);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:16px 0;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;direction:ltr;text-align:left}
+.code-block .kw{color:var(--c3)}.code-block .fn{color:var(--c2)}.code-block .str{color:var(--c1)}.code-block .com{color:var(--mut)}.code-block .num{color:#ffcc00}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.tech-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .2s,border-color .2s}
+.tech-card:hover{transform:translateY(-4px);border-color:var(--c1)}
+.tech-card h4{color:var(--c1);margin-bottom:8px;font-size:16px}
+.tech-card p{color:var(--mut);font-size:14px;line-height:1.7}
+</style>
 </head>
 <body>
 
@@ -316,6 +325,40 @@ footer a:hover{color:var(--c1)}
 
 </main>
 
+<section id="new-1" style="padding:80px 0">
+<div class="wrap">
+<h2 style="font-size:32px;margin-bottom:12px;text-align:center">أدوات سطر أوامر نثق فيها</h2>
+<p style="color:var(--mut);text-align:center;max-width:700px;margin:0 auto 40px">مجموعة مختارة من أدوات التطوير والاختبار التي نستخدمها يومياً — مفتوحة المصدر، موثقة، ومصممة للأداء.</p>
+
+<div class="tech-grid">
+<article class="tech-card">
+<h4>zaka-storm</h4>
+<p>محرك تحميل تكيفي بـ 7 نواقل (HTTP/2, TLS, UDP, RAW…) مع متحكم UCB1 يوزع الحمل بذكاء. يدعم البروكسيات، حدود RPS، ووضع استطلاع ذكي.</p>
+</article>
+<article class="tech-card">
+<h4>probe-cli</h4>
+<p>فحص سريع للاستجابة،.headers، TLS، و H2 settings — يخرج بقرار فوري: هل الهدف يتحمل أم نعيد التصميم؟</p>
+</article>
+<article class="tech-card">
+<h4>cdn-check</h4>
+<p>يتحقق من توزيع الحافة، يختبر كاش HIT/MISS، يقيس زمن الاستجابة من 6 مناطق جغرافية في أمر واحد.</p>
+</article>
+</div>
+
+<h3 style="margin:48px 0 16px;font-size:22px;text-align:center">مثال تشغيل — وضع AI تكيفي</h3>
+<pre class="code-block"><span class="com"># استطلاع أولي (30ث، 30 عامل)</span>
+python zaka-storm.py -t https://target.com -m probe -d 30 -w 30
+
+<span class="com"># تشغيل تكيفي طويل (15د، 150 عامل، بروكسيات)</span>
+python zaka-storm.py -t https://target.com -m ai -d 900 -w 150 --proxies proxies.txt
+
+<span class="com"># ضغط H2 مباشر: 400 ستريم على 3 اتصالات</span>
+python zaka-storm.py -t https://target.com -m h2 -d 600 -w 60 --h2-streams 400 --h2-conns 3
+</pre>
+
+<p style="color:var(--mut);text-align:center;margin-top:24px;font-size:14px">⚠️ للأغراض التعليمية واختبار أنظمتك الخاصة فقط. أي استخدام ضد أهداف غير مصرح بها غير قانوني.</p>
+</div>
+</section>
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -400,6 +443,12 @@ footer a:hover{color:var(--c1)}
     document.getElementById('note').classList.add('show');
   });
 })();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const blocks=document.querySelectorAll('.code-block');
+blocks.forEach(b=>{b.addEventListener('click',()=>{navigator.clipboard.writeText(b.innerText).then(()=>{const t=b.title||'نسخ';b.title='تم النسخ ✓';setTimeout(()=>b.title=t,1500)})});b.title='انقر للنسخ';b.style.cursor='pointer'});
+});
 </script>
 </body>
 </html>
