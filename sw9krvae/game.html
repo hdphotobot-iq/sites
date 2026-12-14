@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أصدقاء محمد الزبالة 🤎 | اللعبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#140a04;--brown:#2b1608;--card:#221105;--orange:#ff7a00;--yellow:#ffc400;--cream:#fff3d6;--muted:#d8bfa5}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(900px 500px at 80% -10%,#7a3b00 0,transparent 60%),radial-gradient(700px 400px at 0% 20%,#4a2200 0,transparent 55%),linear-gradient(180deg,#120802,#1d0f05 55%,#0d0501);color:var(--cream);min-height:100vh;line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(20,10,4,.88);backdrop-filter:blur(12px);border-bottom:2px solid #ff8a0033}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem}
+.logo .heart{width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(135deg,#5a2d0c,#8a4b12);border:2px solid var(--yellow);border-radius:14px;font-size:1.5rem;box-shadow:0 8px 20px #0008}
+.logo small{display:block;font-size:.68rem;color:var(--yellow);line-height:1;letter-spacing:.5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{padding:9px 15px;border-radius:999px;font-weight:800;font-size:.92rem;border:1px solid #ffffff22;background:#ffffff0d;transition:.25s}
+nav a:hover{transform:translateY(-2px);background:#ff7a0022}
+nav a.active{background:linear-gradient(135deg,var(--orange),var(--yellow));color:#241000;border-color:transparent}
+.menuBtn{display:none;background:linear-gradient(135deg,var(--orange),var(--yellow));border:0;color:#241000;font-family:inherit;font-weight:900;padding:10px 16px;border-radius:999px;cursor:pointer}
+.hero{text-align:center;padding:42px 0 10px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#ffc400;color:#2b1600;font-weight:900;padding:7px 16px;border-radius:999px;font-size:.85rem;box-shadow:0 10px 25px #ff8a0040}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.15;font-weight:900;margin:16px 0 8px;background:linear-gradient(90deg,#fff,#ffc400,#ff7a00,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:680px;margin:auto;color:var(--muted);font-size:1.08rem}
+.whoBox{margin:22px auto 0;max-width:620px;background:#ffffff0f;border:1px dashed #ffc40088;border-radius:20px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.whoBox b{color:var(--yellow)}
+.whoBox a{background:var(--orange);color:#fff;padding:8px 16px;border-radius:999px;font-weight:900;font-size:.9rem}
+.gameCard{max-width:760px;margin:26px auto;background:linear-gradient(180deg,#2e1908,#1c0e03);border:2px solid #ff950055;border-radius:30px;padding:26px 20px 30px;box-shadow:0 25px 60px #000c, inset 0 1px 0 #ffffff22;position:relative;overflow:hidden}
+.gameCard:before{content:"🤎 💩 🖕🏻";position:absolute;top:12px;left:16px;opacity:.22;font-size:1.2rem;letter-spacing:6px}
+.progressWrap{margin:8px 0 22px}
+.progressTop{display:flex;justify-content:space-between;font-weight:900;font-size:.9rem;color:var(--yellow);margin-bottom:8px}
+.bar{height:14px;background:#00000066;border-radius:999px;overflow:hidden;border:1px solid #ffffff22}
+.bar i{display:block;height:100%;width:33%;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:999px;transition:.5s}
+.step{display:none;animation:pop .45s ease}
+.step.show{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.step .num{width:58px;height:58px;margin:auto;display:grid;place-items:center;font-size:1.6rem;background:linear-gradient(135deg,var(--orange),var(--yellow));border-radius:50%;box-shadow:0 12px 25px #ff7a0055}
+.step h2{font-size:clamp(1.5rem,5vw,2.2rem);line-height:1.35;margin:14px 0 6px;font-weight:900}
+.step .sub{color:var(--muted);max-width:520px;margin:auto}
+.target{color:var(--yellow);background:#ff7a0022;padding:2px 12px;border-radius:999px;border:1px solid #ffc40066}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 10px}
+.options.single{grid-template-columns:1fr}
+.opt{font-family:inherit;cursor:pointer;border:2px solid #ffffff22;background:#fff7e8;color:#2b1600;border-radius:22px;padding:20px 14px;font-size:1.25rem;font-weight:900;transition:.22s;box-shadow:0 10px 0 #d9a05a}
+.opt span{display:block;font-size:2rem;line-height:1.2}
+.opt:hover:not(:disabled){transform:translateY(-4px) rotate(-1deg);border-color:var(--orange)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.right{background:linear-gradient(135deg,#7CFC9A,#00c853);color:#062b12;border-color:#baffd0;box-shadow:0 10px 0 #007a33}
+.opt.wrong{background:linear-gradient(135deg,#ff8a80,#e53935);color:#fff;border-color:#ffcdd2;box-shadow:0 10px 0 #8e1414;transform:rotate(-2deg)}
+.feedback{display:none;margin-top:18px;background:#ffc400;color:#2b1600;border-radius:20px;padding:18px;font-weight:800;animation:pop .4s ease}
+.feedback.show{display:block}
+.feedback b{font-size:1.25rem}
+.nextBtn{display:none;margin:18px auto 0;background:linear-gradient(135deg,var(--orange),var(--yellow));color:#241000;border:0;font-family:inherit;font-weight:900;font-size:1.05rem;padding:14px 30px;border-radius:999px;cursor:pointer;box-shadow:0 12px 25px #ff7a0055;transition:.25s}
+.nextBtn:hover{transform:translateY(-2px)}
+.nextBtn.show{display:block}
+.bigEmoji{font-size:4.5rem;line-height:1;animation:bounce 1s infinite alternate}
+@keyframes bounce{from{transform:translateY(0) scale(1)}to{transform:translateY(-10px) scale(1.06)}}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:960px;margin:30px auto}
+.card{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:22px;padding:20px;text-align:center}
+.card .ic{font-size:2.2rem}
+.card h3{color:var(--yellow);margin:6px 0 4px}
+.card p{color:var(--muted);font-size:.93rem}
+.cta{max-width:760px;margin:10px auto 46px;text-align:center;background:linear-gradient(135deg,var(--orange),#b85c00);border-radius:26px;padding:28px 20px;color:#fff;box-shadow:0 20px 45px #ff7a0033}
+.cta h2{font-size:1.7rem;font-weight:900}
+.cta p{opacity:.92}
+.cta a{display:inline-block;margin-top:16px;background:#fff;color:#7a3200;font-weight:900;padding:13px 28px;border-radius:999px}
+footer{border-top:1px solid #ffffff1f;background:#0d0501;padding:26px 0 34px;text-align:center;color:var(--muted)}
+footer .fHeart{font-size:1.8rem}
+footer nav{justify-content:center;margin:12px 0}
+footer nav a{font-size:.85rem;padding:7px 12px}
+@media(max-width:720px){
+.menuBtn{display:block}
+nav.main{display:none;position:absolute;top:72px;right:16px;left:16px;flex-direction:column;background:#241105;border:2px solid #ff950055;border-radius:20px;padding:12px;box-shadow:0 20px 40px #000}
+nav.main.open{display:flex}
+nav.main a{text-align:center}
+.options{grid-template-columns:1fr}
+.cards{grid-template-columns:1fr}
+.whoBox{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap navbar">
+<a href="index.html" class="logo"><span class="heart">🤎</span><span>أصدقاء محمد الزبالة<small>THE BROWN HEART CLUB</small></span></a>
+<button class="menuBtn" id="menuBtn">☰ القائمة</button>
+<nav class="main" id="mainNav">
+<a href="index.html">🏠 الرئيسية</a>
+<a href="pants.html">👖 البنطرون</a>
+<a href="game.html" class="active">🎮 اللعبة</a>
+<a href="final.html">💩 النهاية</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+<span class="badge">🎮 صفحة اللعبة • game.html</span>
+<h1>يلا نلعب لعبة؟ 🤎</h1>
+<p>كل سؤال بصفحة وحدة، والجواب الصحيح ما يبين إلا بعد ما تجاوب وتتخبل. اختار على كيفك... بس ترى إحنا نعرف الجواب من البداية 😂</p>
+<div class="whoBox">
+<div>👤 منو دخل هسه؟ <b id="whoName">مو مبين بعد</b><br><small id="whoHint">إذا ما اخترت بعد، روح للرئيسية واختار أسمر أو علي</small></div>
+<a href="index.html">غيّر الاختيار ↺</a>
+</div>
+</section>
+
+<section class="gameCard" id="game">
+<div class="progressWrap">
+<div class="progressTop"><span id="progressText">سؤال 1 من 3</span><span>🤎 🍑 💩</span></div>
+<div class="bar"><i id="progressBar"></i></div>
+</div>
+
+<!-- سؤال 1 -->
+<div class="step show" id="step1">
+<div class="num">1️⃣</div>
+<h2>شنو أكثر شي تحبّه بـ<span class="target">أسمر</span>؟ 🍑</h2>
+<p class="sub">فكّر زين قبل ما تدوس... ترى الجواب الصحيح راح يطلع بعد اختيارك بس!</p>
+<div class="options" data-group="q1">
+<button class="opt" data-correct="1"><span>🍑</span>طيزة</button>
+<button class="opt" data-correct="0"><span>😇</span>أخلاقه</button>
+</div>
+<div class="feedback" id="fb1">✅ <b>الجواب الصحيح: طيزة 🍑😂</b><br>شكو بيها؟ هو هذا الواقع، لا تفتهم روحك ملاك. تبيّن تحبه لأن طيزته حلوة مو لأن أخلاقه زينة!</div>
+<button class="nextBtn" id="next1">التالي ← سؤال البدي 🍌</button>
+</div>
+
+<!-- سؤال 2 -->
+<div class="step" id="step2">
+<div class="num">2️⃣</div>
+<h2>شنو أكثر شي يحبّه البدي؟ 🏃💨</h2>
+<p class="sub">البدي هذا ما عنده غير شغلتين بحياته... شوف شنو أقوى وحدة بيهن؟</p>
+<div class="options single" data-group="q2">
+<button class="opt" data-correct="1"><span>🌭🍌</span>تحب تاكل كلشي طويل</button>
+<button class="opt" data-correct="0"><span>😴</span>النوم والراحة بس</button>
+<button class="opt" data-correct="0"><span>⚽</span>اللعب بالشارع</button>
+</div>
+<div class="feedback" id="fb2">✅ <b>الجواب الصحيح: تحب تاكل كلشي طويل! 🌭😂</b><br>البدي معروف من زمان، أي شي طويل قدّامه لازم ياكله. حتى لو مو جوعان!</div>
+<button class="nextBtn" id="next2">التالي ← سؤال الخرة 💩</button>
+</div>
+
+<!-- سؤال 3 -->
+<div class="step" id="step3">
+<div class="num">3️⃣</div>
+<div class="bigEmoji">💩</div>
+<h2>شنو نوع الخرة التاكلها من تهوجس؟ 😭</h2>
+<p class="sub">سؤال مصيري... اختار وبعدين راح نكشف الحقيقة المرة عنك.</p>
+<div class="options" data-group="q3">
+<button class="opt" data-correct="1"><span>💧</span>سهال</button>
+<button class="opt" data-correct="1"><span>🧱</span>قبض</button>
+</div>
+<div class="feedback" id="fb3">💩 <b>الجواب الصحيح: أنت الاثنين بنفس الوقت! 😂</b><br>من تهوجس تصير سهال، ومن ترتاح تصير قبض. معدة مثبتة على الدراما، الله يعينك!</div>
+<button class="nextBtn" id="next3">خلصت! روح للنهاية 🖕🏻</button>
+</div>
+
+<!-- النهاية داخل اللعبة -->
+<div class="step" id="step4">
+<div class="num">🏆</div>
+<div class="bigEmoji">🖕🏻🤎</div>
+<h2>خلصت اللعبة يا بطل! 😎</h2>
+<p class="sub">طلعت تعرف الحقيقة أكثر منّا. هسه صار وقت الكلمات الغلط والضحك الرسمي.</p>
+<a href="final.html" class="nextBtn show" style="text-decoration:none">روح لصفحة النهاية ←</a>
+</div>
+</section>
+
+<section class="cards">
+<div class="card"><div class="ic">👀</div><h3>الجواب مخفي</h3><p>ماكو جواب يبين قبل ما تدوس. دوس أول وبعدين انصدم بالحقيقة.</p></div>
+<div class="card"><div class="ic">🤎</div><h3>أسمر × علي</h3><p>السؤال الأول يتغير حسب منو دخلت: إذا أنت أسمر نسألك عن علي، وإذا أنت علي نسألك عن أسمر.</p></div>
+<div class="card"><div class="ic">📱</div><h3>مناسب لكروم</h3><p>أزرار كبيرة وتصميم كامل الشاشة للجوال، حتى تلعب وانت ممدد ومرتاح.</p></div>
+</section>
+
+<section class="cta">
+<h2>مستعد للكلمات الغلط؟ 💩😂</h2>
+<p>الصفحة الأخيرة بيها كل الشتايم والضحك على أسمر وعلي ومحمد الزبالة.</p>
+<a href="final.html">يلا للصفحة الأخيرة ←</a>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<div class="fHeart">🤎</div>
+<b style="color:#fff">أصدقاء محمد الزبالة</b>
+<nav>
+<a href="index.html">الرئيسية</a><a href="pants.html">البنطرون</a><a href="game.html">اللعبة</a><a href="final.html">النهاية</a>
+</nav>
+<p>موقع للضحك بس • مصنوع بحب بني • © 2025<br><small>آخر من دخل: <span id="footWho">—</span> (يظهر من متصفحك فقط)</small></p>
+</div>
+</footer>
+
+<script>
+const nav=document.getElementById('mainNav');
+document.getElementById('menuBtn').onclick=()=>nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+
+// منو دخل؟ من localStorage
+const who=localStorage.getItem('friend')||localStorage.getItem('mohamed_friend')||'';
+const whoName=document.getElementById('whoName'),whoHint=document.getElementById('whoHint');
+if(who){whoName.textContent=who==='علي'?'علي 🧢':'أسمر 🖤';whoHint.textContent='تم اختيارك من الرئيسية، والسؤال الأول انضبط على اسمك';document.getElementById('footWho').textContent=who;
+document.querySelectorAll('.target').forEach(e=>e.textContent=who==='علي'?'أسمر':who==='أسمر'?'علي':'صاحبك');
+}else{document.getElementById('footWho').textContent='ما معروف بعد';}
+
+// خطوات اللعبة
+let current=1;
+function setProgress(n){document.getElementById('progressText').textContent='سؤال '+n+' من 3';document.getElementById('progressBar').style.width=(n/3*100)+'%';}
+function go(n){document.querySelectorAll('.step').forEach(s=>s.classList.remove('show'));document.getElementById('step'+n).classList.add('show');current=n;setProgress(Math.min(n,3));window.scrollTo({top:document.getElementById('game').offsetTop-90,behavior:'smooth'});}
+document.querySelectorAll('.options').forEach(box=>{
+box.querySelectorAll('.opt').forEach(btn=>{
+btn.onclick=()=>{
+const q=box.dataset.group;const num=q.slice(1);
+box.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.correct==='1')b.classList.add('right');});
+if(btn.dataset.correct!=='1')btn.classList.add('wrong');
+document.getElementById('fb'+num).classList.add('show');
+document.getElementById('next'+num).classList.add('show');
+document.getElementById('next'+num).scrollIntoView({behavior:'smooth',block:'nearest'});
+};
+});
+});
+document.getElementById('next1').onclick=()=>go(2);
+document.getElementById('next2').onclick=()=>go(3);
+document.getElementById('next3').onclick=()=>go(4);
+setProgress(1);
+</script>
+</body>
+</html>
