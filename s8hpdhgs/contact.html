@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا - ملازم للطلبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dark:#2c3e50;--light:#ecf0f1;--accent:#e67e22;--white:#fff;--text:#2c3e50;--muted:#7f8c8d;--radius:12px;--shadow:0 4px 20px rgba(44,62,80,.12);--transition:.3s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:var(--radius);font-weight:600;font-size:1rem;cursor:pointer;transition:var(--transition);border:none}
+.btn-primary{background:var(--accent);color:var(--white)}
+.btn-primary:hover{background:#d35400;transform:translateY(-2px);box-shadow:0 6px 20px rgba(230,126,34,.4)}
+.btn-outline{background:transparent;color:var(--dark);border:2px solid var(--dark)}
+.btn-outline:hover{background:var(--dark);color:var(--white)}
+.section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:2.2rem;font-weight:800;color:var(--dark);position:relative;display:inline-block}
+.section-title h2::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:60px;height:4px;background:var(--accent);border-radius:2px}
+.section-title p{color:var(--muted);margin-top:10px;font-size:1.1rem}
+
+/* Header/Nav */
+header{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:1000;box-shadow:var(--shadow)}
+nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-size:1.5rem;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:10px}
+.logo svg{width:40px;height:40px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{font-weight:600;color:var(--dark);padding:8px 0;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--accent);transition:var(--transition)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.menu-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--dark);cursor:pointer}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#1a252f 100%);color:var(--white);padding:140px 0 80px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 36v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 6V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:.5}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin-bottom:20px;line-height:1.3}
+.hero p{font-size:1.2rem;opacity:.9;max-width:600px;margin:0 auto 30px}
+.hero .btn{margin-top:10px}
+
+/* Contact Form */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:50px;align-items:start}
+.contact-form{background:var(--white);padding:40px;border-radius:var(--radius);box-shadow:var(--shadow)}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;margin-bottom:8px;font-weight:600;color:var(--dark)}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 16px;border:2px solid #e0e0e0;border-radius:8px;font-family:inherit;font-size:1rem;transition:var(--transition);background:var(--white)}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(230,126,34,.15)}
+.form-group textarea{min-height:150px;resize:vertical}
+.form-group .error{color:#e74c3c;font-size:.85rem;margin-top:6px;display:none}
+.form-group.invalid input,.form-group.invalid textarea,.form-group.invalid select{border-color:#e74c3c}
+.form-group.invalid .error{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+
+/* Contact Info */
+.contact-info h3{font-size:1.8rem;font-weight:700;color:var(--dark);margin-bottom:30px}
+.info-cards{display:grid;gap:20px}
+.info-card{display:flex;align-items:flex-start;gap:20px;padding:25px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);transition:var(--transition)}
+.info-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(44,62,80,.15)}
+.info-icon{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),#f39c12);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.info-icon svg{width:24px;height:24px;color:var(--white)}
+.info-content h4{font-size:1.1rem;font-weight:700;color:var(--dark);margin-bottom:8px}
+.info-content p{color:var(--muted);line-height:1.8}
+.info-content a:hover{color:var(--accent)}
+
+/* Map placeholder */
+.map-placeholder{margin-top:30px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#ddd;height:300px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+/* Success Message */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--dark);color:var(--white);padding:16px 32px;border-radius:var(--radius);box-shadow:var(--shadow);z-index:2000;opacity:0;transition:var(--transition)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.success{background:#27ae60}
+.toast.error{background:#e74c3c}
+
+/* Footer */
+footer{background:var(--dark);color:var(--white);padding:60px 0 20px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:40px;margin-bottom:40px}
+.footer-brand h3{font-size:1.5rem;font-weight:800;margin-bottom:15px;color:var(--accent)}
+.footer-brand p{color:#bdc3c7;line-height:1.8}
+.footer-links h4,.footer-contact h4{font-size:1.1rem;font-weight:700;margin-bottom:20px;color:var(--accent)}
+.footer-links ul{list-style:none}
+.footer-links li{margin-bottom:12px}
+.footer-links a{color:#bdc3c7;transition:var(--transition)}
+.footer-links a:hover{color:var(--accent);padding-right:5px}
+.footer-contact p{color:#bdc3c7;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.footer-contact svg{width:20px;height:20px;color:var(--accent);flex-shrink:0}
+.footer-bottom{border-top:1px solid #34495e;padding-top:20px;text-align:center;color:#95a5a6;font-size:.9rem}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}.delay-4{transition-delay:.4s}
+
+/* Responsive */
+@media(max-width:768px){
+  .nav-links{position:fixed;top:70px;right:-100%;width:280px;height:calc(100vh - 70px);background:var(--white);flex-direction:column;padding:30px 20px;gap:20px;box-shadow:var(--shadow);transition:var(--transition)}
+  .nav-links.active{right:0}
+  .menu-toggle{display:block}
+  .section{padding:60px 0}
+  .contact-form{padding:25px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<a href="index.html" class="logo">
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="40" height="40" rx="8" fill="#e67e22"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Cairo, sans-serif" font-size="18" font-weight="800" fill="white">م</text></svg>
+<span>ملازم</span>
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="resources.html">المصادر</a></li>
+<li><a href="contact.html" class="active">تواصل معنا</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-content fade-up">
+<h1>تواصل معنا</h1>
+<p>فريقنا جاهز للمساعدة والإجابة على استفساراتكم. راسلنا وسنرد عليكم في أقرب وقت ممكن.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-title fade-up">
+<h2>نحن هنا لمساعدتك</h2>
+<p>اختر طريقة التواصل الأنسب لك، أو املأ النموذج وسنعاود الاتصال بك</p>
+</div>
+
+<div class="contact-grid">
+<div class="contact-form fade-up delay-1">
+<form id="contactForm" novalidate>
+<div class="form-row">
+<div class="form-group">
+<label for="firstName">الاسم الأول <span style="color:#e74c3c">*</span></label>
+<input type="text" id="firstName" name="firstName" required autocomplete="given-name" placeholder="أحمد">
+<div class="error">يرجى إدخال الاسم الأول</div>
+</div>
+<div class="form-group">
+<label for="lastName">اسم العائلة <span style="color:#e74c3c">*</span></label>
+<input type="text" id="lastName" name="lastName" required autocomplete="family-name" placeholder="محمد">
+<div class="error">يرجى إدخال اسم العائلة</div>
+</div>
+</div>
+<div class="form-group">
+<label for="email">البريد الإلكتروني <span style="color:#e74c3c">*</span></label>
+<input type="email" id="email" name="email" required autocomplete="email" placeholder="ahmed@example.com">
+<div class="error">يرجى إدخال بريد إلكتروني صحيح</div>
+</div>
+<div class="form-group">
+<label for="phone">رقم الهاتف</label>
+<input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+966 50 123 4567">
+<div class="error">يرجى إدخال رقم هاتف صحيح</div>
+</div>
+<div class="form-group">
+<label for="subject">الموضوع <span style="color:#e74c3c">*</span></label>
+<select id="subject" name="subject" required>
+<option value="">اختر الموضوع</option>
+<option value="general">استفسار عام</option>
+<option value="technical">دعم تقني</option>
+<option value="partnership">شراكة وتعاون</option>
+<option value="feedback">ملاحظات واقتراحات</option>
+<option value="other">أخرى</option>
+</select>
+<div class="error">يرجى اختيار الموضوع</div>
+</div>
+<div class="form-group">
+<label for="message">الرسالة <span style="color:#e74c3c">*</span></label>
+<textarea id="message" name="message" required placeholder="اكتب رسالتك هنا..."></textarea>
+<div class="error">يرجى كتابة الرسالة (20 حرف على الأقل)</div>
+</div>
+<button type="submit" class="btn btn-primary" style="width:100%"><span>إرسال الرسالة</span> ✉️</button>
+<p style="text-align:center;margin-top:15px;color:var(--muted);font-size:.9rem">بالإرسال، أنت توافق على <a href="#" style="color:var(--accent)">سياسة الخصوصية</a></p>
+</form>
+</div>
+
+<div class="contact-info fade-up delay-2">
+<h3>معلومات التواصل</h3>
+<div class="info-cards">
+<div class="info-card">
+<div class="info-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+</div>
+<div class="info-content">
+<h4>العنوان</h4>
+<p>حي الملز، طريق الملك فهد<br>الرياض 12345، المملكة العربية السعودية</p>
+</div>
+</div>
+<div class="info-card">
+<div class="info-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</div>
+<div class="info-content">
+<h4>الهاتف</h4>
+<p><a href="tel:+966112345678">+966 11 234 5678</a><br><a href="tel:+966501234567">+966 50 123 4567</a></p>
+</div>
+</div>
+<div class="info-card">
+<div class="info-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+</div>
+<div class="info-content">
+<h4>البريد الإلكتروني</h4>
+<p><a href="mailto:info@mulazim.edu.sa">info@mulazim.edu.sa</a><br><a href="mailto:support@mulazim.edu.sa">support@mulazim.edu.sa</a></p>
+</div>
+</div>
+<div class="info-card">
+<div class="info-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+</div>
+<div class="info-content">
+<h4>ساعات العمل</h4>
+<p>الأحد - الخميس: 8:00 ص - 4:00 م<br>الجمعة - السبت: مغلق</p>
+</div>
+</div>
+</div>
+
+<div class="map-placeholder fade-up delay-3" role="img" aria-label="موقعنا على الخريطة">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+<p>خريطة الموقع - سيتم إضافة خرائط جوجل لاحقاً</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" style="background:var(--white)">
+<div class="container">
+<div class="section-title fade-up">
+<h2>الأسئلة الشائعة</h2>
+<p>إجابات سريعة لأكثر الاستفسارات تكراراً</p>
+</div>
+<div style="max-width:800px;margin:0 auto">
+<details class="fade-up delay-1" style="background:var(--light);border-radius:var(--radius);margin-bottom:15px;padding:20px 25px;border:1px solid #e0e0e0">
+<summary style="font-weight:600;cursor:pointer;color:var(--dark);display:flex;justify-content:space-between;align-items:center"><span>كم يستغرق الرد على استفساري؟</span><span>▼</span></summary>
+<p style="margin-top:15px;color:var(--muted);line-height:1.8">نحرص على الرد خلال 24 ساعة عمل كحد أقصى. للاستفسارات العاجلة، يرجى الاتصال بنا هاتفياً خلال ساعات العمل.</p>
+</details>
+<details class="fade-up delay-2" style="background:var(--light);border-radius:var(--radius);margin-bottom:15px;padding:20px 25px;border:1px solid #e0e0e0">
+<summary style="font-weight:600;cursor:pointer;color:var(--dark);display:flex;justify-content:space-between;align-items:center"><span>هل تقدمون دعماً فنياً للموقع؟</span><span>▼</span></summary>
+<p style="margin-top:15px;color:var(--muted);line-height:1.8">نعم، فريق الدعم الفني متاح خلال ساعات العمل لمساعدتك في أي مشاكل تقنية تواجهها على المنصة.</p>
+</details>
+<details class="fade-up delay-3" style="background:var(--light);border-radius:var(--radius);margin-bottom:15px;padding:20px 25px;border:1px solid #e0e0e0">
+<summary style="font-weight:600;cursor:pointer;color:var(--dark);display:flex;justify-content:space-between;align-items:center"><span>كيف يمكنني اقتراح مادة دراسية جديدة؟</span><span>▼</span></summary>
+<p style="margin-top:15px;color:var(--muted);line-height:1.8">يمكنك إرسال اقتراحاتك عبر نموذج التواصل أعلاه واختيار "ملاحظات واقتراحات" كموضوع، أو مراسلتنا مباشرة على البريد الإلكتروني.</p>
+</details>
+<details class="fade-up delay-4" style="background:var(--light);border-radius:var(--radius);margin-bottom:15px;padding:20px 25px;border:1px solid #e0e0e0">
+<summary style="font-weight:600;cursor:pointer;color:var(--dark);display:flex;justify-content:space-between;align-items:center"><span>هل توجد رسوم للتواصل مع فريق الدعم؟</span><span>▼</span></summary>
+<p style="margin-top:15px;color:var(--muted);line-height:1.8">لا، خدمة الدعم الفني والاستفسارات مجانية تماماً لجميع الطلبة المسجلين في المنصة.</p>
+</details>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand fade-up">
+<h3>ملازم</h3>
+<p>منصة تعليمية متكاملة تدعم الطلبة في رحلتهم العلمية، وتوفر مصادر موثوقة وأدوات تفاعلية للتميز الأكاديمي.</p>
+</div>
+<div class="footer-links fade-up delay-1">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="resources.html">المصادر التعليمية</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+</div>
+<div class="footer-contact fade-up delay-2">
+<h4>تواصل معنا</h4>
+<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> الرياض، المملكة العربية السعودية</p>
+<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> +966 11 234 5678</p>
+<p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> info@mulazim.edu.sa</p>
+</div>
+</div>
+<div class="footer-bottom fade-up delay-3">
+<p>&copy; 2025 ملازم للطلبة. جميع الحقوق محفوظة.</p>
+</div>
+</div>
+</footer>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+// Mobile menu toggle
+const menuToggle=document.getElementById('menuToggle'),navLinks=document.getElementById('navLinks');
+menuToggle.addEventListener('click',()=>{navLinks.classList.toggle('active');menuToggle.textContent=navLinks.classList.contains('active')?'✕':'☰'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('active');menuToggle.textContent='☰'}));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t){t.scrollIntoView({behavior:'smooth'});}});});
+
+// Intersection Observer for animations
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Form validation
+const form=document.getElementById('contactForm'),toast=document.getElementById('toast');
+const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRegex=/^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{4,6}$/;
+
+function showError(group,message){group.classList.add('invalid');group.querySelector('.error').textContent=message;}
+function clearError(group){group.classList.remove('invalid');}
+
+function validateField(field){
+const group=field.closest('.form-group');
+clearError(group);
+if(field.required&&!field.value.trim()){showError(group,group.querySelector('.error').textContent);return false}
+if(field.type==='email'&&field.value&&!emailRegex.test(field.value)){showError(group,'يرجى إدخال بريد إلكتروني صحيح');return false}
+if(field.type==='tel'&&field.value&&!phoneRegex.test(field.value)){showError(group,'يرجى إدخال رقم هاتف صحيح');return false}
+if(field.tagName==='TEXTAREA'&&field.value.trim().length<20){showError(group,'الرسالة قصيرة جداً (20 حرف على الأقل)');return false}
+if(field.tagName==='SELECT'&&field.required&&!field.value){showError(group,'يرجى اختيار الموضوع');return false}
+return true;
+}
+
+form.querySelectorAll('input,textarea,select').forEach(f=>{f.addEventListener('blur',()=>validateField(f));f.addEventListener('input',()=>{if(f.closest('.form-group').classList.contains('invalid'))validateField(f);});});
+
+function showToast(message,type='success'){
+toast.textContent=message;
+toast.className='toast '+type;
+toast.classList.add('show');
+setTimeout(()=>toast.classList.remove('show'),4000);
+}
+
+form.addEventListener('submit',async e=>{
+e.preventDefault();
+let valid=true;
+form.querySelectorAll('input,textarea,select').forEach(f=>{if(!validateField(f))valid=false;});
+if(!valid){showToast('يرجى تصحيح الأخطاء في النموذج','error');return;}
+
+const btn=form.querySelector('button[type="submit"]');
+const original=btn.innerHTML;
+btn.innerHTML='جاري الإرسال... ⏳';
+btn.disabled=true;
+
+const data=new FormData(form);
+const subject=data.get('subject');
+const subjectLabels={'general':'استفسار عام','technical':'دعم تقني','partnership':'شراكة وتعاون','feedback':'ملاحظات واقتراحات','other':'أخرى'};
+const body=`الاسم: ${data.get('firstName')} ${data.get('lastName')}\nالبريد: ${data.get('email')}\nالهاتف: ${data.get('phone')||'غير محدد'}\nالموضوع: ${subjectLabels[subject]||subject}\n\nالرسالة:\n${data.get('message')}`;
+
+try{
+window.location.href=`mailto:info@mulazim.edu.sa?subject=${encodeURIComponent('[ملازم] '+ (subjectLabels[subject]||subject))}&body=${encodeURIComponent(body)}`;
+showToast('تم فتح برنامج البريد الإلكتروني لإرسال رسالتك','success');
+form.reset();
+}catch(err){
+showToast('حدث خطأ، يرجى المحاولة مرة أخرى','error');
+}finally{
+btn.innerHTML=original;
+btn.disabled=false;
+}
+});
+
+// Active nav link based on current page
+const current=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')===current)a.classList.add('active');else a.classList.remove('active');});
+</script>
+</body>
+</html>
