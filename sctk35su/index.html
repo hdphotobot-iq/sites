@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بنت محمد المحبوبة | اختبار الحب</title>
+<meta name="description" content="اختبار رومانسي عن محمد وزهرة — 6 أسئلة، قلوب للصح وديسلايك للخطأ.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Tajawal',sans-serif;background:linear-gradient(180deg,#fffaf3,#fff0f4 55%,#ffe7ef);color:#4a1f2b;overflow-x:hidden;line-height:1.7}
+a{text-decoration:none;color:inherit}button,input{font-family:inherit}
+.wrap{max-width:1120px;margin:auto;padding:0 18px;position:relative;z-index:1}
+#heartsBg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bgH{position:absolute;bottom:-45px;animation:up linear infinite;opacity:.45}
+@keyframes up{to{transform:translateY(-118vh) rotate(35deg)}}
+header{position:sticky;top:0;z-index:50;background:rgba(255,251,248,.93);backdrop-filter:blur(10px);border-bottom:2px solid #ffe0e8;box-shadow:0 6px 24px rgba(255,77,126,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+.logo{font-weight:900;font-size:20px;color:#c9184a;display:flex;align-items:center;gap:8px}
+.logo span{background:linear-gradient(135deg,#ff758f,#ff2e63);color:#fff;padding:5px 12px;border-radius:999px;font-size:14px}
+.navLinks{display:flex;gap:6px;align-items:center}
+.navLinks a{font-weight:800;padding:8px 15px;border-radius:999px;color:#7a2b3f}
+.navLinks a:hover,.navLinks a.active{background:#ffe0e8;color:#c9184a}
+#menuBtn{display:none;background:#fff;border:2px solid #ffc2d1;border-radius:12px;font-size:22px;padding:4px 12px;color:#c9184a;cursor:pointer}
+section{padding:34px 0;scroll-margin-top:84px}
+.hero{text-align:center;padding-top:48px;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.badge{display:inline-block;background:#fff;border:2px dashed #ffb3c6;color:#c9184a;font-weight:900;padding:7px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(255,77,126,.15)}
+.bigHeart{font-size:52px;animation:pulse 1.4s ease-in-out infinite;margin-top:12px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+h1{font-size:clamp(44px,9vw,86px);font-weight:900;line-height:1.15;margin:2px 0 6px;background:linear-gradient(120deg,#ff2e63,#ff758f 45%,#c9184a 70%,#d4a017);-webkit-background-clip:text;background-clip:text;color:transparent}
+.goldLine{width:150px;height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,#d4a017,#ff758f,transparent);margin:8px auto 14px}
+.hero p.lead{max-width:730px;margin:auto;font-size:18px;color:#6b3443;font-weight:700}
+.formCard{background:#fff;border:2px solid #ffe0e8;border-radius:28px;box-shadow:0 18px 44px rgba(201,24,74,.14);max-width:640px;margin:26px auto 0;padding:26px 22px;text-align:start}
+.formCard label{font-weight:900;font-size:18px;color:#c9184a;display:block;margin-bottom:10px}
+.row{display:flex;gap:10px}
+input[type=text]{flex:1;width:100%;border:2px solid #ffc2d1;background:#fff9fb;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:700;color:#4a1f2b;outline:none;transition:.2s}
+input[type=text]:focus{border-color:#ff758f;box-shadow:0 0 0 4px rgba(255,117,143,.18)}
+.btn{border:none;cursor:pointer;font-weight:900;border-radius:16px;padding:14px 26px;font-size:17px;background:linear-gradient(135deg,#ff4d7e,#ff2e63);color:#fff;box-shadow:0 10px 22px rgba(255,46,99,.32);transition:.2s;display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(255,46,99,.4)}
+.btn.ghost{background:#fff;color:#c9184a;border:2px solid #ffb3c6;box-shadow:none}
+.small{font-size:13px;color:#9a5a6b;font-weight:700;margin-top:10px;text-align:center}
+#formMsg{min-height:26px;font-weight:900;color:#c9184a;margin-top:8px;text-align:center}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.chip{background:#fff;border:2px solid #ffe0e8;border-radius:999px;padding:7px 16px;font-weight:900;color:#8a2a44;box-shadow:0 6px 16px rgba(201,24,74,.07)}
+.secTitle{text-align:center;font-size:clamp(26px,5vw,38px);font-weight:900;color:#a4133c}
+.secSub{text-align:center;color:#7a4150;font-weight:700;max-width:690px;margin:6px auto 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:2px solid #ffe0e8;border-radius:24px;padding:24px 18px;text-align:center;box-shadow:0 12px 30px rgba(201,24,74,.08);transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#ffb3c6}
+.card .ico{font-size:40px}.card h3{color:#c9184a;margin:8px 0 4px}.card p{color:#6b3443;font-weight:700;font-size:15px}
+#plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.pcard{background:#fff;border:2px solid #ffe0e8;border-radius:20px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 24px rgba(201,24,74,.08);position:relative}
+.rank{position:absolute;top:-11px;inset-inline-start:12px;font-size:21px}
+.ava{width:52px;height:52px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#ff758f,#ffb3c6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;border:3px solid #ffe0e8}
+.pinfo{flex:1;min-width:0}.pinfo b{display:block;font-size:18px;color:#7a1730;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo small{color:#ff4d7e;font-size:13px;letter-spacing:1px}
+.score{text-align:center;font-weight:900;color:#c9184a;font-size:21px;line-height:1.2}.score small{display:block;font-size:12px;color:#9a5a6b}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:2px dashed #ffb3c6;border-radius:20px;padding:26px;font-weight:800;color:#8a2a44}
+.center{text-align:center;margin-top:16px}
+.quizCard{background:#fff;border:3px solid #ffb3c6;border-radius:30px;box-shadow:0 22px 50px rgba(201,24,74,.16);max-width:690px;margin:auto;padding:30px 24px;text-align:center;position:relative;overflow:hidden}
+.quizCard:before{content:"❤️";position:absolute;top:10px;inset-inline-end:16px;font-size:26px;opacity:.5}
+.progWrap{background:#ffe9ef;border-radius:999px;height:16px;overflow:hidden;margin:14px 0 6px;border:2px solid #ffc2d1}
+#prog{height:100%;width:0;background:linear-gradient(90deg,#ffb3c6,#ff2e63,#d4a017);border-radius:999px;transition:width .5s}
+.qCount{font-weight:900;color:#c9184a}
+#qTitle{font-size:clamp(24px,5vw,34px);font-weight:900;color:#7a1730;margin:10px 0 4px}
+#qHint{color:#9a5a6b;font-weight:700;font-size:14px;min-height:22px}
+#ctrl{margin:18px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.choiceBtn{border:2px solid #ffb3c6;background:#fff9fb;color:#8a2a44;font-weight:900;font-size:17px;padding:12px 22px;border-radius:999px;cursor:pointer;transition:.2s}
+.choiceBtn:hover{transform:translateY(-2px)}
+.choiceBtn.sel{background:linear-gradient(135deg,#ff4d7e,#ff2e63);color:#fff;border-color:#ff2e63;box-shadow:0 10px 20px rgba(255,46,99,.3)}
+.choiceBtn:disabled{opacity:.75;cursor:default}
+#feedback{min-height:38px;font-weight:900;font-size:18px;margin:10px 0}
+#feedback.ok{color:#c9184a}#feedback.bad{color:#8a2a44}
+#feedback .big{font-size:38px;display:block;animation:pulse .7s infinite}
+.ghazalLine{background:#fff5f7;border:2px dashed #ffb3c6;border-radius:16px;padding:10px 14px;color:#a4133c;font-weight:800;margin-top:16px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}50%{transform:translateX(9px)}75%{transform:translateX(-6px)}}
+.finalScore{width:152px;height:152px;margin:14px auto;border-radius:50%;background:linear-gradient(135deg,#ff4d7e,#ff2e63);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;font-weight:900;box-shadow:0 16px 36px rgba(255,46,99,.35);border:5px solid #ffd166;line-height:1.2}
+.finalScore small{font-size:14px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.answers{text-align:start;max-width:570px;margin:18px auto;background:#fff9fb;border:2px solid #ffe0e8;border-radius:20px;padding:18px 28px;font-weight:800;color:#6b3443}
+.answers li{margin:9px 0}.answers b{color:#c9184a}
+.btnRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ghazalBox{background:linear-gradient(135deg,#a4133c,#ff2e63 60%,#ff758f);color:#fff;border-radius:30px;padding:38px 24px;text-align:center;box-shadow:0 20px 44px rgba(164,19,60,.3);position:relative;overflow:hidden}
+.ghazalBox:before,.ghazalBox:after{content:"💕";position:absolute;font-size:30px;opacity:.5}
+.ghazalBox:before{top:14px;inset-inline-start:18px}.ghazalBox:after{bottom:14px;inset-inline-end:18px}
+.ghazalBox h2{font-size:clamp(26px,5vw,38px);font-weight:900}
+#ghazalTxt{font-size:clamp(20px,4vw,29px);font-weight:800;margin-top:12px;transition:opacity .3s;min-height:56px;color:#ffe5ec}
+.cta{background:#fff;border:3px solid #ffb3c6;border-radius:30px;padding:34px 22px;text-align:center;box-shadow:0 18px 44px rgba(201,24,74,.12)}
+.cta h2{color:#a4133c;font-size:clamp(26px,5vw,38px);font-weight:900}
+.cta p{color:#7a4150;font-weight:700;margin:8px auto 18px;max-width:610px}
+footer{background:#3d1420;color:#ffd6e0;margin-top:40px;padding:34px 0 22px;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot nav{display:flex;gap:16px;font-weight:800;flex-wrap:wrap}.foot nav a:hover{color:#fff}
+.copy{text-align:center;margin-top:18px;color:#c98a9b;font-weight:700;font-size:14px}
+.burstH{position:fixed;z-index:99;pointer-events:none;font-size:26px;animation:burst 1.25s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.5) rotate(45deg);opacity:0}}
+.hidden{display:none!important}
+@media(max-width:760px){
+.grid3{grid-template-columns:1fr}.row{flex-direction:column;align-items:stretch}
+#menuBtn{display:block}
+.navLinks{display:none;position:absolute;top:66px;inset-inline:14px;background:#fff;border:2px solid #ffc2d1;border-radius:18px;flex-direction:column;padding:12px;box-shadow:0 16px 36px rgba(0,0,0,.14)}
+.navLinks.show{display:flex}.navLinks a{width:100%;text-align:center}
+.hero{padding-top:34px}.formCard{padding:22px 16px}.logo{font-size:17px}.logo span{display:none}
+}
+</style>
+</head>
+<body>
+<div id="heartsBg" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#home">❤️ بنت محمد المحبوبة <span>محمد ❤️ زهرة</span></a>
+    <button id="menuBtn" type="button" aria-label="فتح القائمة">☰</button>
+    <nav class="navLinks" id="navLinks">
+      <a href="#home" class="active">🏠 الرئيسية</a>
+      <a href="#participants">🏆 المشاركون</a>
+      <a href="#how">🎮 كيف تلعب؟</a>
+      <a href="#home">❤️ ابدأ الاختبار</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- الصفحة الأولى: الاسم + المشاركون -->
+  <section class="hero" id="home">
+    <span class="badge">✨ اختبار الحب الرسمي لمحمد وزهرة ✨</span>
+    <div class="bigHeart">💖</div>
+    <h1>بنت محمد المحبوبة</h1>
+    <div class="goldLine"></div>
+    <p class="lead">أهلاً بيك في اختبارنا الرومانسي! جاوب على ٦ أسئلة عن محمد وزهرة… الجواب الصح تطلع له قلوب 💕 والخطأ يطلع ديسلايك 👎. خلّي نشوف منو يعرف محمد أكثر واحد!</p>
+
+    <form class="formCard" id="startForm" name="startForm" action="#quizSection" method="get" onsubmit="return handleStart(event)" autocomplete="off">
+      <label for="playerName">✏️ اكتب اسمك أولاً حتى نسجل نتيجتك:</label>
+      <div class="row">
+        <input type="text" id="playerName" name="playerName" placeholder="مثال: زهرة، كوثر، سوسة…" autocomplete="name" maxlength="30">
+        <button class="btn" type="submit">ابدأ الاختبار ❤️</button>
+      </div>
+      <div id="formMsg" aria-live="polite"></div>
+      <p class="small">بعد ما تكتب اسمك وتضغط «ابدأ الاختبار» راح تفتح أسئلة الاختبار مباشرة أسفل الصفحة، واسمك ودرجتك ينحفظون في متصفحك.</p>
+    </form>
+
+    <div class="chips">
+      <span class="chip">❓ ٦ أسئلة</span>
+      <span class="chip">💕 قلوب للجواب الصح</span>
+      <span class="chip">👎 ديسلايك للخطأ</span>
+      <span class="chip">🏆 قائمة المشاركين</span>
+    </div>
+  </section>
+
+  <section id="participants">
+    <h2 class="secTitle">🏆 المشاركون السابقون</h2>
+    <p class="secSub">هنا تظهر أسماء اللي شاركوا قبل وكم سؤال جابوا صح من ٦. كل مشاركة جديدة تنضاف للقائمة تلقائياً، وإذا لعبت مرة ثانية بنفس الاسم تتحدث درجتك.</p>
+    <div id="plist"></div>
+    <div class="center"><button class="btn ghost" id="clearBtn" type="button">🗑️ مسح القائمة</button></div>
+  </section>
+
+  <section id="how">
+    <h2 class="secTitle">🎮 كيف تلعب؟</h2>
+    <p class="secSub">ثلاث خطوات بسيطة وتخلص الاختبار…</p>
+    <div class="grid3">
+      <div class="card"><div class="ico">✏️</div><h3>١. اكتب اسمك</h3><p>اكتب اسمك في الأعلى واضغط «ابدأ الاختبار» حتى تنحفظ نتيجتك باسمك في القائمة.</p></div>
+      <div class="card"><div class="ico">💘</div><h3>٢. جاوب على ٦ أسئلة</h3><p>أسئلة عن تصارح زهرة ومحمد، مواليد محمد، شرابه المفضل، وليش يحب زهرة ومنو أكثر شخص يحبه.</p></div>
+      <div class="card"><div class="ico">🎁</div><h3>٣. شوف نتيجتك والأجوبة</h3><p>الصح تطلع له قلوب والخطأ ديسلايك، وبنهاية الاختبار تظهر كل الأجوبة الصحيحة ودرجتك.</p></div>
+    </div>
+  </section>
+
+  <!-- الاختبار: ٦ أسئلة في صفحة واحدة -->
+  <section id="quizSection" class="hidden">
+    <h2 class="secTitle">❤️ اختبار محمد وزهرة</h2>
+    <p class="secSub" id="welcome">أهلاً بيك! جاوب بصدق… وخلّي القلوب تشتغل 💕</p>
+    <div class="quizCard" id="quizCard">
+      <div class="qCount" id="qCount">السؤال 1 من 6</div>
+      <div class="progWrap"><div id="prog"></div></div>
+      <h3 id="qTitle"></h3>
+      <p id="qHint"></p>
+      <div id="ctrl"></div>
+      <div id="feedback" aria-live="polite"></div>
+      <button class="btn" id="actionBtn" type="button">تحقق من الإجابة ❤️</button>
+      <div class="ghazalLine" id="qGhazal"></div>
+    </div>
+  </section>
+
+  <!-- النتائج: الأجوبة الصحيحة بعد النهاية فقط -->
+  <section id="resultsSection" class="hidden">
+    <div class="quizCard">
+      <span class="badge">🎉 انتهى الاختبار</span>
+      <div class="finalScore"><span id="finalScore">0/6</span><small id="finalSub"></small></div>
+      <h3 id="finalMsg" style="color:#a4133c;font-size:24px;font-weight:900"></h3>
+      <p style="font-weight:700;color:#7a4150">الأجوبة الصحيحة تظهر الآن بعد نهاية الاختبار:</p>
+      <ul class="answers">
+        <li>✅ <b>تاريخ تصارح زهرة ومحمد:</b> 2025/12/17</li>
+        <li>✅ <b>مواليد محمد:</b> 2009/8/23</li>
+        <li>✅ <b>أكثر شراب يحبه محمد:</b> حليب (الحليب / حليب زهرة)</li>
+        <li>✅ <b>محمد يحب كوثر؟</b> لا — محمد يحب زهرة</li>
+        <li>✅ <b>ليش محمد يحبج؟</b> مدري / لأن بنته</li>
+        <li>✅ <b>منو أكثر شخص يحبه محمد؟</b> زهرة</li>
+      </ul>
+      <div class="btnRow">
+        <button class="btn" id="restartBtn" type="button">🔁 إعادة الاختبار</button>
+        <a class="btn ghost" href="#participants">🏆 شوف المشاركين</a>
+        <a class="btn ghost" href="#home">🏠 الرئيسية</a>
+      </div>
+      <div class="ghazalLine">💌 زهرة يا نبض محمد وسرّ فرحته… وجودك بحياته أجمل صدفة وأحلى قدر.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ghazalBox">
+      <h2>💌 كلمات غزل لمحمد وزهرة</h2>
+      <p id="ghazalTxt">زهرة… أنتِ الوردة اللي ما تذبل، وضحكتك تفتح أبواب الفرح بقلب محمد كل يوم.</p>
+      <p style="font-weight:700;opacity:.88;margin-top:8px">✨ كلمات جديدة تتبدل تلقائياً… مثل حب محمد لزهرة، يتجدد وما يخلص ✨</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>جاهز تثبت معرفتك بمحمد؟ 💘</h2>
+      <p>ادخل اسمك، جاوب على الأسئلة الستة، واجمع القلوب… وبنهاية الاختبار راح نشوف اسمك ودرجتك في قائمة المشاركين السابقين.</p>
+      <div class="btnRow">
+        <a class="btn" href="#home">❤️ ابدأ الاختبار الآن</a>
+        <a class="btn ghost" href="#participants">🏆 المشاركون السابقون</a>
+        <a class="btn ghost" href="#how">🎮 كيف تلعب؟</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#home" style="color:#ffb3c6">❤️ بنت محمد المحبوبة</a>
+    <nav>
+      <a href="#home">🏠 الرئيسية</a>
+      <a href="#participants">🏆 المشاركون</a>
+      <a href="#how">🎮 كيف تلعب؟</a>
+    </nav>
+    <span style="font-weight:800">محمد ❤️ زهرة للأبد 💕</span>
+  </div>
+  <p class="copy">© 2025 بنت محمد المحبوبة — صُنع بحب لمحمد وزهرة ❤️ كل إجابة صح قلب، وكل خطأ ديسلايك 👎</p>
+</footer>
+
+<script>
+// قلوب الخلفية
+var bg=document.getElementById('heartsBg'),HE=['❤️','💕','💖','💗','🌸'];
+for(var i=0;i<20;i++){var s=document.createElement('span');s.className='bgH';s.textContent=HE[i%5];s.style.left=(Math.random()*98)+'%';s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*14)+'s';bg.appendChild(s);}
+
+// القائمة
+document.getElementById('menuBtn').addEventListener('click',function(){document.getElementById('navLinks').classList.toggle('show');});
+document.querySelectorAll('.navLinks a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('show');});});
+
+// كلمات غزل متبدلة
+var GZ=['زهرة… أنتِ الوردة اللي ما تذبل، وضحكتك تفتح أبواب الفرح بقلب محمد كل يوم.','محمد يحبج لأن وجودج بحياته صار مثل الهوا… ما يكدر يعيش بدونه.','يا زهرة، بعين محمد أنتِ أجمل حكاية، وأحلى قدر، وأغلى هدية من رب العالمين.','كل نبضة بقلب محمد تنادي اسمج… زهرة، زهرة، زهرة.','حب محمد لزهرة مو كلام… حب يكبر كل يوم ويصير أقوى من قبل.','لو تاه محمد بالدنيا كلها، كافي يگول اسمج… يرجع لقلبه ويطمن.'],gi=0;
+setInterval(function(){gi=(gi+1)%GZ.length;var el=document.getElementById('ghazalTxt');el.style.opacity=0;setTimeout(function(){el.textContent=GZ[gi];el.style.opacity=1;},300);},4500);
+
+// غزل أسفل كل سؤال
+var QG=['زهرة يا أول غرام بحياة محمد… يوم تصارحكم كان أجمل تاريخ.','محمد وُلد حتى يحبج يا زهرة… وقلبه ما دگ إلا على اسمج.','حليب زهرة غير… لأن كل شي من إيدج يصير أحلى وأغلى.','كوثر؟ لا… قلب محمد ما يعرف غير زهرة وبس.','مدري ليش يحبج؟ لأن بنته وروحه ونبض قلبه.','أكثر شخص يحبه محمد؟ زهرة… وبعيد كل البعد عن الكل.'];
+
+// حفظ المشاركين
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return undefined;}}
+function getP(){try{return JSON.parse(store('mz_players')||'[]');}catch(e){return[];}}
+function saveP(p){store('mz_players',JSON.stringify(p));}
+function renderP(){
+  var p=getP(),el=document.getElementById('plist');
+  if(!p.length){el.innerHTML='<div class="empty">💔 بعد ما شارك أحد… كن أول واحد يشارك ويتصدر القائمة!</div>';return;}
+  el.innerHTML='';
+  p.forEach(function(x,i){
+    var d=document.createElement('div');d.className='pcard';
+    var md=i==0?'🥇':i==1?'🥈':i==2?'🥉':'';
+    var hearts='💕'.repeat(Math.max(0,Math.min(6,x.score||0)))||'—';
+    d.innerHTML='<span class="rank">'+md+'</span><div class="ava"></div><div class="pinfo"><b></b><small>'+hearts+'</small></div><div class="score">'+x.score+'/6<small>صح</small></div>';
+    d.querySelector('b').textContent=x.name;
+    d.querySelector('.ava').textContent=(x.name||'؟').trim().charAt(0);
+    el.appendChild(d);
+  });
+}
+document.getElementById('clearBtn').addEventListener('click',function(){if(confirm('متأكد تريد تمسح كل المشاركين؟')){saveP([]);renderP();}});
+
+// تطبيع الإجابات العربية والأرقام
+function fixDigits(s){return (s||'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/[۰-۹]/g,function(c){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(c);});}
+function nums(s){return (fixDigits(s).match(/\d+/g)||[]).map(Number);}
+function dateOk(s,y,m,d){var n=nums(s);if(n.length<3)return false;var Y,M,D;if(n[0]>31){Y=n[0];M=n[1];D=n[2];}else{D=n[0];M=n[1];Y=n[2];}return Y==y&&M==m&&D==d;}
+function nAr(s){return fixDigits(s||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();}
+function stripAl(s){return s.split(' ').map(function(w){return w.indexOf('ال')==0&&w.length>3?w.slice(2):w;}).join(' ');}
+
+var QS=[
+  {t:'ما هو تاريخ تصارح زهرة و محمد؟',h:'اكتب التاريخ… مثال: 2025/12/17 أو 17/12/2025',type:'date',y:2025,m:12,d:17},
+  {t:'ما هو مواليد محمد؟',h:'اكتب تاريخ ميلاد محمد… مثال: 2009/8/23',type:'date',y:2009,m:8,d:23},
+  {t:'ما هو أكثر شراب يحبه محمد؟',h:'شنو الشراب اللي ما يستغني عنه محمد؟',type:'text'},
+  {t:'محمد يحب كوثر؟',h:'اختر: نعم أو لا',type:'yn'},
+  {t:'ليش محمد يحبج؟',h:'ليش محمد يحب زهرة؟ اكتب جوابك بصراحة…',type:'text'},
+  {t:'منو أكثر شخص يحبه محمد؟',h:'اختر واحد فقط من الخيارات',type:'choice',opts:['زهرة','كوثر','سوسة','ثريا','مريم حامد']}
+];
+var cur=0,score=0,sel=null,answered=false,currentName='';
+
+function check(v,q){
+  if(q.type=='date')return dateOk(v,q.y,q.m,q.d);
+  if(cur==2)return stripAl(nAr(v)).indexOf('حليب')>-1;
+  if(q.type=='yn')return nAr(v)=='لا';
+  if(cur==4){var n=nAr(v);return n.indexOf('مدري')>-1||n.indexOf('ما ادري')>-1||n.indexOf('بنت')>-1;}
+  if(q.type=='choice')return nAr(v)=='زهره';
+  return false;
+}
+function burst(){
+  for(var i=0;i<24;i++){
+    var s=document.createElement('span');s.className='burstH';s.textContent=['❤️','💕','💖','💗'][i%4];
+    s.style.left='50%';s.style.top='40%';
+    s.style.setProperty('--x',(Math.random()*520-260)+'px');
+    s.style.setProperty('--y',(Math.random()*-340-20)+'px');
+    document.body.appendChild(s);
+    (function(el){setTimeout(function(){el.remove();},1300);})(s);
+  }
+}
+function renderQ(){
+  var q=QS[cur],c=document.getElementById('ctrl');sel=null;answered=false;c.innerHTML='';
+  document.getElementById('qCount').textContent='السؤال '+(cur+1)+' من 6 — النقاط: '+score+' ❤️';
+  document.getElementById('prog').style.width=(cur/6*100)+'%';
+  document.getElementById('qTitle').textContent=q.t;
+  document.getElementById('qHint').textContent=q.h;
+  var fb=document.getElementById('feedback');fb.textContent='';fb.className='';
+  document.getElementById('qGhazal').textContent='💌 '+QG[cur];
+  var ab=document.getElementById('actionBtn');ab.textContent='تحقق من الإجابة ❤️';ab.disabled=false;
+  if(q.type=='date'||q.type=='text'){
+    var inp=document.createElement('input');inp.type='text';inp.id='ansInp';inp.setAttribute('autocomplete','off');
+    inp.placeholder=q.type=='date'?'اكتب التاريخ هنا…':'اكتب إجابتك هنا…';
+    inp.style.maxWidth='430px';inp.style.margin='auto';inp.style.display='block';inp.style.width='100%';
+    c.appendChild(inp);setTimeout(function(){inp.focus();},120);
+  }else{
+    var opts=q.type=='yn'?['نعم','لا']:q.opts;
+    opts.forEach(function(o){
+      var b=document.createElement('button');b.type='button';b.className='choiceBtn';b.textContent=o;
+      b.addEventListener('click',function(){sel=o;document.querySelectorAll('.choiceBtn').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');});
+      c.appendChild(b);
+    });
+  }
+}
+function finish(){
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('quizSection').classList.add('hidden');
+  document.getElementById('resultsSection').classList.remove('hidden');
+  document.getElementById('finalScore').innerHTML=score+'/6<small>من 6</small>';
+  document.getElementById('finalSub').textContent=currentName;
+  var m=score==6?'👑 ملك/ملكة الحب! تعرف محمد وزهرة أكثر من نفسك!':score>=4?'💕 رائع! أنت قريب جداً من قلب محمد…':score>=2?'🌸 محاولة حلوة… بس زهرة تعرف أكثر!':'💔 لا بأس… جرب مرة ثانية وخلي القلوب تشتغل!';
+  document.getElementById('finalMsg').textContent=m;
+  var p=getP(),f=false;
+  p.forEach(function(x){if(nAr(x.name)==nAr(currentName)){x.name=currentName;x.score=score;f=true;}});
+  if(!f)p.push({name:currentName,score:score});
+  p.sort(function(a,b){return b.score-a.score||a.name.localeCompare(b.name,'ar');});
+  saveP(p);renderP();
+  if(score>=4)burst();
+  document.getElementById('resultsSection').scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('actionBtn').addEventListener('click',function(){
+  if(answered){if(cur<5){cur++;renderQ();}else{finish();}return;}
+  var q=QS[cur],v='';
+  if(q.type=='yn'||q.type=='choice')v=sel;
+  else{var inp=document.getElementById('ansInp');v=inp?inp.value.trim():'';}
+  var fb=document.getElementById('feedback');
+  if(!v){fb.className='bad';fb.textContent='⚠️ اختر أو اكتب إجابة أولاً!';return;}
+  answered=true;
+  document.getElementById('prog').style.width=((cur+1)/6*100)+'%';
+  if(check(v,q)){
+    score++;burst();fb.className='ok';fb.innerHTML='<span class="big">❤️💖❤️</span>صح! إجابة ممتازة… القلوب كلها إلك 💕';
+  }else{
+    var card=document.getElementById('quizCard');card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');
+    fb.className='bad';fb.innerHTML='<span class="big">👎</span>غلط! للأسف… حاول بالسؤال الجاي 💔';
+  }
+  document.getElementById('qCount').textContent='السؤال '+(cur+1)+' من 6 — النقاط: '+score+' ❤️';
+  document.getElementById('actionBtn').textContent=cur<5?'السؤال التالي ➡️':'عرض النتيجة 🏆';
+  document.querySelectorAll('.choiceBtn').forEach(function(b){b.disabled=true;});
+  var i2=document.getElementById('ansInp');if(i2)i2.disabled=true;
+});
+document.addEventListener('keydown',function(e){
+  if(e.key=='Enter'&&document.getElementById('ansInp')&&!document.getElementById('quizSection').classList.contains('hidden')){
+    e.preventDefault();document.getElementById('actionBtn').click();
+  }
+});
+function startQuiz(){
+  cur=0;score=0;
+  document.getElementById('resultsSection').classList.add('hidden');
+  var qs=document.getElementById('quizSection');qs.classList.remove('hidden');
+  document.getElementById('welcome').textContent='أهلاً '+currentName+'! جاوب على الأسئلة الستة… وخلّي القلوب تشتغل 💕';
+  renderQ();qs.scrollIntoView({behavior:'smooth'});
+}
+// معالج نموذج الاسم — مربوط عبر onsubmit في الـ HTML وبـ action أيضاً
+function handleStart(e){
+  if(e)e.preventDefault();
+  var n=document.getElementById('playerName').value.trim(),msg=document.getElementById('formMsg');
+  if(!n){msg.textContent='⚠️ اكتب اسمك أولاً حتى نكدر نسجل نتيجتك!';document.getElementById('playerName').focus();return false;}
+  currentName=n;store('mz_current',n);
+  msg.textContent='✅ أهلاً '+n+'! بدأ الاختبار… بالتوفيق ❤️';
+  startQuiz();
+  return false;
+}
+document.getElementById('restartBtn').addEventListener('click',function(){
+  if(!currentName)currentName=document.getElementById('playerName').value.trim()||store('mz_current')||'مشارك جديد';
+  startQuiz();
+});
+var saved=store('mz_current');
+if(saved){document.getElementById('playerName').value=saved;currentName=saved;}
+renderP();
+</script>
+</body>
+</html>
