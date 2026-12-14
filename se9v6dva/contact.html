@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تواصل معنا | أفق للحلول الرقمية - بغداد</title>
+<meta name="description" content="تواصل مع شركة أفق للحلول الرقمية في بغداد. اتصل بنا، راسلنا عبر واتساب أو املأ نموذج التواصل لطلب استشارة مجانية حول تصميم موقعك أو متجرك الإلكتروني.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2563EB;--blue2:#1D4ED8;--dark:#0F172A;--gray:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--light:#EFF6FF;--green:#22C55E;--grad:linear-gradient(135deg,#2563EB,#38BDF8)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%}
+.container{width:min(1180px,92%);margin-inline:auto}
+section{scroll-margin-top:100px}
+::selection{background:#BFDBFE}
+/* Header */
+.topbar{background:var(--dark);color:#CBD5E1;font-size:.82rem;padding:7px 0}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar b{color:#fff}
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(15,23,42,.06)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative}
+.logo{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.45rem}
+.mark{width:46px;height:46px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:1.4rem;box-shadow:0 8px 18px rgba(37,99,235,.35)}
+.logo small{display:block;font-size:.58rem;letter-spacing:2px;color:var(--blue);line-height:1;font-weight:800}
+.logo span{line-height:1.15}
+.links{display:flex;gap:30px;align-items:center;font-weight:700}
+.links a{position:relative;padding:6px 2px;color:#334155}
+.links a:hover{color:var(--blue)}
+.links a.active{color:var(--blue)}
+.links a.active:after{content:"";position:absolute;bottom:-3px;right:0;left:0;height:3px;border-radius:99px;background:var(--grad)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:14px;font-weight:800;font-family:inherit;cursor:pointer;border:0;transition:.25s;font-size:.98rem}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 22px rgba(37,99,235,.28)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(37,99,235,.35)}
+.btn-s{background:#fff;color:var(--dark);border:1.5px solid var(--line)}
+.btn-s:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-3px)}
+.burger{display:none;background:var(--light);border:0;width:46px;height:46px;border-radius:12px;font-size:1.4rem;color:var(--blue);cursor:pointer}
+/* Hero */
+.hero{background:radial-gradient(600px 300px at 85% -10%,#BFDBFE,transparent),radial-gradient(500px 260px at 0% 110%,#DBEAFE,transparent),linear-gradient(180deg,#EFF6FF,#fff);padding:64px 0 58px;overflow:hidden}
+.crumb{color:var(--gray);font-size:.88rem;font-weight:700;margin-bottom:14px}
+.crumb a{color:var(--blue)}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid #BFDBFE;color:var(--blue);padding:6px 16px;border-radius:99px;font-weight:800;font-size:.85rem;box-shadow:0 4px 14px rgba(37,99,235,.08)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;line-height:1.35;margin:16px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--blue),#38BDF8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--gray);font-size:1.08rem;max-width:560px}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.mini-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.mini-stats b{font-size:1.25rem;color:var(--blue);display:block;line-height:1.2}
+.mini-stats span{font-size:.85rem;color:var(--gray);font-weight:700}
+.visual{background:#fff;border-radius:26px;padding:24px;box-shadow:0 24px 50px rgba(15,23,42,.12);position:relative;border:1px solid #E0EAFF}
+.visual:before{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#BFDBFE,transparent 70%);top:-60px;left:-40px;z-index:-1}
+.v-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px}
+.avatar{width:50px;height:50px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:1.5rem;color:#fff}
+.v-head b{display:block;line-height:1.3}
+.v-head span{color:var(--green);font-size:.82rem;font-weight:700}
+.bub{max-width:82%;padding:11px 16px;border-radius:18px;font-size:.92rem;margin-bottom:12px;line-height:1.7}
+.bub.in{background:var(--light);border-bottom-right-radius:4px}
+.bub.out{background:var(--grad);color:#fff;margin-right:auto;border-bottom-left-radius:4px}
+.reply{display:flex;gap:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:16px;padding:13px 16px;align-items:center;font-size:.9rem;font-weight:700}
+.reply span{font-size:1.4rem}
+/* Features */
+.feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:34px 0 8px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center;transition:.3s}
+.feat:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(15,23,42,.09);border-color:#BFDBFE}
+.feat .ic{width:56px;height:56px;margin:0 auto 10px;border-radius:18px;background:var(--light);display:grid;place-items:center;font-size:1.6rem}
+.feat b{display:block}
+.feat p{color:var(--gray);font-size:.88rem;line-height:1.6}
+/* Sections */
+.sec{padding:70px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 42px}
+.eye{color:var(--blue);font-weight:900;background:#DBEAFE;padding:4px 16px;border-radius:99px;font-size:.85rem;display:inline-block;margin-bottom:12px}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);font-weight:900;line-height:1.4}
+.sec-head p{color:var(--gray)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:28px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.info-card{display:flex;gap:16px;padding:18px;border:1.5px solid var(--line);border-radius:18px;margin-bottom:14px;transition:.3s;background:#fff}
+.info-card:hover{border-color:#93C5FD;transform:translateX(-5px);box-shadow:0 10px 22px rgba(37,99,235,.1)}
+.info-card .ic{width:52px;height:52px;flex:none;border-radius:16px;background:var(--light);display:grid;place-items:center;font-size:1.45rem}
+.info-card b{display:block;line-height:1.4}
+.info-card p{color:var(--gray);font-size:.9rem;line-height:1.6}
+.info-card .dir{color:var(--blue);font-weight:800;font-size:.85rem}
+.socials{display:flex;gap:10px;margin-top:6px}
+.socials a{width:42px;height:42px;border-radius:12px;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:1.05rem;transition:.25s}
+.socials a:hover{background:var(--blue);transform:translateY(-4px) rotate(-4deg)}
+.hours-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.hours-row:last-child{border:0}
+.today{color:var(--green);font-weight:800}
+/* Form */
+form h3{font-size:1.4rem;font-weight:900}
+form>p{color:var(--gray);font-size:.93rem;margin-bottom:20px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-weight:800;font-size:.9rem}
+label i{color:#EF4444;font-style:normal}
+input,select,textarea{font-family:inherit;font-size:.95rem;padding:13px 16px;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);color:var(--dark);transition:.25s;width:100%}
+textarea{resize:vertical;min-height:120px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.12)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips label{border:1.5px solid var(--line);background:var(--bg);padding:9px 18px;border-radius:99px;cursor:pointer;font-weight:700;transition:.25s;display:flex;align-items:center;gap:6px}
+.chips input{accent-color:var(--blue);width:auto}
+.chips label:has(input:checked){background:var(--blue);color:#fff;border-color:var(--blue)}
+.submit{width:100%;justify-content:center;margin-top:20px;padding:15px;font-size:1.05rem}
+.note{text-align:center;color:var(--gray);font-size:.82rem;margin-top:12px}
+.success{display:none;background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:18px;padding:20px;margin-top:18px;text-align:center}
+.success.show{display:block;animation:fade .4s}
+.success .ok{font-size:2.2rem}
+.success b{color:#15803D;font-size:1.1rem}
+.success p{color:#166534;font-size:.9rem}
+.success .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+/* Map */
+.mapbox{position:relative;height:350px;border-radius:26px;overflow:hidden;border:1px solid #BFDBFE;box-shadow:0 16px 36px rgba(15,23,42,.08);background:linear-gradient(160deg,#DBEAFE,#EFF6FF)}
+.mapbox:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 44px,rgba(255,255,255,.95) 44px 57px),repeating-linear-gradient(90deg,transparent 0 64px,rgba(255,255,255,.95) 64px 77px),linear-gradient(115deg,transparent 42%,rgba(147,197,253,.5) 42% 52%,transparent 52%)}
+.river{position:absolute;top:34%;right:-30px;transform:rotate(-18deg);background:#60A5FA;color:#fff;padding:4px 60px;border-radius:99px;font-size:.8rem;font-weight:800;opacity:.85}
+.pin{position:absolute;top:42%;left:48%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.pin .p{font-size:2.6rem;display:block;animation:bounce 1.6s infinite ease-in-out}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pin .ring{width:56px;height:20px;margin:2px auto 0;border-radius:50%;background:rgba(37,99,235,.3);animation:ring 1.6s infinite}
+@keyframes ring{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(1.5);opacity:.3}}
+.map-tag{position:absolute;bottom:16px;right:16px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 12px 26px rgba(15,23,42,.15);z-index:3;font-size:.9rem;max-width:300px}
+.map-tag b{display:block}
+.map-tag span{color:var(--gray)}
+.map-label{position:absolute;background:#fff;padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:800;box-shadow:0 4px 12px rgba(15,23,42,.12);z-index:2}
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.gitem{height:210px;border-radius:22px;cursor:pointer;position:relative;overflow:hidden;display:grid;place-items:center;font-size:4rem;transition:.35s;color:#fff}
+.gitem:hover{transform:translateY(-7px) scale(1.01);box-shadow:0 20px 36px rgba(15,23,42,.18)}
+.gitem figcaption{position:absolute;bottom:0;right:0;left:0;background:linear-gradient(transparent,rgba(15,23,42,.75));color:#fff;padding:34px 18px 14px;font-size:.95rem;font-weight:800;text-align:center}
+.gitem:nth-child(1){background:linear-gradient(135deg,#2563EB,#38BDF8)}
+.gitem:nth-child(2){background:linear-gradient(135deg,#7C3AED,#DB2777)}
+.gitem:nth-child(3){background:linear-gradient(135deg,#059669,#22C55E)}
+.zoom{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.9);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:1rem}
+/* FAQ */
+.faq-wrap{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:13px}
+.qa{background:#fff;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;transition:.25s}
+.qa.open{border-color:#93C5FD;box-shadow:0 10px 24px rgba(37,99,235,.08)}
+.qa button{width:100%;background:none;border:0;font-family:inherit;font-size:1rem;font-weight:800;color:var(--dark);padding:19px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;text-align:right}
+.qa .plus{width:32px;height:32px;flex:none;border-radius:50%;background:var(--light);color:var(--blue);display:grid;place-items:center;font-size:1.2rem;transition:.3s}
+.qa.open .plus{transform:rotate(45deg);background:var(--blue);color:#fff}
+.ans{display:none;padding:0 22px 19px;color:var(--gray);font-size:.94rem}
+.qa.open .ans{display:block;animation:fade .3s}
+/* CTA */
+.cta-box{background:radial-gradient(500px 220px at 90% 0%,rgba(255,255,255,.22),transparent),linear-gradient(135deg,#1D4ED8,#2563EB 55%,#0EA5E9);border-radius:30px;padding:52px 44px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-box h2{color:#fff}
+.cta-box p{opacity:.88;max-width:520px}
+.btn-w{background:#fff;color:var(--blue2)}
+.btn-w:hover{transform:translateY(-3px)}
+.btn-wa{background:#22C55E;color:#fff}
+.btn-wa:hover{transform:translateY(-3px);background:#16A34A}
+/* Footer */
+footer{background:var(--dark);color:#CBD5E1;padding:64px 0 0;margin-top:0}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:38px;padding-bottom:44px}
+footer h4{color:#fff;font-size:1.1rem;margin-bottom:16px}
+footer a{display:block;padding:5px 0;transition:.2s;font-size:.94rem}
+footer a:hover{color:#60A5FA;transform:translateX(-4px)}
+footer p{font-size:.93rem;line-height:1.85}
+.foot-grid .logo{color:#fff;margin-bottom:14px}
+.copy{border-top:1px solid #1E293B;padding:20px 0;text-align:center;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+/* Floating */
+.wa-float{position:fixed;bottom:20px;left:20px;z-index:120;width:60px;height:60px;border-radius:50%;background:#22C55E;color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 12px 28px rgba(34,197,94,.5);transition:.3s;animation:pulse 2.4s infinite}
+.wa-float:hover{transform:scale(1.1) rotate(6deg)}
+.wa-float:after{content:"تحدث معنا 💬";position:absolute;right:72px;background:#fff;color:var(--dark);padding:7px 15px;border-radius:12px;font-size:.82rem;font-weight:800;font-family:'Cairo';white-space:nowrap;box-shadow:0 8px 20px rgba(15,23,42,.15);opacity:0;pointer-events:none;transition:.3s}
+.wa-float:hover:after{opacity:1}
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(15,23,42,.88);z-index:200;display:none;place-items:center;padding:20px}
+.lb.show{display:grid}
+.lb-box{background:#fff;border-radius:26px;max-width:560px;width:100%;padding:44px 30px 30px;text-align:center;animation:fade .3s;position:relative}
+.lb-box .big{font-size:6rem;line-height:1.2}
+.lb-box p{font-weight:800;font-size:1.15rem;margin:14px 0 20px}
+.lb-x{position:absolute;top:14px;left:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--light);font-size:1.1rem;cursor:pointer;color:var(--blue);font-weight:900}
+/* Reveal */
+.rev{opacity:0;transform:translateY(26px);transition:.65s ease}
+.rev.show{opacity:1;transform:none}
+/* Responsive */
+@media(max-width:900px){
+.hero-grid,.contact-grid{grid-template-columns:1fr}
+.feats{grid-template-columns:repeat(2,1fr)}
+.gal{grid-template-columns:1fr 1fr}
+.foot-grid{grid-template-columns:1fr 1fr}
+.nav .btn{display:none}
+.links{position:absolute;top:82px;right:0;left:0;background:#fff;flex-direction:column;align-items:stretch;gap:4px;padding:16px;border-radius:18px;box-shadow:0 20px 40px rgba(15,23,42,.14);display:none;border:1px solid var(--line)}
+.links.open{display:flex}
+.links a{padding:12px 14px;border-radius:12px}
+.links a:hover,.links a.active{background:var(--light)}
+.links a.active:after{display:none}
+.burger{display:grid;place-items:center}
+}
+@media(max-width:600px){
+.topbar{display:none}
+.fgrid{grid-template-columns:1fr}
+.feats,.gal,.foot-grid{grid-template-columns:1fr}
+.cta-box{padding:38px 24px;text-align:center;justify-content:center}
+.copy{justify-content:center;text-align:center}
+.sec{padding:52px 0}
+.map-tag{right:10px;left:10px;max-width:none}
+.wa-float:after{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Header (identical on index.html / about.html / contact.html) ===== -->
+<div class="topbar"><div class="container">
+<span>🕒 الأحد – الخميس: <b>9 صباحاً – 6 مساءً</b></span>
+<span>📞 <b dir="ltr">+964 770 123 4567</b> &nbsp;|&nbsp; ✉️ <b dir="ltr">info@ofoq.iq</b></span>
+</div></div>
+
+<header><div class="container nav">
+<a href="index.html" class="logo"><span class="mark">أ</span><span>أفق<small>OFOQ DIGITAL</small></span></a>
+<nav class="links" id="menu">
+<a href="index.html">الرئيسية</a>
+<a href="about.html">من نحن</a>
+<a href="contact.html" class="active" aria-current="page">تواصل معنا</a>
+</nav>
+<a href="#form" class="btn btn-p">احجز استشارة مجانية ✦</a>
+<button class="burger" id="burger" aria-label="فتح القائمة">☰</button>
+</div></header>
+
+<!-- ===== Hero ===== -->
+<section class="hero"><div class="container hero-grid">
+<div>
+<div class="crumb"><a href="index.html">الرئيسية</a> / تواصل معنا</div>
+<span class="badge"><span class="dot"></span> نرد عادة خلال 30 دقيقة في أوقات الدوام</span>
+<h1>لنبدأ مشروعك القادم؟<br><em>تحدث معنا اليوم</em></h1>
+<p class="lead">عندك فكرة موقع أو متجر إلكتروني؟ فريق أفق جاهز يسمعك وينطيك استشارة مجانية بدون أي التزام. اختار الطريقة اللي تناسبك: اتصال، واتساب، بريد، أو املأ النموذج.</p>
+<div class="btns">
+<a class="btn btn-p" href="#form">✍️ املأ نموذج التواصل</a>
+<a class="btn btn-s" href="https://wa.me/9647701234567" target="_blank" rel="noopener">💬 واتساب مباشر</a>
+</div>
+<div class="mini-stats">
+<div><b>30 دقيقة</b><span>متوسط وقت الرد</span></div>
+<div><b>+850</b><span>عميل سعيد</span></div>
+<div><b>مجانية 100%</b><span>الاستشارة الأولى</span></div>
+</div>
+</div>
+<div class="visual" aria-hidden="true">
+<div class="v-head"><div class="avatar">🎧</div><div><b>فريق دعم أفق</b><span>● متصل الآن</span></div></div>
+<div class="bub in">مرحباً 👋 أحتاج موقع لمتجري الإلكتروني، تكدرون تساعدوني؟</div>
+<div class="bub out">أهلاً وسهلاً بك! بالتأكيد 😊 احكِ لنا عن مشروعك وسنقترح عليك الخطة والأسعار المناسبة.</div>
+<div class="reply"><span>⚡</span> نرد على جميع الرسائل خلال يوم عمل واحد كحد أقصى</div>
+</div>
+</div></section>
+
+<!-- ===== Features strip ===== -->
+<div class="container"><div class="feats">
+<div class="feat rev"><div class="ic">⚡</div><b>رد سريع</b><p>نرد خلال 30 دقيقة في أوقات الدوام الرسمي</p></div>
+<div class="feat rev"><div class="ic">🎁</div><b>استشارة مجانية</b><p>جلسة تعريفية بدون أي التزام أو رسوم</p></div>
+<div class="feat rev"><div class="ic">🤝</div><b>دعم متواصل</b><p>فريق عراقي يتابع معك قبل وبعد التسليم</p></div>
+<div class="feat rev"><div class="ic">🔒</div><b>خصوصية تامة</b><p>بياناتك وأفكارك بأمان ولن تُشارك مع أي طرف</p></div>
+</div></div>
+
+<!-- ===== Contact info + Form ===== -->
+<section class="sec" id="form"><div class="container">
+<div class="sec-head rev"><span class="eye">📬 بيانات التواصل</span><h2>كيف تتواصل معنا؟</h2><p>زرنا في مقرنا ببغداد، اتصل بنا، أو أرسل رسالتك عبر النموذج وسنتواصل معك في أقرب وقت.</p></div>
+
+<div class="contact-grid">
+<!-- Info -->
+<div>
+<a class="info-card rev" href="tel:+9647701234567"><div class="ic">📞</div><div><b>اتصل بنا هاتفياً</b><p dir="ltr" style="text-align:right">+964 770 123 4567</p><p>متاحون للاتصال في أوقات الدوام</p></div></a>
+<a class="info-card rev" href="https://wa.me/9647701234567" target="_blank" rel="noopener"><div class="ic">💬</div><div><b>راسلنا عبر واتساب</b><p>أسرع طريقة للرد والاستفسار السريع</p><span class="dir">ابدأ محادثة ←</span></div></a>
+<a class="info-card rev" href="mailto:info@ofoq.iq"><div class="ic">✉️</div><div><b>البريد الإلكتروني</b><p dir="ltr" style="text-align:right">info@ofoq.iq</p><p>للمقترحات والطلبات الرسمية</p></div></a>
+<a class="info-card rev" href="https://maps.google.com/?q=المنصور+بغداد" target="_blank" rel="noopener"><div class="ic">📍</div><div><b>زورنا في مقرنا</b><p>بغداد – المنصور، شارع الأميرات، مجمع الأفق، الطابق الثاني</p><span class="dir">الاتجاهات على الخريطة ←</span></div></a>
+
+<div class="card rev" style="margin-top:18px">
+<b style="font-size:1.05rem">🕒 ساعات العمل</b>
+<div style="margin-top:10px">
+<div class="hours-row"><span>الأحد – الخميس</span><b>9:00 ص – 6:00 م</b></div>
+<div class="hours-row"><span>السبت</span><b>10:00 ص – 2:00 م</b></div>
+<div class="hours-row"><span>الجمعة</span><span class="today">مغلق – رد واتساب فقط</span></div>
+</div>
+<b style="display:block;margin:18px 0 4px">تابعنا على</b>
+<div class="socials">
+<a href="#" aria-label="فيسبوك">📘</a><a href="#" aria-label="انستغرام">📸</a><a href="#" aria-label="لينكدإن">💼</a><a href="#" aria-label="إكس">𝕏</a><a href="#" aria-label="يوتيوب">▶️</a>
+</div>
+</div>
+</div>
+
+<!-- Form -->
+<div class="card rev">
+<form id="cform" novalidate>
+<h3>✍️ أرسل لنا رسالتك</h3>
+<p>املأ الحقول التالية وسيصلك رد خلال يوم عمل واحد. الحقول المعلّمة بـ <b style="color:#EF4444">*</b> إلزامية.</p>
+<div class="fgrid">
+<div class="field"><label for="name">الاسم الكامل <i>*</i></label><input id="name" name="name" required placeholder="مثال: أحمد محمد"></div>
+<div class="field"><label for="phone">رقم الهاتف / واتساب <i>*</i></label><input id="phone" name="phone" type="tel" required placeholder="0770 000 0000"></div>
+<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" placeholder="name@email.com"></div>
+<div class="field"><label for="subject">موضوع الرسالة <i>*</i></label>
+<select id="subject" name="subject" required>
+<option value="">اختر الموضوع…</option><option>تصميم موقع إلكتروني</option><option>متجر إلكتروني</option><option>هوية بصرية وشعار</option><option>تسويق وإدارة صفحات</option><option>استفسار عن الأسعار</option><option>أخرى</option>
+</select></div>
+<div class="field full"><label>كيف تفضّل أن نتواصل معك؟</label>
+<div class="chips">
+<label><input type="radio" name="pref" value="واتساب" checked> 💬 واتساب</label>
+<label><input type="radio" name="pref" value="اتصال هاتفي"> 📞 اتصال</label>
+<label><input type="radio" name="pref" value="بريد إلكتروني"> ✉️ بريد</label>
+</div></div>
+<div class="field full"><label for="msg">رسالتك <i>*</i></label><textarea id="msg" name="msg" required placeholder="احكِ لنا باختصار عن مشروعك أو سؤالك…"></textarea></div>
+</div>
+<button class="btn btn-p submit" type="submit">🚀 إرسال الرسالة</button>
+<p class="note">🔒 معلوماتك آمنة معنا ولن تُستخدم إلا للرد على استفسارك</p>
+</form>
+<div class="success" id="success">
+<div class="ok">✅</div><b id="successTitle">شكراً لتواصلك معنا!</b>
+<p id="successText">تم استلام رسالتك بنجاح، وسنرد عليك قريباً.</p>
+<div class="row">
+<a class="btn btn-s" id="mailBtn" href="mailto:info@ofoq.iq">✉️ إرسال نسخة بالبريد</a>
+<a class="btn btn-wa" id="waBtn" href="https://wa.me/9647701234567" target="_blank" rel="noopener">💬 تأكيد عبر واتساب</a>
+</div>
+</div>
+</div>
+</div>
+</div></section>
+
+<!-- ===== Map ===== -->
+<section class="sec" style="padding-top:0"><div class="container">
+<div class="sec-head rev"><span class="eye">🗺️ موقعنا</span><h2>تفضّل بزيارتنا في بغداد</h2><p>مقرنا في قلب المنصور، قريب من جميع مناطق العاصمة وخدمة التوصيل متاحة لكل المحافظات.</p></div>
+<div class="mapbox rev">
+<span class="river">🌊 نهر دجلة</span>
+<span class="map-label" style="top:16%;left:12%">🏥 مستشفى اليرموك</span>
+<span class="map-label" style="top:20%;right:14%">🛍️ المنصور مول</span>
+<span class="map-label" style="bottom:22%;left:16%">🌳 حديقة الزوراء</span>
+<div class="pin"><span class="p">📍</span><div class="ring"></div></div>
+<div class="map-tag"><b>🏢 شركة أفق – المقر الرئيسي</b><span>المنصور، شارع الأميرات، مجمع الأفق، الطابق الثاني</span><br><a class="btn btn-p" style="padding:9px 18px;margin-top:10px;font-size:.88rem" href="https://maps.google.com/?q=المنصور+شارع+الأميرات+بغداد" target="_blank" rel="noopener">🧭 احصل على الاتجاهات</a></div>
+</div>
+</div></section>
+
+<!-- ===== Mini gallery ===== -->
+<section class="sec" style="padding-top:0"><div class="container">
+<div class="sec-head rev"><span class="eye">📸 من داخل مقرنا</span><h2>أجواء العمل في أفق</h2><p>اضغط على أي صورة لتكبيرها والتعرف أكثر على فريقنا وبيئة عملنا.</p></div>
+<div class="gal">
+<figure class="gitem rev" data-cap="💻 مساحة عمل مفتوحة تجمع المصممين والمبرمجين في مقرّنا بالمنصور" data-emoji="💻"><span class="zoom">🔍</span>💻<figcaption>مساحة العمل المشتركة</figcaption></figure>
+<figure class="gitem rev" data-cap="🤝 جلسات استشارية مجانية مع عملائنا لمناقشة أفكار مشاريعهم وخططهم" data-emoji="🤝"><span class="zoom">🔍</span>🤝<figcaption>جلسات الاستشارة مع العملاء</figcaption></figure>
+<figure class="gitem rev" data-cap="🏢 واجهة مجمع الأفق في شارع الأميرات – المنصور، بغداد" data-emoji="🏢"><span class="zoom">🔍</span>🏢<figcaption>مبنى المقر الرئيسي</figcaption></figure>
+</div>
+</div></section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" style="padding-top:0"><div class="container">
+<div class="sec-head rev"><span class="eye">❓ الأسئلة الشائعة</span><h2>عندك سؤال؟ عدنا الجواب</h2><p>أكثر الأسئلة اللي توصلنا من عملائنا قبل بدء أي مشروع.</p></div>
+<div class="faq-wrap">
+<div class="qa rev"><button>كم تستغرقون للرد على رسالتي؟<span class="plus">+</span></button><div class="ans">نرد عادة خلال 30 دقيقة في أوقات الدوام (الأحد–الخميس 9 صباحاً–6 مساءً)، وبحد أقصى خلال يوم عمل واحد للرسائل المرسلة خارج الدوام.</div></div>
+<div class="qa rev"><button>هل الاستشارة الأولى مجانية فعلاً؟<span class="plus">+</span></button><div class="ans">نعم، مجانية 100% وبدون أي التزام. نجلس معك (حضورياً أو عبر اتصال مرئي) نفهم فكرتك ونقترح الخطة والمدة والسعر المناسبين لمشروعك.</div></div>
+<div class="qa rev"><button>هل تخدمون عملاء خارج بغداد؟<span class="plus">+</span></button><div class="ans">بالتأكيد، نعمل مع عملاء من جميع المحافظات العراقية عبر الاجتماعات الأونلاين والمتابعة المستمرة عبر واتساب، والتسليم يتم إلكترونياً بشكل كامل.</div></div>
+<div class="qa rev"><button>كيف يبدأ العمل معكم خطوة بخطوة؟<span class="plus">+</span></button><div class="ans">املأ نموذج التواصل أو راسلنا واتساب ← نتواصل معك ونحدد جلسة استشارية ← نرسل عرض السعر والخطة ← عند موافقتك نبدأ التنفيذ مع تحديثات دورية حتى التسليم.</div></div>
+</div>
+</div></section>
+
+<!-- ===== Final CTA ===== -->
+<section class="sec" style="padding-top:0"><div class="container">
+<div class="cta-box rev">
+<div><h2>جاهز نطوّر مشروعك؟ 🚀</h2><p>لا تتردد — أرسل رسالتك الآن أو راسلنا واتساب، واحصل على استشارتك الأولى مجاناً وخطة عمل واضحة لموقعك أو متجرك.</p></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a href="#form" class="btn btn-w">✍️ املأ نموذج التواصل</a>
+<a href="https://wa.me/9647701234567" target="_blank" rel="noopener" class="btn btn-wa">💬 واتساب مباشر</a>
+</div>
+</div>
+</div></section>
+
+<!-- ===== Footer (identical across pages) ===== -->
+<footer><div class="container">
+<div class="foot-grid">
+<div>
+<a href="index.html" class="logo"><span class="mark">أ</span><span>أفق<small>OFOQ DIGITAL</small></span></a>
+<p>شركة عراقية متخصصة في تصميم المواقع الإلكترونية والمتاجر والهويات البصرية، نخدم رواد الأعمال والشركات في بغداد وجميع المحافظات بجودة عالية وأسعار منافسة.</p>
+<div class="socials" style="margin-top:16px">
+<a href="#" aria-label="فيسبوك">📘</a><a href="#" aria-label="انستغرام">📸</a><a href="#" aria-label="لينكدإن">💼</a><a href="#" aria-label="إكس">𝕏</a><a href="#" aria-label="يوتيوب">▶️</a>
+</div>
+</div>
+<div><h4>روابط سريعة</h4><a href="index.html">🏠 الرئيسية</a><a href="about.html">👥 من نحن</a><a href="contact.html">📬 تواصل معنا</a><a href="index.html#services">🛠️ خدماتنا</a><a href="index.html#pricing">💰 الأسعار والعروض</a></div>
+<div><h4>خدماتنا</h4><a href="contact.html#form">🌐 تصميم مواقع</a><a href="contact.html#form">🛒 متاجر إلكترونية</a><a href="contact.html#form">🎨 هوية بصرية وشعار</a><a href="contact.html#form">📱 إدارة سوشيال ميديا</a><a href="contact.html#form">🔍 تحسين محركات البحث</a></div>
+<div><h4>معلومات التواصل</h4><p>📍 بغداد – المنصور، شارع الأميرات، مجمع الأفق، الطابق الثاني</p><p style="margin-top:8px">📞 <a href="tel:+9647701234567" style="display:inline;padding:0" dir="ltr">+964 770 123 4567</a></p><p style="margin-top:6px">✉️ <a href="mailto:info@ofoq.iq" style="display:inline;padding:0" dir="ltr">info@ofoq.iq</a></p><p style="margin-top:8px">🕒 الأحد – الخميس: 9 صباحاً – 6 مساءً</p></div>
+</div>
+<div class="copy"><span>© 2026 شركة أفق للحلول الرقمية – جميع الحقوق محفوظة</span><span>🇮🇶 صُنع بفخر في بغداد، العراق</span></div>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/9647701234567" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">💬</a>
+
+<!-- ===== Lightbox ===== -->
+<div class="lb" id="lb"><div class="lb-box">
+<button class="lb-x" id="lbX" aria-label="إغلاق">✕</button>
+<div class="big" id="lbEmoji">💻</div><p id="lbCap"></p>
+<a href="#form" class="btn btn-p" onclick="document.getElementById('lb').classList.remove('show')">احجز استشارة مجانية ✦</a>
+</div></div>
+
+<script>
+// Mobile menu
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.textContent=o?'✕':'☰';});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');burger.textContent='☰';}));
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+// FAQ accordion
+document.querySelectorAll('.qa button').forEach(btn=>btn.addEventListener('click',()=>{
+const box=btn.parentElement,was=box.classList.contains('open');
+document.querySelectorAll('.qa').forEach(q=>q.classList.remove('open'));
+if(!was)box.classList.add('open');
+}));
+// Gallery lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('.gitem').forEach(g=>g.addEventListener('click',()=>{
+document.getElementById('lbEmoji').textContent=g.dataset.emoji||'🖼️';
+document.getElementById('lbCap').textContent=g.dataset.cap||'';
+lb.classList.add('show');
+}));
+const closeLb=()=>lb.classList.remove('show');
+document.getElementById('lbX').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+// Contact form (front-end only)
+const form=document.getElementById('cform');
+form.addEventListener('submit',e=>{
+e.preventDefault();
+const n=document.getElementById('name'),p=document.getElementById('phone'),s=document.getElementById('subject'),m=document.getElementById('msg');
+let ok=true,first=null;
+[n,p,s,m].forEach(f=>{const bad=!f.value.trim();f.style.borderColor=bad?'#EF4444':'';if(bad){ok=false;first=first||f;}});
+if(!ok){first.focus();first.scrollIntoView({behavior:'smooth',block:'center'});return;}
+const pref=(form.querySelector('input[name=pref]:checked')||{}).value||'واتساب';
+const text=`مرحباً شركة أفق 👋\nالاسم: ${n.value.trim()}\nالهاتف: ${p.value.trim()}\nالموضوع: ${s.value}\nأفضّل التواصل عبر: ${pref}\nالرسالة: ${m.value.trim()}`;
+document.getElementById('waBtn').href='https://wa.me/9647701234567?text='+encodeURIComponent(text);
+document.getElementById('mailBtn').href='mailto:info@ofoq.iq?subject='+encodeURIComponent('طلب تواصل: '+s.value)+'&body='+encodeURIComponent(text);
+document.getElementById('successTitle').textContent=`شكراً ${n.value.trim().split(' ')[0]}! 🌟`;
+document.getElementById('successText').textContent=`تم تجهيز رسالتك بنجاح (${s.value}). أرسلها الآن عبر واتساب أو البريد، وسنرد عليك عبر ${pref} خلال يوم عمل واحد.`;
+document.getElementById('success').classList.add('show');
+document.getElementById('success').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
