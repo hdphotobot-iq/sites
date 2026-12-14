@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معرض الصور - معرضي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f5;--primary:#2c3e50;--accent:#e74c3c;--card:#fff;--text:#2c3e50;--muted:#6c757d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 1rem}
+
+/* Header */
+header{background:var(--primary);color:#fff;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1rem}
+.logo{font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:.5rem}
+.logo svg{width:32px;height:32px}
+.nav-links{display:none;gap:1.5rem;list-style:none}
+.nav-links a{padding:.5rem 1rem;border-radius:6px;transition:.3s;font-weight:600}
+.nav-links a:hover,.nav-links a.active{background:var(--accent)}
+.hamburger{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.5rem}
+.hamburger span{width:25px;height:3px;background:#fff;border-radius:2px;transition:.3s}
+@media(min-width:768px){.hamburger{display:none}.nav-links{display:flex}}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,var(--primary),#1a252f);color:#fff;padding:3rem 1rem;text-align:center}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:.5rem}
+.hero p{opacity:.9;font-size:1.1rem}
+.user-badge{display:inline-block;margin-top:1rem;padding:.5rem 1.5rem;background:var(--accent);border-radius:50px;font-weight:600;font-size:.9rem}
+
+/* Gallery */
+.gallery-section{flex:1;padding:3rem 1rem}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap;gap:1rem}
+.section-header h2{font-size:1.8rem}
+.category-tag{background:var(--accent);color:#fff;padding:.4rem 1rem;border-radius:50px;font-weight:600;font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5rem}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.card-img{aspect-ratio:1;background:linear-gradient(135deg,#ffeef0,#fff0f5);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.card-img::before{content:'';position:absolute;inset:0;background:linear-gradient(45deg,transparent 40%,rgba(231,76,60,.1) 50%,transparent 60%);transform:translateX(-100%);transition:transform .5s}
+.card:hover .card-img::before{transform:translateX(100%)}
+.card-content{padding:1rem}
+.card-title{font-weight:600;margin-bottom:.3rem}
+.card-desc{font-size:.85rem;color:var(--muted)}
+
+/* Empty state */
+.empty{text-align:center;padding:4rem 1rem;color:var(--muted)}
+.empty svg{width:80px;height:80px;margin-bottom:1rem;opacity:.5}
+
+/* Footer */
+footer{background:var(--primary);color:#fff;padding:2rem 1rem;text-align:center}
+.footer-links{display:flex;justify-content:center;gap:2rem;margin-bottom:1rem;flex-wrap:wrap}
+.footer-links a{opacity:.8;transition:.3s}
+.footer-links a:hover{opacity:1;color:var(--accent)}
+.copyright{opacity:.6;font-size:.9rem}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .5s ease forwards}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+
+/* Mobile nav open */
+.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;right:0;left:0;background:var(--primary);padding:1rem;box-shadow:0 10px 20px rgba(0,0,0,.2)}
+.nav-links.open a{text-align:center;padding:1rem}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav container">
+<a class="logo" href="index.html">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+معرضي
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="options.html">الخيارات</a></li>
+<li><a href="gallery.html" class="active">المعرض</a></li>
+</ul>
+<button class="hamburger" id="hamburger" aria-label="فتح القائمة"><span></span><span></span><span></span></button>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="container">
+<h1 class="animate">معرض الصور</h1>
+<p class="animate delay-1">استعرض الصور حسب الفئة المختارة</p>
+<div id="userBadge" class="user-badge animate delay-2" style="display:none"></div>
+</div>
+</section>
+
+<section class="gallery-section">
+<div class="container">
+<div class="section-header">
+<h2 class="animate">الصور</h2>
+<span id="categoryTag" class="category-tag animate delay-1"></span>
+</div>
+<div id="grid" class="grid" role="list"></div>
+<div id="emptyState" class="empty" style="display:none">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 17"/></svg>
+<p>لا توجد صور في هذه الفئة بعد</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-links">
+<a href="index.html">الرئيسية</a>
+<a href="options.html">الخيارات</a>
+<a href="gallery.html">المعرض</a>
+</div>
+<p class="copyright">© 2025 معرضي. جميع الحقوق محفوظة.</p>
+</div>
+</footer>
+
+<script>
+// Category data with emoji/SVG placeholders
+const categories = {
+  flowers: {
+    name: 'صور ورد',
+    icon: '🌹',
+    images: [
+      {title:'وردة حمراء',desc:'وردة طبيعية جميلة'},
+      {title:'تنسيق ورد',desc:'باقة ورد متناسقة'},
+      {title:'وردة بيضاء',desc:'وردة بيضاء نقية'},
+      {title:'ورد برتقالي',desc:'ورود برتقالية زاهية'},
+      {title:'وردة وردية',desc:'وردة وردية رقيقة'},
+      {title:'باقة مختلطة',desc:'تنسيق ورد متنوع'},
+      {title:'وردة صفراء',desc:'وردة صفراء مشمسة'},
+      {title:'ورد بنفسجي',desc:'ورود بنفسجية عطرة'},
+      {title:'تنسيق ربيعي',desc:'ورود موسمية ربيعية'}
+    ]
+  },
+  girls: {
+    name: 'صور بنات',
+    icon: '👧',
+    images: [
+      {title:'فتاة تبتسم',desc:'ابتسامة مشرقة'},
+      {title:'فتاة تقرأ',desc:'لحظة هدوء مع كتاب'},
+      {title:'فتاة ترسم',desc:'إبداع ورسم'},
+      {title:'فتاة في الطبيعة',desc:'استمتاع بالهواء الطلق'},
+      {title:'فتاة تضحك',desc:'ضحكه صادقة'},
+      {title:'فتاة تدرس',desc:'تركيز واجتهاد'},
+      {title:'فتاة تمشي',desc:'مشي في الحديقة'},
+      {title:'فتاة تصوّر',desc:'هواية التصوير'},
+      {title:'فتاة تسترخي',desc:'لحظة استرخاء'}
+    ]
+  },
+  boys: {
+    name: 'صور أولاد',
+    icon: '👦',
+    images: [
+      {title:'ولد يلعب',desc:'لعب ومرح'},
+      {title:'ولد يدرس',desc:'تركيز في المذاكرة'},
+      {title:'ولد يركض',desc:'نشاط وحيوية'},
+      {title:'ولد يرسم',desc:'إبداع فني'},
+      {title:'ولد يقرأ',desc:'حب القراءة'},
+      {title:'ولد يبني',desc:'بناء ومكعبات'},
+      {title:'ولد يستكشف',desc:'استكشاف الطبيعة'},
+      {title:'ولد يطبخ',desc:'مساعدة في المطبخ'},
+      {title:'ولد ينام',desc:'نوم هادئ'}
+    ]
+  }
+};
+
+// Get category from URL or localStorage
+const urlParams = new URLSearchParams(window.location.search);
+let currentCategory = urlParams.get('cat') || localStorage.getItem('selectedCategory') || 'flowers';
+const catData = categories[currentCategory] || categories.flowers;
+
+// DOM elements
+const grid = document.getElementById('grid');
+const categoryTag = document.getElementById('categoryTag');
+const emptyState = document.getElementById('emptyState');
+const userBadge = document.getElementById('userBadge');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+// Set category tag
+categoryTag.textContent = catData.name;
+
+// Render images
+function renderImages() {
+  if (!catData.images.length) {
+    grid.style.display = 'none';
+    emptyState.style.display = 'block';
+    return;
+  }
+  grid.style.display = 'grid';
+  emptyState.style.display = 'none';
+  
+  grid.innerHTML = catData.images.map((img, i) => `
+    <article class="card animate" style="animation-delay:${i * 0.05}s" role="listitem" tabindex="0">
+      <div class="card-img" aria-hidden="true">${catData.icon}</div>
+      <div class="card-content">
+        <h3 class="card-title">${img.title}</h3>
+        <p class="card-desc">${img.desc}</p>
+      </div>
+    </article>
+  `).join('');
+}
+
+// Show user name
+const userName = localStorage.getItem('userName');
+if (userName) {
+  userBadge.textContent = `مرحباً، ${userName}`;
+  userBadge.style.display = 'inline-block';
+}
+
+// Mobile menu toggle
+hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Close menu on outside click
+document.addEventListener('click', e => {
+  if (!navLinks.contains(e.target) && !hamburger.contains(e.target)) navLinks.classList.remove('open');
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  });
+});
+
+// Initialize
+renderImages();
+</script>
+</body>
+</html>
