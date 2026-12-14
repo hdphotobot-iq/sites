@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="رِواق ستوديو — نصمم مواقع عربية سريعة، متوافقة مع الجوال وسفاري، جاهزة لمحركات البحث.">
+<title>رِواق ستوديو — مواقع سريعة تفتح على كل متصفح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#080d1c;--txt:#eaf0ff;--mut:#9aabcd;
+--c1:#3ddc97;--c2:#4aa8ff;--c3:#a06bff;
+--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);
+--r:18px;--mx:1100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Tajawal,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--txt);line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(650px 420px at 88% -8%,rgba(160,107,255,.30),transparent 62%),
+radial-gradient(700px 480px at 6% 2%,rgba(74,168,255,.22),transparent 62%),
+radial-gradient(600px 500px at 50% 108%,rgba(61,220,151,.14),transparent 60%)}
+.wrap{max-width:var(--mx);margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35}
+.grad{background:linear-gradient(100deg,var(--c1),var(--c2) 45%,var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* ===== Header ===== */
+.hdr{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,13,28,.75);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 16px var(--c2)}
+.logo .sub{font-size:11px;font-weight:500;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.links{display:flex;align-items:center;gap:22px;font-size:15px;color:var(--mut)}
+.links a:hover{color:#fff}
+.burger{display:none;font-size:20px;background:none;border:1px solid var(--line);color:var(--txt);border-radius:12px;width:42px;height:42px;cursor:pointer}
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:99px;font-weight:700;font-size:16px;font-family:inherit;background:linear-gradient(100deg,var(--c1),var(--c2));color:#04121f;border:none;cursor:pointer;box-shadow:0 12px 30px -12px rgba(74,168,255,.9);transition:.25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn-sm{padding:9px 18px;font-size:14px}
+/* ===== Hero ===== */
+.hero{padding:64px 0 56px}
+.hero-in{display:grid;gap:46px;align-items:center}
+.tag{display:inline-block;font-size:13px;padding:6px 14px;border-radius:99px;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3);color:#9df5cd;margin-bottom:18px}
+h1{font-size:clamp(30px,7vw,52px);font-weight:800;letter-spacing:-.5px}
+.lead{color:var(--mut);font-size:17px;margin:18px 0 28px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.stats strong{display:block;font-size:23px;font-weight:800;color:#fff}
+.stats span{font-size:13px;color:var(--mut)}
+/* mockup */
+.mock{position:relative;border-radius:22px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.95)}
+.mock-bar{display:flex;align-items:center;gap:6px;margin-bottom:14px}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.mock-bar span{margin-inline-start:auto;font-size:11px;color:var(--mut);background:rgba(255,255,255,.06);border-radius:8px;padding:3px 10px;direction:ltr}
+.sk{height:10px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,.06));margin-bottom:9px}
+.w100{width:100%}.w85{width:85%}.w70{width:70%}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mock-grid div{height:46px;border-radius:10px;background:linear-gradient(140deg,rgba(61,220,151,.34),rgba(74,168,255,.18))}
+.badge{position:absolute;bottom:-14px;inset-inline-start:16px;background:#0c1428;border:1px solid rgba(61,220,151,.4);color:#9df5cd;font-size:13px;font-weight:700;padding:7px 16px;border-radius:99px;box-shadow:0 14px 30px -14px #000}
+/* ===== Sections ===== */
+.sec{padding:60px 0}
+.head{text-align:center;max-width:620px;margin:0 auto 38px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--c1)}
+h2{font-size:clamp(24px,5vw,34px);font-weight:800;margin:8px 0 10px}
+.head p{color:var(--mut);font-size:16px}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(74,168,255,.45);background:rgba(255,255,255,.07)}
+.card .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,rgba(61,220,151,.22),rgba(160,107,255,.22));margin-bottom:14px}
+.card h3{font-size:18px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:15px}
+/* why */
+.why{display:grid;gap:34px;align-items:center}
+.checks{list-style:none;display:grid;gap:14px;margin-top:22px}
+.checks li{display:flex;gap:12px;align-items:flex-start;color:var(--mut);font-size:16px}
+.checks b{color:#fff;display:block;margin-bottom:-4px}
+.tick{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:rgba(61,220,151,.16);color:var(--c1);border:1px solid rgba(61,220,151,.4);margin-top:4px}
+.panel{border-radius:24px;padding:30px;background:linear-gradient(150deg,rgba(61,220,151,.16),rgba(74,168,255,.12) 45%,rgba(160,107,255,.16));border:1px solid var(--line);text-align:center}
+.panel .big{font-size:clamp(40px,12vw,62px);font-weight:800;line-height:1}
+.panel p{color:#cfe0ff;font-size:15px;margin-top:10px}
+.panel .bars{display:grid;gap:9px;margin-top:22px}
+.panel .bar{height:9px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.panel .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2))}
+/* steps */
+.step{position:relative;padding-top:26px}
+.step .n{position:absolute;top:-2px;inset-inline-start:24px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:linear-gradient(135deg,var(--c1),var(--c2));color:#04121f}
+/* quotes */
+.quote{font-size:15px;color:#dbe6ff}
+.who{display:flex;align-items:center;gap:10px;margin-top:16px}
+.who .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:linear-gradient(140deg,rgba(160,107,255,.4),rgba(74,168,255,.35));font-size:14px}
+.who small{display:block;color:var(--mut);font-size:12px;line-height:1.4}
+.stars{color:#ffd166;font-size:13px;letter-spacing:2px;margin-bottom:8px}
+/* contact */
+.contact{display:grid;gap:24px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--txt);font-family:inherit;font-size:15px;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--c2);background:rgba(74,168,255,.08)}
+textarea{resize:vertical;min-height:96px}
+.form .btn{width:100%;margin-top:4px}
+.note{display:none;margin-top:14px;font-size:14px;color:#9df5cd;background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.35);border-radius:12px;padding:12px 14px}
+.note.show{display:block}
+.info{display:grid;gap:12px}
+.info .row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.info .row span:first-child{font-size:19px}
+.info small{display:block;color:var(--mut);font-size:12px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:38px 0 24px;margin-top:16px}
+.fgrid{display:grid;gap:24px}
+footer h4{font-size:14px;margin-bottom:10px;color:#fff}
+footer p,footer a{color:var(--mut);font-size:14px;display:block;margin-bottom:6px}
+footer a:hover{color:var(--c1)}
+.copy{border-top:1px solid var(--line);margin-top:26px;padding-top:16px;text-align:center;font-size:13px;color:var(--mut)}
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+/* ===== Responsive ===== */
+@media(max-width:820px){
+.burger{display:block}
+.links{position:absolute;top:68px;right:0;left:0;flex-direction:column;align-items:stretch;gap:2px;background:#0b1226;border-bottom:1px solid var(--line);padding:14px 20px;display:none}
+.links.open{display:flex}
+.links a{padding:10px 6px;border-radius:10px}
+.links .btn{margin-top:8px}
+}
+@media(min-width:700px){
+.grid{grid-template-columns:1fr 1fr}
+.contact{grid-template-columns:1fr 1.2fr}
+}
+@media(min-width:900px){
+.hero-in{grid-template-columns:1.05fr .95fr}
+.why{grid-template-columns:1.1fr .9fr}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.fgrid{grid-template-columns:1.6fr 1fr 1fr}
+.sec{padding:76px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span>رِواق<span class="sub">ستوديو</span></a>
+    <nav class="links" id="links">
+      <a href="#serv">الخدمات</a>
+      <a href="#why">ليش رِواق</a>
+      <a href="#steps">كيف نبدأ</a>
+      <a href="#say">آراء العملاء</a>
+      <a class="btn btn-sm" href="#contact">ابدأ مشروعك</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="reveal">
+        <span class="tag">✨ يفتح بسرعة على سفاري وكل المتصفحات</span>
+        <h1>موقعك القادم <span class="grad">أسرع، أجمل،</span> وجاهز من أول ضغطة</h1>
+        <p class="lead">في رِواق نصمم صفحات عربية خفيفة ومرتبة، متوافقة مع الجوال وسفاري وكروم — بدون أكواد ثقيلة ولا تعقيد، وبتسليم أول نموذج خلال ٤٨ ساعة.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">ابدأ مشروعك الآن</a>
+          <a class="btn btn-ghost" href="#serv">تعرّف على الخدمات</a>
+        </div>
+        <div class="stats">
+          <div><strong>٩٨ / ١٠٠</strong><span>متوسط سرعة الصفحة</span></div>
+          <div><strong>+٩٥</strong><span>مشروع منجز</span></div>
+          <div><strong>٤٨ ساعة</strong><span>لتسليم أول نموذج</span></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span>riwaq.site</span></div>
+          <div class="mock-body">
+            <div class="sk w70"></div>
+            <div class="sk w100"></div>
+            <div class="sk w85"></div>
+            <div class="mock-grid"><div></div><div></div><div></div></div>
+          </div>
+          <div class="badge">⚡ سرعة ٩٨ من ١٠٠</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="sec" id="serv">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">الخدمات</span>
+        <h2>وش نسوي لك؟</h2>
+        <p>خدمات بسيطة وواضحة، كل وحدة منها تخدم هدف واحد: يوصلك العميل ويثق فيك.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card reveal"><div class="ico">🎨</div><h3>تصميم واجهات</h3><p>واجهات عربية مرتبة، خطوط واضحة، وقراءة مريحة من اليمين لليسار.</p></div>
+        <div class="card reveal"><div class="ico">⚡</div><h3>سرعة عالية</h3><p>صفحات خفيفة بدون صور ثقيلة، تفتح قبل ما يفكر العميل يطلع.</p></div>
+        <div class="card reveal"><div class="ico">📱</div><h3>متوافق مع الجوال</h3><p>يشتغل زي الفل على الآيفون وسفاري وكل شاشة، لأننا نبدأ من الجوال.</p></div>
+        <div class="card reveal"><div class="ico">🔍</div><h3>جاهز لمحركات البحث</h3><p>عناوين ووصف وبنية صحيحة تساعد موقعك يظهر في نتائج قوقل.</p></div>
+        <div class="card reveal"><div class="ico">🛠️</div><h3>دعم بعد الإطلاق</h3><p>تعديلات وإضافات ومتابعة معك أول شهر بعد النشر بدون رسوم إضافية.</p></div>
+        <div class="card reveal"><div class="ico">🔒</div><h3>نشر وحماية</h3><p>نربط الدومين ونضبط شهادة الأمان HTTPS والنسخ الاحتياطي.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="sec" id="why">
+    <div class="wrap why">
+      <div class="reveal">
+        <span class="eyebrow">ليش رِواق</span>
+        <h2>شغل نظيف، ومواعيد نلتزم فيها</h2>
+        <ul class="checks">
+          <li><span class="tick">✓</span><span><b>كود خفيف وسريع</b>بلا مكتبات ثقيلة تبطئ التصفح وتستهلك باقة العميل.</span></li>
+          <li><span class="tick">✓</span><span><b>تصميم يبدأ من الجوال</b>أول شي نشوفه شاشة الجوال، بعدها الكمبيوتر.</span></li>
+          <li><span class="tick">✓</span><span><b>تواصل مباشر</b>تكلم اللي يشتغل على مشروعك، مو موظف دعم يقرأ من نص جاهز.</span></li>
+          <li><span class="tick">✓</span><span><b>تسليم واضح</b>ملفاتك ودومينك باسمك، وبدون ارتباط بأي منصة مغلقة.</span></li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <div class="big grad">٩٨٪</div>
+        <p>متوسط تقييم السرعة لمواقعنا على الجوال</p>
+        <div class="bars">
+          <div class="bar"><i style="width:98%"></i></div>
+          <div class="bar"><i style="width:94%"></i></div>
+          <div class="bar"><i style="width:96%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="sec" id="steps">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">كيف نبدأ</span>
+        <h2>ثلاث خطوات وموقعك جاهز</h2>
+        <p>مراحل واضحة من أول رسالة إلى يوم الإطلاق، وبدون مفاجآت في السعر.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card step reveal"><div class="n">١</div><h3>نتفق على الفكرة</h3><p>مكالمة قصيرة نعرف فيها نشاطك وجمهورك، ونحدد الصفحات المطلوبة.</p></div>
+        <div class="card step reveal"><div class="n">٢</div><h3>نصمم ونعرض</h3><p>نرسل لك نموذج أولي خلال ٤٨ ساعة، ونعدل عليه لين يرضيك.</p></div>
+        <div class="card step reveal"><div class="n">٣</div><h3>ننشر ونتابع</h3><p>نربط الدومين، نختبر السرعة على سفاري والجوال، ونتابع معك بعد الإطلاق.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="sec" id="say">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">آراء العملاء</span>
+        <h2>ناس جربوا وتكلموا</h2>
+        <p>أصدق وصف للحصول على الشغل هو كلام اللي استلموه.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">«طلبت صفحة لمحل القهوة، خلصوها بيومين وتفتح بسرعة على الجوال. الشغل مرتب وبدون كلام زايد.»</p>
+          <div class="who"><div class="av">ع</div><div><b>عبدالله</b><small>مالك كافيه — الرياض</small></div></div>
+        </div>
+        <div class="card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">«أول مرة أتعامل مع أحد يفهم العربي صح، الخط واضح والقراءة مريحة على الجوال من أول نظرة.»</p>
+          <div class="who"><div class="av">ن</div><div><b>نورة</b><small>مصممة أزياء — جدة</small></div></div>
+        </div>
+        <div class="card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="quote">«كان همي يبان في قوقل، وبعد شهر صار يجيني عملاء من البحث. الشغل كان مرتب وواضح من البداية.»</p>
+          <div class="who"><div class="av">ف</div><div><b>فيصل</b><small>مكتب عقاري — الدمام</small></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">تواصل</span>
+        <h2>خلنا نبدأ مشروعك</h2>
+        <p>ارسل لنا فكرة موقعك، ونرد عليك خلال يوم عمل واحد بعرض سعر ومدة تنفيذ.</p>
+      </div>
+      <div class="contact">
+        <div class="info reveal">
+          <div class="row"><span>✉️</span><span>hello@riwaq.site<small>البريد الرسمي للطلبات</small></span></div>
+          <div class="row"><span>💬</span><span>واتساب: ٠٥٠ ١٢٣ ٤٥٦٧<small>من ٩ صباحًا إلى ٦ مساءً</small></span></div>
+          <div class="row"><span>📍</span><span>الرياض — عن بُعد<small>نشتغل مع عملاء في كل مدن المملكة</small></span></div>
+          <a class="btn btn-ghost" href="mailto:hello@riwaq.site">أرسل بريدًا مباشرًا</a>
+        </div>
+        <form class="form reveal" id="form" novalidate>
+          <div class="field">
+            <label for="name">الاسم</label>
+            <input id="name" name="name" type="text" placeholder="اكتب اسمك هنا" required>
+          </div>
+          <div class="field">
+            <label for="mail">البريد الإلكتروني</label>
+            <input id="mail" name="mail" type="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field">
+            <label for="msg">تفاصيل المشروع</label>
+            <textarea id="msg" name="msg" placeholder="نوع النشاط، عدد الصفحات، وهل عندك دومين جاهز؟" required></textarea>
+          </div>
+          <button class="btn" type="submit">أرسل الطلب</button>
+          <div class="note" id="note">تم تجهيز طلبك ✅ — سيُفتح تطبيق البريد لديك لإرساله. إذا ما فتح، راسلنا على hello@riwaq.site</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="logo" href="#top"><span class="dot"></span>رِواق<span class="sub">ستوديو</span></a>
+        <p style="margin-top:12px;max-width:320px">ستوديو عربي صغير يصمم مواقع خفيفة وسريعة، تفتح على الجوال وسفاري وكل المتصفحات، وبدون تعقيد.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <a href="#serv">الخدمات</a>
+        <a href="#why">ليش رِواق</a>
+        <a href="#steps">كيف نبدأ</a>
+        <a href="#contact">تواصل معنا</a>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <a href="mailto:hello@riwaq.site">hello@riwaq.site</a>
+        <a href="#contact">واتساب</a>
+        <a href="#top">العودة للأعلى ↑</a>
+      </div>
+    </div>
+    <div class="copy">© <span id="yr">2025</span> رِواق ستوديو — جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger'),
+      links=document.getElementById('links');
+
+  /* قائمة الجوال */
+  burger.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  /* إغلاق القائمة بعد اختيار رابط */
+  links.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&links.classList.contains('open')){
+      links.classList.remove('open');
+      burger.textContent='☰';
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* ظهور تدريجي للعناصر */
+  var items=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el,i){
+      el.style.transitionDelay=(Math.min(i,5)*60)+'ms';
+      io.observe(el);
+    });
+  }else{
+    items.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* السنة الحالية */
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  /* النموذج: يعمل على الجهة الأمامية فقط عبر mailto */
+  var form=document.getElementById('form');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=form.name.value.trim(),
+        m=form.mail.value.trim(),
+        t=form.msg.value.trim();
+    if(!n||!m||!t||m.indexOf('@')<0){
+      alert('تكفى تأكد من الاسم والبريد وتفاصيل المشروع 🙏');
+      return;
+    }
+    var subject='طلب مشروع جديد — '+n;
+    var body='الاسم: '+n+'\nالبريد: '+m+'\n\nتفاصيل المشروع:\n'+t;
+    window.location.href='mailto:hello@riwaq.site?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    document.getElementById('note').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
