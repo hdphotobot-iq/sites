@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خدماتنا وباقات الأسعار | أثر الرقمية</title>
+<meta name="description" content="خدمات أثر الرقمية: تصميم مواقع، متاجر إلكترونية، هوية بصرية، SEO وتسويق. باقات واضحة وأسعار تنافسية ودعم عربي سريع.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--n:#0B1220;--t:#14B8A6;--i:#6366F1;--w:#F8FAFC;--m:#64748B;--l:#E2E8F0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--w);color:var(--n);line-height:1.75;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.c{max-width:1150px;margin:auto;padding:0 20px}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--t),var(--i));border-radius:99px}
+/* Header */
+header{position:sticky;top:0;z-index:99;background:rgba(11,18,32,.96);backdrop-filter:blur(12px);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.logo i{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--t),var(--i));font-style:normal;font-size:20px}
+.logo span{color:var(--t)}
+nav{display:flex;gap:26px;align-items:center}
+nav a{color:#CBD5E1;font-weight:700;font-size:15px;padding:6px 2px}
+nav a:hover{color:#fff}
+nav a.act{color:var(--t);border-bottom:3px solid var(--t)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:99px;font-weight:800;border:0;cursor:pointer;font-family:inherit;font-size:15px;transition:.3s}
+.btn-p{background:linear-gradient(90deg,var(--t),var(--i));color:#fff;box-shadow:0 8px 22px rgba(20,184,166,.35)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(99,102,241,.4)}
+.btn-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn-o:hover{border-color:var(--t);background:rgba(20,184,166,.12)}
+.hd .btn{padding:9px 20px}
+.burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+/* Hero */
+.hero{background:radial-gradient(circle at 85% 15%,rgba(99,102,241,.45),transparent 42%),radial-gradient(circle at 10% 85%,rgba(20,184,166,.35),transparent 40%),linear-gradient(135deg,#0B1220,#111A30 55%,#0B1220);color:#fff;text-align:center;padding:84px 0 76px}
+.badge{display:inline-block;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.45);color:#5EEAD4;padding:6px 18px;border-radius:99px;font-weight:800;font-size:13px;margin-bottom:20px}
+.hero h1{font-size:clamp(33px,6vw,56px);font-weight:900;line-height:1.3;max-width:820px;margin:auto}
+.g{background:linear-gradient(90deg,#2DD4BF,#818CF8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#CBD5E1;max-width:660px;margin:18px auto 30px;font-size:17px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:26px;color:#94A3B8;font-size:14px;font-weight:700}
+.trust b{color:#5EEAD4}
+/* Sections */
+section{padding:74px 0}
+.sec-head{text-align:center;max-width:640px;margin:auto auto 36px}
+.sec-head small{color:var(--t);font-weight:900;letter-spacing:.5px}
+.sec-head h2{font-size:clamp(27px,4vw,38px);font-weight:900;line-height:1.35}
+.sec-head p{color:var(--m);margin-top:8px}
+.rv{opacity:0;transform:translateY(26px);transition:.7s ease}
+.rv.in{opacity:1;transform:none}
+/* Filters */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.filters button{font-family:inherit;font-weight:800;padding:9px 22px;border-radius:99px;border:2px solid var(--l);background:#fff;cursor:pointer;color:#475569;transition:.25s}
+.filters button.act,.filters button:hover{background:var(--n);color:#fff;border-color:var(--n)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:20px}
+.card{background:#fff;border-radius:22px;padding:28px 24px;border:1px solid #EEF2F7;box-shadow:0 6px 24px rgba(11,18,32,.05);transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(11,18,32,.12);border-color:#CCFBF1}
+.icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#ECFDF5,#EEF2FF);margin-bottom:16px}
+.card h3{font-size:19px;font-weight:900;margin-bottom:6px}
+.card p{color:var(--m);font-size:14.5px;min-height:52px}
+.price-from{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--l)}
+.price-from b{color:#0F766E;font-size:17px}
+.price-from a{font-weight:900;color:var(--i);font-size:14px}
+.hide{display:none!important}
+/* Pricing */
+.pricing{background:radial-gradient(circle at 15% 10%,rgba(20,184,166,.25),transparent 40%),#0B1220;color:#fff}
+.pricing .sec-head p{color:#94A3B8}
+.toggle{display:inline-flex;background:#1E293B;border-radius:99px;padding:5px;gap:4px;margin-bottom:34px}
+.toggle button{font-family:inherit;font-weight:800;border:0;background:transparent;color:#94A3B8;padding:9px 22px;border-radius:99px;cursor:pointer;transition:.25s}
+.toggle button.act{background:linear-gradient(90deg,var(--t),var(--i));color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;align-items:stretch}
+.plan{background:#fff;color:var(--n);border-radius:26px;padding:32px 26px;position:relative;display:flex;flex-direction:column;transition:.3s}
+.plan:hover{transform:translateY(-8px)}
+.plan.feat{border:4px solid var(--t);box-shadow:0 24px 50px rgba(20,184,166,.3)}
+.pop{position:absolute;top:-16px;right:50%;transform:translateX(50%);background:linear-gradient(90deg,var(--t),var(--i));color:#fff;padding:5px 20px;border-radius:99px;font-weight:900;font-size:13px;white-space:nowrap}
+.plan h3{font-size:21px;font-weight:900}
+.plan .d{color:var(--m);font-size:14px}
+.amt{margin:16px 0 4px}
+.amt b{font-size:44px;font-weight:900}
+.amt span{color:var(--m);font-weight:700}
+.plan ul{list-style:none;margin:14px 0 26px;flex:1}
+.plan li{padding:9px 0;border-bottom:1px solid #F1F5F9;font-size:14.5px;font-weight:600}
+.plan li::before{content:"✓ ";color:var(--t);font-weight:900}
+.plan .btn{justify-content:center;width:100%}
+.plan:not(.feat) .btn{background:#F1F5F9;color:var(--n)}
+.note{text-align:center;color:#94A3B8;margin-top:26px;font-size:14px;font-weight:700}
+.note b{color:#5EEAD4}
+/* Why */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:34px;text-align:center}
+.stat{background:#fff;border-radius:20px;padding:24px 12px;border:1px solid #EEF2F7}
+.stat b{font-size:32px;font-weight:900;background:linear-gradient(90deg,var(--t),var(--i));-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.stat span{color:var(--m);font-weight:700;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
+.step{background:linear-gradient(160deg,#fff,#F0FDF9);border-radius:20px;padding:24px;border:1px solid #E6FFFA}
+.step i{font-style:normal;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--t),var(--i));width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.step h4{font-weight:900}.step p{color:var(--m);font-size:14px}
+/* FAQ */
+.faq{max-width:800px;margin:auto}
+.qa{background:#fff;border:1px solid var(--l);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.qa button{width:100%;background:none;border:0;font-family:inherit;font-size:16px;font-weight:900;color:var(--n);padding:20px 22px;display:flex;justify-content:space-between;cursor:pointer;text-align:right}
+.qa .x{color:var(--t);transition:.3s;font-size:20px}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .4s ease;color:var(--m);font-size:15px}
+.qa .a p{padding:0 22px 20px}
+.qa.open{border-color:#99F6E4}
+.qa.open .x{transform:rotate(45deg)}
+/* CTA */
+.cta-box{background:linear-gradient(120deg,var(--t),var(--i));border-radius:30px;padding:46px 34px;color:#fff;text-align:center;box-shadow:0 24px 50px rgba(99,102,241,.3)}
+.cta-box h2{font-size:clamp(25px,4vw,36px);font-weight:900}
+.cta-box p{opacity:.92;margin:8px auto 24px;max-width:560px}
+form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:760px;margin:auto}
+form input,form select{font-family:inherit;padding:13px 18px;border-radius:99px;border:0;font-size:15px;flex:1;min-width:170px;outline:none}
+form .btn{background:var(--n);color:#fff}
+#msg{display:none;margin-top:18px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);padding:12px 20px;border-radius:14px;font-weight:800}
+/* Footer */
+footer{background:var(--n);color:#CBD5E1;padding:56px 0 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:32px;padding-bottom:36px}
+footer h4{color:#fff;font-size:17px;margin-bottom:14px}
+footer a{display:block;padding:5px 0;font-size:14.5px}
+footer a:hover{color:var(--t)}
+footer p{font-size:14.5px;color:#94A3B8}
+.copy{border-top:1px solid #1E293B;padding:18px 0;text-align:center;font-size:14px;color:#94A3B8}
+@media(max-width:840px){
+ nav{position:absolute;top:78px;right:16px;left:16px;background:#111827;flex-direction:column;align-items:stretch;padding:18px;border-radius:18px;display:none;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+ nav.open{display:flex}
+ nav a{padding:10px 12px}nav a.act{border:0;color:var(--t)}
+ .burger{display:block}.hd .btn{display:none}
+ .hero{padding:58px 0}.plan.feat{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="c hd">
+  <a class="logo" href="index.html"><i>✦</i>أثَر<span> الرقمية</span></a>
+  <button class="burger" id="burger" aria-label="القائمة">☰</button>
+  <nav id="nav">
+   <a href="index.html">الرئيسية</a>
+   <a href="works.html">أعمالنا</a>
+   <a href="services.html" class="act" aria-current="page">خدماتنا</a>
+   <a href="contact.html">تواصل معنا</a>
+  </nav>
+  <a class="btn btn-p" href="contact.html">ابدأ مشروعك ←</a>
+ </div>
+</header>
+
+<main>
+<!-- Hero -->
+<section class="hero" style="padding-top:84px">
+ <div class="c rv in">
+  <span class="badge">✨ وكالة تصميم وتطوير مواقع عربية</span>
+  <h1>خدمات وباقات <span class="g">تصنع نموّ عملك</span></h1>
+  <p>من الفكرة والتصميم إلى الإطلاق والتسويق — فريق واحد يبني لك حضوراً رقمياً احترافياً يبيع، بأسعار واضحة وبدون مفاجآت.</p>
+  <div class="hero-btns">
+   <a class="btn btn-p" href="#pricing">شاهد الباقات والأسعار ↓</a>
+   <a class="btn btn-o" href="contact.html">احجز استشارة مجانية</a>
+  </div>
+  <p class="trust"><b>✓</b> تسليم سريع &nbsp; <b>✓</b> دفع مرن &nbsp; <b>✓</b> دعم بالعربية &nbsp; <b>✓</b> ضمان استرداد 14 يوم</p>
+ </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+ <div class="c">
+  <div class="sec-head rv">
+   <small>خدماتنا المميزة</small>
+   <h2>كل ما يحتاجه مشروعك في مكان واحد</h2>
+   <p>اختر الخدمة المناسبة أو صِف لنا هدفك وسنقترح عليك الباقة المثالية.</p>
+  </div>
+  <div class="filters rv" id="filters">
+   <button class="act" data-f="all">الكل</button>
+   <button data-f="design">🎨 تصميم</button>
+   <button data-f="dev">💻 تطوير</button>
+   <button data-f="marketing">📣 تسويق</button>
+  </div>
+  <div class="grid" id="sgrid">
+   <article class="card rv" data-cat="design"><div class="icon">🌐</div><h3>تصميم مواقع الشركات</h3><p>موقع سريع ومتجاوب يعكس احترافية علامتك ويحوّل الزوار إلى عملاء فعليين.</p><div class="price-from"><b>يبدأ من 249$</b><a href="contact.html">احجز الآن ←</a></div></article>
+   <article class="card rv" data-cat="dev"><div class="icon">🛒</div><h3>متاجر إلكترونية</h3><p>متجر آمن بواجهة عصرية، دفع وشحن متكامل وتجربة شراء ترفع مبيعاتك.</p><div class="price-from"><b>يبدأ من 499$</b><a href="contact.html">احجز الآن ←</a></div></article>
+   <article class="card rv" data-cat="design"><div class="icon">🎨</div><h3>هوية بصرية وشعار</h3><p>شعار وألوان وخطوط تمنحك حضوراً لا يُنسى وتميّزك عن منافسيك.</p><div class="price-from"><b>يبدأ من 149$</b><a href="contact.html">احجز الآن ←</a></div></article>
+   <article class="card rv" data-cat="marketing"><div class="icon">🔍</div><h3>تحسين محركات البحث SEO</h3><p>ظهر أعلى في جوجل بمحتوى وكلمات مفتاحية مدروسة تجذب عملاءك يومياً.</p><div class="price-from"><b>يبدأ من 99$/شهرياً</b><a href="contact.html">احجز الآن ←</a></div></article>
+   <article class="card rv" data-cat="marketing"><div class="icon">📣</div><h3>إدارة سوشيال ميديا</h3><p>محتوى وإعلانات ممولة لمنصاتك تبني مجتمعاً وتزيد التفاعل والمبيعات.</p><div class="price-from"><b>يبدأ من 199$/شهرياً</b><a href="contact.html">احجز الآن ←</a></div></article>
+   <article class="card rv" data-cat="dev"><div class="icon">⚙️</div><h3>تطوير ودعم فني</h3><p>صيانة وتحديثات وحماية دورية لموقعك مع دعم فني سريع على مدار الساعة.</p><div class="price-from"><b>يبدأ من 49$/شهرياً</b><a href="contact.html">احجز الآن ←</a></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+ <div class="c">
+  <div class="sec-head rv">
+   <small>باقات الأسعار</small>
+   <h2>أسعار واضحة تناسب كل مرحلة</h2>
+   <p>بدّل طريقة الدفع لترى السعر المناسب لك — وكل باقة قابلة للتخصيص حسب احتياجك.</p>
+  </div>
+  <div style="text-align:center" class="rv">
+   <div class="toggle">
+    <button class="act" data-mode="one">دفعة واحدة للمشروع</button>
+    <button data-mode="month">اشتراك شهري</button>
+   </div>
+  </div>
+  <div class="pgrid">
+   <article class="plan rv"><h3>الأساسية</h3><p class="d">للشركات الناشئة والمشاريع الصغيرة</p><div class="amt">$<b class="pv" data-o="249" data-m="49">249</b> <span class="per">/ مشروع</span></div><ul><li>حتى 5 صفحات احترافية</li><li>تصميم متجاوب مع الجوالات</li><li>نموذج تواصل وخرائط</li><li>تحسين SEO أساسي</li><li>دعم فني لمدة 30 يوم</li></ul><a class="btn" href="contact.html">اختر الأساسية</a></article>
+   <article class="plan feat rv"><span class="pop">⭐ الأكثر طلباً</span><h3>الاحترافية</h3><p class="d">الأفضل للشركات والمتاجر المتنامية</p><div class="amt">$<b class="pv" data-o="499" data-m="99">499</b> <span class="per">/ مشروع</span></div><ul><li>حتى 12 صفحة + مدونة</li><li>متجر إلكتروني أو نظام حجز</li><li>هوية بصرية مصغّرة مجاناً</li><li>SEO متقدم وسرعة عالية</li><li>دعم فني لمدة 90 يوم</li></ul><a class="btn btn-p" href="contact.html">اختر الاحترافية ←</a></article>
+   <article class="plan rv"><h3>الأعمال</h3><p class="d">للشركات الكبيرة والمشاريع الخاصة</p><div class="amt">$<b class="pv" data-o="999" data-m="199">999</b> <span class="per">/ مشروع</span></div><ul><li>صفحات غير محدودة</li><li>لوحة تحكم وتكاملات مخصصة</li><li>مدير مشروع مخصص لك</li><li>تدريب فريقك على الإدارة</li><li>دعم أولوية لمدة 12 شهر</li></ul><a class="btn" href="contact.html">اختر الأعمال</a></article>
+  </div>
+  <p class="note rv">💡 جميع الباقات تشمل <b>استضافة ونطاقاً لمدة سنة</b> + ضمان استرداد خلال 14 يوماً بدون أسئلة</p>
+ </div>
+</section>
+
+<!-- Why -->
+<section>
+ <div class="c">
+  <div class="sec-head rv"><small>من نحن</small><h2>لماذا يختارنا العملاء؟</h2><p>شريك رقمي يفهم سوقك العربي ويحوّل أفكارك إلى نتائج قابلة للقياس.</p></div>
+  <div class="stats rv">
+   <div class="stat"><b>+180</b><span>مشروع مُنجز</span></div>
+   <div class="stat"><b>98%</b><span>رضا العملاء</span></div>
+   <div class="stat"><b>6+</b><span>سنوات خبرة</span></div>
+   <div class="stat"><b>24/7</b><span>دعم فني</span></div>
+  </div>
+  <div class="steps">
+   <div class="step rv"><i>01</i><h4>نستمع ونخطط</h4><p>جلسة مجانية لفهم هدفك وجمهورك ومنافسيك.</p></div>
+   <div class="step rv"><i>02</i><h4>نصمم ونراجع</h4><p>تصميم عصري تراه وتعدّل عليه قبل أي تطوير.</p></div>
+   <div class="step rv"><i>03</i><h4>نطوّر ونختبر</h4><p>كود نظيف سريع على كل الأجهزة والمتصفحات.</p></div>
+   <div class="step rv"><i>04</i><h4>نطلق وندعم</h4><p>إطلاق آمن ثم دعم وتطوير مستمر لنموّك.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+ <div class="c">
+  <div class="sec-head rv"><small>الأسئلة الشائعة</small><h2>عندك سؤال؟ لدينا الإجابة</h2></div>
+  <div class="faq rv">
+   <div class="qa"><button>كم تستغرق مدة تنفيذ الموقع؟ <span class="x">+</span></button><div class="a"><p>عادة من 7 إلى 14 يوماً حسب حجم المشروع، ونسلّمك جدولاً زمنياً واضحاً قبل البدء ونلتزم به.</p></div></div>
+   <div class="qa"><button>هل يمكنني تعديل الباقة أو إضافة صفحات؟ <span class="x">+</span></button><div class="a"><p>بالتأكيد، كل باقة قابلة للتخصيص. أخبرنا بما تحتاجه وسنجهّز لك عرض سعر دقيقاً خلال 24 ساعة.</p></div></div>
+   <div class="qa"><button>هل الدعم بعد التسليم مشمول؟ <span class="x">+</span></button><div class="a"><p>نعم، تبدأ كل باقة بفترة دعم مجانية، ويمكنك بعدها الاشتراك في باقة صيانة شهرية تبدأ من 49$.</p></div></div>
+   <div class="qa"><button>كيف تتم عملية الدفع؟ <span class="x">+</span></button><div class="a"><p>40% عند التعاقد والباقي عند التسليم النهائي، مع إمكانية التقسيط على دفعتين لراحتك.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0" id="contact">
+ <div class="c">
+  <div class="cta-box rv">
+   <h2>جاهز نبدأ مشروعك اليوم؟ 🚀</h2>
+   <p>اترك بياناتك وسيتواصل معك فريقنا خلال 24 ساعة باستشارة مجانية وعرض سعر بدون أي التزام.</p>
+   <form id="cform">
+    <input type="text" placeholder="اسمك الكريم" required>
+    <input type="email" placeholder="بريدك الإلكتروني" required>
+    <select required><option value="">اختر الخدمة…</option><option>تصميم موقع</option><option>متجر إلكتروني</option><option>هوية بصرية</option><option>SEO وتسويق</option><option>باقة أعمال كاملة</option></select>
+    <button class="btn" type="submit">أرسل طلبي ←</button>
+   </form>
+   <div id="msg">🎉 تم استلام طلبك بنجاح! سنرد عليك خلال 24 ساعة إن شاء الله.</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="c">
+  <div class="fgrid">
+   <div><a class="logo" href="index.html" style="color:#fff"><i>✦</i>أثَر<span> الرقمية</span></a><p style="margin-top:12px">وكالة عربية لتصميم وتطوير المواقع والمتاجر، نصنع تجارب رقمية تليق بطموحك.</p></div>
+   <div><h4>روابط سريعة</h4><a href="index.html">الرئيسية</a><a href="works.html">أعمالنا</a><a href="services.html">خدماتنا والأسعار</a><a href="contact.html">تواصل معنا</a></div>
+   <div><h4>خدماتنا</h4><a href="services.html#services">تصميم مواقع</a><a href="services.html#services">متاجر إلكترونية</a><a href="services.html#services">هوية بصرية</a><a href="services.html#pricing">تحسين SEO</a></div>
+   <div><h4>تواصل معنا</h4><a href="mailto:hello@athar.design">✉️ hello@athar.design</a><a href="tel:+966500000000">📱 +966 50 000 0000</a><a href="contact.html">📍 الرياض، السعودية</a></div>
+  </div>
+  <div class="copy">© <span id="y">2026</span> أثَر الرقمية — جميع الحقوق محفوظة | صُنع بشغف في العالم العربي ❤️</div>
+ </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+document.getElementById('burger').onclick=()=>nav.classList.toggle('open');
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+// Filters
+const fb=document.querySelectorAll('#filters button'),cards=document.querySelectorAll('#sgrid .card');
+fb.forEach(b=>b.onclick=()=>{fb.forEach(x=>x.classList.remove('act'));b.classList.add('act');const f=b.dataset.f;cards.forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));});
+// Pricing toggle
+const tb=document.querySelectorAll('.toggle button');
+tb.forEach(b=>b.onclick=()=>{tb.forEach(x=>x.classList.remove('act'));b.classList.add('act');const m=b.dataset.mode;document.querySelectorAll('.pv').forEach(e=>e.textContent=m==='one'?e.dataset.o:e.dataset.m);document.querySelectorAll('.per').forEach(e=>e.textContent=m==='one'?'/ مشروع':'/ شهرياً');});
+// FAQ
+document.querySelectorAll('.qa button').forEach(btn=>btn.onclick=()=>{const q=btn.parentElement,a=q.querySelector('.a'),was=q.classList.contains('open');document.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open');x.querySelector('.a').style.maxHeight=0;});if(!was){q.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}});
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// Form (front-end only)
+document.getElementById('cform').onsubmit=e=>{e.preventDefault();document.getElementById('msg').style.display='block';e.target.reset();};
+document.getElementById('y').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
