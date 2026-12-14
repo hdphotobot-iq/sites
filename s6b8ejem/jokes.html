@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أصدقاء محمد الزبالة 🤎 | النكت الأخيرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#FFC107;--o:#FF6B00;--r:#FF3D00;--bg:#140902;--card:#251104;--txt:#FFF6E0;--mut:#D8B98A}
+body{font-family:'Tajawal','Cairo',sans-serif;background:radial-gradient(circle at 15% 0,#5a2b00 0,transparent 45%),radial-gradient(circle at 90% 20%,#3d1c00 0,transparent 40%),linear-gradient(180deg,#180b02,#0d0501);color:var(--txt);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(20,9,2,.92);backdrop-filter:blur(12px);border-bottom:2px solid #ff6b0040}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px}
+.logo{font-family:Cairo,sans-serif;font-weight:900;font-size:19px;line-height:1.2}
+.logo span{background:linear-gradient(90deg,var(--y),var(--o),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:none;gap:8px}
+nav a{padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid #ffffff18;background:#ffffff08}
+nav a.on{background:linear-gradient(90deg,var(--y),var(--o));color:#1a0d00;border-color:transparent}
+nav.open{display:flex;flex-direction:column;position:absolute;top:64px;right:12px;left:12px;background:#221105;border:1px solid #ff8c0055;border-radius:18px;padding:12px;box-shadow:0 20px 40px #000}
+.burger{display:block;background:linear-gradient(90deg,var(--y),var(--o));border:0;width:46px;height:42px;border-radius:12px;font-size:22px;cursor:pointer}
+.wrap{max-width:960px;margin:auto;padding:0 16px}
+.hero{text-align:center;padding:38px 0 10px}
+.badge{display:inline-block;background:#FFC107;color:#211100;font-weight:900;padding:6px 16px;border-radius:999px;font-size:14px;transform:rotate(-2deg)}
+.hero h1{font-family:Cairo,sans-serif;font-size:clamp(36px,9vw,68px);font-weight:900;line-height:1.15;margin:14px 0 8px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--y),var(--o),var(--r));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:650px;margin:auto}
+.heart{font-size:72px;display:inline-block;animation:pulse 1.2s infinite;line-height:1;margin-top:8px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(-3deg)}}
+.who-pill{margin:16px auto 0;display:inline-flex;gap:8px;align-items:center;background:#2a1805;border:1px dashed #FFC10788;border-radius:999px;padding:8px 18px;font-weight:900}
+.who-pill b{color:var(--y)}
+.warn{color:#FFB300!important}
+.progress{display:flex;justify-content:center;gap:10px;margin:28px 0 6px}
+.dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#33200d;border:2px solid #FFC10733;color:#c9a86a;transition:.3s}
+.dot.act{background:linear-gradient(135deg,var(--y),var(--o));color:#1a0d00;border-color:transparent;transform:scale(1.12)}
+.dot.done{background:#7a4400;color:#fff;border-color:var(--y)}
+.card{background:linear-gradient(160deg,#301806,#1c0e03);border:1px solid #ff8c0044;border-radius:28px;padding:28px 20px;margin:22px 0;box-shadow:0 18px 40px #00000066;text-align:center;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--y),var(--o),var(--r))}
+.tag{display:inline-block;background:#FF6B0022;border:1px solid #FF6B0066;color:#FFB25E;font-weight:900;padding:4px 14px;border-radius:999px;font-size:14px;margin-bottom:12px}
+.card h2{font-family:Cairo,sans-serif;font-size:clamp(28px,6vw,44px);line-height:1.3;margin-bottom:8px}
+.card h2 span{color:var(--y)}
+.sub{color:var(--mut);font-size:17px;margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big-btn{border:0;cursor:pointer;border-radius:22px;padding:22px 10px;font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(22px,5vw,32px);transition:.2s;color:#1d0e00;box-shadow:0 10px 0 #7a2e00,0 18px 30px #0008}
+.big-btn:active{transform:translateY(6px);box-shadow:0 4px 0 #7a2e00}
+.big-btn:hover{transform:scale(1.03) rotate(-1deg)}
+.b1{background:linear-gradient(135deg,#FFE082,var(--y),var(--o))}
+.b2{background:linear-gradient(135deg,#FFAB40,var(--o),var(--r));color:#fff}
+.b2{box-shadow:0 10px 0 #5c1500,0 18px 30px #0008}
+.result{margin-top:20px;background:#FFC10714;border:2px dashed #FFC10788;border-radius:20px;padding:18px;font-size:19px;font-weight:800;animation:pop .35s ease}
+.result b{color:var(--y);font-size:22px}
+.hidden{display:none!important}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.next-btn{margin-top:16px;display:inline-block;background:#fff;color:#2a1500;font-weight:900;border:0;padding:12px 26px;border-radius:999px;cursor:pointer;font-size:17px;font-family:Cairo,sans-serif}
+.grid{display:grid;gap:12px;text-align:right}
+.mini{background:#00000035;border:1px solid #ffffff14;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.mini .e{font-size:34px}
+.mini b{color:var(--y)}
+.gen{background:linear-gradient(135deg,var(--y),var(--o),var(--r));color:#fff;border:0;padding:16px 28px;border-radius:999px;font-family:Cairo,sans-serif;font-weight:900;font-size:20px;cursor:pointer;box-shadow:0 12px 25px #ff6b0055;width:100%}
+.gen:active{transform:scale(.97)}
+#insult{min-height:96px;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,5vw,28px);font-family:Cairo,sans-serif;font-weight:900}
+.final-heart{font-size:56px;animation:pulse 1.2s infinite;display:inline-block}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:18px}
+.cta{padding:14px 24px;border-radius:999px;font-family:Cairo,sans-serif;font-weight:900;font-size:17px;display:inline-block}
+.cta-fire{background:linear-gradient(90deg,var(--y),var(--o));color:#1d0e00}
+.cta-ghost{border:2px solid #FFC10788;color:var(--y)}
+footer{border-top:1px solid #ff8c0033;margin-top:40px;padding:26px 16px 34px;text-align:center;color:var(--mut);font-size:14px;background:#0a0400}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+footer .fl a{border:1px solid #ffffff18;padding:6px 14px;border-radius:999px;font-weight:700}
+.fly{position:fixed;font-size:28px;pointer-events:none;z-index:99;animation:fly 1.4s forwards}
+@keyframes fly{to{transform:translateY(-180px) rotate(30deg);opacity:0}}
+@media(min-width:768px){nav{display:flex!important;position:static!important;flex-direction:row!important;background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}.burger{display:none}.card{padding:36px}.gen{width:auto;padding:16px 38px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="index.html">🤎 أصدقاء <span>محمد الزبالة</span> 🖕🏻</a>
+    <button class="burger" id="burger" aria-label="القائمة">☰</button>
+    <nav id="menu">
+      <a href="index.html">🏠 البداية</a>
+      <a href="gate.html">🔐 البوابة والرمز</a>
+      <a href="game.html">🎮 اللعبة</a>
+      <a href="jokes.html" class="on">😂 النكت الأخيرة</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="badge">الصفحة ٤ من ٤ • الفضايح الأخيرة 🖕🏻</div><br>
+    <span class="heart">🤎</span>
+    <h1>هنا <em>الضحك الحقيقي</em><br>يا زبالات محمد 😂</h1>
+    <p>وصلت للصفحة الأخيرة! هاي مو أسئلة عادية... هاي الأسئلة اللي راح تفضحك كدام أصـدقـاءك. جاوب بصراحة، ولو كذبت راح نبين كذبك من وجهك.</p>
+    <div class="who-pill" id="whoPill">👋 أهلاً <b id="whoTxt">ضيف مجهول</b> <span id="whoHint"></span></div>
+    <div class="progress">
+      <div class="dot act" id="d1">١</div><div class="dot" id="d2">٢</div><div class="dot" id="d3">٣</div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <section class="card" id="q1">
+    <div class="tag">😂 السؤال الأول • البَدِي</div>
+    <h2>شنو أكثر شي يحبّه <span>البَدِي؟</span></h2>
+    <p class="sub">يعترف إنه <b style="color:#FFC107">يحب ياكل كلشي طويل</b>؟ اختار نعم أو لا... والصدق راح يبين!</p>
+    <div class="opts">
+      <button class="big-btn b1" onclick="answerBody(true)">نعم 👍<br><small style="font-size:14px">اعتراف رسمي!</small></button>
+      <button class="big-btn b2" onclick="answerBody(false)">لا 👎<br><small style="font-size:14px">جذّاب!</small></button>
+    </div>
+    <div id="bodyRes" class="result hidden"></div>
+    <div id="bodyNext" class="hidden"><button class="next-btn" onclick="goStep(2)">يلّا، شوف السؤال الثاني ⬇️💩</button></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card hidden" id="q2">
+    <div class="tag">💩 السؤال الثاني • من تهوجسون</div>
+    <h2>شنو نوع الخرة <span>التاكله</span><br>من تهوجسون؟</h2>
+    <p class="sub">من تجيكم الهوجسة وتفكرون هواي... شنو يطلع؟ سهال لو قبض؟ اختار وخلّي وجهك يحجي!</p>
+    <div class="opts">
+      <button class="big-btn b1" onclick="answerKhar('سهال')">سهال 💩<br><small style="font-size:14px">مايع وسريع!</small></button>
+      <button class="big-btn b2" onclick="answerKhar('قبض')">قبض 🧱<br><small style="font-size:14px">جبل ما يتحرك!</small></button>
+    </div>
+    <div id="kharRes" class="result hidden"></div>
+    <div id="kharNext" class="hidden"><button class="next-btn" onclick="goStep(3)">جاهز للإهانة؟ شوف الثالث ⬇️🖕🏻</button></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card hidden" id="q3">
+    <div class="tag">🖕🏻 كلمات غلط • علمود الضحك بس</div>
+    <h2>كلمات غلط <span>عليكم</span> 😂</h2>
+    <p class="sub">اضغط الزر وراح نهينك بكلمة حلوة من كلماتنا الخاصة بالأصدقاء. ترا هذا مزح بيناتنا، لا تزعل يا زبالة!</p>
+
+    <div class="grid">
+      <div class="mini"><span class="e">🤎</span><div><b>لمحمد الزبالة:</b><br>انت الأصل، والباقي تقليد!</div></div>
+      <div class="mini"><span class="e">🖕🏻</span><div><b>لأسمر:</b><br>وجهك قلب أسمر... وضحكتك سودة!</div></div>
+      <div class="mini"><span class="e">💩</span><div><b>لعلي:</b><br>بين السهال والقبض، انت النص!</div></div>
+      <div class="mini"><span class="e">😂</span><div><b>للكل:</b><br>زبالات محمد الرسميين، معتمدين!</div></div>
+    </div>
+
+    <div id="insult" class="result" style="margin-top:18px">👇 اضغط الزر واسمع حظك!</div>
+    <button class="gen" id="genBtn" onclick="genInsult()">🎲 اهيني بكلمة غلط!</button>
+
+    <div id="final" class="hidden" style="margin-top:28px">
+      <span class="final-heart">🖕🏻🤎</span>
+      <h2 style="font-size:30px;margin-top:8px">انتهت اللعبة يا أصدقاء!</h2>
+      <p class="sub">أحبكم يا زبالاتي... أسمر وعلي ومحمد، انتوا مو بس أصدقاء، انتوا عائلة البنطرون والضحك والفضايح. يلا نرجع نلعب من البداية؟</p>
+      <div class="ctas">
+        <a class="cta cta-fire" href="index.html">↺ العب من البداية 🏠</a>
+        <a class="cta cta-ghost" href="game.html">🎮 ارجع للعبة</a>
+        <button class="cta cta-ghost" style="cursor:pointer;background:none" onclick="burst(event)">🖕🏻 احتفال!</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div style="font-family:Cairo,sans-serif;font-weight:900;color:#fff;font-size:17px">🤎 أصدقاء محمد الزبالة 🖕🏻</div>
+  <p>موقع ضحك بين الأصدقاء فقط — كل الكلمات مزح وفضايح حبايب، مو جدّية.</p>
+  <div class="fl">
+    <a href="index.html">🏠 البداية</a><a href="gate.html">🔐 البوابة</a><a href="game.html">🎮 اللعبة</a><a href="jokes.html">😂 النكت الأخيرة</a>
+  </div>
+  <p id="lastInfo">آخر اختيار بهذا الجهاز: — • وقت الزيارة: —</p>
+  <p>ملاحظة: هذا موقع ثابت، ما يكدر يعرف من دخل عن بُعد. بس يخزّن آخر اختيار ووقت الزيارة بمتصفحك هذا.</p>
+  <p>© ٢٠٢٥ أصدقاء محمد الزبالة 🤎</p>
+</footer>
+
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+function getWho(){
+  let v='';
+  for(let k of ['who','user','friend','selected','name','player']){v=localStorage.getItem(k)||'';if(v)break;}
+  v=v.toLowerCase();
+  if(v.includes('علي')||v.includes('ali'))return'علي';
+  if(v.includes('سم')||v.includes('asmar')||v.includes('asmer'))return'أسمر';
+  return v?localStorage.getItem('who')||'':'';
+}
+let who=getWho();
+let name=who||'ضيفنا المجهول';
+document.getElementById('whoTxt').textContent=name;
+if(!who){document.getElementById('whoHint').innerHTML='<span class="warn">(ما مختار انت منو! روح للبداية 👉 index.html)</span>';}
+let now=new Date().toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'});
+try{localStorage.setItem('lastVisit',now);if(who)localStorage.setItem('whoDisplay',who);}catch(e){}
+document.getElementById('lastInfo').textContent='آخر اختيار بهذا الجهاز: '+(who||'—')+' • وقت الزيارة: '+now;
+
+function setDot(n){
+  [1,2,3].forEach(i=>{let d=document.getElementById('d'+i);d.className='dot'+(i<n?' done':i==n?' act':'');d.textContent=i<n?'✓':['١','٢','٣'][i-1];});
+}
+function goStep(n){
+  document.getElementById('q'+n).classList.remove('hidden');
+  setDot(n);
+  document.getElementById('q'+n).scrollIntoView({behavior:'smooth',block:'center'});
+  burstAt(document.getElementById('q'+n));
+}
+function answerBody(yes){
+  let r=document.getElementById('bodyRes');r.classList.remove('hidden');
+  if(yes){
+    r.innerHTML='🖕🏻 <b>اعتراف رسمي!</b><br>شفت؟ مبين من وجهك! '+name+' يحب ياكل كلشي طويل 😂🍽️<br>البدي مالته يشتهي الطويل بس، والقصير ما يعبر حلقه!';
+    burstAt(r);
+  }else{
+    r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),500);
+    r.innerHTML='😂 <b>جذّاب وكذاب!</b><br>لا تقول لا يا '+name+'! وجهك يكول العكس...<br>انت تحب تاكل كلشي طويل، واحنا كلنا ندري 🖕🏻';
+  }
+  document.getElementById('bodyNext').classList.remove('hidden');
+}
+function answerKhar(t){
+  let r=document.getElementById('kharRes');r.classList.remove('hidden');
+  if(t=='سهال'){
+    r.innerHTML='💩 <b>سهال!</b><br>'+name+' من جماعة السهال السريع... من تهوجس، يطلع كلشي مايع ومستعجل 😂💨<br>وجهك سهال، وضحكتك سهال، حتى مزحك سهال!';
+  }else{
+    r.classList.add('shake');setTimeout(()=>r.classList.remove('shake'),500);
+    r.innerHTML='🧱 <b>قبض!</b><br>'+name+' قبض أصلي ما يتحرك! من تهوجس، وجهك يصير جبل 💩😖<br>قبض بوجهك، وضحكتك تحاول تطلع وما تكدر!';
+  }
+  document.getElementById('kharNext').classList.remove('hidden');
+  burstAt(r);
+}
+const insults=[
+ 'يا '+name+' يا وجه البنطرون المقلوب 😂🖕🏻',
+ 'وجهك بين السهال والقبض... لا راح ولا اجه 💩',
+ 'يا زبالة محمد الأصلية، انت فخر الزبالة 🤎',
+ 'ضحكتك سهال، وحجيك قبض... شلون؟ ما ندري!',
+ 'انت مو صديق، انت فضيحة تمشي على رجلين 😂',
+ 'لو وجهك خرة، جان غسلناه وخلصنا... بس انت زبالة دائمة 🖕🏻',
+ 'يا '+name+'، البدي مالك يحب كلشي طويل ووجهك يحب كلشي غلط!',
+ 'احبك يا زبالة... هاي اكبر إهانة وحب بنفس الوقت 🤎😂'
+];
+let last=-1;
+function genInsult(){
+  let i;do{i=Math.floor(Math.random()*insults.length)}while(i==last);last=i;
+  let el=document.getElementById('insult');el.textContent=insults[i];
+  el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+  document.getElementById('final').classList.remove('hidden');
+  burstAt(el);
+}
+function burst(e){
+  let x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;
+  ['🖕🏻','🤎','😂','💩','🎉'].forEach((em,i)=>{
+    let s=document.createElement('span');s.className='fly';s.textContent=em;
+    s.style.left=(x-15+i*4)+'px';s.style.top=y+'px';s.style.animationDelay=(i*0.08)+'s';
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1600);
+  });
+}
+function burstAt(el){let r=el.getBoundingClientRect();let fake={clientX:r.left+r.width/2,clientY:r.top+40};burst(fake);}
+document.addEventListener('click',e=>{if(e.target.classList.contains('big-btn')||e.target.id=='genBtn')burst(e);});
+</script>
+</body>
+</html>
