@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هذا الموقع خاص بحبيبة محمد ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:#ffffff;color:#331414;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid #ffe1e1}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;gap:12px}
+.logo{font-weight:900;font-size:22px;color:#ff4d4d}.logo span{color:#d99a00}
+.links{display:flex;gap:8px;font-weight:800;font-size:15px}.links a{padding:8px 15px;border-radius:999px;transition:.25s}.links a:hover,.links a.active{background:#ff4d4d;color:#fff;box-shadow:0 6px 18px rgba(255,77,77,.35)}
+.bell{background:#fff7d6;border:1px solid #ffd700;padding:7px 12px;border-radius:999px;font-weight:900}
+.burger{display:none;background:#ff4d4d;color:#fff;border:0;border-radius:10px;padding:8px 14px;font-size:18px}
+.hero{position:relative;text-align:center;padding:70px 20px 45px;background:radial-gradient(circle at 88% 8%,#ffe98a 0,transparent 32%),radial-gradient(circle at 8% 18%,#ffd9d9 0,transparent 38%),linear-gradient(#fff,#fff6f6)}
+.badge{display:inline-block;background:#fff;border:1.5px solid #ffd700;color:#b97d00;font-weight:900;padding:7px 18px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.25;font-weight:900;margin:18px auto 10px;max-width:900px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#ff4d4d,#ff8a00,#e6aa00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:#6b4a4a;max-width:720px;margin:auto;line-height:1.9}
+.fh{position:absolute;font-size:28px;animation:floaty 3s ease-in-out infinite;opacity:.9}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+.namecard{max-width:680px;margin:28px auto 0;background:#fff;border:2px solid #ffe3e3;border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(255,77,77,.13);text-align:right}
+.namecard h3{font-size:20px}.namecard p{font-size:14px;text-align:right;margin:4px 0 12px;line-height:1.7}
+.nameform{display:flex;gap:10px}.nameform input{flex:1;padding:13px 16px;border:2px solid #ffd9d9;border-radius:14px;font-family:inherit;font-size:16px;outline:none;min-width:0}.nameform input:focus{border-color:#ff4d4d}
+.btn{background:linear-gradient(135deg,#ff4d4d,#ff2e2e);color:#fff;border:0;padding:13px 26px;border-radius:14px;font-weight:900;font-size:16px;box-shadow:0 10px 22px rgba(255,77,77,.35);transition:.2s}.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:linear-gradient(135deg,#ffb700,#ffd700);color:#5a3d00;box-shadow:0 10px 22px rgba(255,183,0,.35)}
+.err{color:#e60000;font-weight:800;font-size:14px;margin-top:8px;min-height:20px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.stats span{background:#fff;border:1px solid #ffe1e1;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.wrap{max-width:1150px;margin:auto;padding:10px 20px 40px}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 8px}
+.step{padding:9px 16px;border-radius:999px;background:#fff0f0;border:1.5px solid #ffd9d9;font-weight:900;font-size:14px;color:#8a5a5a}
+.step.on{background:#ff4d4d;color:#fff;border-color:#ff4d4d}.step.done{background:#ffd700;color:#5a3d00;border-color:#ffd700}
+.view{max-width:780px;margin:22px auto;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:#fff;border-radius:28px;padding:38px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.09);border-top:7px solid #ff4d4d;position:relative;overflow:hidden}
+.card.goldtop{border-top-color:#ffd700}
+.bigheart{font-size:78px;display:inline-block;animation:pulse 1.4s ease-in-out infinite;line-height:1}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.card h2{font-size:clamp(26px,5vw,40px);font-weight:900;margin:12px 0 8px;line-height:1.5}
+.card .sub{color:#7a5555;line-height:1.9;font-size:17px;max-width:580px;margin:auto}
+.choices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.yes,.no{font-size:21px;font-weight:900;padding:16px 44px;border-radius:18px;border:0;transition:.2s}
+.yes{background:linear-gradient(135deg,#ff4d4d,#ff7a00);color:#fff;box-shadow:0 12px 26px rgba(255,77,77,.4)}
+.no{background:#fff;color:#666;border:2px solid #e5e5e5}.yes:hover,.no:hover{transform:scale(1.05)}
+.shake{animation:shake .45s ease}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.nobox{margin-top:26px;background:#fff1f1;border:2px dashed #ff4d4d;border-radius:20px;padding:22px;animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.bigx{width:92px;height:92px;margin:auto;background:#ff1f1f;color:#fff;font-size:58px;font-weight:900;border-radius:50%;display:grid;place-items:center;box-shadow:0 12px 30px rgba(255,0,0,.45);animation:pulse 1s infinite}
+.nobox h3{color:#d60000;font-size:23px;margin-top:12px}.nobox p{color:#7a3333;line-height:1.8}
+.hidden{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.chip{background:#fff7e6;border:1.5px solid #ffd700;padding:8px 15px;border-radius:999px;font-weight:800;font-size:14px}.chip:hover{background:#ffd700}
+textarea{width:100%;min-height:120px;border:2px solid #ffd9d9;border-radius:16px;padding:15px;font-family:inherit;font-size:16px;resize:vertical;outline:none}textarea:focus{border-color:#ff4d4d}
+.saved{background:#eaffea;border:1px solid #9be29b;color:#176117;border-radius:14px;padding:12px;margin-top:14px;font-weight:800;text-align:right}
+.winner{margin-top:24px;background:linear-gradient(135deg,#ff4d4d,#ff8a00);color:#fff;border-radius:24px;padding:32px 20px;position:relative;overflow:hidden}
+.winner h2{color:#fff;font-size:clamp(28px,6vw,46px)}.trophy{font-size:72px;animation:floaty 2s infinite;display:inline-block}
+#burst{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fall{position:absolute;top:-45px;animation:fall 3.6s linear forwards}
+@keyframes fall{to{transform:translateY(620px) rotate(340deg);opacity:0}}
+.notif{max-width:780px;margin:30px auto;background:#fffbe6;border:2px solid #ffd700;border-radius:24px;padding:24px}
+.notif h3{text-align:center;font-size:22px}.notif p{text-align:center;color:#7a6310;font-size:14px;margin:5px 0 14px}
+.notif ul{list-style:none}.notif li{background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;font-weight:700;border-right:5px solid #ff4d4d;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.notif li small{color:#999}
+.cta{max-width:780px;margin:26px auto;text-align:center;background:linear-gradient(135deg,#fff0f0,#fff8d6);border-radius:26px;padding:32px 22px}
+.cta h2{font-size:28px}.cta p{color:#6b4a4a;margin:8px 0 16px;line-height:1.8}
+footer{background:#2b1111;color:#ffe9e9;text-align:center;padding:34px 20px;line-height:1.9;font-size:15px}
+#toast{position:fixed;right:18px;left:18px;bottom:18px;max-width:520px;margin:auto;background:#2b1111;color:#fff;padding:16px 20px;border-radius:16px;font-weight:800;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transform:translateY(20px);transition:.35s;z-index:99}
+#toast.show{opacity:1;transform:none}
+@media(max-width:760px){.links{display:none;position:absolute;top:64px;right:16px;left:16px;background:#fff;flex-direction:column;padding:14px;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.15);border:1px solid #ffe1e1}.links.show{display:flex}.burger{display:block}.nameform{flex-direction:column}.fh{display:none}.card{padding:30px 18px}}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="nav">
+<a class="logo" href="index.html" data-go="home">❤️ حبيبة <span>محمد</span></a>
+<div class="links" id="links">
+<a href="index.html" data-go="home" class="active">🏠 الرئيسية</a>
+<a href="second.html" data-go="second">💌 الصفحة الثانية</a>
+<a href="third.html" data-go="third">👑 الصفحة الثالثة</a>
+</div>
+<a class="bell" href="#notifs" onclick="document.getElementById('notifs').scrollIntoView({behavior:'smooth'})">🔔 الإشعارات <span id="bellCount">0</span></a>
+<button class="burger" id="menuBtn">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="intro">
+<span class="fh" style="top:70px;right:8%">💖</span><span class="fh" style="top:140px;left:10%;animation-delay:.7s">❤️</span><span class="fh" style="bottom:50px;right:16%;animation-delay:1.2s">💛</span><span class="fh" style="bottom:80px;left:18%">💗</span>
+<span class="badge">✨ موقع خاص جداً • لأشخاص مميزين فقط</span>
+<h1>هذا الموقع خاص<br>بـ<em>حبيبة محمد</em> ❤️</h1>
+<p>أهلاً وسهلاً يا أجمل بنت بالعالم! هذا الموقع ما ينفتح إلا للي يحبها محمد ويحبها قلبُه. جاوبي على ٣ أسئلة بسيطة، وإذا كانت إجاباتكِ صحيحة راح تفوزين بأغلى جائزة... <b>قلب محمد 💛</b></p>
+
+<div class="namecard">
+<h3>👋 منو إنتِ؟ اكتبي اسمكِ أولاً</h3>
+<p>بمجرد تكتبين اسمكِ، راح يوصل <b>إشعار فوري لمحمد</b> باسمكِ حتى يعرف منو دخلت لموقعه. الإشعارات تظهر بالأسفل مباشرة.</p>
+<form class="nameform" id="nameForm" action="javascript:void(0)" novalidate>
+<input type="text" id="nameInput" placeholder="مثال: فاطمة، زهراء، ملاك..." maxlength="30">
+<button class="btn" type="submit">دخول للموقع 🔔</button>
+</form>
+<div class="err" id="nameErr"></div>
+<div id="welcome" style="font-weight:900;color:#176117"></div>
+</div>
+
+<div class="stats"><span>❤️ ٣ أسئلة فقط</span><span>🏆 جائزة واحدة: قلب محمد</span><span>🔔 إشعار فوري لصاحب الموقع</span></div>
+</section>
+
+<div class="wrap">
+<div class="steps">
+<span class="step on" id="step1">١ • هل أنتِ حبيبة محمد؟</span>
+<span class="step" id="step2">٢ • ليش ضايجة اليوم؟</span>
+<span class="step" id="step3">٣ • تحبين بابا محمد؟</span>
+</div>
+
+<section class="view" id="view-home">
+<div class="card" id="card1">
+<span class="bigheart">❤️</span>
+<h2>هل أنتِ حبيبة محمد<br>وبنته؟ 👑</h2>
+<p class="sub">فكّري زين قبل تجاوبين... هذا السؤال يحدّد كل شي! إذا كنتِ هي، اضغطي <b>«نعم»</b> وراح ننتقل للصفحة الثانية. وإذا لا... آسفين، المكان هنا مو إلكِ.</p>
+<div class="choices">
+<button class="yes" id="yes1">نعم، أنا هي ❤️</button>
+<button class="no" id="no1">لا، مو أنا 🙈</button>
+</div>
+<div class="nobox hidden" id="noBox1">
+<div class="bigx">✕</div>
+<h3>خطأ! ❌ هذا الموقع مو إلكِ</h3>
+<p>طلع لكِ علامة ✕ حمراء كبيرة لأنكِ قلتِ «لا».<br>هذا الموقع مغلق بوجه غير حبيبة محمد... ابحثي عن موقعج بمكان ثاني!</p>
+</div>
+</div>
+</section>
+
+<section class="view hidden" id="view-second">
+<div class="card goldtop" id="card2">
+<span class="bigheart">😔</span>
+<h2>ليش بنت محمد<br>ضـايجـة اليوم؟ 💛</h2>
+<p class="sub">محمد قلق عليج ويريد يعرف السبب. احچيله بصراحة، وجوابج راح يوصله كإشعار فوراً.</p>
+<div class="chips">
+<button type="button" class="chip">😢 مشتاقتلة لمحمد</button>
+<button type="button" class="chip">📚 تعبانة من الدراسة</button>
+<button type="button" class="chip">💔 زعلانة من أحد</button>
+<button type="button" class="chip">😴 ما نايمة زين</button>
+<button type="button" class="chip">🌧️ مزاجي متكدر اليوم</button>
+</div>
+<form id="reasonForm" action="javascript:void(0)" novalidate>
+<textarea id="reasonInput" placeholder="اكتبي هنا ليش انتِ ضايجة اليوم؟ احچي كل اللي بقلبج... 💌" maxlength="300"></textarea>
+<div class="err" id="reasonErr"></div>
+<button class="btn gold" type="submit" style="font-size:18px;padding:15px 36px">إرسال الجواب لمحمد 💌</button>
+</form>
+<div class="saved hidden" id="savedReason"></div>
+</div>
+</section>
+
+<section class="view hidden" id="view-third">
+<div class="card" id="card3">
+<span class="bigheart">💖</span>
+<h2>انتي تحبين<br>بابا محمد؟ ❤️</h2>
+<p class="sub">هذا آخر سؤال... وهو الأهم! جوابج الصادق راح يقرر منو راح يفوز بقلب محمد.</p>
+<div class="choices" id="choices3">
+<button class="yes" id="yes3">إي، أحبه ❤️</button>
+<button class="no" id="no3">لا، ما أحبه 🙈</button>
+</div>
+<div class="nobox hidden" id="noBox3">
+<div class="bigx">✕</div>
+<h3>خطأ! ❌ خسرتي الفرصة</h3>
+<p>طلع لكِ علامة ✕ حمراء كبيرة لأنكِ قلتِ «لا».<br>قلب محمد غالي... واللي ما يحبه، ما إله مكان بيه.</p>
+</div>
+<div class="winner hidden" id="winner">
+<div id="burst"></div>
+<span class="trophy">🏆</span>
+<h2>انتيييي فزتي<br>بقلب محمد!!! 👑❤️</h2>
+<p style="line-height:1.9;font-size:17px;margin-top:8px">مبروووك يا حبيبة محمد وبنته! فزتي بأغلى قلب بالعالم،<br>وراح يحبج ويحميج ويدللج طول العمر 💛</p>
+<div style="font-size:32px;margin:14px 0">💖 ❤️ 💛 💖 ❤️ 💛</div>
+<button class="btn gold" id="resetBtn">🔄 إعادة اللعبة من البداية</button>
+<p style="font-size:13px;opacity:.85;margin-top:12px">تم إرسال إشعار الفوز إلى محمد فوراً 🔔</p>
+</div>
+</div>
+</section>
+
+<section class="notif" id="notifs">
+<h3>🔔 إشعارات محمد — توصله فوراً</h3>
+<p>هنا تظهر كل الإشعارات: اسم من دخلت، إجاباتها، وسبب ضوجتها. (محفوظة بجهاز الزائرة)</p>
+<ul id="notifList"><li>لا توجد إشعارات بعد... أول زائرة راح تظهر هنا 👇</li></ul>
+</section>
+
+<section class="cta">
+<h2>إذا كنتِ حبيبة محمد فعلاً... ❤️</h2>
+<p>لا تتأخرين! اكتبي اسمج، جاوبي «نعم» على الأسئلة، وخلّي محمد يفرح بجوابج ويوصله إشعار باسمج.</p>
+<a class="btn" href="index.html" data-go="home">ابدئي من البداية الآن 💖</a>
+</section>
+</div>
+</main>
+
+<footer>
+<div style="font-size:26px">❤️ 💛 ❤️</div>
+<b>هذا الموقع خاص بحبيبة محمد وبنته</b><br>
+صُنع بحب كبير لمحمد وحبيبته • كل الحقوق محفوظة لحبيبة محمد فقط 👑<br>
+<small>© 2026 • إذا وصلج إشعار، فهذا يعني إن حبيبتك دخلت لموقعك يا محمد 🔔</small>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+let step=+(localStorage.getItem('m_step')||1);
+let vname=localStorage.getItem('m_name')||'';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3400)}
+function getN(){try{return JSON.parse(localStorage.getItem('m_notifs')||'[]')}catch(e){return[]}}
+function renderN(){const a=getN(),ul=$('#notifList');$('#bellCount').textContent=a.length;if(!a.length){ul.innerHTML='<li>لا توجد إشعارات بعد... أول زائرة راح تظهر هنا 👇</li>';return}ul.innerHTML=a.map(n=>`<li><span>🔔 ${n.msg}</span><small>${n.time}</small></li>`).join('')}
+function notify(msg){let a=getN();a.unshift({msg,time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})});localStorage.setItem('m_notifs',JSON.stringify(a.slice(0,12)));renderN();toast('🔔 إشعار جديد: '+msg)}
+function setStep(n){step=n;localStorage.setItem('m_step',n);[1,2,3].forEach(i=>{const e=$('#step'+i);e.className='step'+(i<n||(i===3&&n>=4)?' done':i===n?' on':'')})}
+function showView(v){
+['home','second','third'].forEach(x=>$('#view-'+x).classList.toggle('hidden',x!==v));
+document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('active',a.dataset.go===v));
+$('#links').classList.remove('show');window.scrollTo({top:document.querySelector('.steps').offsetTop-80,behavior:'smooth'});
+}
+function go(v){
+if(v==='second'&&step<2){toast('⚠️ أولاً اكتبي اسمج واجيبي «نعم» على السؤال الأول!');showView('home');return}
+if(v==='third'&&step<3){toast('⚠️ لازم تجاوبين على السؤال الثاني أولاً 💌');showView('home');return}
+showView(v);
+}
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();go(a.dataset.go);history.pushState({},'',a.getAttribute('href'))}));
+$('#menuBtn').onclick=()=>$('#links').classList.toggle('show');
+if(vname){$('#nameInput').value=vname;$('#welcome').textContent='👋 أهلاً بعودتج يا '+vname+' ❤️'}
+const rs=localStorage.getItem('m_reason');if(rs){$('#savedReason').textContent='💛 سبب ضوجتج المحفوظ: '+rs;$('#savedReason').classList.remove('hidden');$('#reasonInput').value=rs}
+renderN();setStep(step);
+$('#nameForm').onsubmit=e=>{e.preventDefault();const v=$('#nameInput').value.trim();
+if(v.length<2){$('#nameErr').textContent='⚠️ رجاءً اكتبي اسمج أولاً (حرفين على الأقل) حتى يوصل الإشعار باسمج.';return}
+$('#nameErr').textContent='';vname=v;localStorage.setItem('m_name',v);$('#welcome').textContent='👋 أهلاً وسهلاً بيج يا '+v+' ❤️ انزلي وجاوبي على الأسئلة!';
+notify('دخلت إلى موقعكِ زائرة باسم: '+v+' 💖');};
+function needName(){if(vname)return true;toast('✋ اكتبي اسمج أولاً حتى يوصلني إشعار باسمج!');window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('#nameInput').focus(),400);return false}
+function noAnswer(box,card,msg){$(box).classList.remove('hidden');$(card).classList.remove('shake');void $(card).offsetWidth;$(card).classList.add('shake');toast('❌ خطأ! طلعت علامة ✕ حمراء');if(vname)notify(msg)}
+$('#no1').onclick=()=>noAnswer('#noBox1','#card1','أجابت «لا» على سؤال: هل أنتِ حبيبة محمد؟ ❌');
+$('#no3').onclick=()=>noAnswer('#noBox3','#card3','أجابت «لا» على سؤال: تحبين بابا محمد؟ ❌');
+$('#yes1').onclick=()=>{if(!needName())return;$('#noBox1').classList.add('hidden');setStep(2);notify(vname+' أجابت «نعم» أنا حبيبة محمد وبنته ❤️');go('second')};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('#reasonInput').value=c.textContent.trim();$('#reasonInput').focus()});
+$('#reasonForm').onsubmit=e=>{e.preventDefault();const v=$('#reasonInput').value.trim();
+if(v.length<3){$('#reasonErr').textContent='⚠️ اكتبي سبب ضوجتج بكلمات قليلة على الأقل... محمد يريد يسمعج 💛';return}
+$('#reasonErr').textContent='';localStorage.setItem('m_reason',v);$('#savedReason').textContent='💛 سبب ضوجتج: '+v;$('#savedReason').classList.remove('hidden');setStep(3);notify(vname+' قالت سبب ضوجتها: '+v);toast('💌 وصل جوابج لمحمد! باقي سؤال واحد...');go('third')};
+function burst(){const b=$('#burst');b.innerHTML='';const icons=['💖','❤️','💛','💗','✨','👑'];for(let i=0;i<45;i++){const s=document.createElement('span');s.className='fall';s.textContent=icons[i%icons.length];s.style.left=Math.random()*96+'%';s.style.fontSize=(16+Math.random()*26)+'px';s.style.animationDelay=(Math.random()*1.4)+'s';b.appendChild(s)}}
+$('#yes3').onclick=()=>{if(!needName())return;$('#noBox3').classList.add('hidden');$('#winner').classList.remove('hidden');setStep(4);burst();notify('🏆 '+vname+' فازت بقلب محمد!!! قالت: إي، أحبه ❤️👑');toast('🏆 انتيييي فزتي بقلب محمد!!! مبروووك ❤️')};
+$('#resetBtn').onclick=()=>{localStorage.removeItem('m_step');localStorage.removeItem('m_reason');setStep(1);$('#winner').classList.add('hidden');$('#noBox1').classList.add('hidden');$('#noBox3').classList.add('hidden');$('#savedReason').classList.add('hidden');$('#reasonInput').value='';showView('home');toast('🔄 رجعنا للبداية! حظ سعيد يا حبيبة محمد ❤️')};
+if(step>=4){$('#winner').classList.remove('hidden')}
+</script>
+</body>
+</html>
