@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بصمة الرقمية | تصميم مواقع ومتاجر إلكترونية احترافية</title>
+<meta name="description" content="وكالة بصمة الرقمية — تصميم مواقع عربية متجاوبة، متاجر إلكترونية، هوية بصرية وتحسين محركات البحث بسرعة وأمان.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1220;--teal:#14B8A6;--indigo:#6366F1;--light:#F8FAFC;--mut:#64748B;--card:#fff;--line:#E2E8F0}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--navy);line-height:1.8;overflow-x:hidden}
+a{text-decoration:none;color:inherit}ul{list-style:none}.wrap{max-width:1150px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:99;background:rgba(11,18,32,.92);backdrop-filter:blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px}
+.logo i{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--indigo));font-style:normal;font-size:22px}
+.logo small{display:block;font-size:11px;color:#94A3B8;font-weight:600;line-height:1}
+.links{display:flex;gap:28px;align-items:center;font-weight:700;font-size:15px}
+.links a{opacity:.9}.links a:hover{color:var(--teal);opacity:1}
+.cta-nav{background:linear-gradient(135deg,var(--teal),var(--indigo));padding:9px 20px;border-radius:999px;color:#fff!important}
+#menuBtn{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--teal),var(--indigo));color:#fff;padding:13px 30px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-family:inherit;font-size:16px;box-shadow:0 12px 25px rgba(20,184,166,.35);transition:.3s;text-align:center}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 32px rgba(99,102,241,.4)}
+.btn2{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:800;border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.08)}
+.hero{position:relative;background:radial-gradient(700px 400px at 85% 10%,rgba(99,102,241,.45),transparent 60%),radial-gradient(600px 400px at 10% 90%,rgba(20,184,166,.35),transparent 60%),linear-gradient(135deg,#0B1220,#111A33 55%,#0B1220);color:#fff;padding:85px 0 95px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.badge{display:inline-flex;gap:8px;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.4);color:#5EEAD4;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.25;font-weight:900;margin:18px 0}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),#A5B4FC);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#CBD5E1;font-size:18px;max-width:560px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:#94A3B8;font-size:14px;font-weight:700}.trust b{color:#fff}
+.mock{background:#fff;color:var(--navy);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:rotate(-1deg)}
+.mock-bar{background:#F1F5F9;padding:10px 16px;display:flex;gap:7px;align-items:center}
+.mock-bar span{width:11px;height:11px;border-radius:50%;background:#F87171}.mock-bar span:nth-child(2){background:#FBBF24}.mock-bar span:nth-child(3){background:#34D399}
+.mock-url{background:#fff;border:1px solid var(--line);border-radius:8px;font-size:12px;padding:3px 12px;color:var(--mut);flex:1;text-align:center}
+.mock-body{padding:22px;background:linear-gradient(180deg,#F8FAFC,#fff)}.mock-body h3{font-size:20px}.mock-body p{color:var(--mut);font-size:13px;line-height:1.7}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.bar{border-radius:14px;padding:14px;color:#fff;font-weight:800;font-size:14px}
+.b1{background:linear-gradient(135deg,var(--teal),#0F766E)}.b2{background:linear-gradient(135deg,var(--indigo),#4338CA)}.b3{background:linear-gradient(135deg,#F59E0B,#EA580C)}.b4{background:#0B1220}
+.float{position:absolute;background:#fff;color:var(--navy);border-radius:14px;padding:10px 16px;font-weight:900;font-size:14px;box-shadow:0 15px 35px rgba(0,0,0,.3);animation:float 3.5s ease-in-out infinite;z-index:2}
+.f1{top:14px;left:-6px}.f2{bottom:18px;left:26px;animation-delay:1.2s}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+section{padding:85px 0}.st{text-align:center;max-width:680px;margin:0 auto 45px}.st span{color:var(--teal);font-weight:900}.st h2{font-size:clamp(27px,4vw,40px);font-weight:900;margin:6px 0}.st p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:.3s}.card:hover{transform:translateY(-7px);box-shadow:0 22px 40px rgba(11,18,32,.1);border-color:#99F6E4}
+.ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#CCFBF1,#E0E7FF);margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}.card a{color:var(--teal);font-weight:800;font-size:14px}
+.dark{background:linear-gradient(180deg,#0B1220,#0F1B33);color:#fff}.dark .st p{color:#94A3B8}
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.fbtn{font-family:inherit;font-weight:800;cursor:pointer;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;padding:9px 22px;border-radius:999px}.fbtn.act,.fbtn:hover{background:linear-gradient(135deg,var(--teal),var(--indigo));border-color:transparent}
+.work{background:#111C33;border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden;transition:.3s}.work:hover{transform:translateY(-6px)}
+.wimg{height:185px;display:grid;place-items:center;font-size:66px}.g1{background:linear-gradient(135deg,#14B8A6,#0F766E)}.g2{background:linear-gradient(135deg,#6366F1,#312E81)}.g3{background:linear-gradient(135deg,#F59E0B,#B45309)}.g4{background:linear-gradient(135deg,#EC4899,#7C3AED)}.g5{background:linear-gradient(135deg,#06B6D4,#1D4ED8)}.g6{background:linear-gradient(135deg,#22C55E,#065F46)}
+.work div{padding:18px 20px}.tag{font-size:12px;font-weight:800;color:#5EEAD4;background:rgba(20,184,166,.14);padding:3px 12px;border-radius:999px}.work h3{margin:9px 0 3px}.work p{color:#94A3B8;font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}.about-grid h2{font-size:clamp(26px,4vw,38px);line-height:1.4;font-weight:900}.about-grid p{color:var(--mut);margin:14px 0}
+.checks li{padding:7px 0;font-weight:700}.checks li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stat{background:linear-gradient(135deg,#0B1220,#1E293B);color:#fff;border-radius:20px;padding:26px;text-align:center}.stat b{font-size:34px;background:linear-gradient(90deg,var(--teal),#A5B4FC);-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{display:block;color:#94A3B8;font-size:14px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}.stars{color:#F59E0B;letter-spacing:2px}.testi p{color:#475569;margin:10px 0 16px;font-size:15px}
+.person{display:flex;gap:12px;align-items:center}.ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,var(--teal),var(--indigo))}.person small{color:var(--mut);display:block;line-height:1.3}
+.price{position:relative;text-align:center}.price.hot{border:2px solid var(--teal);box-shadow:0 25px 50px rgba(20,184,166,.18)}
+.pop{position:absolute;top:-14px;right:50%;transform:translateX(50%);background:linear-gradient(135deg,var(--teal),var(--indigo));color:#fff;padding:4px 18px;border-radius:999px;font-size:13px;font-weight:800}
+.price .amt{font-size:42px;font-weight:900;margin:12px 0}.price .amt small{font-size:15px;color:var(--mut)}.price li{padding:8px 0;border-bottom:1px dashed var(--line);color:#475569;font-size:15px}.price .btn{margin-top:20px;width:100%}
+.btn-o{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:none}
+.faqbox{max-width:800px;margin:auto;display:grid;gap:12px}details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px}summary{font-weight:800;cursor:pointer;list-style:none}details p{color:var(--mut);padding-top:8px;font-size:15px}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:30px;align-items:start}.info{display:grid;gap:14px}.info .in{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;gap:14px;align-items:center;font-weight:700}.info .in span{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#CCFBF1,#E0E7FF)}
+form{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px}form h3{font-size:22px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;background:#F8FAFC;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--teal);background:#fff}
+#ok{display:none;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46;padding:13px 16px;border-radius:12px;font-weight:700;text-align:center}#ok a{color:#0F766E;text-decoration:underline;font-weight:900}
+footer{background:#0B1220;color:#CBD5E1;padding:60px 0 0}.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:38px}footer h4{color:#fff;margin-bottom:14px}footer li{padding:5px 0;font-size:15px}footer a:hover{color:var(--teal)}.copy{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;text-align:center;font-size:14px;color:#94A3B8}
+.rv{opacity:0;transform:translateY(28px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){#menuBtn{display:block}.links{display:none;position:absolute;top:72px;right:16px;left:16px;background:#0B1220;flex-direction:column;padding:20px;border-radius:18px;gap:16px;box-shadow:0 25px 50px rgba(0,0,0,.4)}.links.open{display:flex}.row{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:55px 0 70px}.f1{left:0}.fgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home"><i>ب</i><span>بصمة<small>BASMA DIGITAL</small></span></a>
+<button id="menuBtn" aria-label="القائمة" aria-expanded="false">☰</button>
+<nav class="links" id="menu">
+<a href="#home">الرئيسية</a><a href="#works">أعمالنا</a><a href="#services">خدماتنا</a><a href="#pricing">الأسعار</a><a href="#contact">تواصل معنا</a>
+<a class="cta-nav" href="#contact">ابدأ مشروعك 🚀</a>
+</nav></div></header>
+
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div>
+<span class="badge">✨ وكالة تصميم وتطوير مواقع عربية</span>
+<h1>نصنع لك موقعاً <em>يُبهر زوارك</em><br>ويحوّلهم إلى عملاء</h1>
+<p>نصمّم مواقع ومتاجر إلكترونية سريعة، متجاوبة ومتوافقة مع محركات البحث، بهوية بصرية تعكس احتراف علامتك التجارية من أول نظرة.</p>
+<div class="hero-btns"><a href="#contact" class="btn">ابدأ مشروعك الآن ←</a><a href="#works" class="btn2">▶ شاهد أعمالنا</a></div>
+<div class="trust"><span><b>+250</b> مشروع منجز</span><span>⭐ <b>4.9/5</b> تقييم العملاء</span><span>🎧 دعم عربي 24/7</span></div>
+</div>
+<div style="position:relative">
+<div class="mock"><div class="mock-bar"><span></span><span></span><span></span><div class="mock-url">your-business.com</div></div>
+<div class="mock-body"><h3>متجرك الإلكتروني القادم 🚀</h3><p>سرعة فائقة • دفع آمن • تجربة شراء سلسة على الجوال والحاسوب</p>
+<div class="bars"><div class="bar b1">🛒 مبيعات +180%</div><div class="bar b2">⚡ سرعة 99/100</div><div class="bar b3">🎨 هوية متكاملة</div><div class="bar b4">🔍 SEO جاهز</div></div></div></div>
+<div class="float f1">⭐ موقع جديد جاهز!</div><div class="float f2">💬 عميل جديد اليوم</div>
+</div></div></section>
+
+<section id="services"><div class="wrap">
+<div class="st rv"><span>خدماتنا المميزة</span><h2>كل ما تحتاجه علامتك التجارية في مكان واحد</h2><p>حلول رقمية متكاملة من الفكرة الأولى حتى الإطلاق والدعم المستمر.</p></div>
+<div class="grid">
+<article class="card rv"><div class="ic">💻</div><h3>تصميم مواقع</h3><p>مواقع شركات وأعمال بتصميم عصري متجاوب بالكامل وسريع التحميل.</p><a href="#contact" data-service="موقع شركة">اطلب الخدمة ←</a></article>
+<article class="card rv"><div class="ic">🛒</div><h3>متاجر إلكترونية</h3><p>متاجر تبيع على مدار الساعة مع بوابات دفع وخيارات شحن سهلة.</p><a href="#contact" data-service="متجر إلكتروني">اطلب الخدمة ←</a></article>
+<article class="card rv"><div class="ic">🎨</div><h3>هوية بصرية</h3><p>شعار وألوان وخطوط تمنح علامتك شخصية لا تُنسى وتميّز حقيقي.</p><a href="#contact" data-service="هوية بصرية">اطلب الخدمة ←</a></article>
+<article class="card rv"><div class="ic">📈</div><h3>تسويق رقمي</h3><p>إعلانات موجهة ومحتوى يصل لعملائك ويحوّل الزوار إلى مشترين.</p><a href="#contact" data-service="تسويق / SEO">اطلب الخدمة ←</a></article>
+<article class="card rv"><div class="ic">🔍</div><h3>تحسين SEO</h3><p>ظهور أقوى في نتائج بحث جوجل بكلمات مفتاحية مدروسة بعناية.</p><a href="#contact" data-service="تسويق / SEO">اطلب الخدمة ←</a></article>
+<article class="card rv"><div class="ic">🛠️</div><h3>صيانة ودعم</h3><p>تحديثات وأمان ودعم فني عربي سريع يحافظ على موقعك دائماً.</p><a href="#contact" data-service="أخرى">اطلب الخدمة ←</a></article>
+</div></div></section>
+
+<section class="dark" id="works"><div class="wrap">
+<div class="st rv"><span>أحدث الأعمال</span><h2>مشاريع نفخر بها</h2><p>نماذج مختارة من أعمالنا — جرّب فلترة المعرض التفاعلية بالأسفل.</p></div>
+<div class="filters"><button class="fbtn act" data-f="all">الكل</button><button class="fbtn" data-f="site">مواقع</button><button class="fbtn" data-f="store">متاجر</button><button class="fbtn" data-f="brand">هوية بصرية</button></div>
+<div class="grid" id="wgrid">
+<article class="work rv" data-c="store"><div class="wimg g1">🛍️</div><div><span class="tag">متجر إلكتروني</span><h3>متجر عطور سِدر</h3><p>متجر عطور فاخر بمبيعات مضاعفة خلال 3 أشهر.</p></div></article>
+<article class="work rv" data-c="site"><div class="wimg g2">🏠</div><div><span class="tag">موقع عقارات</span><h3>منصة دارك العقارية</h3><p>بحث ذكي وخرائط تفاعلية لعرض العقارات.</p></div></article>
+<article class="work rv" data-c="brand"><div class="wimg g3">☕</div><div><span class="tag">هوية بصرية</span><h3>مقهى ريف</h3><p>هوية دافئة كاملة من الشعار حتى التغليف.</p></div></article>
+<article class="work rv" data-c="site"><div class="wimg g4">🎓</div><div><span class="tag">منصة تعليم</span><h3>منصة عِلمي</h3><p>دورات تفاعلية بأكثر من 20 ألف طالب مسجل.</p></div></article>
+<article class="work rv" data-c="store"><div class="wimg g5">⌚</div><div><span class="tag">متجر إلكتروني</span><h3>ساعات الوقت الفاخر</h3><p>تجربة شراء راقية مع دفع آمن وشحن سريع.</p></div></article>
+<article class="work rv" data-c="brand"><div class="wimg g6">🌿</div><div><span class="tag">هوية بصرية</span><h3>عيادة لينا التجميلية</h3><p>هوية هادئة وثقة بصرية كاملة للعيادة.</p></div></article>
+</div>
+<div style="text-align:center;margin-top:34px"><a href="#contact" class="btn">مشروعك التالي هنا ←</a></div>
+</div></section>
+
+<section id="about"><div class="wrap about-grid">
+<div class="rv"><span style="color:var(--teal);font-weight:900">من نحن</span><h2>فريق عربي شغوف يبني تجارب رقمية <span style="color:var(--teal)">تليق بطموحك</span></h2>
+<p>منذ عام 2020 ونحن نساعد الشركات ورواد الأعمال العرب على الظهور باحترافية على الإنترنت، عبر تصميم مدروس وتقنية حديثة وسرعة تنفيذ.</p>
+<ul class="checks"><li>تصميم عربي RTL احترافي بالكامل</li><li>سرعة تحميل عالية وأمان مضمون</li><li>تسليم في المواعيد المتفق عليها</li><li>دعم فني باللغة العربية بعد الإطلاق</li></ul>
+<a href="#contact" class="btn" style="margin-top:18px">تعرّف علينا أكثر</a></div>
+<div class="stats rv">
+<div class="stat"><b><span class="num" data-n="250">0</span>+</b><span>مشروع منجز</span></div>
+<div class="stat"><b><span class="num" data-n="180">0</span>+</b><span>عميل سعيد</span></div>
+<div class="stat"><b><span class="num" data-n="98">0</span>%</b><span>نسبة رضا العملاء</span></div>
+<div class="stat"><b><span class="num" data-n="6">0</span></b><span>سنوات خبرة</span></div>
+</div></div></section>
+
+<section style="background:#EFF6FF;padding-top:70px;padding-bottom:70px"><div class="wrap">
+<div class="st rv"><span>آراء العملاء</span><h2>ماذا يقول عملاؤنا؟</h2><p>قصص حقيقية من شركاء نجاحنا في السعودية والإمارات ومصر والخليج.</p></div>
+<div class="grid">
+<article class="testi rv"><div class="stars">★★★★★</div><p>«الموقع الجديد ضاعف حجوزاتنا خلال شهرين. التصميم راقٍ جداً والفريق متعاون وسريع في الرد على كل ملاحظة.»</p><div class="person"><div class="ava">س</div><div><b>سارة العتيبي</b><small>مديرة عيادة لينا — الرياض</small></div></div></article>
+<article class="testi rv"><div class="stars">★★★★★</div><p>«أطلقنا متجر العطور مع بصمة وحققنا أول 1000 طلب في أقل من شهر. تجربة شراء سلسة ودعم ممتاز فعلاً.»</p><div class="person"><div class="ava">م</div><div><b>محمد الشمري</b><small>مؤسس متجر سِدر — جدة</small></div></div></article>
+<article class="testi rv"><div class="stars">★★★★★</div><p>«أفضل استثمار قمنا به لمشروعنا. هوية بصرية قوية وموقع سريع تصدر نتائج البحث في مدينتنا بسرعة.»</p><div class="person"><div class="ava">ن</div><div><b>نورة القحطاني</b><small>صاحبة مقهى ريف — الخبر</small></div></div></article>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="st rv"><span>باقات الأسعار</span><h2>باقات مرنة لكل مرحلة من نموّك</h2><p>أسعار واضحة بدون رسوم خفية — اختر الباقة المناسبة وابدأ اليوم.</p></div>
+<div class="grid">
+<article class="card price rv"><h3>🌱 الأساسية</h3><p style="color:var(--mut)">للمشاريع الصغيرة والانطلاق</p><div class="amt">$499<small> / مشروع</small></div><ul><li>موقع من 5 صفحات</li><li>تصميم متجاوب بالكامل</li><li>نموذج تواصل</li><li>دعم لمدة شهر</li></ul><a href="#contact" class="btn btn-o" data-service="موقع شركة" data-msg="مهتم بباقة الأساسية ($499) لموقعي.">اختر الأساسية</a></article>
+<article class="card price hot rv"><span class="pop">الأكثر طلباً 🔥</span><h3>🚀 الاحترافية</h3><p style="color:var(--mut)">للشركات النامية والمتاجر</p><div class="amt">$999<small> / مشروع</small></div><ul><li>حتى 12 صفحة + مدونة</li><li>تحسين SEO كامل</li><li>لوحة تحكم سهلة</li><li>دعم لمدة 3 أشهر</li></ul><a href="#contact" class="btn" data-service="موقع شركة" data-msg="مهتم بباقة الاحترافية ($999) لموقعي.">اختر الاحترافية</a></article>
+<article class="card price rv"><h3>👑 المتكاملة</h3><p style="color:var(--mut)">متجر + هوية + تسويق</p><div class="amt">$1,999<small> / مشروع</small></div><ul><li>متجر إلكتروني كامل</li><li>هوية بصرية متكاملة</li><li>دفع وشحن مهيأ</li><li>دعم لمدة 6 أشهر</li></ul><a href="#contact" class="btn btn-o" data-service="متجر إلكتروني" data-msg="مهتم بالباقة المتكاملة ($1,999): متجر + هوية بصرية.">اختر المتكاملة</a></article>
+</div></div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+<div class="st rv"><span>الأسئلة الشائعة</span><h2>عندك سؤال؟ لدينا الإجابة</h2></div>
+<div class="faqbox">
+<details class="rv"><summary>كم تستغرق مدة بناء الموقع؟ ⬇</summary><p>عادة من أسبوع إلى ثلاثة أسابيع حسب حجم المشروع، ونلتزم بجدول زمني واضح نتفق عليه من البداية.</p></details>
+<details class="rv"><summary>هل تدعمون اللغة العربية واتجاه RTL بالكامل؟ ⬇</summary><p>نعم، جميع تصاميمنا عربية أصيلة باتجاه RTL وخطوط عربية جميلة، مع تجربة مثالية على الجوال والحاسوب.</p></details>
+<details class="rv"><summary>هل الموقع متوافق مع محركات البحث SEO؟ ⬇</summary><p>نعم، نهيئ العناوين والوصف والسرعة والبيانات المنظمة ليظهر موقعك في نتائج جوجل بشكل أفضل.</p></details>
+<details class="rv"><summary>هل يوجد دعم بعد تسليم الموقع؟ ⬇</summary><p>بالتأكيد، تشمل كل باقة فترة دعم وصيانة، ويمكنك تجديد خطة الدعم السنوية في أي وقت.</p></details>
+</div></div></section>
+
+<section id="contact" style="background:linear-gradient(135deg,#EEF2FF,#ECFDF5)"><div class="wrap">
+<div class="st rv"><span>تواصل معنا</span><h2>لنبنِ مشروعك القادم معاً 💬</h2><p>أخبرنا بفكرتك وسنرد عليك خلال 24 ساعة بخطة أولية وعرض سعر مجاني.</p></div>
+<div class="contact-grid">
+<div class="info rv">
+<div class="in"><span>📧</span><div>راسلنا بريدياً<small style="display:block;color:var(--mut)">hello@basma.agency</small></div></div>
+<div class="in"><span>📱</span><div>واتساب / اتصال<small style="display:block;color:var(--mut)" dir="ltr">+966 50 000 0000</small></div></div>
+<div class="in"><span>📍</span><div>مقرّنا<small style="display:block;color:var(--mut)">الرياض، السعودية — نخدم العالم العربي كله</small></div></div>
+<div class="in"><span>🕘</span><div>ساعات العمل<small style="display:block;color:var(--mut)">الأحد – الخميس: 9 صباحاً إلى 6 مساءً</small></div></div>
+</div>
+
+<form id="cform" class="rv" action="mailto:hello@basma.agency" method="post" enctype="text/plain">
+<h3>أرسل رسالتك الآن ✉️</h3>
+<div id="ok">✅ تم تجهيز رسالتك بنجاح وسيُفتح بريدك الآن للإرسال. لم يفتح شيء؟ <a id="mailLink" href="mailto:hello@basma.agency?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF">اضغط هنا لإرسال الرسالة يدوياً</a> — سنرد خلال 24 ساعة.</div>
+<div class="row">
+<input required name="name" id="fName" autocomplete="name" placeholder="الاسم الكامل *">
+<input required type="email" name="email" id="fEmail" autocomplete="email" placeholder="البريد الإلكتروني *" dir="ltr" style="text-align:right">
+</div>
+<div class="row">
+<input name="phone" id="fPhone" type="tel" autocomplete="tel" placeholder="رقم الجوال (اختياري)">
+<select name="service" id="fService" aria-label="نوع الخدمة">
+<option value="موقع شركة">موقع شركة</option><option value="متجر إلكتروني">متجر إلكتروني</option><option value="هوية بصرية">هوية بصرية</option><option value="تسويق / SEO">تسويق / SEO</option><option value="أخرى">أخرى</option>
+</select>
+</div>
+<textarea required name="message" id="fMsg" rows="4" placeholder="حدّثنا عن مشروعك باختصار... *"></textarea>
+<button class="btn" type="submit" id="submitBtn" style="width:100%">إرسال الرسالة 🚀</button>
+<p style="text-align:center;color:var(--mut);font-size:13px;line-height:1.7">بالضغط على إرسال سيفتح برنامج بريدك برسالة جاهزة إلى <b dir="ltr">hello@basma.agency</b> — بدون خادم وبدون تسجيل.</p>
+</form>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#home" style="color:#fff;margin-bottom:12px"><i>ب</i><span>بصمة<small>BASMA DIGITAL</small></span></a><p style="font-size:15px;color:#94A3B8">وكالة عربية لتصميم المواقع والمتاجر والهويات البصرية. نصنع تجارب رقمية تُبهر الزوار وتزيد مبيعاتك.</p></div>
+<div><h4>روابط سريعة</h4><ul><li><a href="#home">الرئيسية</a></li><li><a href="#works">أعمالنا</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#contact">تواصل معنا</a></li></ul></div>
+<div><h4>خدماتنا</h4><ul><li><a href="#services">تصميم مواقع</a></li><li><a href="#services">متاجر إلكترونية</a></li><li><a href="#services">هوية بصرية</a></li><li><a href="#services">تحسين SEO</a></li></ul></div>
+<div><h4>تواصل معنا</h4><ul><li>📧 hello@basma.agency</li><li dir="ltr">📱 +966 50 000 0000</li><li>📍 الرياض، السعودية</li><li>🕘 الأحد – الخميس 9–6</li></ul></div>
+</div>
+<div class="copy">© 2026 بصمة الرقمية — جميع الحقوق محفوظة | صُنع بـ ❤️ للعالم العربي</div>
+</div></footer>
+
+<script>
+const mb=document.getElementById('menuBtn'),mn=document.getElementById('menu');
+mb.onclick=()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'✕':'☰'};
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>{mn.classList.remove('open');mb.textContent='☰'});
+
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('act'));b.classList.add('act');
+let f=b.dataset.f;document.querySelectorAll('.work').forEach(w=>{w.style.display=(f=='all'||w.dataset.c==f)?'':'none'});});
+
+function anim(el){let t=+el.dataset.n,v=0,s=Math.max(1,Math.ceil(t/50));let i=setInterval(()=>{v+=s;if(v>=t){v=t;clearInterval(i)}el.textContent=v},25)}
+let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('num'))anim(e.target);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.num').forEach(el=>io.observe(el));
+
+// Preselect service/message from cards & pricing
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{
+  const sel=document.getElementById('fService'),msg=document.getElementById('fMsg');
+  if(sel)sel.value=a.dataset.service;
+  if(a.dataset.msg&&msg)msg.value=a.dataset.msg;
+}));
+
+// ===== Fixed contact form: has action (mailto fallback) + JS handler =====
+const form=document.getElementById('cform');
+form.addEventListener('submit',function(e){
+  e.preventDefault(); // JS handler builds a ready mailto: link
+  if(!form.checkValidity()){form.reportValidity();return;}
+  const name=document.getElementById('fName').value.trim();
+  const email=document.getElementById('fEmail').value.trim();
+  const phone=document.getElementById('fPhone').value.trim()||'—';
+  const service=document.getElementById('fService').value;
+  const message=document.getElementById('fMsg').value.trim();
+  const subject=encodeURIComponent('طلب مشروع جديد: '+service+' | '+name);
+  const body=encodeURIComponent('الاسم: '+name+'\nالبريد الإلكتروني: '+email+'\nرقم الجوال: '+phone+'\nنوع الخدمة: '+service+'\n\nتفاصيل المشروع:\n'+message+'\n\n— أُرسلت من نموذج موقع بصمة الرقمية');
+  const mailto='mailto:hello@basma.agency?subject='+subject+'&body='+body;
+  document.getElementById('mailLink').href=mailto;
+  const ok=document.getElementById('ok'),btn=document.getElementById('submitBtn');
+  ok.style.display='block';btn.textContent='✅ تم تجهيز رسالتك...';btn.disabled=true;
+  window.location.href=mailto; // open the visitor's mail app with the message filled in
+  ok.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>{form.reset();btn.textContent='إرسال الرسالة 🚀';btn.disabled=false;},4000);
+});
+</script>
+</body>
+</html>
