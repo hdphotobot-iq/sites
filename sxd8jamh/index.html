@@ -90,6 +90,38 @@ footer{background:#060a12;border-top:1px solid rgba(34,211,238,.1);padding:3rem 
 .cta{text-align:center;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(168,85,247,.1));border:1px solid rgba(34,211,238,.2);border-radius:24px;padding:4rem 2rem}
 .cta h2{background:none;color:var(--text);-webkit-background-clip:initial;background-clip:initial}
 </style>
+<style>
+/* WhatsApp Button Styles */
+.whatsapp-float{
+  position:fixed;bottom:1.5rem;left:1.5rem;z-index:1000;
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:#fff;padding:.85rem 1.4rem;border-radius:100px;
+  font-weight:800;font-size:1rem;box-shadow:0 8px 30px rgba(37,211,102,.35);
+  animation:pulse 2.5s infinite;text-decoration:none
+}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,.5);text-decoration:none;color:#fff}
+.whatsapp-float svg{width:24px;height:24px;flex-shrink:0}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(37,211,102,.35)}50%{box-shadow:0 8px 30px rgba(37,211,102,.6)}}
+@media (max-width:600px){.whatsapp-float{bottom:1rem;left:1rem;right:1rem;justify-content:center;padding:1rem}}
+
+/* Image Placeholders */
+.img-placeholder{
+  aspect-ratio:16/10;background:linear-gradient(135deg,rgba(34,211,238,.08),rgba(168,85,247,.08));
+  border:2px dashed rgba(34,211,238,.3);border-radius:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--muted);font-size:.95rem;overflow:hidden;position:relative
+}
+.img-placeholder svg{width:48px;height:48px;margin-bottom:.5rem;opacity:.6}
+.img-placeholder img{width:100%;height:100%;object-fit:cover;display:none}
+.img-placeholder.has-img img{display:block}
+.img-placeholder.has-img .placeholder-content{display:none}
+
+/* Gallery Grid */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem}
+.gallery-item{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid rgba(34,211,238,.1);transition:transform .3s,box-shadow .3s}
+.gallery-item:hover{transform:translateY(-4px);box-shadow:0 12px 40px var(--glow)}
+</style>
 </head>
 <body>
 <nav class="nav" role="navigation" aria-label="التنقل الرئيسي">
@@ -263,6 +295,20 @@ footer{background:#060a12;border-top:1px solid rgba(34,211,238,.1);padding:3rem 
 </div>
 </section>
 
+<section id="new-gallery" class="section section-alt" aria-label="معرض الصور">
+  <div class="container">
+    <h2>معرض أعمالنا</h2>
+    <p class="section-lead">صور حقيقية من تركيبات أنالوج مغناطيسي وأصلي لعملائنا الكرام</p>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Placeholders - replace with real images later -->
+      <div class="gallery-item"><div class="img-placeholder" data-desc="تركيب أنالوج مغناطيسي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span class="placeholder-content">اضغط لإضافة صورة</span></div></div>
+      <div class="gallery-item"><div class="img-placeholder" data-desc="أنالوج أصلي مثبت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span class="placeholder-content">اضغط لإضافة صورة</span></div></div>
+      <div class="gallery-item"><div class="img-placeholder" data-desc="تفاصيل التركيب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span class="placeholder-content">اضغط لإضافة صورة</span></div></div>
+      <div class="gallery-item"><div class="img-placeholder" data-desc="نتيجة نهائية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span class="placeholder-content">اضغط لإضافة صورة</span></div></div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem;color:var(--muted);font-size:.9rem">💡 ستتمكن من استبدال الصور المكانية بصورك الحقيقية لاحقاً</p>
+  </div>
+</section>
 <footer role="contentinfo">
 <div class="container">
 <div class="footer-grid">
@@ -379,6 +425,38 @@ window.addEventListener('scroll',()=>{
 document.querySelectorAll('.card[tabindex="0"]').forEach(card=>{
   card.addEventListener('focus',()=>card.style.outline='2px solid var(--accent)');
   card.addEventListener('blur',()=>card.style.outline='none');
+});
+</script>
+<script>
+// Image placeholder click to simulate image upload (for demo)
+document.querySelectorAll('.img-placeholder').forEach(ph=>{
+  ph.style.cursor='pointer';
+  ph.addEventListener('click',()=>{
+    const input=document.createElement('input');
+    input.type='file';input.accept='image/*';
+    input.onchange=e=>{
+      const file=e.target.files[0];
+      if(!file) return;
+      const reader=new FileReader();
+      reader.onload=ev=>{
+        ph.classList.add('has-img');
+        let img=ph.querySelector('img');
+        if(!img){img=document.createElement('img');ph.appendChild(img);}
+        img.src=ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+    input.click();
+  });
+});
+
+// Smooth scroll for any internal links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href').slice(1);
+    const el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}
+  });
 });
 </script>
 </body>
