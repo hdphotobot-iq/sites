@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خيّال AI | ولّد صور بدون قيود من كلماتك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0616;--card:#17102b;--mut:#b8add6;--grad:linear-gradient(135deg,#a855f7,#ec4899,#f59e0b);--line:rgba(255,255,255,.1)}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Tajawal',sans-serif;background:var(--bg);color:#fff;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font-family:inherit}
+.wrap{width:min(1180px,92%);margin:auto}section{padding:72px 0;scroll-margin-top:82px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;border:0;cursor:pointer;font-weight:800;border-radius:14px;padding:13px 24px;transition:.25s;font-size:15px}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 28px rgba(236,72,153,.35)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(168,85,247,.45)}
+.btn-o{background:rgba(255,255,255,.07);color:#fff;border:1px solid var(--line)}.btn-o:hover{background:rgba(255,255,255,.14)}
+.tag{display:inline-flex;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.35);color:#e9d5ff;padding:6px 14px;border-radius:30px;font-size:13px;font-weight:700}
+h2{font-size:clamp(28px,4.5vw,42px);font-weight:900;line-height:1.3;margin:12px 0 8px}
+.sub{color:var(--mut);max-width:650px;margin:0 auto 36px;font-size:17px}.center{text-align:center}
+header{position:sticky;top:0;z-index:50;background:rgba(10,6,22,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;position:relative}
+.logo{font-size:24px;font-weight:900;display:flex;gap:8px;align-items:center}.logo em{font-style:normal;background:var(--grad);padding:2px 10px;border-radius:10px;font-size:15px}
+.links{display:flex;gap:24px;font-weight:700;font-size:15px;color:#ddd6fe}.links a:hover{color:#f9a8d4}
+.burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.hero{padding:56px 0 70px;background:radial-gradient(600px 320px at 15% 10%,rgba(168,85,247,.28),transparent 60%),radial-gradient(550px 300px at 90% 20%,rgba(236,72,153,.22),transparent 60%),radial-gradient(500px 300px at 50% 100%,rgba(245,158,11,.12),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:900;line-height:1.25;margin:16px 0}
+.hero p.lead{color:var(--mut);font-size:18px;margin-bottom:22px}
+.stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}.stats b{font-size:22px;display:block}.stats span{color:var(--mut);font-size:13px}
+.avs{display:flex;margin-top:20px;align-items:center;gap:12px;color:var(--mut);font-size:14px}
+.avs i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;border:2px solid var(--bg);margin-inline-start:-10px;background:linear-gradient(135deg,#f59e0b,#ec4899)}
+.studio{background:linear-gradient(180deg,#1d1438,#120b26);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.studio h3{font-size:20px;font-weight:900;display:flex;justify-content:space-between;align-items:center}
+.live{background:#052e16;color:#86efac;font-size:12px;padding:4px 10px;border-radius:20px}
+label{font-size:13px;font-weight:800;color:#ddd6fe;display:block;margin:16px 0 6px}
+textarea{width:100%;background:#0b0719;border:1px solid var(--line);color:#fff;border-radius:14px;padding:13px;resize:none;min-height:78px;outline:none}
+textarea:focus,input:focus{border-color:#c084fc;outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{background:rgba(255,255,255,.07);border:1px solid var(--line);color:#e9d5ff;padding:6px 12px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700}.chip:hover{background:rgba(236,72,153,.25)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select{width:100%;background:#0b0719;color:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;outline:none;font-weight:700}
+.genrow{display:flex;gap:10px;margin-top:16px}.genrow .btn-p{flex:1;font-size:17px;padding:15px}.iconbtn{width:52px;font-size:20px;flex:none!important}
+.bar{height:8px;background:#0b0719;border-radius:10px;overflow:hidden;margin-top:14px;display:none}.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width 1.3s ease}
+.canvasbox{margin-top:16px;border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;background:#000}
+canvas{width:100%;display:block}
+.spin{position:absolute;inset:0;display:none;place-items:center;background:rgba(5,2,15,.55);backdrop-filter:blur(3px);font-weight:900}.spin.show{display:grid}
+.spin span{display:block;width:54px;height:54px;margin:0 auto 10px;border:5px solid rgba(255,255,255,.2);border-top-color:#ec4899;border-radius:50%;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.actions button{flex:1;padding:10px;font-size:14px}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s}.card:hover{transform:translateY(-6px);border-color:rgba(236,72,153,.4)}
+.card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:var(--grad);margin-bottom:14px}
+.card h3{font-size:19px;margin-bottom:6px}.card p{color:var(--mut);font-size:15px}
+.ggrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gcard{border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.25s;background:#17102b}.gcard:hover{transform:scale(1.02)}
+.gimg{height:190px;display:grid;place-items:center;font-size:78px;position:relative}.gimg small{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:20px}
+.gbody{padding:16px}.gbody p{color:var(--mut);font-size:14px}.use{color:#f9a8d4;font-weight:900;font-size:14px;margin-top:8px;display:inline-block}
+.step{text-align:center}.step .num{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:24px;font-weight:900}
+.price{text-align:center;position:relative}.price .amt{font-size:38px;font-weight:900;margin:10px 0}.price ul{list-style:none;color:var(--mut);margin:16px 0 22px;display:grid;gap:9px;font-size:15px}
+.hot{border:2px solid #ec4899!important;background:linear-gradient(180deg,#2b1245,#17102b)}
+.badge{position:absolute;top:-14px;inset-inline-start:50%;transform:translateX(50%);background:var(--grad);padding:5px 16px;border-radius:20px;font-size:13px;font-weight:900;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:12px}summary{cursor:pointer;font-weight:900;font-size:17px}details p{color:var(--mut);margin-top:8px}
+.faqwrap{max-width:780px;margin:auto}
+.cta{background:var(--grad);border-radius:28px;padding:48px 26px;text-align:center}
+.cta p{color:#ffe4f3;max-width:600px;margin:0 auto 24px}
+.cta form{display:flex;gap:10px;max-width:540px;margin:auto;flex-wrap:wrap;justify-content:center}
+.cta input{flex:1;min-width:230px;border:2px solid transparent;border-radius:14px;padding:14px 16px;font-size:15px;color:#111}
+.cta .btn-w{background:#fff;color:#9d174d}.cta .btn-w:hover{transform:translateY(-2px)}
+#ctaMsg{margin-top:14px;font-weight:800;min-height:26px;color:#fff}
+footer{border-top:1px solid var(--line);padding:42px 0 24px;color:var(--mut);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}.foot a{display:block;margin-bottom:6px}.foot a:hover{color:#fff}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,120px);background:#fff;color:#3b0764;font-weight:900;padding:13px 22px;border-radius:14px;z-index:99;transition:.35s;box-shadow:0 16px 40px rgba(0,0,0,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(50%,0)}
+.rv{opacity:0;transform:translateY(26px);transition:.6s}.rv.on{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid,.grid3,.ggrid{grid-template-columns:1fr}.links{position:absolute;top:68px;inset-inline:4%;background:#1b1236;flex-direction:column;padding:18px;border-radius:16px;display:none}.links.open{display:flex}.burger{display:block}.nav .btn{display:none}section{padding:54px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home">🎨 خيّال <em>AI</em></a>
+<nav class="links" id="menu"><a href="#studio">الاستوديو</a><a href="#features">المزايا</a><a href="#gallery">المعرض</a><a href="#how">كيف يعمل</a><a href="#pricing">الأسعار</a><a href="#faq">الأسئلة</a></nav>
+<a href="#studio" class="btn btn-p nav-cta" style="padding:10px 18px">ابدأ مجاناً ✨</a>
+<button class="burger" id="burgerBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div>
+<span class="tag">🔓 حرية إبداعية كاملة • بدون قيود على أفكارك</span>
+<h1>حوّل كلماتك إلى <span class="grad">صور مذهلة</span> بدون قيود</h1>
+<p class="lead">اكتب أي فكرة تخطر ببالك — مدينة مستقبلية، بحر عند الغروب، مشهد خيالي — وولّدها فوراً بأسلوبك المفضل، ثم حمّلها بجودة عالية.</p>
+<a href="#studio" class="btn btn-p">🎨 جرّب التوليد الآن</a>
+<a href="#gallery" class="btn btn-o" style="margin-inline-start:8px">شاهد الأفكار 💡</a>
+<div class="stats"><div><b>+120K</b><span>صورة تم إنشاؤها</span></div><div><b>4.9 ★</b><span>تقييم المستخدمين</span></div><div><b>~5 ثوانٍ</b><span>متوسط وقت التوليد</span></div></div>
+<div class="avs"><span><i>🧑‍🎨</i><i>👩‍💻</i><i>🧑‍🚀</i><i>👩‍🎬</i></span> انضم إلى أكثر من 30 ألف مبدع يصممون كل يوم</div>
+</div>
+
+<div class="studio" id="studio">
+<h3>استوديو التوليد <span class="live">● مباشر</span></h3>
+<label for="prompt">✍️ صف الصورة التي تتخيلها</label>
+<textarea id="prompt" name="prompt" placeholder="مثال: مدينة مستقبلية نيون فوق السحاب عند الغروب...">مدينة مستقبلية مضيئة فوق السحاب عند الغروب</textarea>
+<div class="chips">
+<button type="button" class="chip" data-p="بحر هادئ عند الغروب مع طيور النورس">🌊 بحر</button>
+<button type="button" class="chip" data-p="غابة سحرية مضيئة بالفطر المتوهج">🌲 غابة سحرية</button>
+<button type="button" class="chip" data-p="رائد فضاء ينظر إلى الأرض من القمر">🚀 فضاء</button>
+<button type="button" class="chip" data-p="قطة لطيفة بعيون كبيرة وألوان باستيل حالمة">🐱 قطة</button>
+<button type="button" class="chip" data-p="صحراء ذهبية مع كثبان وجمل عند الفجر">🏜️ صحراء</button>
+</div>
+<div class="row2">
+<div><label for="styleSel">🎭 الأسلوب</label><select id="styleSel"><option>سينمائي 🎬</option><option>خيال علمي 🚀</option><option>أنمي 🌸</option><option>واقعي 📷</option><option>تجريدي 🎨</option><option>ثلاثي الأبعاد 🧊</option></select></div>
+<div><label for="ratioSel">📐 الأبعاد</label><select id="ratioSel"><option value="sq">مربع 1:1 ▢</option><option value="po">عمودي 3:4 ▯</option><option value="la">أفقي 16:9 ▭</option></select></div>
+</div>
+<div class="genrow"><button type="button" class="btn btn-p iconbtn" id="randBtn" title="فكرة عشوائية">🎲</button><button type="button" class="btn btn-p" id="genBtn">✨ توليد الصورة</button></div>
+<div class="bar" id="bar"><i id="barIn"></i></div>
+<div class="canvasbox"><canvas id="cv" width="900" height="900"></canvas><div class="spin" id="spin"><div><span></span>جارٍ رسم خيالك...</div></div></div>
+<div class="actions"><button type="button" class="btn btn-p" id="dlBtn">⬇️ تحميل PNG</button><button type="button" class="btn btn-o" id="copyBtn">📋 نسخ الوصف</button><button type="button" class="btn btn-o" id="againBtn">🔄 نسخة أخرى</button></div>
+<p class="note">🔓 صمّم بأسلوبك وبدون قيود على أفكارك الإبداعية • التوليد فوري داخل متصفحك</p>
+</div>
+</div></section>
+
+<section id="features"><div class="wrap center rv">
+<span class="tag">لماذا خيّال؟</span><h2>كل ما تحتاجه لصنع <span class="grad">فنّك الخاص</span></h2><p class="sub">أداة واحدة من الفكرة الأولى حتى الصورة الجاهزة للمشاركة أو الطباعة.</p>
+<div class="grid3" style="text-align:right">
+<div class="card"><div class="ic">⚡</div><h3>سرعة خاطفة</h3><p>من الفكرة إلى الصورة في ثوانٍ، دون انتظار ودون تعقيد. اكتب، اضغط، واستمتع بالنتيجة.</p></div>
+<div class="card"><div class="ic">🎭</div><h3>أنماط لا نهائية</h3><p>سينمائي، أنمي، واقعي، خيال علمي، تجريدي وثلاثي الأبعاد — جرّب كل أسلوب بضغطة واحدة.</p></div>
+<div class="card"><div class="ic">🔓</div><h3>حرية بدون قيود</h3><p>لا قوالب جاهزة تفرض عليك شكلاً واحداً. صِف مشهدك بكلماتك الخاصة واحصل على نسخة فريدة.</p></div>
+<div class="card"><div class="ic">🖼️</div><h3>جودة عالية</h3><p>أبعاد متعددة تناسب إنستغرام والقصص والخلفيات والعروض التقديمية، مع تحميل PNG واضح.</p></div>
+<div class="card"><div class="ic">📱</div><h3>يعمل على كل جهاز</h3><p>من جوالك أو حاسوبك مباشرة من المتصفح، بدون تثبيت وبدون حساب إجباري للتجربة الأولى.</p></div>
+<div class="card"><div class="ic">💡</div><h3>إلهام جاهز</h3><p>نفدت الأفكار؟ جرّب شارات الأفكار السريعة أو زر النرد للحصول على وصف عشوائي ملهم فوراً.</p></div>
+</div></div></section>
+
+<section id="gallery" style="background:#0e0920"><div class="wrap center rv">
+<span class="tag">معرض الإلهام</span><h2>اضغط على أي صورة <span class="grad">لتجرب فكرتها</span></h2><p class="sub">اختر مشهداً يعجبك وسيتم نقله مباشرة إلى الاستوديو لتوليد نسختك الخاصة منه.</p>
+<div class="ggrid" style="text-align:right">
+<div class="gcard" data-p="مدينة مستقبلية مضيئة فوق السحاب عند الغروب"><div class="gimg" style="background:linear-gradient(160deg,#312e81,#9333ea,#f59e0b)">🏙️<small>خيال علمي</small></div><div class="gbody"><h3>مدينة المستقبل</h3><p>أبراج نيون وجسور معلّقة فوق الغيوم عند الغروب.</p><span class="use">استخدم هذه الفكرة ←</span></div></div>
+<div class="gcard" data-p="بحر هادئ عند الغروب مع طيور النورس وأمواج ذهبية"><div class="gimg" style="background:linear-gradient(160deg,#0284c7,#22d3ee,#fef3c7)">🌊<small>طبيعة</small></div><div class="gbody"><h3>بحر الغروب</h3><p>أمواج هادئة وشمس ذهبية تنعكس على الماء.</p><span class="use">استخدم هذه الفكرة ←</span></div></div>
+<div class="gcard" data-p="غابة سحرية مضيئة بالفطر المتوهج والأشجار العملاقة"><div class="gimg" style="background:linear-gradient(160deg,#065f46,#10b981,#a3e635)">🌲<small>فانتازيا</small></div><div class="gbody"><h3>الغابة السحرية</h3><p>أشجار عملاقة وأضواء متوهجة بين الأغصان.</p><span class="use">استخدم هذه الفكرة ←</span></div></div>
+<div class="gcard" data-p="رائد فضاء ينظر إلى الأرض من سطح القمر والنجوم حوله"><div class="gimg" style="background:linear-gradient(160deg,#020617,#312e81,#7c3aed)">🚀<small>فضاء</small></div><div class="gbody"><h3>على سطح القمر</h3><p>الأرض بعيدة زرقاء والسماء مليئة بالنجوم.</p><span class="use">استخدم هذه الفكرة ←</span></div></div>
+<div class="gcard" data-p="قطة لطيفة بألوان الباستيل وخلفية حالمة"><div class="gimg" style="background:linear-gradient(160deg,#ec4899,#f9a8d4,#fde68a)">🐱<small>لطيف</small></div><div class="gbody"><h3>قطة حالمة</h3><p>ألوان باستيل ناعمة ولمسة خيالية دافئة.</p><span class="use">استخدم هذه الفكرة ←</span></div></div>
+<div class="gcard" data-p="صحراء ذهبية مع كثبان وجمل عند شروق الشمس"><div class="gimg" style="background:linear-gradient(160deg,#f59e0b,#f97316,#fef3c7)">🏜️<small>سفر</small></div><div class="gbody"><h3>صحراء ذهبية</h3><p>كثبان ممتدة ونور دافئ في بداية النهار.</p><span class="use">استخدم هذه الفكرة ←</span></div></div>
+</div></div></section>
+
+<section id="how"><div class="wrap center rv">
+<span class="tag">كيف يعمل؟</span><h2>ثلاث خطوات فقط <span class="grad">وتصبح فناناً</span></h2><p class="sub">لا خبرة في التصميم ولا برامج معقدة — كلماتك هي أداتك الوحيدة.</p>
+<div class="grid3">
+<div class="card step"><div class="num">1</div><h3>اكتب فكرتك ✍️</h3><p>صِف المشهد والألوان والأجواء كما تتخيلها تماماً، بجملة واحدة قصيرة.</p></div>
+<div class="card step"><div class="num">2</div><h3>اختر الأسلوب 🎭</h3><p>حدّد الطابع الفني والأبعاد المناسبة لمنصتك، ثم اضغط توليد.</p></div>
+<div class="card step"><div class="num">3</div><h3>حمّل وشارك ⬇️</h3><p>احصل على صورتك فوراً بصيغة PNG وشاركها أو استخدمها في مشروعك.</p></div>
+</div></div></section>
+
+<section id="pricing" style="background:#0e0920"><div class="wrap center rv">
+<span class="tag">الأسعار</span><h2>ابدأ مجاناً، وارتقِ <span class="grad">متى شئت</span></h2><p class="sub">خطط بسيطة للمبدعين وصنّاع المحتوى والفرق الصغيرة.</p>
+<div class="grid3">
+<div class="card price"><h3>المجاني 🌱</h3><div class="amt">0 <small style="font-size:16px;color:var(--mut)">ر.س</small></div><ul><li>✓ 20 صورة شهرياً</li><li>✓ كل الأنماط الأساسية</li><li>✓ تحميل PNG</li><li>✓ أفكار سريعة جاهزة</li></ul><a href="#studio" class="btn btn-o" style="width:100%">ابدأ مجاناً</a></div>
+<div class="card price hot"><span class="badge">⭐ الأكثر اختياراً</span><h3>المحترف 🚀</h3><div class="amt">19 <small style="font-size:16px;color:var(--mut)">ر.س / شهر</small></div><ul><li>✓ صور غير محدودة</li><li>✓ جودة وأبعاد أعلى</li><li>✓ توليد أسرع بأولوية</li><li>✓ أنماط حصرية جديدة</li></ul><a href="#cta" class="btn btn-p" style="width:100%">رقّ حسابك</a></div>
+<div class="card price"><h3>الفرق 👥</h3><div class="amt">49 <small style="font-size:16px;color:var(--mut)">ر.س / شهر</small></div><ul><li>✓ كل مزايا المحترف</li><li>✓ 5 أعضاء في الفريق</li><li>✓ مساحة أعمال مشتركة</li><li>✓ دعم ذو أولوية</li></ul><a href="#cta" class="btn btn-o" style="width:100%">تواصل معنا</a></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap rv">
+<div class="center"><span class="tag">الأسئلة الشائعة</span><h2>عندك سؤال؟ <span class="grad">عندنا الجواب</span></h2></div>
+<div class="faqwrap">
+<details><summary>هل أحتاج خبرة في التصميم؟ 🤔</summary><p>أبداً. يكفي أن تكتب جملة تصف صورتك. كلما كانت التفاصيل أوضح — مثل الألوان والوقت والأجواء — كانت النتيجة أقرب لخيالك.</p></details>
+<details><summary>هل يمكنني تحميل الصور واستخدامها؟ ⬇️</summary><p>نعم، يمكنك تحميل صورك بصيغة PNG واستخدامها في منشوراتك ومشاريعك الشخصية والتجارية ضمن شروط الخطة الخاصة بك.</p></details>
+<details><summary>ما الأبعاد المناسبة لوسائل التواصل؟ 📱</summary><p>المربع 1:1 مناسب للمنشورات، والعمودي 3:4 مثالي للقصص والريلز، والأفقي 16:9 رائع لخلفيات الفيديو والعروض.</p></details>
+<details><summary>هل يعمل الموقع على الجوال؟ 📲</summary><p>نعم، الاستوديو مصمم للجوال أولاً ويعمل بسلاسة على الهواتف والأجهزة اللوحية وأجهزة الحاسوب دون أي تثبيت.</p></details>
+<details><summary>هل التوليد بدون قيود فعلاً؟ 🔓</summary><p>نعم، لا نفرض قوالب جاهزة على أفكارك. اكتب وصفك بحرية، اختر الأسلوب، وولّد نسختك الفريدة في ثوانٍ.</p></details>
+</div></div></section>
+
+<section id="cta" style="padding-top:10px"><div class="wrap rv"><div class="cta">
+<h2>جاهز تصنع صورتك الأولى؟ 🎨</h2><p>سجّل بريدك للحصول على 20 صورة مجانية وأحدث الأنماط والأفكار الملهمة كل أسبوع.</p>
+<form id="ctaForm" action="mailto:hello@khayal.ai?subject=تسجيل%20في%20خيال%20AI" method="post" enctype="text/plain" novalidate>
+<label for="ctaEmail" class="sr-only" style="position:absolute;right:-9999px;top:auto;width:1px;height:1px;overflow:hidden">البريد الإلكتروني</label>
+<input id="ctaEmail" name="email" type="email" required autocomplete="email" placeholder="بريدك الإلكتروني مثال: name@mail.com" aria-describedby="ctaMsg">
+<button class="btn btn-w" type="submit">ابدأ مجاناً ✨</button>
+</form>
+<div id="ctaMsg" role="status" aria-live="polite"></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot"><div><a class="logo" href="#home" style="margin-bottom:10px">🎨 خيّال <em>AI</em></a><p>حوّل كلماتك إلى صور مذهلة بحرية إبداعية كاملة وبدون قيود.</p></div>
+<div><b style="color:#fff">المنتج</b><a href="#studio">الاستوديو</a><a href="#gallery">المعرض</a><a href="#pricing">الأسعار</a></div>
+<div><b style="color:#fff">المساعدة</b><a href="#how">كيف يعمل</a><a href="#faq">الأسئلة الشائعة</a><a href="#cta">تواصل معنا</a></div>
+<div><b style="color:#fff">تابعنا</b><a href="mailto:hello@khayal.ai">راسلنا ✉️</a><a href="#">إنستغرام 📸</a><a href="#">إكس 𝕏</a><a href="#">يوتيوب ▶️</a></div></div>
+<p style="text-align:center;border-top:1px solid var(--line);padding-top:16px">© 2026 خيّال AI — جميع الحقوق محفوظة • صُنع بحب للمبدعين 🎨</p>
+</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite">تم بنجاح ✅</div>
+
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d'),promptEl=$('prompt');let seedOff=0;
+const ideas=["مدينة مستقبلية مضيئة فوق السحاب عند الغروب","بحر هادئ عند الغروب مع طيور النورس","غابة سحرية مضيئة بالفطر المتوهج","رائد فضاء ينظر إلى الأرض من القمر","قطة لطيفة بألوان باستيل حالمة","صحراء ذهبية مع كثبان وجمل عند الفجر","برج إيفل وسماء مرصعة بالنجوم في الليل","تنين صغير يطير فوق جبال ثلجية"];
+function hash(s){let h=seedOff+7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function rng(seed){return function(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+const palettes=[
+{sky:['#312e81','#9333ea','#f59e0b'],m:['#4c1d95','#7e22ce','#581c87'],e:'🏙️',k:['مدينة','city','مستقبل','سحاب']},
+{sky:['#0284c7','#22d3ee','#fef3c7'],m:['#0369a1','#0e7490','#155e75'],e:'🌊',k:['بحر','شاطئ','موج','sea','ocean']},
+{sky:['#064e3b','#10b981','#bef264'],m:['#065f46','#166534','#14532d'],e:'🌲',k:['غابة','forest','شجرة','طبيعة']},
+{sky:['#020617','#312e81','#7c3aed'],m:['#1e1b4b','#312e81','#111827'],e:'🚀',k:['فضاء','قمر','نجم','space','رائد']},
+{sky:['#ec4899','#f9a8d4','#fde68a'],m:['#be185d','#db2777','#9d174d'],e:'🐱',k:['قطة','cat','لطيف','باستيل']},
+{sky:['#f59e0b','#f97316','#fef3c7'],m:['#b45309','#92400e','#78350f'],e:'🏜️',k:['صحراء','desert','جمل','رمل']},
+{sky:['#0f172a','#334155','#f59e0b'],m:['#1e293b','#475569','#0f172a'],e:'🏰',k:['برج','قلعة','جبال','ثلج','تنين']}];
+function draw(){
+ const p=promptEl.value.trim()||'خيال جميل',style=$('styleSel').value,r=$('ratioSel').value;
+ const sizes={sq:[900,900],po:[720,960],la:[960,640]};cv.width=sizes[r][0];cv.height=sizes[r][1];
+ const W=cv.width,H=cv.height,R=rng(hash(p+style)),low=p.toLowerCase();
+ let pal=palettes.find(x=>x.k.some(k=>low.includes(k)))||palettes[hash(p)%palettes.length];
+ let g=ctx.createLinearGradient(0,0,0,H);pal.sky.forEach((c,i)=>g.addColorStop(i/(pal.sky.length-1),c));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<70;i++){ctx.globalAlpha=.3+R()*.7;ctx.beginPath();ctx.arc(R()*W,R()*H*.55,1+R()*2.2,0,7);ctx.fill()}ctx.globalAlpha=1;
+ let sx=W*(.25+R()*.5),sy=H*.30;let sg=ctx.createRadialGradient(sx,sy,5,sx,sy,150);sg.addColorStop(0,'rgba(255,255,255,.95)');sg.addColorStop(.25,'rgba(253,224,71,.9)');sg.addColorStop(1,'rgba(253,224,71,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(sx,sy,150,0,7);ctx.fill();
+ ctx.fillStyle='#fef9c3';ctx.beginPath();ctx.arc(sx,sy,48,0,7);ctx.fill();
+ for(let l=0;l<3;l++){ctx.fillStyle=pal.m[l];ctx.beginPath();ctx.moveTo(0,H);let y=H*(.58+l*.13);ctx.lineTo(0,y);for(let x=0;x<=W;x+=W/7){ctx.lineTo(x,y-(R()*90)+(l*18))}ctx.lineTo(W,H);ctx.closePath();ctx.fill()}
+ ctx.fillStyle='rgba(255,255,255,.22)';for(let i=0;i<8;i++){let cx=R()*W,cy=H*.14+R()*H*.25;ctx.beginPath();ctx.ellipse(cx,cy,70+R()*80,18+R()*14,0,0,7);ctx.fill()}
+ if(style.includes('تجريدي')){for(let i=0;i<14;i++){ctx.globalAlpha=.35;ctx.fillStyle=['#fff','#f0abfc','#67e8f9','#fde68a'][i%4];ctx.beginPath();ctx.arc(R()*W,R()*H,15+R()*70,0,7);ctx.fill()}ctx.globalAlpha=1}
+ if(style.includes('ثلاثي')){for(let i=0;i<10;i++){let x=R()*W,y=R()*H*.7,rr=20+R()*45;let gg=ctx.createRadialGradient(x-rr/3,y-rr/3,2,x,y,rr);gg.addColorStop(0,'rgba(255,255,255,.9)');gg.addColorStop(1,'rgba(255,255,255,.08)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.fill()}}
+ ctx.font=(Math.min(W,H)*.26)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='rgba(0,0,0,.45)';ctx.shadowBlur=35;ctx.shadowOffsetY=12;ctx.fillText(pal.e,W/2,H*.52);ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.strokeStyle='rgba(255,255,255,.7)';ctx.lineWidth=2;for(let i=0;i<18;i++){let x=R()*W,y=R()*H;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+14,y-14);ctx.moveTo(x+14,y);ctx.lineTo(x+14,y-14);ctx.stroke()}
+ let v=ctx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.38)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+ if(style.includes('سينمائي')){ctx.fillStyle='#000';ctx.fillRect(0,0,W,54);ctx.fillRect(0,H-54,W,54)}
+ ctx.direction='rtl';ctx.font='700 26px Cairo,sans-serif';let t=p.length>52?p.slice(0,52)+'…':p;let tw=ctx.measureText(t).width+36;ctx.fillStyle='rgba(0,0,0,.45)';
+ ctx.beginPath();if(ctx.roundRect){ctx.roundRect((W-tw)/2,H-72,tw,44,22)}else{ctx.rect((W-tw)/2,H-72,tw,44)}ctx.fill();
+ ctx.fillStyle='#fff';ctx.fillText(t,W/2,H-49);
+}
+function toast(m){let t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function generate(){seedOff+=Math.floor(Math.random()*9999);$('spin').classList.add('show');let b=$('bar');b.style.display='block';$('barIn').style.width='0';requestAnimationFrame(()=>{$('barIn').style.width='100%'});setTimeout(()=>{draw();$('spin').classList.remove('show');b.style.display='none';toast('تم توليد صورتك بنجاح 🎉')},1200)}
+$('genBtn').addEventListener('click',generate);
+$('againBtn').addEventListener('click',generate);
+$('randBtn').addEventListener('click',()=>{promptEl.value=ideas[Math.floor(Math.random()*ideas.length)];generate()});
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{promptEl.value=c.dataset.p;generate()}));
+document.querySelectorAll('.gcard').forEach(c=>c.addEventListener('click',()=>{promptEl.value=c.dataset.p;document.getElementById('studio').scrollIntoView({behavior:'smooth'});generate();toast('تم تحميل الفكرة إلى الاستوديو 💡')}));
+$('dlBtn').addEventListener('click',()=>{let a=document.createElement('a');a.download='khayal-ai.png';a.href=cv.toDataURL('image/png');a.click();toast('تم تحميل صورتك بنجاح ⬇️')});
+$('copyBtn').addEventListener('click',async()=>{const txt=promptEl.value+' | الأسلوب: '+$('styleSel').value;try{await navigator.clipboard.writeText(txt);toast('تم نسخ الوصف 📋')}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('تم نسخ الوصف 📋')}});
+$('burgerBtn').addEventListener('click',function(){const m=$('menu'),open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');this.textContent=open?'✕':'☰'});
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{$('menu').classList.remove('open');$('burgerBtn').textContent='☰';$('burgerBtn').setAttribute('aria-expanded','false')}));
+/* ✅ Fixed CTA form: has action (mailto fallback) + JS handler with validation */
+$('ctaForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const input=$('ctaEmail'),msg=$('ctaMsg'),email=input.value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='⚠️ من فضلك أدخل بريداً إلكترونياً صحيحاً';input.focus();return}
+ msg.textContent='🎉 أهلاً بك! تم تسجيل '+email+' — تحقق من بريدك، وابدأ توليد صورك بدون قيود';
+ toast('تم إنشاء حسابك المجاني ✅');input.value='';input.focus();
+ setTimeout(()=>{msg.textContent=''},6000);
+});
+let io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+draw();
+</script>
+</body>
+</html>
