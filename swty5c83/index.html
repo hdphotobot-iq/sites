@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08060f">
+<title>هلا زهراء | تحدي الحربكة 🏆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#08060f;--card:#150e24;--red:#ff2e4d;--pur:#a855f7;--gold:#f7c948;--txt:#fff;--mut:#d8cfee}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:radial-gradient(800px 500px at 85% -5%,rgba(168,85,247,.35),transparent 60%),radial-gradient(700px 500px at 10% 10%,rgba(255,46,77,.28),transparent 60%),var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.8}
+a{text-decoration:none;color:inherit}
+header{position:sticky;top:0;z-index:50;background:rgba(8,6,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
+.nav{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;font-size:22px;display:flex;gap:8px;align-items:center}
+.logo span{background:linear-gradient(135deg,var(--red),var(--pur));padding:6px 12px;border-radius:999px;font-size:14px}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;color:var(--mut)}
+.links a:hover,.links a.act{background:#fff;color:#140a24}
+.burger{display:none;background:#fff;border:0;width:44px;height:44px;border-radius:12px;font-size:22px;cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.hero{text-align:center;padding:52px 0 34px;position:relative}
+.badge{display:inline-flex;gap:8px;background:rgba(247,201,72,.15);border:1px solid rgba(247,201,72,.55);color:var(--gold);padding:8px 16px;border-radius:999px;font-weight:900;animation:float 3s ease-in-out infinite}
+.hero h1{font-size:clamp(44px,11vw,96px);line-height:1.15;font-weight:900;margin:18px 0 8px;text-shadow:0 10px 40px rgba(168,85,247,.45)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--pur),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:clamp(20px,4.5vw,32px);font-weight:900}
+.gold{background:linear-gradient(135deg,#3a2600,#7a5210,#f7c948,#fff2b8,#b8860b);color:#201200;border-radius:22px;padding:20px;margin:28px auto;max-width:760px;box-shadow:0 0 0 3px rgba(247,201,72,.35),0 18px 50px rgba(247,201,72,.25);font-weight:900;font-size:clamp(18px,4vw,25px);line-height:1.6}
+.gold small{display:block;font-size:15px;margin-top:4px}
+.readyTxt{font-size:20px;font-weight:800;color:var(--mut);margin-top:8px}
+.btnReady{display:inline-block;margin-top:16px;background:linear-gradient(135deg,var(--red),var(--pur));color:#fff;border:0;cursor:pointer;font-family:inherit;font-weight:900;font-size:clamp(26px,6vw,38px);padding:16px 64px;border-radius:999px;box-shadow:0 12px 0 #7a1030,0 22px 45px rgba(255,46,77,.45);animation:pulse 1.6s infinite;transition:.15s}
+.btnReady:active{transform:translateY(8px);box-shadow:0 4px 0 #7a1030}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.meta b{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);padding:8px 14px;border-radius:999px;font-size:14px}
+.pages{display:flex;gap:8px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.pages a,.pages span{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#1d1433;border:1px solid rgba(255,255,255,.15);font-weight:900}
+.pages .act{background:var(--gold);color:#111;border-color:var(--gold)}
+section{padding:34px 0}
+h2{font-size:clamp(28px,6vw,42px);font-weight:900;text-align:center;margin-bottom:8px}
+.lead{text-align:center;color:var(--mut);max-width:700px;margin:0 auto 22px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;text-align:center}
+.card .ic{font-size:46px;display:block}
+.card h3{font-size:22px;margin:6px 0}
+.card p{color:var(--mut);font-weight:700;font-size:15px}
+.qcard{text-align:right;display:flex;gap:14px;align-items:flex-start}
+.num{min-width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--pur));font-weight:900;font-size:20px}
+.qcard h3{font-size:19px;line-height:1.5}
+.qcard p{font-size:14px}
+.stick{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.good{border:2px solid #22c55e;background:rgba(34,197,94,.10)}
+.bad{border:2px solid var(--red);background:rgba(255,46,77,.10)}
+.emojis{font-size:36px;letter-spacing:4px;margin:10px 0;word-break:break-all}
+.cta{text-align:center;background:radial-gradient(500px 260px at 50% 0%,rgba(247,201,72,.22),transparent),linear-gradient(145deg,#1b0f33,#2a0a1e);border:1px solid rgba(255,255,255,.14);border-radius:28px;padding:36px 18px}
+footer{border-top:1px solid rgba(255,255,255,.1);padding:28px 16px 36px;text-align:center;color:var(--mut);font-weight:700}
+.flinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.flinks a{background:#1d1433;padding:8px 16px;border-radius:999px;color:#fff;font-weight:800}
+.r{opacity:0;transform:translateY(22px);transition:.7s}
+.r.on{opacity:1;transform:none}
+.burst{position:fixed;z-index:99;font-size:28px;pointer-events:none;animation:fall 1s forwards}
+@keyframes fall{to{transform:translateY(120px) rotate(40deg) scale(1.4);opacity:0}}
+@media(max-width:700px){
+.burger{display:block}
+.links{display:none;position:absolute;top:68px;right:12px;left:12px;background:#160e28;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:12px;flex-direction:column;align-items:stretch}
+.links.open{display:flex}
+.links a{text-align:center;padding:12px}
+.stick{grid-template-columns:1fr}
+.hero{padding-top:36px}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="nav">
+<a class="logo" href="index.html">👾 حربكة <span>زهراء 😈</span></a>
+<button class="burger" id="menuBtn" aria-label="القائمة">☰</button>
+<div class="links" id="navLinks">
+<a href="index.html" class="act">🏠 الرئيسية</a>
+<a href="quiz1.html">🔥 الاختبار 1</a>
+<a href="quiz2.html">☠️ الاختبار 2</a>
+<a href="final.html">👑 النتيجة</a>
+</div>
+</nav>
+</header>
+
+<main class="wrap">
+<!-- HERO / الصفحة الأولى -->
+<section class="hero">
+<div class="badge">🔥 تحدي اليوم وصل 🔥</div>
+<h1>هلا <em>زهراء</em> 😈👾</h1>
+<p class="sub">اليوم تحدي حربكة.. وجاهزة لو لا؟ ☠️</p>
+
+<div class="gold">🏆👑 اذا فزتي راح تكون الج جائزة من الأمير الرئيس محمد 👑🏆
+<small>جائزة ملكية من الأمير الرئيس محمد.. الفوز مو سهل، بس انتِ زهراء والحربكة عدج لعبة! 🔪😈</small></div>
+
+<p class="readyTxt">👇 اذا جاهزة اضغطي هنا 👇</p>
+<button class="btnReady readyBtn">جاهزة 🚀</button>
+
+<div class="meta"><b>❓ 5 أسئلة</b><b>👾😈☠️🔪 ملصقات نارية</b><b>🏆 جائزة الأمير محمد</b><b>⭐ تقييم من 10</b></div>
+
+<div class="pages">
+<a href="index.html" class="act">1</a><a href="quiz1.html">2</a><a href="quiz2.html">3</a><a href="final.html">4</a>
+</div>
+<p style="color:var(--mut);font-weight:800;margin-top:8px;font-size:14px">الصفحة 1 من 4 • البداية</p>
+</section>
+
+<!-- خطوات -->
+<section class="r">
+<h2>🧭 شلون راح يصير التحدي؟</h2>
+<p class="lead">أربع صفحات بس، وكل صفحة بيها مفاجأة.. لا تستعجلين، الحربكة تفكر قبل ما تجاوب! 😈</p>
+<div class="grid">
+<div class="card"><span class="ic">🚀</span><h3>1. اضغطي جاهزة</h3><p>من هاي الصفحة اضغطي زر <b>جاهزة</b> وراح تروحين لصفحة الأسئلة الأولى.</p></div>
+<div class="card"><span class="ic">👾</span><h3>2. جاوبي الأسئلة</h3><p>خيارات كبيرة وواضحة.. اختاري جوابج، والصح راح يطير منه ملصقات نارية!</p></div>
+<div class="card"><span class="ic">👑</span><h3>3. خذрабоي جائزتج</h3><p>كمّلي للنهاية، قيّمي الموقع عد البروفايسور محمد، واستلمي جائزتج من الأمير الرئيس.</p></div>
+</div>
+</section>
+
+<!-- أسئلة الاختبار -->
+<section class="r">
+<h2>❓ شنو راح ينطرج بالاختبار؟</h2>
+<p class="lead">لمحة صغيرة عن الأسئلة.. الأجوبة؟ هاي سر الحربكة 🔪</p>
+<div class="grid">
+<div class="card qcard"><div class="num">1</div><div><h3>شنو أكثر شي يستخدمو الحربكة؟</h3><p>سجين؟ حربة؟ بوكس حديد؟ خمّني صح 👾</p></div></div>
+<div class="card qcard"><div class="num">2</div><div><h3>شنو أكثر شي يخافون منه الحربكة؟</h3><p>الجني؟ الموت؟ السبح؟ 😶 اسمعي إحساسج</p></div></div>
+<div class="card qcard"><div class="num">3</div><div><h3>هل الحربكة طبع أم صفة؟</h3><p>سؤال فلسفي عميق.. فكري بيه زين ☠️</p></div></div>
+<div class="card qcard"><div class="num">4</div><div><h3>كم مرة ردتي تخبثين على تاج راسج محمد؟</h3><p>مرة؟ مرتين؟ هواي؟ كوني صريحة ويا نفسج 😈</p></div></div>
+<div class="card qcard"><div class="num">5</div><div><h3>شنو أكثر شي تحبين بشخصيتج كحربكية؟</h3><p>أحب الكتل؟ ما أسبح؟ معليك؟ الجواب يمّج 👑</p></div></div>
+<div class="card qcard"><div class="num">🏆</div><div><h3>وبعدها.. التقييم الكبير!</h3><p>راح تروحين للبروفايسور محمد وتقيّمين الموقع من 10 ⭐</p></div></div>
+</div>
+</section>
+
+<!-- الملصقات -->
+<section class="r">
+<h2>🏷️ نظام الملصقات</h2>
+<p class="lead">كل جواب إله ردة فعل.. الصح نار، والخطأ.. يضحك شوية 😂</p>
+<div class="stick">
+<div class="card good"><h3>✅ الجواب الصحيح</h3><div class="emojis">👾 😈 ☠️ 🔪</div><p>راح تطیر من الجواب هاي الملصقات النارية.. يعني انتِ حربكية أصيلة!</p></div>
+<div class="card bad"><h3>❌ الجواب الخطأ</h3><div class="emojis">😶 💀 👎🏻</div><p>راح تشوفين هاي الملصقات.. لا تزعلين، حاولي مرة ثانية وكمّلي!</p></div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="r">
+<div class="cta">
+<div style="font-size:52px">👑😈🏆</div>
+<h2>يلا زهراء.. التحدي ينطرج!</h2>
+<p class="lead">الجائزة من الأمير الرئيس محمد تنطر فائزتها.. اذا جاهزة اضغطي هنا واثبتي إنّج حربكية رقم واحد 🔥</p>
+<button class="btnReady readyBtn">جاهزة 👾</button>
+<p style="margin-top:16px;color:var(--mut);font-weight:800">👆 اضغطي الزر وراح تروحين لصفحة الأسئلة الأولى ← quiz1.html</p>
+</div>
+</section>
+</main>
+
+<footer>
+<div style="font-size:28px">👾 😈 ☠️ 🔪</div>
+<p><b style="color:#fff">تحدي الحربكة — هلا زهراء</b><br>جائزة من الأمير الرئيس محمد 👑 والتقييم عد البروفايسور محمد ⭐</p>
+<div class="flinks">
+<a href="index.html">🏠 index.html</a>
+<a href="quiz1.html">🔥 quiz1.html</a>
+<a href="quiz2.html">☠️ quiz2.html</a>
+<a href="final.html">👑 final.html</a>
+</div>
+<p style="font-size:13px">© تحدي الحربكة • صُنع خصيصاً لزهراء • مع السلامة 👋</p>
+</footer>
+
+<script>
+const btn=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
+btn.onclick=()=>{nav.classList.toggle('open');btn.textContent=nav.classList.contains('open')?'✕':'☰'};
+nav.querySelectorAll('a').forEach(a=>a.onclick=()=>{nav.classList.remove('open');btn.textContent='☰'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.12});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+document.querySelectorAll('.readyBtn').forEach(b=>{
+ b.addEventListener('click',e=>{
+  const em=['👾','😈','☠️','🔪','🏆','👑'];
+  for(let i=0;i<14;i++){
+   const s=document.createElement('span');s.className='burst';s.textContent=em[i%em.length];
+   s.style.left=(e.clientX+(Math.random()*120-60))+'px';s.style.top=(e.clientY+(Math.random()*40-20))+'px';
+   document.body.appendChild(s);setTimeout(()=>s.remove(),1050);
+  }
+  b.textContent='يلا نبدأ... 🔥';
+  setTimeout(()=>location.href='quiz1.html',750);
+ });
+});
+</script>
+</body>
+</html>
