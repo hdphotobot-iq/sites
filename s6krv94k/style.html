@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>واجهة الحملات الترويجية | تويتر متعدد الحسابات</title>
+<meta name="description" content="أنشئ واجهات ترويجية جريئة ومميزة لكل حساب تويتر - ألوان حية، تصاميم فريدة، جاهزة للنشر">
+<meta property="og:title" content="واجهة الحملات الترويجية | تويتر متعدد الحسابات">
+<meta property="og:description" content="تصاميم جريئة وملونة للحملات الترويجية على تويتر - كل حساب بطابعه الخاص">
+<meta property="og:type" content="website">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect fill='%231da1f2'/%3E%3Ctext x='600' y='315' font-size='64' fill='white' text-anchor='middle' font-weight='bold'%3Eالحملات الترويجية%3C/text%3E%3C/svg%3E">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="واجهة الحملات الترويجية | تويتر متعدد الحسابات">
+<meta name="twitter:description" content="تصاميم جريئة وملونة للحملات الترويجية - كل حساب تويتر بطابعه الخاص">
+<meta name="twitter:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'%3E%3Crect fill='%231da1f2'/%3E%3Ctext x='600' y='315' font-size='64' fill='white' text-anchor='middle' font-weight='bold'%3Eالحملات الترويجية%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--primary:#1da1f2;--accent:#ff6b6b;--dark:#2d3436;--grad1:linear-gradient(135deg,#1da1f2 0%,#ff6b6b 100%);--grad2:linear-gradient(135deg,#ff6b6b 0%,#1da1f2 100%);--grad3:linear-gradient(135deg,#2d3436 0%,#1da1f2 100%);--grad4:linear-gradient(135deg,#ff6b6b 0%,#2d3436 100%)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--dark);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.skip-link{position:absolute;top:-100px;left:20px;background:var(--primary);color:#fff;padding:12px 24px;border-radius:8px;z-index:9999;font-weight:600}
+.skip-link:focus{top:20px}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(45,52,54,0.1)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-weight:900;font-size:1.5rem;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-weight:600;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;right:0;width:0;height:3px;background:var(--grad1);transition:width .3s}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--primary)}
+.nav-links a.active::after{width:100%}
+.menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--dark)}
+
+/* Hero */
+.hero{min-height:90vh;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(29,161,242,0.15) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(255,107,107,0.15) 0%,transparent 50%)}
+.hero-content{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;padding:80px 0}
+.hero-badge{display:inline-block;padding:8px 20px;background:var(--grad1);color:#fff;border-radius:50px;font-size:.85rem;font-weight:700;margin-bottom:24px;animation:slideUp .6s ease}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;line-height:1.2;margin-bottom:20px;animation:slideUp .6s ease .1s both}
+.hero h1 span{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:#636e72;margin-bottom:32px;max-width:500px;animation:slideUp .6s ease .2s both}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;animation:slideUp .6s ease .3s both}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border-radius:50px;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .2s,box-shadow .2s;border:none}
+.btn-primary{background:var(--grad1);color:#fff;box-shadow:0 8px 30px rgba(29,161,242,0.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(29,161,242,0.5)}
+.btn-secondary{background:transparent;color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--primary);color:#fff}
+.hero-visual{position:relative;animation:float 6s ease-in-out infinite}
+.card-showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;perspective:1000px}
+.showcase-card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,0.1);transform-style:preserve-3d;transition:transform .4s;cursor:pointer;border:2px solid transparent}
+.showcase-card:hover{transform:translateY(-10px) rotateX(5deg) rotateY(-5deg);box-shadow:0 30px 60px rgba(0,0,0,0.15)}
+.showcase-card:nth-child(1){border-color:#1da1f2;background:linear-gradient(145deg,#fff 0%,#e8f4fd 100%)}
+.showcase-card:nth-child(2){border-color:#ff6b6b;background:linear-gradient(145deg,#fff 0%,#ffeaea 100%)}
+.showcase-card:nth-child(3){border-color:#2d3436;background:linear-gradient(145deg,#fff 0%,#f0f0f0 100%)}
+.showcase-card:nth-child(4){border-color:#00b894;background:linear-gradient(145deg,#fff 0%,#e8faf3 100%)}
+.card-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:16px}
+.card-icon.blue{background:var(--grad1);color:#fff}
+.card-icon.red{background:var(--grad2);color:#fff}
+.card-icon.dark{background:var(--grad3);color:#fff}
+.card-icon.green{background:linear-gradient(135deg,#00b894,#00cec9);color:#fff}
+.showcase-card h4{font-weight:800;margin-bottom:8px;font-size:1.1rem}
+.showcase-card p{font-size:.85rem;color:#636e72}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+/* Links Section */
+.links{padding:100px 0;background:linear-gradient(180deg,#fff 0%,#f8f9fa 100%)}
+.section-header{text-align:center;margin-bottom:60px}
+.section-badge{display:inline-block;padding:6px 18px;background:var(--grad2);color:#fff;border-radius:50px;font-size:.8rem;font-weight:700;margin-bottom:16px}
+.section-header h2{font-size:clamp(2rem,4vw,3rem);font-weight:900;margin-bottom:16px}
+.section-header h2 span{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-header p{color:#636e72;font-size:1.1rem;max-width:600px;margin:0 auto}
+.links-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.link-card{background:#fff;border-radius:20px;padding:32px;box-shadow:0 10px 40px rgba(0,0,0,0.06);transition:all .3s;position:relative;overflow:hidden}
+.link-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad1);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.link-card:hover::before{transform:scaleX(1)}
+.link-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.1)}
+.card-type{display:inline-block;padding:6px 14px;border-radius:50px;font-size:.75rem;font-weight:700;margin-bottom:16px}
+.type-campaign{background:#e8f4fd;color:#1da1f2}
+.type-event{background:#ffeaea;color:#ff6b6b}
+.type-product{background:#f0f0f0;color:#2d3436}
+.type-offer{background:#e8faf3;color:#00b894}
+.link-card h3{font-weight:800;font-size:1.3rem;margin-bottom:12px}
+.link-card p{color:#636e72;margin-bottom:20px}
+.card-stats{display:flex;gap:20px;padding-top:20px;border-top:1px solid #eee}
+.stat{display:flex;align-items:center;gap:8px;color:#636e72;font-size:.9rem}
+.stat svg{color:var(--primary)}
+
+/* Social Section */
+.social{padding:100px 0;position:relative}
+.social::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%,rgba(29,161,242,0.08) 0%,transparent 60%);pointer-events:none}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;position:relative;z-index:1}
+.social-card{background:#fff;border-radius:24px;padding:40px 32px;box-shadow:0 15px 50px rgba(0,0,0,0.08);transition:all .4s;text-align:center;position:relative;overflow:hidden}
+.social-card::after{content:'';position:absolute;inset:0;background:var(--grad1);opacity:0;transition:opacity .4s;z-index:-1}
+.social-card:hover{transform:translateY(-12px);box-shadow:0 25px 60px rgba(29,161,242,0.2)}
+.social-card:hover::after{opacity:1}
+.social-card:hover .platform-icon,.social-card:hover h3,.social-card:hover p,.social-card:hover .btn-outline{color:#fff}
+.social-card:hover .btn-outline{border-color:#fff;background:rgba(255,255,255,0.1);backdrop-filter:blur(10px)}
+.platform-icon{width:80px;height:80px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 24px;transition:all .4s}
+.twitter-icon{background:linear-gradient(135deg,#1da1f2,#0d8bd9);color:#fff}
+.instagram-icon{background:linear-gradient(135deg,#ff6b6b,#ee5a5a);color:#fff}
+.linkedin-icon{background:linear-gradient(135deg,#2d3436,#1a1a2e);color:#fff}
+.tiktok-icon{background:linear-gradient(135deg,#00b894,#00cec9);color:#fff}
+.social-card h3{font-weight:800;font-size:1.5rem;margin-bottom:12px;transition:color .4s}
+.social-card p{color:#636e72;margin-bottom:24px;transition:color .4s}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;font-weight:700;border:2px solid var(--primary);color:var(--primary);background:transparent;transition:all .3s;cursor:pointer}
+.btn-outline:hover{background:var(--primary);color:#fff}
+
+/* Footer */
+footer{background:var(--dark);color:#fff;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:40px;margin-bottom:40px}
+.footer-brand h3{font-weight:900;font-size:1.5rem;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:16px}
+.footer-brand p{color:#b2bec3;margin-bottom:20px;max-width:300px}
+.social-links{display:flex;gap:12px}
+.social-links a{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;transition:all .3s}
+.social-links a:hover{background:var(--primary);transform:translateY(-3px)}
+.footer-col h4{font-weight:700;margin-bottom:20px;color:#fff}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:12px}
+.footer-col a{color:#b2bec3;transition:color .2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-bottom{padding-top:30px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.footer-bottom p{color:#636e72;font-size:.9rem}
+
+/* Animations */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}
+.stagger-2{transition-delay:.2s}
+.stagger-3{transition-delay:.3s}
+.stagger-4{transition-delay:.4s}
+
+/* Responsive */
+@media(max-width:900px){
+.hero-content{grid-template-columns:1fr;text-align:center}
+.hero p{margin-left:auto;margin-right:auto}
+.hero-actions{justify-content:center}
+.card-showcase{grid-template-columns:1fr;max-width:350px;margin:0 auto}
+.footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+}
+@media(max-width:600px){
+.nav-links{position:fixed;top:70px;right:0;left:0;background:#fff;flex-direction:column;padding:24px;gap:16px;box-shadow:0 10px 30px rgba(0,0,0,0.1);transform:translateX(100%);transition:transform .3s}
+.nav-links.open{transform:translateX(0)}
+.menu-btn{display:block}
+.footer-grid{grid-template-columns:1fr}
+.footer-bottom{flex-direction:column;text-align:center}
+.section-header h2{font-size:2rem}
+.social-card{padding:30px 20px}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+*, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+.hero-visual{animation:none}
+.fade-in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">الانتقال للمحتوى الرئيسي</a>
+
+<header role="banner">
+<nav class="container nav" aria-label="التنقل الرئيسي">
+<a href="index.html" class="logo">تويتر<span>متعدد</span></a>
+<ul class="nav-links" id="navLinks" role="menubar">
+<li><a href="index.html" role="menuitem">الرئيسية</a></li>
+<li><a href="style.html" class="active" aria-current="page" role="menuitem">الحملات</a></li>
+<li><a href="media.html" role="menuitem">الوسائط</a></li>
+<li><a href="contact.html" role="menuitem">تواصل</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navLinks">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</nav>
+</header>
+
+<main id="main" role="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-content">
+<div>
+<span class="hero-badge">🚀 واجهات ترويجية جريئة</span>
+<h1 id="hero-title">صمم حملات <span>لا تُنسى</span> لكل حساب</h1>
+<p>ألوان حيوية، تصاميم فريدة، وقوالب جاهزة تجعل كل حساب تويتر يبرز بطابعه الخاص — لا توجد واجهتان متشابهتان أبداً.</p>
+<div class="hero-actions">
+<a href="#links" class="btn btn-primary">استكشف القوالب <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 12 12 19 19 12"/></svg></a>
+<a href="contact.html" class="btn btn-secondary">ابدأ حملتك <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></a>
+</div>
+</div>
+<div class="hero-visual" aria-hidden="true">
+<div class="card-showcase">
+<article class="showcase-card">
+<div class="card-icon blue"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div>
+<h4>حملة إطلاق منتج</h4>
+<p>قالب أزرق احترافي</p>
+</article>
+<article class="showcase-card">
+<div class="card-icon red"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+<h4>حملة موسمية</h4>
+<p>تصميم أحمر جذاب</p>
+</article>
+<article class="showcase-card">
+<div class="card-icon dark"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+<h4>حملة بريدج</h4>
+<p>نمط داكن أنيق</p>
+</article>
+<article class="showcase-card">
+<div class="card-icon green"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+<h4>حملة نمو</h4>
+<p>أخضر للنتائج</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+
+<section class="links" id="links" aria-labelledby="links-title">
+<div class="container">
+<header class="section-header">
+<span class="section-badge">قوالب متنوعة</span>
+<h2 id="links-title">واجهات <span>مخصصة</span> لكل نوع حملة</h2>
+<p>كل قالب مصمم بغرض محدد — من إطلاق المنتجات إلى العروض الموسمية، كل حساب يحصل على هويته البصرية الفريدة</p>
+</header>
+<div class="links-grid">
+<article class="link-card fade-in stagger-1">
+<span class="card-type type-campaign">🚀 إطلاق منتج</span>
+<h3>قالب الإعلان الكبير</h3>
+<p>تصميم يركز على المنتج مع مساحة للصورة الرئيسية، زر إجراء واضح، وإحصائيات ثقة اجتماعية</p>
+<div class="card-stats">
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مباشرة</div>
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>كود جاهز</div>
+</div>
+</article>
+<article class="link-card fade-in stagger-2">
+<span class="card-type type-event">🎪 حدث موسمي</span>
+<h3>قالب العد التنازلي</h3>
+<p>مؤقت حيوي، ألوان احتفالية، قسم للضيوف، وتكامل مع تقويم جوجل</p>
+<div class="card-stats">
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مباشرة</div>
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>كود جاهز</div>
+</div>
+</article>
+<article class="link-card fade-in stagger-3">
+<span class="card-type type-product">💎 عرض حصري</span>
+<h3>قالب الندرة</h3>
+<p>شريط تقدم المخزون، مؤقت العرض، شارات "متبقي قليل"، وإثبات اجتماعي</p>
+<div class="card-stats">
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مباشرة</div>
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>كود جاهز</div>
+</div>
+</article>
+<article class="link-card fade-in stagger-4">
+<span class="card-type type-offer">🎁 عرض خاص</span>
+<h3>قالب الكوبون</h3>
+<p>كود خصم قابل للنسخ، زر "احصل على العرض"، شروط مختصرة، ومشاركة سهلة</p>
+<div class="card-stats">
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مباشرة</div>
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>كود جاهز</div>
+</div>
+</article>
+<article class="link-card fade-in stagger-1">
+<span class="card-type type-campaign">📈 حملة نمو</span>
+<h3>قالب المتابعين</h3>
+<p>إحصائيات نمو مرئية، شهادات عملاء، زر متابعة بارز، وقيمة مضافة واضحة</p>
+<div class="card-stats">
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مباشرة</div>
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>كود جاهز</div>
+</div>
+</article>
+<article class="link-card fade-in stagger-2">
+<span class="card-type type-event">🏆 مسابقة</span>
+<h3>قالب التفاعل</h3>
+<p>خطوات مشاركة بسيطة، جوائز مرئية، مؤقت النهاية، وقواعد مختصرة</p>
+<div class="card-stats">
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>معاينة مباشرة</div>
+<div class="stat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>كود جاهز</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="social" id="social" aria-labelledby="social-title">
+<div class="container">
+<header class="section-header">
+<span class="section-badge">منصات متعددة</span>
+<h2 id="social-title">واجهات <span>متكيفة</span> لكل منصة</h2>
+<p>نفس الحملة، مظهر محسّن لكل منصة — تويتر، انستغرام، لينكد إن، تيك توك. تصميم واحد يتكيف بذكاء</p>
+</header>
+<div class="social-grid">
+<article class="social-card fade-in stagger-1">
+<div class="platform-icon twitter-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div>
+<h3>تويتر (X)</h3>
+<p>بطاقات تويتر محسّنة، صور بنسبة 16:9، نصوص مختصرة 280 حرف، هاشتاق مخصص</p>
+<button class="btn-outline" onclick="copyTemplate('twitter')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ قالب تويتر</button>
+</article>
+<article class="social-card fade-in stagger-2">
+<div class="platform-icon instagram-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+<h3>انستغرام</h3>
+<p>منشورات مربعة 1:1، ستوريز 9:16، ريلز كوفر، نصوص طويلة في الكابشن، 30 هاشتاق</p>
+<button class="btn-outline" onclick="copyTemplate('instagram')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ قالب انستغرام</button>
+</article>
+<article class="social-card fade-in stagger-3">
+<div class="platform-icon linkedin-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+<h3>لينكد إن</h3>
+<p>مقالات احترافية، صور 1.91:1، نصوص طويلة، وسوم مهنية، زر "تواصل"</p>
+<button class="btn-outline" onclick="copyTemplate('linkedin')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ قالب لينكد إن</button>
+</article>
+<article class="social-card fade-in stagger-4">
+<div class="platform-icon tiktok-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-10 10c0 2.86 1.33 5.4 3.36 6.89L5 21l6.11-2.11A10 10 0 1 0 12 2z"/></svg></div>
+<h3>تيك توك</h3>
+<p>فيديو 9:16، كوفر جذاب، نص قصير مع هاشتاقات ترند، صوت مقترح، دعوة للتحدي</p>
+<button class="btn-outline" onclick="copyTemplate('tiktok')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>نسخ قالب تيك توك</button>
+</article>
+</div>
+</div>
+</section>
+</main>
+
+<footer role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<h3>تويتر<span>متعدد</span></h3>
+<p>أنشئ واجهات ترويجية فريدة لكل حساب تويتر تديره. تصاميم جريئة، ألوان حية، وكود نظيف جاهز للنشر الفوري.</p>
+<div class="social-links" aria-label="تابعنا">
+<a href="#" aria-label="تويتر"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+<a href="#" aria-label="جيت هب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="#" aria-label="لينكد إن"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+</div>
+</div>
+<nav class="footer-col" aria-label="روابط سريعة">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="style.html">الحملات الترويجية</a></li>
+<li><a href="media.html">معرض الوسائط</a></li>
+<li><a href="contact.html">تواصل معنا</a></li>
+</ul>
+</nav>
+<nav class="footer-col" aria-label="القوالب">
+<h4>القوالب</h4>
+<ul>
+<li><a href="#links">إطلاق منتج</a></li>
+<li><a href="#links">حدث موسمي</a></li>
+<li><a href="#links">عرض حصري</a></li>
+<li><a href="#links">كوبون خصم</a></li>
+<li><a href="#links">حملة نمو</a></li>
+<li><a href="#links">مسابقة</a></li>
+</ul>
+</nav>
+<nav class="footer-col" aria-label="المنصات">
+<h4>المنصات المدعومة</h4>
+<ul>
+<li><a href="#social">تويتر (X)</a></li>
+<li><a href="#social">انستغرام</a></li>
+<li><a href="#social">لينكد إن</a></li>
+<li><a href="#social">تيك توك</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 تويتر متعدد. جميع الحقوق محفوظة.</p>
+<p>مصمم للحملات الترويجية الجريئة 🚀</p>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+const open=navLinks.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open);
+menuBtn.innerHTML=open?'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>':'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);menuBtn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>';}));
+
+// Intersection Observer for fade-in
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+// Copy template function
+const templates={
+twitter:`🚀 حملة إطلاق منتج جديدة!
+
+✨ ميزات حصرية:
+▸ تصميم مبتكر
+▸ أداء فائق
+▸ دعم 24/7
+
+🎁 عرض إطلاق: خصم 50% لأول 100 عميل
+
+🔗 احصل عليه الآن: [رابطك]
+#إطلاق_منتج #جديد #عرض_خاص`,
+instagram:`🎉 حملة موسمية حصرية!
+
+✨ ميزات لا تُقاوم:
+▸ تصميم مبتكر
+▸ جودة فائقة
+▸دعم 24/7
+
+🎁 عرض موسمي: خصم 30% لفترة محدودة
+
+🔗 تسوق الآن: [رابطك]
+#موسمي #عرض_خاص #تسوق`,
+linkedin:`📈 حملة نمو احترافية!
+
+✨ قيمة مضافة لفريقك:
+▸ حلول مبتكرة
+▸ تكامل سلس
+▸ دعم مخصص
+
+🤝 تواصل معنا لشراكة استراتيجية
+
+🔗 احجز استشارة: [رابطك]
+#نمو_الأعمال #شراكات #ابتكار`,
+tiktok:`🎬 تحدي جديد على تيك توك!
+
+✨ انضم للحركة:
+▸ سهلة وممتعة
+▸ جوائز قيمة
+▸ انتشار واسع
+
+🎵 استخدم الصوت: [اسم الصوت]
+🏷️ هاشتاق: #تحدي_جديد
+
+🔗 شارك الآن: [رابطك]
+#تيك_توك #تحدي #ترند`
+};
+function copyTemplate(platform){
+const text=templates[platform];
+if(!text) return;
+navigator.clipboard.writeText(text).then(()=>{
+const toast=document.createElement('div');
+toast.textContent='تم نسخ قالب '+platform+' ✓';
+Object.assign(toast.style,{position:'fixed',bottom:'20px',left:'50%',transform:'translateX(-50%)',background:'var(--dark)',color:'#fff',padding:'12px 24px',borderRadius:'8px',boxShadow:'0 10px 30px rgba(0,0,0,0.2)',zIndex:9999,fontWeight:600});
+document.body.appendChild(toast);
+setTimeout(()=>{toast.style.opacity='0';toast.style.transition='opacity .3s';setTimeout(()=>toast.remove(),300);},2000);
+}).catch(()=>alert('فشل النسخ، يرجى المحاولة يدوياً'));
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#') return;const target=document.querySelector(id);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});target.focus({preventScroll:true});}});});
+
+// Initialize current year in footer if needed
+const yearEl=document.querySelector('footer p');
+if(yearEl) yearEl.textContent=yearEl.textContent.replace('2025',new Date().getFullYear());
+</script>
+</body>
+</html>
