@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أخلاقيات الأمن السيبراني - دليل الحماية من التصيد وسرقة التوكنز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0a0f14;--bg-elev:#111820;--card:#151d28;--border:#1e2a3a;
+--fg:#e8f0f8;--muted:#8ba4b8;--accent:#00ff88;--accent-dim:#00cc6a;
+--warn:#ffb800;--danger:#ff4757;--slate:#1a2533;--glow:rgba(0,255,136,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent-dim)}
+img{max-width:100%;height:auto;display:block}
+.container{width:min(92%,1200px);margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.8rem;border-radius:10px;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;border:none;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#00d47a);color:#051a0e;box-shadow:0 4px 20px var(--glow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 28px var(--glow);color:#051a0e}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,255,136,.05)}
+.section{padding:5rem 0}
+.section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:1rem;background:linear-gradient(135deg,var(--fg),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-sub{color:var(--muted);font-size:1.1rem;max-width:60ch;margin-bottom:3rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:all .3s}
+.card:hover{border-color:var(--accent);box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 0 1px var(--accent)}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;background:rgba(0,255,136,.1);border:1px solid var(--accent);border-radius:999px;font-size:.8rem;font-weight:700;color:var(--accent);margin-bottom:1rem}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,15,20,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;font-weight:900;font-size:1.3rem;color:var(--fg);text-decoration:none}
+.logo svg{width:36px;height:36px}
+.nav-links{display:none;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);font-weight:600;font-size:.95rem;transition:color .2s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.mobile-menu-btn{display:flex;background:none;border:none;color:var(--fg);font-size:1.5rem;cursor:pointer}
+@media(min-width:768px){.nav-links{display:flex}.mobile-menu-btn{display:none}}
+
+/* Hero */
+.hero{padding:10rem 0 6rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,255,136,.08),transparent),radial-gradient(circle at 80% 20%,rgba(0,255,136,.05),transparent);pointer-events:none}
+.hero-grid{display:grid;gap:3rem;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.2fr .8fr}}
+.hero-content{position:relative}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.2;margin-bottom:1.5rem}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:55ch;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-visual{position:relative}
+.security-shield{width:100%;max-width:400px;aspect-ratio:1;margin:0 auto;position:relative}
+.shield-svg{width:100%;height:100%;filter:drop-shadow(0 20px 60px var(--glow))}
+.pulse-ring{position:absolute;inset:-20px;border:2px solid var(--accent);border-radius:50%;opacity:0;animation:pulse 3s ease-out infinite}
+.pulse-ring:nth-child(2){animation-delay:1s}
+.pulse-ring:nth-child(3){animation-delay:2s}
+@keyframes pulse{0%{transform:scale(.8);opacity:.6}100%{transform:scale(1.2);opacity:0}}
+.floating-data{position:absolute;inset:0;pointer-events:none}
+.data-packet{position:absolute;width:8px;height:8px;background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent);animation:floatPacket 4s ease-in-out infinite}
+@keyframes floatPacket{0%,100%{transform:translate(0,0);opacity:.3}25%{transform:translate(30px,-20px);opacity:1}50%{transform:translate(-20px,30px);opacity:.5}75%{transform:translate(25px,25px);opacity:.8}}
+
+/* Checklist */
+.checklist{display:grid;gap:1rem}
+.check-item{display:flex;align-items:flex-start;gap:1rem;padding:1.2rem;background:var(--slate);border:1px solid var(--border);border-radius:12px;transition:all .3s;cursor:pointer}
+.check-item:hover{border-color:var(--accent);background:rgba(0,255,136,.03)}
+.check-item.completed{background:rgba(0,255,136,.08);border-color:var(--accent)}
+.check-icon{width:28px;height:28px;border:2px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.check-item.completed .check-icon{background:var(--accent);border-color:var(--accent);color:#051a0e}
+.check-text{flex:1}
+.check-title{font-weight:700;margin-bottom:.3rem}
+.check-desc{font-size:.9rem;color:var(--muted)}
+
+/* Data Flow Diagram */
+.flow-diagram{display:flex;flex-direction:column;gap:1.5rem}
+.flow-step{display:flex;gap:1rem;padding:1.5rem;background:var(--slate);border:1px solid var(--border);border-radius:12px;position:relative}
+.flow-step::before{content:attr(data-step);position:absolute;left:1.5rem;top:50%;transform:translateY(-50%);width:36px;height:36px;background:var(--accent);color:#051a0e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.9rem;z-index:1}
+.flow-step:nth-child(odd)::after{content:'';position:absolute;left:31px;bottom:-1.5rem;width:2px;height:1.5rem;background:linear-gradient(var(--accent),transparent);z-index:0}
+.flow-icon{width:56px;height:56px;background:rgba(0,255,136,.1);border:1px solid var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:1.5rem}
+.flow-content{flex:1;padding-top:.5rem}
+.flow-title{font-weight:700;font-size:1.1rem;margin-bottom:.5rem}
+.flow-desc{color:var(--muted);font-size:.95rem}
+.flow-arrow{display:none}
+@media(min-width:600px){
+.flow-diagram{flex-direction:row;flex-wrap:wrap;align-items:stretch}
+.flow-step{flex:1;min-width:280px;flex-direction:column;align-items:center;text-align:center;padding:2rem 1.5rem}
+.flow-step::before{left:auto;right:auto;top:-18px}
+.flow-step::after{display:none}
+.flow-arrow{display:block;width:40px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);margin:0 1rem;align-self:center}
+.flow-icon{margin:0 0 1rem}
+}
+
+/* Resource Cards */
+.resource-grid{display:grid;gap:1.5rem}
+@media(min-width:600px){.resource-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.resource-grid{grid-template-columns:repeat(3,1fr)}}
+.resource-card{display:flex;flex-direction:column}
+.resource-icon{width:48px;height:48px;background:rgba(0,255,136,.1);border:1px solid var(--accent);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.resource-card h3{font-size:1.1rem;margin-bottom:.5rem}
+.resource-card p{color:var(--muted);font-size:.95rem;margin-bottom:1.5rem;flex:1}
+.resource-link{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.9rem;color:var(--accent)}
+.resource-link svg{transition:transform .2s}
+.resource-link:hover svg{transform:translateX(-4px)}
+
+/* Token Management */
+.token-grid{display:grid;gap:1.5rem}
+@media(min-width:700px){.token-grid{grid-template-columns:repeat(2,1fr)}}
+.token-card{border-left:4px solid var(--accent)}
+.token-card.warning{border-color:var(--warn)}
+.token-card.danger{border-color:var(--danger)}
+.token-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.token-tag{font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+.token-tag.best{background:rgba(0,255,136,.2);color:var(--accent)}
+.token-tag.caution{background:rgba(255,184,0,.2);color:var(--warn)}
+.token-tag.critical{background:rgba(255,71,87,.2);color:var(--danger)}
+.token-card code{display:block;background:#081018;border:1px solid var(--border);border-radius:8px;padding:1rem;font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--accent);overflow-x:auto;margin-top:1rem;line-height:1.6}
+
+/* Footer */
+footer{background:var(--bg-elev);border-top:1px solid var(--border);padding:3rem 0 2rem;margin-top:auto}
+.footer-grid{display:grid;gap:2rem;text-align:center}
+@media(min-width:768px){.footer-grid{grid-template-columns:2fr 1fr 1fr;text-align:right}}
+.footer-brand p{color:var(--muted);margin-top:1rem;max-width:300px}
+.footer-links h4,.footer-resources h4{font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--accent)}
+.footer-links ul,.footer-resources ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-links a,.footer-resources a{color:var(--muted);font-size:.9rem;transition:color .2s}
+.footer-links a:hover,.footer-resources a:hover{color:var(--accent)}
+.footer-bottom{margin-top:2rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:.5rem;align-items:center;color:var(--muted);font-size:.85rem}
+.footer-bottom a{color:var(--accent)}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:all .6s ease-out}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}.stagger-5{transition-delay:.5s}
+
+/* Mobile Menu */
+.mobile-menu{position:fixed;top:72px;right:0;left:0;background:var(--bg-elev);border-bottom:1px solid var(--border);padding:2rem;display:none;flex-direction:column;gap:1.5rem;z-index:99}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;text-align:center;font-weight:700}
+
+/* Reduced Motion */
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.pulse-ring,.data-packet{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<nav class="container" role="navigation" aria-label="التنقل الرئيسي">
+<a href="index.html" class="logo" aria-label="الصفحة الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+أمن سيبراني
+</a>
+<ul class="nav-links" role="menubar">
+<li role="none"><a href="index.html" class="active" role="menuitem">الرئيسية</a></li>
+<li role="none"><a href="security.html" role="menuitem">دليل الأمان</a></li>
+</ul>
+<button class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="فتح القائمة" onclick="toggleMenu()">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="قائمة الجوال">
+<a href="index.html" onclick="closeMenu()">الرئيسية</a>
+<a href="security.html" onclick="closeMenu()">دليل الأمان</a>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="container">
+<div class="hero-grid">
+<div class="hero-content fade-up">
+<span class="badge">دليل تعليمي لأخلاقيات الأمن السيبراني</span>
+<h1 id="hero-title">فهم <span>آليات التهديد</span> لبناء دفاعات لا تُقهر</h1>
+<p>منهج علمي يشرح كيف تعمل هجمات التصيد وسرقة التوكنز - ليس لتنفيذها، بل لإحباطها. المعرفة هي خط الدفاع الأول.</p>
+<div class="hero-actions">
+<a href="#ethics" class="btn btn-primary">بدء التعلم <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="security.html" class="btn btn-ghost">الدليل العملي <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+</div>
+</div>
+<div class="hero-visual fade-up stagger-1">
+<div class="security-shield" aria-hidden="true">
+<svg class="shield-svg" viewBox="0 0 200 200">
+<defs>
+<linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00ff88" stop-opacity=".2"/><stop offset="100%" stop-color="#00cc6a" stop-opacity=".05"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="4" result="col"/><feMerge><feMergeNode in="col"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M100 10 L190 45 V130 C190 170 100 195 100 195 C100 195 10 170 10 130 V45 Z" fill="url(#shieldGrad)" stroke="#00ff88" stroke-width="2" filter="url(#glow)"/>
+<circle cx="100" cy="100" r="45" fill="none" stroke="#00ff88" stroke-width="1.5" stroke-dasharray="8 4" opacity=".6"/>
+<circle cx="100" cy="100" r="30" fill="none" stroke="#00ff88" stroke-width="2" opacity=".8"/>
+<path d="M100 75 L90 90 L110 115" fill="none" stroke="#00ff88" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="pulse-ring"></div>
+<div class="pulse-ring"></div>
+<div class="pulse-ring"></div>
+<div class="floating-data" id="floatingData"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ethics" class="section" aria-labelledby="ethics-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="ethics-title" class="section-title">فهم أخلاقيات الأمن السيبراني</h2>
+<p class="section-sub">الأساس الأخلاقي والقانوني الذي يميز باحث الأمن عن المهاجم - خط فاصل يجب عدم تجاوزه أبداً</p>
+</div>
+<div class="card fade-up stagger-1">
+<h3 style="font-size:1.3rem;margin-bottom:1rem;color:var(--accent)">مبادئ الثلاثة الأساسية</h3>
+<div style="display:grid;gap:1.5rem">
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<h4 style="font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> التفويض الصريح</h4>
+<p style="color:var(--muted)">لا تختبر أبداً أنظمة لا تملك تصريحاً كتابياً رسمياً لاختبارها. برامج Bug Bounty والمنصات التدريبية هي البيئات الشرعية الوحيدة.</p>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<h4 style="font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> الإفصاح المسؤول</h4>
+<p style="color:var(--muted)">عند اكتشاف ثغرة، أبلغ الجهة المالكة أولاً عبر القنوات الرسمية. امنح وقتاً كافياً للإصلاح قبل أي نشر عام.</p>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<h4 style="font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg> تقليل الضرر</h4>
+<p style="color:var(--muted)">في الأبحاث، استخدم بيانات وهمية، بيئات معزولة، وتجنب أي تأثير على مستخدمين حقيقيين أو أنظمة إنتاجية.</p>
+</div>
+</div>
+</div>
+<div class="card fade-up stagger-2" style="margin-top:2rem">
+<h3 style="font-size:1.3rem;margin-bottom:1rem;color:var(--accent)">الإطار القانوني في المنطقة العربية</h3>
+<div style="display:grid;gap:1rem;color:var(--muted);font-size:.95rem">
+<p>• <strong>السعودية:</strong> نظام مكافحة جرائم المعلوماتية (مرسوم ملكي رقم م/17) - يعاقب على الدخول غير المصرح به بالسجن والغرامات</p>
+<p>• <strong>الإمارات:</strong> المرسوم بقانون اتحادي رقم 34 لسنة 2021 - جرائم تقنية المعلومات</p>
+<p>• <strong>مصر:</strong> قانون مكافحة جرائم تقنية المعلومات رقم 175 لسنة 2018</p>
+<p>• <strong>الدول الخليجية:</strong> اتفاقيات موحدة لمكافحة جرائم المعلومات عبر مجلس التعاون</p>
+</div>
+<p style="margin-top:1rem;padding:1rem;background:rgba(255,184,0,.1);border:1px solid var(--warn);border-radius:8px;color:var(--warn);font-size:.9rem"><strong>⚠ تنبيه:</strong> هذا المحتوى للأغراض التعليمية فقط. أي استخدام لأغراض غير مشروعة يعرضك للمساءلة القانونية الكاملة.</p>
+</div>
+</div>
+</section>
+
+<section id="phishing" class="section" style="background:var(--bg-elev)" aria-labelledby="phishing-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="phishing-title" class="section-title">تشريح هجمات التصيد وسرقة التوكنز</h2>
+<p class="section-sub">فهم آليات الهجوم خطوة بخطوة - للتعرف عليها وإحباطها قبل وقوع الضرر</p>
+</div>
+
+<div class="card fade-up stagger-1">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">دورة حياة هجوم التصيد (Phishing Kill Chain)</h3>
+<div class="flow-diagram" role="img" aria-label="مخطط تدفق مراحل هجوم التصيد">
+<div class="flow-step" data-step="1">
+<div class="flow-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+</div>
+<div class="flow-content">
+<h4 class="flow-title">الاستطلاع (Reconnaissance)</h4>
+<p class="flow-desc">جمع معلومات عن الهدف: الإيميلات، الهيكل التنظيمي، التقنيات المستخدمة، الحسابات على لينكد إن</p>
+</div>
+</div>
+<svg class="flow-arrow" viewBox="0 0 40 20" aria-hidden="true"><path d="M0 10 L35 10" stroke="var(--accent)" stroke-width="2" fill="none"/><polygon points="35,5 40,10 35,15" fill="var(--accent)"/></svg>
+<div class="flow-step" data-step="2">
+<div class="flow-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M22 9H18a2 2 0 0 0-2 2v7"/><path d="M12 17v-5"/></svg>
+</div>
+<div class="flow-content">
+<h4 class="flow-title">صنع الطعم (Weaponization)</h4>
+<p class="flow-desc">إنشاء صفحة مزورة مطابقة للأصل، تجهيز نطاق مشابه (typosquatting)، إعداد خادم استلام البيانات</p>
+</div>
+</div>
+<svg class="flow-arrow" viewBox="0 0 40 20" aria-hidden="true"><path d="M0 10 L35 10" stroke="var(--accent)" stroke-width="2" fill="none"/><polygon points="35,5 40,10 35,15" fill="var(--accent)"/></svg>
+<div class="flow-step" data-step="3">
+<div class="flow-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+</div>
+<div class="flow-content">
+<h4 class="flow-title">التوصيل (Delivery)</h4>
+<p class="flow-desc">إرسال عبر إيميل، SMS، واتساب، أو إعلانات مخادعة. يستخدم الهندسة الاجتماعية: إلحاح، خوف، فضول</p>
+</div>
+</div>
+<svg class="flow-arrow" viewBox="0 0 40 20" aria-hidden="true"><path d="M0 10 L35 10" stroke="var(--accent)" stroke-width="2" fill="none"/><polygon points="35,5 40,10 35,15" fill="var(--accent)"/></svg>
+<div class="flow-step" data-step="4">
+<div class="flow-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+</div>
+<div class="flow-content">
+<h4 class="flow-title">الاستغلال (Exploitation)</h4>
+<p class="flow-desc">الضحية تدخل بيانات الدخول + رمز 2FA. السكريبت يلتقط الجلسة كاملة (Cookies + Tokens) في ثوانٍ</p>
+</div>
+</div>
+<svg class="flow-arrow" viewBox="0 0 40 20" aria-hidden="true"><path d="M0 10 L35 10" stroke="var(--accent)" stroke-width="2" fill="none"/><polygon points="35,5 40,10 35,15" fill="var(--accent)"/></svg>
+<div class="flow-step" data-step="5">
+<div class="flow-icon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M15 9v6l4 2"/></svg>
+</div>
+<div class="flow-content">
+<h4 class="flow-title">ما بعد الاختراق</h4>
+<p class="flow-desc">استخدام التوكن المسروق للوصول للحساب، تعطيل 2FA، إضافة مفاتيح مرور جديدة، استخراج بيانات أخرى</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card fade-up stagger-2" style="margin-top:2rem">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">أنواع التوكنز المستهدفة وكيفية سرقتها</h3>
+<div style="display:grid;gap:1rem">
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+<span style="background:rgba(255,71,87,.2);color:var(--danger);padding:.2rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700">حرج</span>
+<h4 style="font-weight:700">Access Tokens / Bearer Tokens</h4>
+</div>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">مفاتيح الدخول للـ API. من يملكها = يملك الصلاحيات. تُسرق عبر XSS، Man-in-the-Middle، أو التصيد.</p>
+<code>Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+<span style="background:rgba(255,184,0,.2);color:var(--warn);padding:.2rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700">عالي</span>
+<h4 style="font-weight:700">Refresh Tokens</h4>
+</div>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">تستخدم لتجديد Access Tokens المنتهية. عمرها أطول (أيام/أسابيع). سرقة واحدة = وصول ممتد.</p>
+<code>POST /oauth/token {grant_type: "refresh_token", refresh_token: "..."}</code>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+<span style="background:rgba(255,184,0,.2);color:var(--warn);padding:.2rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700">عالي</span>
+<h4 style="font-weight:700">Session Cookies / JWT في الكوكيز</h4>
+</div>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">ملفات تعريف الارتباط التي تحفظ الجلسة. تُسرق عبر XSS، Session Hijacking، أو أدوات مثل "Cookie Editor".</p>
+<code>session_id=abc123; HttpOnly; Secure; SameSite=Strict</code>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:1rem">
+<span style="background:rgba(0,255,136,.2);color:var(--accent);padding:.2rem .6rem;border-radius:999px;font-size:.75rem;font-weight:700">معلوماتي</span>
+<h4 style="font-weight:700">ID Tokens (OpenID Connect)</h4>
+</div>
+<p style="color:var(--muted);font-size:.9rem;margin-bottom:1rem">تحتوي معلومات الهوية (sub, email, name). لا تمنح صلاحيات API مباشرة لكن تكشف هوية المستخدم.</p>
+<code>eyJhbGciOiJSUzI1NiIsImtpZCI6IjEyMyJ9.eyJzdWIiOiIxMjM0IiwibmFtZSI6IkpvaG4ifQ...</code>
+</div>
+</div>
+</div>
+
+<div class="card fade-up stagger-3" style="margin-top:2rem">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">تقنيات متقدمة يستخدمها المهاجمون (للتوعية فقط)</h3>
+<div style="display:grid;gap:1rem">
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border);border-left:4px solid var(--danger)">
+<h4 style="font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Adversary-in-the-Middle (AitM)</h4>
+<p style="color:var(--muted);font-size:.9rem">أدوات مثل Evilginx2، Modlishka تعمل كبروكسي شفاف. الضحية تدخل البيانات على النطاق الشرعي، والأداة تعيد توجيه الطلبات وتلتقط الجلسة كاملة متجاوزة 2FA.</p>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border);border-left:4px solid var(--warn)">
+<h4 style="font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> توكنز قابلة لإعادة الاستخدام (Token Replay)</h4>
+<p style="color:var(--muted);font-size:.9rem">إذا لم يتم ربط التوكن بجهاز/IP محدد (Token Binding)، يمكن إعادة استخدامه من أي مكان. معايير مثل DPoP و mTLS تعالج هذا.</p>
+</div>
+<div style="padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border);border-left:4px solid var(--accent)">
+<h4 style="font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> دفاع: Token Binding & DPoP</h4>
+<p style="color:var(--muted);font-size:.9rem">DPoP (Demonstrating Proof of Possession) يربط التوكن بمفتاح عام للعميل. حتى لو سُرق التوكن، لا يعمل بدون المفتاح الخاص. مدعوم في OAuth 2.1 الحديث.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="defense" class="section" aria-labelledby="defense-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="defense-title" class="section-title">استراتيجيات دفاعية لحماية الحسابات</h2>
+<p class="section-sub">قائمة تحقق تفاعلية وتدابير عملية لتحصين حساباتك ومنع سرقة التوكنز</p>
+</div>
+
+<div class="card fade-up stagger-1">
+<h3 style="font-size:1.3rem;margin-bottom:1rem;color:var(--accent)">قائمة تحقق أمنية تفاعلية</h3>
+<p style="color:var(--muted);margin-bottom:1.5rem">اضغط على كل عنصر عند تطبيقه. تقدمك محفوظ محلياً في متصفحك.</p>
+<div class="checklist" id="checklist" role="list" aria-label="قائمة تحقق أمنية">
+<div class="check-item" data-id="mfa" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">تفعيل MFA المقاوم للتصيد (FIDO2/WebAuthn)</div>
+<div class="check-desc">مفاتيح أمان فيزيائية (YubiKey) أو Passkeys. لا يمكن تصيدها عبر صفحات مزورة لأنها مرتبطة بنطاق الموقع الأصلي تشفيرياً.</div>
+</div>
+</div>
+<div class="check-item" data-id="password-manager" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">استخدام مدير كلمات مرور مع ملء تلقائي</div>
+<div class="check-desc">Bitwarden، 1Password، KeePassXC. الملء التلقائي لا يعمل على النطاقات المزورة، مما يحميك من إدخال كلمة المرور في مكان خاطئ.</div>
+</div>
+</div>
+<div class="check-item" data-id="passkeys" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">الترقية إلى Passkeys حيثما توفرت</div>
+<div class="check-desc">تستبدل كلمات المرور بمفاتيح تشفيرية مخزنة على جهازك. محمية بـ Biometrics أو PIN الجهاز. مدعومة من Google، Apple، Microsoft، GitHub.</div>
+</div>
+</div>
+<div class="check-item" data-id="session-review" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">مراجعة الجلسات النشطة أسبوعياً</div>
+<div class="check-desc">في إعدادات الأمان: "الجلسات النشطة" أو "أين سجلت الدخول". أجهز أي جلسة غير معروفة فوراً. فعّل "تسجيل الخروج من جميع الأجهزة" عند الشك.</div>
+</div>
+</div>
+<div class="check-item" data-id="app-passwords" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">إلغاء التطبيقات المرتبطة غير المستخدمة</div>
+<div class="check-desc">راجع "التطبيقات المتصلة" أو "OAuth Apps". احذف ما لا تستخدمه. كل تطبيق مرتبط = سطح هجوم إضافي بتوكن خاص به.</div>
+</div>
+</div>
+<div class="check-item" data-id="alerts" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">تفعيل تنبيهات تسجيل الدخول الجديدة</div>
+<div class="check-desc">إيميل/SMS عند تسجيل دخول من جهاز/موقع جديد. يمنحك نافذة زمنية ضيقة للتصرف قبل أن يثبت المهاجم أقدامه.</div>
+</div>
+</div>
+<div class="check-item" data-id="recovery" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">تأمين خيارات الاسترداد (Recovery)</div>
+<div class="check-desc">أضف إيميل استرداد ثانٍ، هاتف موثوق، رموز احتياطية مطبوعة ومحفوظة بأمان. بدونها، قد تفقد الحساب للأبد عند الاختراق.</div>
+</div>
+</div>
+<div class="check-item" data-id="phishing-awareness" role="listitem" tabindex="0">
+<div class="check-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+<div class="check-text">
+<div class="check-title">التدريب على كشف التصيد (Phishing Simulation)</div>
+<div class="check-desc">استخدم أدوات مثل GoPhish (للمنظمات) أو اختبر نفسك على phishingquiz.withgoogle.com. التدريب المستمر يقلل النقر على الروابط الخبيثة بـ 80%.</div>
+</div>
+</div>
+</div>
+<div style="margin-top:1.5rem;padding:1rem;background:var(--slate);border-radius:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+<div id="progressText" style="color:var(--muted)">المكتمل: 0 من 8</div>
+<button class="btn btn-primary" onclick="resetChecklist()" style="padding:.6rem 1.2rem;font-size:.9rem">إعادة التعيين</button>
+</div>
+</div>
+
+<div class="card fade-up stagger-2" style="margin-top:2rem">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">مصفوفة الدفاع: طبقات الحماية</h3>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:.9rem">
+<thead>
+<tr style="border-bottom:2px solid var(--border);text-align:right">
+<th style="padding:1rem;color:var(--accent);font-weight:700">الطبقة</th>
+<th style="padding:1rem;color:var(--accent);font-weight:700">التدابير</th>
+<th style="padding:1rem;color:var(--accent);font-weight:700">تهديدات تقللها</th>
+<th style="paddingth>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:1rem;color:var(--accent);font-weight:700">1. المصادقة</td>
+<td style="padding:1rem;color:var(--fg)">Passkeys, FIDO2, WebAuthn, MFA مقاوم للتصيد</td>
+<td style="padding:1rem;color:var(--muted)">تصيد كلمات المرور, Keylogging, Credential Stuffing</td>
+<td style="padding:1rem"><span style="background:rgba(0,255,136,.2);color:var(--accent);padding:.2rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700">عالية جداً</span></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:1rem;color:var(--warn);font-weight:700">2. الجلسة</td>
+<td style="padding:1rem;color:var(--fg)">Token Binding, DPoP, Short-lived tokens, Device fingerprinting</td>
+<td style="padding:1rem;color:var(--muted)">Token Theft, Session Hijacking, Replay Attacks</td>
+<td style="padding:1rem"><span style="background:rgba(255,184,0,.2);color:var(--warn);padding:.2rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700">عالية</span></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:1rem;color:var(--fg);font-weight:700">3. الشبكة</td>
+<td style="padding:1rem;color:var(--fg)">TLS 1.3, Certificate Pinning, DNS over HTTPS, VPN موثوق</td>
+<td style="padding:1rem;color:var(--muted)">MITM, DNS Spoofing, Traffic Interception</td>
+<td style="padding:1rem"><span style="background:rgba(255,184,0,.2);color:var(--warn);padding:.2rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700">عالية</span></td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:1rem;color:var(--muted);font-weight:700">4. المراقبة</td>
+<td style="padding:1rem;color:var(--fg)">SIEM, UEBA, Alerts على تسجيل دخول جديدة, Geo-impossible detection</td>
+<td style="padding:1rem;color:var(--muted)">Account Takeover, Insider Threat, Lateral Movement</td>
+<td style="padding:1rem"><span style="background:rgba(0,255,136,.2);color:var(--accent);padding:.2rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700">متوسطة-عالية</span></td>
+</tr>
+<tr>
+<td style="padding:1rem;color:var(--danger);font-weight:700">5. الاستجابة</td>
+<td style="padding:1rem;color:var(--fg)">إلغاء الجلسة الفوري, تدوير التوكنز, تحقيق جنائي, إبلاغ السلطات</td>
+<td style="padding:1rem;color:var(--muted)">تثبيت المهاجم, استخراج بيانات, هجمات لاحقة</td>
+<td style="padding:1rem"><span style="background:rgba(255,71,87,.2);color:var(--danger);padding:.2rem .6rem;border-radius:999px;font-size:.7rem;font-weight:700">حرجة</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section id="privacy" class="section" style="background:var(--bg-elev)" aria-labelledby="privacy-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="privacy-title" class="section-title">خصوصية IP وآليات الحماية</h2>
+<p class="section-sub">كيف يُكشف عنوان IP، وما الذي يكشفه عنك، وأدوات إخفاء الهوية بفعالية</p>
+</div>
+
+<div class="card fade-up stagger-1">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">ما يكشفه عنوان IP عنك</h3>
+<div style="display:grid;gap:1rem">
+<div style="display:flex;gap:1rem;padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="width:48px;height:48px;background:rgba(255,71,87,.2);border:1px solid var(--danger);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+</div>
+<div>
+<h4 style="font-weight:700;margin-bottom:.3rem">الموقع الجغرافي التقريبي</h4>
+<p style="color:var(--muted);font-size:.9rem">الدولة، المدينة، أحياناً الحي. دقة تصل لـ 10-50 كم في IPv4، أدق في IPv6.</p>
+</div>
+</div>
+<div style="display:flex;gap:1rem;padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="width:48px;height:48px;background:rgba(255,184,0,.2);border:1px solid var(--warn);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+</div>
+<div>
+<h4 style="font-weight:700;margin-bottom:.3rem">مزود الخدمة (ISP) والمؤسسة</h4>
+<p style="color:var(--muted);font-size:.9rem">اسم الشركة المزودة، نوع الاتصال (سكني، تجاري، مركز بيانات، جوال).</p>
+</div>
+</div>
+<div style="display:flex;gap:1rem;padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="width:48px;height:48px;background:rgba(0,255,136,.2);border:1px solid var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+</div>
+<div>
+<h4 style="font-weight:700;margin-bottom:.3rem">بصمة الشبكة والسلوك</h4>
+<p style="color:var(--muted);font-size:.9rem">توقيت النشاط، تكرار الطلبات، بروتوكولات مستخدمة. يربط بين حساباتك عبر الارتباط السلوكي.</p>
+</div>
+</div>
+<div style="display:flex;gap:1rem;padding:1.5rem;background:var(--slate);border-radius:12px;border:1px solid var(--border)">
+<div style="width:48px;height:48px;background:rgba(0,255,136,.2);border:1px solid var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" aria-hidden="true"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20"/></svg>
+</div>
+<div>
+<h4 style="font-weight:700;margin-bottom:.3rem">الثغرات: WebRTC، DNS Leaks، IPv6</h4>
+<p style="color:var(--muted);font-size:.9rem">حتى مع VPN، قد يكشف WebRTC الـ IP الحقيقي. تسرب DNS يكشف المواقع التي تزورها لـ ISP.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card fade-up stagger-2" style="margin-top:2rem">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">أدوات وتقنيات إخفاء IP - مقارنة عملية</h3>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;font-size:.85rem">
+<thead>
+<tr style="border-bottom:2px solid var(--border);text-align:right">
+<th style="padding:.8rem;color:var(--accent);font-weight:700">الأداة</th>
+<th style="padding:.8rem;color:var(--accent);font-weight:700">إخفاء IP</th>
+<th style="padding:.8rem;color:var(--accent);font-weight:700">تشفير المرور</th>
+<th style="padding:.8rem;color:var(--accent);font-weight:700">السرعة</th>
+<th style="padding:.8rem;color:var(--accent);font-weight:700">حماية DNS</th>
+<th style="padding:.8rem;color:var(--accent);font-weight:700">مخاطر/قيود</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:.8rem;font-weight:700;color:var(--fg)">VPN تجاري موثوق (Mullvad, IVPN, Proton)</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ كامل</strong></td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ كامل</strong></td>
+<td style="padding:.8rem">عالية</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ مشمول</strong></td>
+<td style="padding:.8rem;color:var(--muted);font-size:.8rem">يتطلب ثقة بالمزود، قد يحتفظ بسجلات، حجب في بعض الدول</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:.8rem;font-weight:700;color:var(--fg)">Tor Browser</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ كامل (3 حواجز)</strong></td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ مشفر</strong></td>
+<td style="padding:.8rem;color:var(--warn)">بطيئة جداً</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ مشمول</strong></td>
+<td style="padding:.8rem;color:var(--muted);font-size:.8rem">حجب واسع، بطء شديد، عقد خروج مراقبة، لا للبنوك/التسوق</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:.8rem;font-weight:700;color:var(--fg)">Proxy (SOCKS5/HTTP)</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ IP فقط</strong></td>
+<td style="padding:.8rem;color:var(--danger)"><strong>✗ لا</strong></td>
+<td style="padding:.8rem">متوسطة</td>
+<td style="padding:.8rem;color:var(--danger)"><strong>✗ لا</strong></td>
+<td style="padding:.8rem;color:var(--muted);font-size:.8rem">مرور مكشوف، لا يحمي من MITM، تسرب DNS شائع</td>
+</tr>
+<tr style="border-bottom:1px solid var(--border)">
+<td style="padding:.8rem;font-weight:700;color:var(--fg)">iCloud Private Relay (Apple)</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ في Safari</strong></td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ مشفر</strong></td>
+<td style="padding:.8rem">جيدة</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ مشمول</strong></td>
+<td style="padding:.8rem;color:var(--muted);font-size:.8rem"> Safari فقط، لا يخفي من Apple، غير متاح في بعض الدول</td>
+</tr>
+<tr>
+<td style="padding:.8rem;font-weight:700;color:var(--fg)">VPN ذاتي الاستضافة (VPS + WireGuard)</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ كامل</strong></td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ كامل</strong></td>
+<td style="padding:.8rem">عالية جداً</td>
+<td style="padding:.8rem;color:var(--accent)"><strong>✓ تتحكم به</strong></td>
+<td style="padding:.8rem;color:var(--muted);font-size:.8rem">IP ثابت = قابل للارتباط بهويتك، يتطلب خبرة تقنية، صيانة</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card fade-up stagger-3" style="margin-top:2rem">
+<h3 style="font-size:1.3rem;margin-bottom:1.5rem;color:var(--accent)">اختبار تسرب IP و DNS - تحقق بنفسك</h3>
+<p style="color:var(--muted);margin-bottom:1.5rem">بعد تفعيل أداة الحماية، زر هذه المواقع للتحقق من عدم وجود تسرب:</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem">
+<a href="https://dnsleaktest.com" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:.7rem 1.2rem">DNS Leak Test</a>
+<a href="https://browserleaks.com/ip" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:.7rem 1.2rem">BrowserLeaks IP</a>
+<a href="https://ipleak.net" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:.7rem 1.2rem">IPLeak.net</a>
+<a href="https://dnscheck.tools" target="_blank" rel="noopener" class="btn btn-ghost" style="padding:.7rem 1.2rem">DNS Check</a>
+</div>
+<div style="margin-top:1.5rem;padding:1rem;background:rgba(0,255,136,.1);border:1px solid var(--accent);border-radius:10px">
+<p style="color:var(--accent);font-weight:700;margin-bottom:.5rem">✅ قائمة تحقق سريعة للحماية:</p>
+<ul style="color:var(--muted);font-size:.9rem;display:grid;gap:.4rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<li>• IP المعروض ≠ IP الحقيقي</li>
+<li>• DNS Servers ≠ ISP DNS</li>
+<li>• لا WebRTC Leak (اختبر في browserleaks.com/webrtc)</li>
+<li>• IPv6 معطل أو محمي</li>
+<li>• Kill Switch مفعل في VPN</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="resources" class="section" aria-labelledby="resources-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="resources-title" class="section-title">مراجع تعليمية موثوقة ومسارات تعلم</h2>
+<p class="section-sub">مصادر معتمدة عالمياً لبناء خبرة في الأمن الدفاعي والأخلاقي</p>
+</div>
+
+<div class="resource-grid">
+<article class="resource-card card fade-up stagger-1">
+<div class="resource-icon" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+</div>
+<h3>OWASP Top 10 & Cheat Sheets</h3>
+<p>المرجع الأساسي لثغرات تطبيقات الويب. أوراق غش عملية لكل ثغرة: prevention, detection, code examples.</p>
+<a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener" class="resource-link">زيارة OWASP <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</article>
+
+<article class="resource-card card fade-up stagger-2">
+<div class="resource-icon" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+</div>
+<h3>MITRE ATT&CK Framework</h3>
+<p>مصفوفة تكتيكات وتقنيات المهاجمين. لكل تقنية: وصف، أمثلة، تخفيف (Mitigation)، كشف (Detection).</p>
+<a href="https://attack.mitre.org/" target="_blank" rel="noopener" class="resource-link">استكشاف ATT&CK <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</article>
+
+<article class="resource-card card fade-up stagger-3">
+<div class="resource-icon" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+</div>
+<h3>PortSwigger Web Security Academy</h3>
+<p>مختبرات تفاعلية مجانية لتعلم ثغرات الويب عملياً: SQLi, XSS, CSRF, Auth bypass, وغيرها.</p>
+<a href="https://portswigger.net/web-security" target="_blank" rel="noopener" class="resource-link">بدء المختبرات <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</article>
+
+<article class="resource-card card fade-up stagger-4">
+<div class="resource-icon" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M9 12l2 2 4-4"/></svg>
+</div>
+<h3>NIST Cybersecurity Framework (CSF 2.0)</h3>
+<p>إطار عمل رسمي أمريكي لإدارة مخاطر الأمن: Identify, Protect, Detect, Respond, Recover. قابل للتطبيق عالمياً.</p>
+<a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener" class="resource-link">قراءة الإطار <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</article>
+
+<article class="resource-card card fade-up stagger-5">
+<div class="resource-icon" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+</div>
+<h3>CERT Secure Coding Standards</h3>
+<p>معايير كتابة كود آمن لـ C, C++, Java, Android, Perl. منع الثغرات من المصدر.</p>
+<a href="https://wiki.sei.cmu.edu/confluence/display/seccode/SEI+CERT+Coding+Standards" target="_blank" rel="noopener" class="resource-link">معايير الترميز <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</article>
+
+<article class="resource-card card fade-up stagger-1">
+<div class="resource-icon" aria-hidden="true">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+</div>
+<h3>شهادات معتمدة للمسار الدفاعي</h3>
+<p><strong>مبتدئ:</strong> CompTIA Security+, (ISC)² CC<br><strong>متوسط:</strong> CEH (Ethical Hacking), CySA+, GSEC<br><strong>متقدم:</strong> OSCP, OSWE, CISSP, GCFA, GREM</p>
+<a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener" class="resource-link">بدء المسار <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" style="background:var(--bg-elev);text-align:center" aria-labelledby="cta-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="cta-title" class="section-title">جاهز لبناء دفاعات حقيقية؟</h2>
+<p class="section-sub" style="margin:0 auto 2rem">المعرفة بدون تطبيق = صفر حماية. ابدأ بتطبيق قائمة التحقق، ثم انتقل للدليل العملي</p>
+<div class="hero-actions" style="justify-content:center">
+<a href="#checklist" class="btn btn-primary">تطبيق قائمة التحقق الآن <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="security.html" class="btn btn-ghost">الدليل العملي الشامل <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="logo" style="margin-bottom:.5rem" aria-label="الصفحة الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+أمن سيبراني
+</a>
+<p>منصة تعليمية مخصصة لشرح آليات التهديدات السيبرانية وطرق الدفاع الأخلاقي. المعرفة قوة، والأخلاقيات بوصلة.</p>
+</div>
+<nav class="footer-links" aria-label="روابط سريعة">
+<h4>تنقل سريع</h4>
+<ul>
+<li><a href="#ethics">أخلاقيات الأمن</a></li>
+<li><a href="#phishing">تشريح الهجمات</a></li>
+<li><a href="#defense">استراتيجيات الدفاع</a></li>
+<li><a href="#privacy">حماية IP</a></li>
+<li><a href="#resources">مراجع موثوقة</a></li>
+</ul>
+</nav>
+<nav class="footer-resources" aria-label="موارد خارجية">
+<h4>موارد موثوقة</h4>
+<ul>
+<li><a href="https://owasp.org" target="_blank" rel="noopener">OWASP Foundation</a></li>
+<li><a href="https://attack.mitre.org" target="_blank" rel="noopener">MITRE ATT&CK</a></li>
+<li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy</a></li>
+<li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST CSF</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>© 2025 أمن سيبراني - محتوى تعليمي بحت. لا نتحمل مسؤولية أي استخدام غير مشروع.</p>
+<p><a href="mailto:security@example.com">تواصل معنا</a> · <a href="#">سياسة الخصوصية</a> · <a href="#">إخلاء مسؤولية</a></p>
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile Menu
+function toggleMenu(){const btn=document.querySelector('.mobile-menu-btn'),menu=document.getElementById('mobile-menu'),expanded=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',!expanded);menu.classList.toggle('open')}
+function closeMenu(){document.getElementById('mobile-menu').classList.remove('open');document.querySelector('.mobile-menu-btn').setAttribute('aria-expanded','false')}
+
+// Smooth Scroll for Anchor Links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#')return;const el=document.querySelector(id);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});closeMenu();el.focus({preventScroll:true})}})})
+
+// Intersection Observer for Animations
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -50px 0px'})
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el))
+
+// Floating Data Packets Animation
+const floatingContainer=document.getElementById('floatingData')
+if(floatingContainer){
+for(let i=0;i<12;i++){const p=document.createElement('div');p.className='data-packet';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=Math.random()*4+'s';p.style.animationDuration=3+Math.random()*2+'s';floatingContainer.appendChild(p)}}
+
+// Interactive Checklist
+const checklist=document.getElementById('checklist'),progressText=document.getElementById('progressText'),STORAGE_KEY='cyber_checklist_v1'
+let state=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')
+function updateProgress(){const total=checklist.querySelectorAll('.check-item').length,completed=checklist.querySelectorAll('.check-item.completed').length;progressText.textContent=`المكتمل: ${completed} من ${total}`;progressText.style.color=completed===total?'var(--accent)':'var(--muted)'}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function render(){checklist.querySelectorAll('.check-item').forEach(item=>{const id=item.dataset.id;if(state[id])item.classList.add('completed')});updateProgress()}
+checklist.addEventListener('click',e=>{const item=e.target.closest('.check-item');if(item){const id=item.dataset.id;item.classList.toggle('completed');state[id]=item.classList.contains('completed');saveState();updateProgress()}})
+checklist.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const item=e.target.closest('.check-item');if(item){e.preventDefault();item.click()}}})
+function resetChecklist(){if(confirm('إعادة تعيين جميع عناصر قائمة التحقق؟')){state={};saveState();render()}}
+render()
+
+// Active Nav Highlight on Scroll
+const sections=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('.nav-links a, .mobile-menu a')
+window.addEventListener('scroll',()=>{let current='';sections.forEach(s=>{const rect=s.getBoundingClientRect();if(rect.top<=100&&rect.bottom>=100)current=s.id});navLinks.forEach(l=>{l.classList.toggle('active',l.getAttribute('href')==='#'+current||(current===''&&l.getAttribute('href')==='index.html'))})}, {passive:true})
+
+// Reduced Motion Respect
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.pulse-ring, .data-packet').forEach(el=>el.style.animation='none')}
+
+// Keyboard Navigation for Mobile Menu
+document.querySelector('.mobile-menu-btn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleMenu()}})
+</script>
+</body>
+</html>
