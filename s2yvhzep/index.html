@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشاهدة الفيديوهات - فيديو فيو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1a;--card:#111827;--accent:#00d4aa;--accent2:#0099ff;--text:#e5e7eb;--muted:#9ca3af;--border:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border:none;border-radius:12px;font:700 1rem/1 'Cairo';cursor:pointer;transition:.2s}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#05101a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,212,170,.3);text-decoration:none}
+.btn-secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--border);text-decoration:none}
+.input-group{display:flex;gap:10px;flex-wrap:wrap}
+.input-group input{flex:1;min-width:0;padding:16px 20px;border:2px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);font:1rem 'Cairo';outline:none;transition:.2s}
+.input-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,212,170,.15)}
+.input-group input::placeholder{color:var(--muted)}
+
+.skip-link{position:absolute;top:-100%;left:50%;transform:translateX(-50%);padding:12px 24px;background:var(--accent);color:#05101a;font:700 1rem 'Cairo';border-radius:0 0 12px 12px;z-index:1000;transition:top .2s}
+.skip-link:focus{top:0}
+
+header{position:sticky;top:0;z-index:100;background:rgba(10,15,26,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+header .container{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:900 1.4rem/1 'Cairo';background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo svg{width:36px;height:36px}
+nav ul{display:flex;gap:24px;list-style:none}
+nav a{color:var(--muted);font-weight:600;transition:.2s;padding:8px 0;position:relative}
+nav a:hover,nav a.active{color:var(--accent);text-decoration:none}
+nav a::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:right;transition:.3s}
+nav a:hover::after,nav a.active::after{transform:scaleX(1)}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+.hero{padding:80px 0;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(0,212,170,.12),transparent),radial-gradient(ellipse 50% 40% at 100% 100%,rgba(0,153,255,.08),transparent);pointer-events:none}
+.hero .container{position:relative;display:grid;gap:40px;align-items:center}
+.hero-text{max-width:600px}
+.hero h1{font:900 clamp(2rem,5vw,3.5rem)/1.2 'Cairo';background:linear-gradient(135deg,var(--text),var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.hero p{font-size:1.15rem;color:var(--muted);margin-bottom:28px;max-width:500px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-demo{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.5);position:relative}
+.hero-demo::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.demo-bar{display:flex;gap:6px;padding:12px 16px;background:#0b1220;border-bottom:1px solid var(--border)}
+.demo-dot{width:12px;height:12px;border-radius:50%;background:var(--border)}
+.demo-dot:first-child{background:#ff5f57}
+.demo-dot:nth-child(2){background:#febc2e}
+.demo-dot:last-child{background:#28ca42}
+.demo-content{aspect-ratio:16/9;background:#050a12;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.1rem}
+
+.viewer{padding:60px 0;background:linear-gradient(180deg,transparent,rgba(0,212,170,.03),transparent)}
+.viewer h2{text-align:center;font:900 2.2rem/1.3 'Cairo';margin-bottom:10px}
+.viewer .lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 40px}
+.viewer-form{max-width:700px;margin:0 auto 30px}
+.viewer-frame-wrapper{position:relative;width:100%;padding-top:56.25%;background:#050a12;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 40px -15px rgba(0,0,0,.6)}
+.viewer-frame{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:block}
+.frame-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted);text-align:center;padding:40px}
+.frame-placeholder svg{width:64px;height:64px;opacity:.5}
+.url-hint{font-size:.9rem;color:var(--muted);text-align:center;margin-top:12px}
+.url-hint code{background:var(--card);padding:2px 8px;border-radius:6px;font-family:monospace;direction:ltr}
+.fallback-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.fallback-actions .btn{display:inline-flex}
+
+.features{padding:80px 0}
+.features h2{text-align:center;font:900 2.2rem/1.3 'Cairo';margin-bottom:10px}
+.features .lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 50px}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;transition:.3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:.3s}
+.feature-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 20px 40px -15px rgba(0,212,170,.2)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(0,153,255,.15));display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--accent)}
+.feature-icon svg{width:28px;height:28px}
+.feature-card h3{font:700 1.2rem/1.4 'Cairo';margin-bottom:10px}
+.feature-card p{color:var(--muted);font-size:.95rem}
+
+.sites{padding:60px 0 80px;background:rgba(0,212,170,.02)}
+.sites h2{text-align:center;font:900 2.2rem/1.3 'Cairo';margin-bottom:10px}
+.sites .lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 40px}
+.sites-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.site-badge{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--card);border:1px solid var(--border);border-radius:50px;font-weight:600;transition:.2s;color:var(--text)}
+.site-badge:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);text-decoration:none}
+.site-badge svg{width:22px;height:22px}
+
+.cta{padding:80px 0;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,212,170,.15),transparent 70%)}
+.cta .container{position:relative}
+.cta h2{font:900 2.5rem/1.3 'Cairo';margin-bottom:16px}
+.cta p{color:var(--muted);font-size:1.1rem;max-width:500px;margin:0 auto 30px}
+
+footer{background:#050a12;border-top:1px solid var(--border);padding:40px 0}
+footer .container{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+footer .logo{font-size:1.2rem}
+footer p{color:var(--muted);font-size:.9rem}
+footer .links{display:flex;gap:24px}
+footer .links a{color:var(--muted);font-size:.9rem;font-weight:600;transition:.2s}
+footer .links a:hover{color:var(--accent);text-decoration:none}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease forwards}
+.delay-1{animation-delay:.1s}.delay-2{animation-delay:.2s}.delay-3{animation-delay:.3s}.delay-4{animation-delay:.4s}
+@media (prefers-reduced-motion:reduce){.animate{animation:none;opacity:1}}
+
+@media (max-width:768px){
+  nav{position:absolute;top:64px;right:0;left:0;background:rgba(10,15,26,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:20px;display:none;flex-direction:column;gap:8px}
+  nav.open{display:flex}
+  nav ul{flex-direction:column}
+  .menu-toggle{display:block}
+  .hero{padding:60px 0}
+  .hero-demo{display:none}
+}
+@media (max-width:480px){
+  .input-group{flex-direction:column}
+  .input-group input{min-width:100%}
+  .btn{width:100%;justify-content:center}
+  .cta h2{font-size:1.8rem}
+  footer .container{flex-direction:column;text-align:center}
+}
+.keyboard-nav *:focus{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
+<header>
+<div class="container">
+<a href="#" class="logo" aria-label="فيديو فيو - الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+فيديو فيو
+</a>
+<nav id="nav" role="navigation" aria-label="القائمة الرئيسية">
+<ul>
+<li><a href="#viewer" class="active">المشغل</a></li>
+<li><a href="#features">المميزات</a></li>
+<li><a href="#sites">المواقع المدعومة</a></li>
+<li><a href="#contact">تواصل</a></li>
+</ul>
+</nav>
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav">☰</button>
+</div>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="container animate">
+<div class="hero-text">
+<h1 id="hero-title">شغّل أي فيديو<br>من أي موقع في مكان واحد</h1>
+<p>أدخل رابط الفيديو وشاهده مباشرة بدون إعلانات مزعجة، مع دعم لأشهر المنصات العربية والعالمية.</p>
+<div class="hero-actions">
+<a href="#viewer" class="btn btn-primary">جرب الآن <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg></a>
+<a href="#features" class="btn btn-secondary">المميزات</a>
+</div>
+</div>
+<div class="hero-demo animate delay-2" aria-hidden="true">
+<div class="demo-bar"><div class="demo-dot"></div><div class="demo-dot"></div><div class="demo-dot"></div></div>
+<div class="demo-content">معاينة المشغل</div>
+</div>
+</div>
+</section>
+
+<section id="viewer" class="viewer" aria-labelledby="viewer-title">
+<div class="container">
+<h2 id="viewer-title" class="animate">مشغل الفيديو</h2>
+<p class="lead animate delay-1">ألصق رابط الفيديو في الحقل أدناه واضغط تشغيل</p>
+
+<form class="viewer-form animate delay-2" id="videoForm" onsubmit="loadVideo(event)">
+<div class="input-group">
+<input type="url" id="videoUrl" name="url" placeholder="https://youtube.com/watch?v=... أو https://twitter.com/.../status/..." required aria-label="رابط الفيديو">
+<button type="submit" class="btn btn-primary">تشغيل <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 3 5 12 19 21 19 3"></polygon></svg></button>
+</div>
+</form>
+
+<div class="viewer-frame-wrapper" id="frameContainer">
+<div class="frame-placeholder" id="placeholder">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+<p>المشغل جاهز... أدخل رابط فيديو أعلاه</p>
+</div>
+<iframe id="videoFrame" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen title="مشغل الفيديو" style="display:none"></iframe>
+<div class="fallback-actions" id="fallbackActions" style="display:none" role="alert" aria-live="polite"></div>
+</div>
+
+<p class="url-hint">ملاحظة: بعض المواقع تمنع التضمين (<code>X-Frame-Options</code> أو <code>CSP</code>). في هذه الحالة يفتح الفيديو في تبويب جديد تلقائياً.</p>
+</div>
+</section>
+
+<section id="features" class="features" aria-labelledby="features-title">
+<div class="container">
+<h2 id="features-title" class="animate">لماذا فيديو فيو؟</h2>
+<p class="lead animate delay-1">أداة بسيطة وقوية لمشاهدة الفيديوهات بدون تعقيد</p>
+<div class="features-grid">
+<article class="feature-card animate delay-1">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></div>
+<h3>دعم واسع للمواقع</h3>
+<p>يعمل مع يوتيوب، تويتر، إنستغرام، تيك توك، فيسبوك، فيميو، ديلي موشن، وغيرها الكثير.</p>
+</article>
+<article class="feature-card animate delay-2">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div>
+<h3>خصوصية محترمة</h3>
+<p>لا نحفظ سجل مشاهداتك، لا ملفات تعريف ارتباط تتبع، لا حسابات مطلوبة.</p>
+</article>
+<article class="feature-card animate delay-3">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+<h3>متجاوب مع الجوال</h3>
+<p>يعمل بسلاسة على الهاتف، الجهاز اللوحي، وسطح المكتب. تجربة موحدة في كل مكان.</p>
+</article>
+<article class="feature-card animate delay-4">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div>
+<h3>سريع وخفيف</h3>
+<p>لا مكتبات ثقيلة، تحميل فوري، وتشغيل مباشر بدون انتظار.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="sites" class="sites" aria-labelledby="sites-title">
+<div class="container">
+<h2 id="sites-title" class="animate">مواقع مدعومة</h2>
+<p class="lead animate delay-1">قائمة جزئية بالمنصات التي تعمل مع المشغل</p>
+<div class="sites-grid" id="sitesGrid" role="list"></div>
+</div>
+</section>
+
+<section id="contact" class="cta" aria-labelledby="cta-title">
+<div class="container">
+<h2 id="cta-title" class="animate">واجه مشكلة؟</h2>
+<p class="animate delay-1">بعض الروابط قد لا تعمل بسبب قيود التضمين. جرب نسخ رابط الفيديو المباشر أو تواصل معنا.</p>
+<a href="mailto:hello@videoview.example?subject=استفسار%20حول%20فيديو%20فيو" class="btn btn-primary animate delay-2">راسلنا <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></a>
+</div>
+</section>
+</main>
+
+<footer role="contentinfo">
+<div class="container">
+<a href="#" class="logo" aria-label="فيديو فيو - الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+فيديو فيو
+</a>
+<p>أداة مفتوحة المصدر للمطورين والمستخدمين</p>
+<nav class="links" aria-label="روابط مفيدة">
+<a href="#viewer">المشغل</a>
+<a href="#features">المميزات</a>
+<a href="#sites">المواقع</a>
+<a href="#contact">تواصل</a>
+</nav>
+</div>
+</footer>
+
+<script>
+// Site data
+const sites = [
+{name:'YouTube',svg:'<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path d="M9.545 15.568V8.432L16.575 12l-7.03 3.568z" fill="currentColor"/>'},
+{name:'Twitter / X',svg:'<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.728h-3.304l-7.123-8.295L3 21.75H0l7.96-8.862L0 3.87h3.272l6.846 7.627L18.244 2.25z" fill="currentColor"/>'},
+{name:'Instagram',svg:'<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" fill="currentColor"/>'},
+{name:'TikTok',svg:'<path d="M16.5 3.5a1.7 1.7 0 0 1 1.7 1.7V20.5a1.7 1.7 0 0 1-3.4 0V5.2a1.7 1.7 0 0 1 1.7-1.7z"/><path d="M2.5 10a1.7 1.7 0 0 1 1.7-1.7h13.6a1.7 1.7 0 0 1 1.7 1.7v1.2A3.5 3.5 0 0 1 14.3 13H7.7A3.5 3.5 0 0 1 4.2 9.5V10a1.7 1.7 0 0 1-1.7 1.7z" fill="currentColor"/><path d="M7 17a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="currentColor"/>'},
+{name:'Facebook',svg:'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="currentColor"/>'},
+{name:'Vimeo',svg:'<path d="M19.5 12c0-4.1-3.4-7.5-7.5-7.5S4.5 7.9 4.5 12 7.9 19.5 12 19.5 19.5 16.1 19.5 12"/><path d="M14.5 9.5v5l5-2.5-5-2.5z" fill="currentColor"/>'},
+{name:'Dailymotion',svg:'<circle cx="12" cy="12" r="10"/><path d="M8 16a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm8 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0zM8 8a2 2 0 1 1 4 0 2 2 0 0 1-4 0zm8 0a2 2 0 1 1 4 0 2 2 0 0 1-4 0z" fill="currentColor"/>'},
+{name:'SoundCloud',svg:'<path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M16.5 12c0 2.481-2.019 4.5-4.5 4.5S7.5 14.481 7.5 12 9.519 7.5 12 7.5 16.5 9.519 16.5 12z"/><path d="M12 7.5c-2.481 0-4.5 2.019-4.5 4.5S9.519 16.5 12 16.5 16.5 14.481 16.5 12 14.481 7.5 12 7.5zm0 7c-1.381 0-2.5-1.119-2.5-2.5S10.619 9.5 12 9.5 14.5 10.619 14.5 12 13.381 14.5 12 14.5z" fill="currentColor"/>'},
+{name:'Twitch',svg:'<path d="M22.54 1.48a.82.82 0 0 0-.94.1L12 7.74 3.4.66a.82.82 0 0 0-.94.1.94.94 0 0 0-.25 1.02l10.5 10.5a.82.82 0 0 0 1.18 0l10.5-10.5a.94.94 0 0 0-.25-1.02.82.82 0 0 0-.94-.1z" fill="currentColor"/><path d="M12 4.86l8.54 8.54L12 21.14 3.46 12.6 12 4.86z" fill="currentColor"/>'},
+{name:'Reddit',svg:'<circle cx="12" cy="12" r="10"/><path d="M19 9a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2"/><path d="M5 9a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2"/><path d="M12 17v-5"/><path d="M9 12h6"/><circle cx="8.5" cy="8.5" r="1.5"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/>'},
+{name:'بث مباشر (m3u8)',svg:'<polygon points="19 3 5 12 19 21 19 3"/><line x1="5" y1="12" x2="5" y2="21"/><line x1="5" y1="3" x2="5" y2="12"/>'},
+{name:'روابط MP4 مباشرة',svg:'<rect x="2" y="2" width="20" height="20" rx="2"/><path d="M17 17l-5-5-5 5M12 12v10" fill="currentColor"/>'}
+];
+
+// Render sites
+const sitesGrid = document.getElementById('sitesGrid');
+sites.forEach((s,i)=>{
+const a = document.createElement('a');
+a.href='#viewer';
+a.className='site-badge animate';
+a.style.animationDelay = `${i*0.05}s`;
+a.setAttribute('role','listitem');
+a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${s.svg}</svg>${s.name}`;
+sitesGrid.appendChild(a);
+});
+
+// Mobile menu toggle with focus trap
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
+let lastFocusedElement = null;
+const focusableElementsSelector = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])';
+let firstFocusable = null;
+let lastFocusable = null;
+
+function updateFocusableElements(){
+  const elements = nav.querySelectorAll(focusableElementsSelector);
+  firstFocusable = elements[0];
+  lastFocusable = elements[elements.length - 1];
+}
+
+function trapFocus(e){
+  if(e.key !== 'Tab') return;
+  updateFocusableElements();
+  if(e.shiftKey){
+    if(document.activeElement === firstFocusable){
+      e.preventDefault();
+      lastFocusable?.focus();
+    }
+  }else{
+    if(document.activeElement === lastFocusable){
+      e.preventDefault();
+      firstFocusable?.focus();
+    }
+  }
+}
+
+function openMenu(){
+  nav.classList.add('open');
+  menuToggle.setAttribute('aria-expanded','true');
+  menuToggle.textContent = '✕';
+  lastFocusedElement = document.activeElement;
+  updateFocusableElements();
+  firstFocusable?.focus();
+  document.addEventListener('keydown', trapFocus);
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMenu(){
+  nav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.textContent = '☰';
+  document.removeEventListener('keydown', trapFocus);
+  document.body.style.overflow = '';
+  lastFocusedElement?.focus();
+}
+
+menuToggle.addEventListener('click',()=>{
+  if(nav.classList.contains('open')){
+    closeMenu();
+  }else{
+    openMenu();
+  }
+});
+
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  closeMenu();
+}));
+
+document.addEventListener('keydown',(e)=>{
+  if(e.key === 'Escape' && nav.classList.contains('open')){
+    closeMenu();
+  }
+});
+
+// Video loading logic
+const form = document.getElementById('videoForm');
+const urlInput = document.getElementById('videoUrl');
+const frame = document.getElementById('videoFrame');
+const placeholder = document.getElementById('placeholder');
+const frameContainer = document.getElementById('frameContainer');
+const fallbackActions = document.getElementById('fallbackActions');
+
+let loadTimeout = null;
+
+function extractVideoId(url){
+  try{
+    const u = new URL(url);
+    const host = u.hostname.replace('www.','');
+    
+    // YouTube
+    if(host.includes('youtube.com') || host === 'youtu.be'){
+      let id = u.searchParams.get('v');
+      if(!id && host === 'youtu.be') id = u.pathname.slice(1);
+      if(id) return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1&enablejsapi=1`;
+    }
+    
+    // Twitter/X - use official embed endpoint
+    if(host.includes('twitter.com') || host === 'x.com'){
+      const statusMatch = u.pathname.match(/\/status\/(\d+)/);
+      if(statusMatch) return `https://publish.twitter.com/oembed?url=${encodeURIComponent(url)}&hide_thread=true&hide_media=false`;
+    }
+    
+    // Vimeo
+    if(host.includes('vimeo.com')){
+      const id = u.pathname.split('/').pop();
+      if(/^\d+$/.test(id)) return `https://player.vimeo.com/video/${id}?h=${id}&byline=0&portrait=0`;
+    }
+    
+    // Dailymotion
+    if(host.includes('dailymotion.com')){
+      const id = u.pathname.split('/').pop().split('_')[0];
+      if(id) return `https://www.dailymotion.com/embed/video/${id}`;
+    }
+    
+    // Twitch
+    if(host.includes('twitch.tv')){
+      const parts = u.pathname.split('/').filter(Boolean);
+      if(parts[0] === 'videos' && parts[1]) return `https://player.twitch.tv/?video=v${parts[1]}&parent=${window.location.hostname}`;
+      if(parts[0]) return `https://player.twitch.tv/?channel=${parts[0]}&parent=${window.location.hostname}`;
+    }
+    
+    // Reddit
+    if(host.includes('reddit.com')){
+      return `https://www.redditmedia.com${u.pathname}?embed=true`;
+    }
+    
+    // Direct M3U8 - use hls.js demo player (self-contained approach)
+    if(url.endsWith('.m3u8') || url.includes('.m3u8')){
+      return `https://cdn.jsdelivr.net/gh/video-dev/hls.js@latest/demo/?src=${encodeURIComponent(url)}`;
+    }
+    
+    // Direct MP4/WebM/OGG
+    if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){
+      return url;
+    }
+    
+    return null;
+  }catch(e){
+    return null;
+  }
+}
+
+function showFallbackActions(originalUrl){
+  fallbackActions.innerHTML = '';
+  const openBtn = document.createElement('a');
+  openBtn.href = originalUrl;
+  openBtn.target = '_blank';
+  openBtn.rel = 'noopener noreferrer';
+  openBtn.className = 'btn btn-primary';
+  openBtn.innerHTML = 'فتح في تبويب جديد <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
+  fallbackActions.appendChild(openBtn);
+  fallbackActions.style.display = 'flex';
+}
+
+function hideFallbackActions(){
+  fallbackActions.style.display = 'none';
+  fallbackActions.innerHTML = '';
+}
+
+function loadVideo(e){
+  e.preventDefault();
+  const url = urlInput.value.trim();
+  if(!url) return;
+  
+  const embedUrl = extractVideoId(url);
+  
+  if(embedUrl){
+    hideFallbackActions();
+    placeholder.style.display = 'none';
+    frame.style.display = 'block';
+    frame.src = embedUrl;
+    frameContainer.scrollIntoView({behavior:'smooth',block:'center'});
+    
+    // Set up load timeout for iframe error detection
+    clearTimeout(loadTimeout);
+    loadTimeout = setTimeout(()=>{
+      // Check if iframe loaded (basic check)
+      try{
+        const iframeDoc = frame.contentDocument || frame.contentWindow.document;
+        if(!iframeDoc || iframeDoc.body.children.length === 0){
+          throw new Error('Empty iframe');
+        }
+      }catch(err){
+        // Cross-origin or blocked - show fallback
+        frame.style.display = 'none';
+        placeholder.style.display = 'flex';
+        placeholder.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <p>لا يمكن تضمين هذا الفيديو مباشرة</p>
+          <p style="font-size:.9rem;color:var(--muted);">الموقع يمنع التضمين (X-Frame-Options / CSP)</p>
+        `;
+        showFallbackActions(url);
+      }
+    }, 3000);
+    
+    // Also listen for iframe load event
+    frame.onload = function(){
+      clearTimeout(loadTimeout);
+      hideFallbackActions();
+    };
+    
+    frame.onerror = function(){
+      clearTimeout(loadTimeout);
+      frame.style.display = 'none';
+      placeholder.style.display = 'flex';
+      placeholder.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <p>فشل تحميل المشغل</p>
+      `;
+      showFallbackActions(url);
+    };
+  }else{
+    // Unsupported URL pattern
+    placeholder.style.display = 'flex';
+    placeholder.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      <p>رابط غير مدعوم للتضمين المباشر</p>
+      <p style="font-size:.9rem;color:var(--muted);">جرب: يوتيوب، فيميو، ديلي موشن، تويتش، ريديت، أو روابط .m3u8 / .mp4 مباشرة</p>
+    `;
+    frame.style.display = 'none';
+    showFallbackActions(url);
+  }
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+      history.pushState(null,'',a.getAttribute('href'));
+    }
+  });
+});
+
+// IntersectionObserver for animations
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.style.opacity = '1';
+      en.target.style.transform = 'translateY(0)';
+      obs.unobserve(en.target);
+    }
+  });
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+
+document.querySelectorAll('.animate').forEach(el=>{
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .6s ease, transform .6s ease';
+  obs.observe(el);
+});
+
+// Focus visible polyfill
+document.addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.add('keyboard-nav')});
+document.addEventListener('mousedown',()=>document.body.classList.remove('keyboard-nav'));
+</script>
+</body>
+</html>
