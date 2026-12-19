@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأمن السيبراني الأخلاقي - دليلك للتعلم الآمن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f8fafc;--fg:#0f172a;--muted:#64748b;--accent:#eab308;
+--pri:#120a8f;--pri2:#1e3a8a;--card:#ffffff;--border:#e2e8f0;
+--shadow:0 10px 30px -10px rgba(18,10,143,.15);
+}
+[data-theme="dark"]{
+--bg:#020617;--fg:#f1f5f9;--muted:#94a3b8;--accent:#fbbf24;
+--pri:#3b82f6;--pri2:#60a5fa;--card:#0f172a;--border:#1e293b;
+--shadow:0 10px 30px -10px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1100px,92%);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:10px;font-weight:700;font-size:.95rem;transition:.2s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-outline{border:2px solid var(--pri);color:var(--pri);background:transparent}
+.btn-outline:hover{background:var(--pri);color:#fff}
+.section{padding:5rem 0}
+.section-title{text-align:center;margin-bottom:3rem}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-title p{color:var(--muted);margin-top:.5rem;font-size:1.1rem}
+
+/* Header */
+header{position:sticky;top:0;z-index:100;background:rgba(248,250,252,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);transition:background .3s}
+[data-theme="dark"] header{background:rgba(2,6,23,.9)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.3rem;color:var(--pri)}
+.logo svg{width:36px;height:36px}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-weight:600;color:var(--fg);padding:.5rem 0;position:relative}
+.nav-links a::after{content:"";position:absolute;bottom:0;right:0;width:0;height:2px;background:linear-gradient(135deg,var(--pri),var(--pri2));transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:1rem}
+.theme-toggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s}
+.theme-toggle:hover{background:var(--pri);border-color:var(--pri)}
+.theme-toggle svg{width:20px;height:20px;stroke:var(--fg);transition:.3s}
+.menu-btn{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--border);background:var(--card);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:24px;height:24px;stroke:var(--fg)}
+
+/* Hero */
+.hero{position:relative;padding:7rem 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(18,10,143,.12),transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(30,58,138,.1),transparent 60%);z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-content h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.2;margin-bottom:1.5rem}
+.hero-content h1 span{background:linear-gradient(135deg,var(--pri),var(--pri2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-content p{font-size:1.2rem;color:var(--muted);margin-bottom:2rem;max-width:500px}
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-visual{position:relative}
+.hero-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;box-shadow:var(--shadow);position:relative}
+.hero-card::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:20px;background:linear-gradient(135deg,var(--pri),var(--pri2));opacity:.05;z-index:-1}
+.code-window{background:#0d1117;border-radius:12px;overflow:hidden}
+.code-header{background:#161b22;padding:.75rem 1rem;display:flex;gap:.5rem}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.red{background:#ff5f57}
+.dot.yellow{background:#ffbd2e}
+.dot.green{background:#28ca42}
+.code-body{padding:1.5rem;font-family:'Fira Code',monospace;font-size:.9rem;line-height:1.8;color:#e6edf3;direction:ltr;text-align:left;overflow-x:auto}
+.code-body .kw{color:#ff7b72}
+.code-body .fn{color:#d2a8ff}
+.code-body .str{color:#a5d6ff}
+.code-body .cmt{color:#8b949e}
+.code-body .num{color:#79c0ff}
+
+/* Features */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:.3s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var-shadow}
+.feature-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+.feature-icon svg{width:26px;height:26px;stroke:#fff}
+.feature-card h3{font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
+.feature-card p{color:var(--muted);font-size:.95rem}
+
+/* Resources */
+.resource-tabs{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.tab-btn{padding:.6rem 1.2rem;border-radius:50px;border:1px solid var(--border);background:var(--card);color:var(--fg);font-weight:600;cursor:pointer;transition:.2s}
+.tab-btn.active,.tab-btn:hover{border-color:var(--pri);background:var(--pri);color:#fff}
+.resources-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.resource-card{display:none;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:.3s}
+.resource-card.active{display:block;animation:fadeIn .3s}
+.resource-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.resource-content{padding:1.5rem}
+.resource-badge{display:inline-block;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:.25rem .75rem;border-radius:50px;font-size:.75rem;font-weight:700;margin-bottom:.75rem}
+.resource-card h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+.resource-card p{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+.resource-links{display:flex;gap:.5rem;flex-wrap:wrap}
+.resource-links a{font-size:.85rem;font-weight:600;padding:.5rem 1rem;border-radius:8px;transition:.2s}
+.res-official{background:var(--pri);color:#fff}
+.res-official:hover{background:var(--pri2)}
+.res-community{border:1px solid var(--border);color:var(--fg);background:var(--card)}
+.res-community:hover{border-color:var(--pri);color:var(--pri)}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--pri),var(--pri2));border-radius:24px;padding:4rem 2rem;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='%23fff' fill-opacity='.03'/%3E%3C/svg%3E");background-size:60px}
+.cta h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:#fff;margin-bottom:1rem;position:relative}
+.cta p{color:rgba(255,255,255,.9);max-width:600px;margin:0 auto 2rem;position:relative}
+
+/* Footer */
+footer{background:var(--card);border-top:1px solid var(--border);padding:3rem 0 1.5rem;margin-top:4rem}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:2rem;margin-bottom:2rem}
+.footer-brand p{color:var(--muted);margin-top:1rem;max-width:300px}
+.footer-links h4{font-weight:700;margin-bottom:1rem;color:var(--fg)}
+.footer-links ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{color:var(--muted);transition:.2s}
+.footer-links a:hover{color:var(--pri)}
+.footer-bottom{padding-top:1.5rem;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
+.social{display:flex;gap:1rem}
+.social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:.2s}
+.social a:hover{background:var(--pri);border-color:var(--pri)}
+.social svg{width:20px;height:20px;stroke:var(--fg);transition:.2s}
+.social a:hover svg{stroke:#fff}
+
+/* Mobile */
+@media (max-width:900px){
+.nav-links{position:fixed;top:70px;right:0;left:0;background:var(--card);flex-direction:column;align-items:center;padding:2rem;gap:1.5rem;border-bottom:1px solid var(--border);transform:translateY(-100%);opacity:0;visibility:hidden;transition:.3s}
+.nav-links.open{transform:translateY(0);opacity:1;visibility:visible}
+.menu-btn{display:flex}
+.hero-grid{grid-template-columns:1fr;text-align:center}
+.hero-content p{margin-inline:auto}
+.hero-buttons{justify-content:center}
+.footer-grid{grid-template-columns:1fr 1fr;text-align:center}
+.footer-brand p{margin-inline:auto}
+.footer-links ul{align-items:center}
+}
+@media (max-width:600px){
+.footer-grid{grid-template-columns:1fr}
+.section{padding:3.5rem 0}
+}
+</style>
+</head>
+<body>
+<header>
+<nav class="container nav">
+<a href="index.html" class="logo">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+الأمن السيبراني
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="resources.html">المصادر</a></li>
+</ul>
+<div class="nav-actions">
+<button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع">
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+<button class="menu-btn" id="menuBtn" aria-label="القائمة">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+</button>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-content">
+<h1>تعلم <span>الأمن السيبراني الأخلاقي</span> بخطوات عملية وآمنة</h1>
+<p>منصة عربية متخصصة في تعليم الاختراق الأخلاقي، اختبار الاختراق، وأمن المعلومات وفق معايير قانونية وأخلاقية معتمدة عالمياً.</p>
+<div class="hero-buttons">
+<a href="#resources" class="btn btn-primary">استكشف المصادر <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="about.html" class="btn btn-outline">من نحن</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-card">
+<div class="code-window">
+<div class="code-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+<pre class="code-body"><span class="cmt"># Ethical Hacking Workflow</span>
+<span class="kw">def</span> <span class="fn">reconnaissance</span>(target):
+    <span class="kw">return</span> <span class="fn">gather_info</span>(target)
+
+<span class="kw">def</span> <span class="fn">vulnerability_scan</span>(scope):
+    vulns = <span class="fn">scan</span>(scope)
+    <span class="kw">return</span> <span class="fn">prioritize</span>(vulns)
+
+<span class="kw">def</span> <span class="fn">exploit_safely</span>(vuln):
+    <span class="kw">if</span> <span class="fn">authorized</span>(vuln):
+        <span class="kw">return</span> <span class="fn">proof_of_concept</span>(vuln)
+    <span class="kw">raise</span> <span class="str">"Unauthorized access"</span>
+
+<span class="cmt"># Always operate within legal boundaries</span>
+<span class="cmt"># Get written permission first</span></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="features">
+<div class="container">
+<div class="section-title">
+<h2>لماذا تختار مسارنا التعليمي؟</h2>
+<p>نقدم تجربة تعلم شاملة تركز على الممارسة الآمنة والمعايير المهنية</p>
+</div>
+<div class="features-grid">
+<article class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+</div>
+<h3>منهجية معتمدة</h3>
+<p>محتوى يتبع معايير NIST، MITRE ATT&CK، و OSSTMM لتعلم منظم ومهني</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+</div>
+<h3>مختبرات عملية آمنة</h3>
+<p>بيئات معزولة (CTF، TryHackMe، Hack The Box) للتدريب دون مخاطر قانونية</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+</div>
+<h3>مجتمع داعم</h3>
+<p>منتدى عربي نشط، جلسات توجيهية، وفرص تواصل مع خبراء أمن سيبراني</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+</div>
+<h3>شهادات معتمدة</h3>
+<p>مسارات تحضيرية لـ CEH، OSCP، eJPT، و CompTIA Security+ مع موارد عربية</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+</div>
+<h3>تحديث مستمر</h3>
+<p>محتوى يتجدد مع أحدث الثغرات (CVEs)، أدوات، وتقنيات الدفاع الحديثة</p>
+</article>
+<article class="feature-card">
+<div class="feature-icon">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+</div>
+<h3>أخلاقيات وقانون</h3>
+<p>تركيز أساسي على الإطار القانوني، نطاق العمل، وتقارير الاختراق المهنية</p>
+</article>
+</div>
+</section>
+
+<section class="section" id="resources">
+<div class="container">
+<div class="section-title">
+<h2>مصادر تعليمية مصنفة</h2>
+<p>روابط مباشرة لمنصات رسمية ومجتمعات موثوقة - اختر مستواك وابدأ</p>
+</div>
+<div class="resource-tabs" role="tablist" aria-label="تصنيف المصادر">
+<button class="tab-btn active" data-tab="beginner" role="tab" aria-selected="true">مبتدئ</button>
+<button class="tab-btn" data-tab="intermediate" role="tab" aria-selected="false">متوسط</button>
+<button class="tab-btn" data-tab="advanced" role="tab" aria-selected="false">متقدم</button>
+<button class="tab-btn" data-tab="tools" role="tab" aria-selected="false">أدوات</button>
+</div>
+<div class="resources-grid" id="resourcesGrid">
+<!-- Beginner -->
+<article class="resource-card active" data-tab="beginner">
+<div class="resource-content">
+<span class="resource-badge">مجاني بالكامل</span>
+<h3>TryHackMe - المسار الكامل للمبتدئين</h3>
+<p>منصة تفاعلية بأسلوب الغرف (Rooms) تعلمك أساسيات الشبكات، لينكس، الويب، وأدوات الاختراق خطوة بخطوة.</p>
+<div class="resource-links">
+<a href="https://tryhackme.com" target="_blank" rel="noopener" class="res-official">الموقع الرسمي</a>
+<a href="https://tryhackme.com/room/completebeginner" target="_blank" rel="noopener" class="res-community">غرفة المبتدئ الكامل</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="beginner">
+<div class="resource-content">
+<span class="resource-badge">عربي</span>
+<h3>أكاديمية حسوب - أمن المعلومات</h3>
+<p>مسار تعليمي عربي منظم يغطي أساسيات الأمن السيبراني، التشفير، أمان التطبيقات، وإدارة المخاطر.</p>
+<div class="resource-links">
+<a href="https://academy.hsoub.com" target="_blank" rel="noopener" class="res-official">الأكاديمية</a>
+<a href="https://academy.hsoub.com/learn/information-security" target="_blank" rel="noopener" class="res-community">مسار أمن المعلومات</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="beginner">
+<div class="resource-content">
+<span class="resource-badge">شهادة</span>
+<h3>CompTIA Security+ (SY0-701)</h3>
+<p>الشهادة الأساسية المعتمدة عالمياً لدخول مجال الأمن السيبراني. تغطي التهديدات، البنية، العمليات، والحوكمة.</p>
+<div class="resource-links">
+<a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener" class="res-official">صفحة الشهادة</a>
+<a href="https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/" target="_blank" rel="noopener" class="res-community">دروس فيديو مجانية</a>
+</div>
+</div>
+</article>
+
+<!-- Intermediate -->
+<article class="resource-card" data-tab="intermediate">
+<div class="resource-content">
+<span class="resource-badge">عملي</span>
+<h3>Hack The Box - آلات متوسطة</h3>
+<p>منصة آلات افتراضية حقيقية لاختبار الاختراق. ابدأ بالآلات السهلة والمتوسطة (Easy/Medium) لبناء خبرة عملية.</p>
+<div class="resource-links">
+<a href="https://www.hackthebox.com" target="_blank" rel="noopener" class="res-official">المنصة الرسمية</a>
+<a href="https://www.hackthebox.com/starting-point" target="_blank" rel="noopener" class="res-community">نقطة البداية</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="intermediate">
+<div class="resource-content">
+<span class="resource-badge">تخصصي</span>
+<h3>PortSwigger Web Security Academy</h3>
+<p>أفضل مورد مجاني متخصص في ثغرات تطبيقات الويب (XSS، SQLi، SSRF، CSRF، وغيرها) مع مختبرات تفاعلية.</p>
+<div class="resource-links">
+<a href="https://portswigger.net/web-security" target="_blank" rel="noopener" class="res-official">الأكاديمية</a>
+<a href="https://portswigger.net/web-security/all-labs" target="_blank" rel="noopener" class="res-community">جميع المختبرات</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="intermediate">
+<div class="resource-content">
+<span class="resource-badge">شهادة</span>
+<h3>eJPTv2 - eLearnSecurity</h3>
+<p>شهادة عملية للمبتدئين في اختبار الاختراق. امتحان عملي 100% على بيئة حقيقية. بوابة ممتازة لـ OSCP.</p>
+<div class="resource-links">
+<a href="https://www.elearnsecurity.com/certification/ejpt/" target="_blank" rel="noopener" class="res-official">تفاصيل الشهادة</a>
+<a href="https://academy.hackthebox.com/course/preview/penetration-testing-prerequisites" target="_blank" rel="noopener" class="res-community">مقرر تحضيري مجاني</a>
+</div>
+</div>
+</article>
+
+<!-- Advanced -->
+<article class="resource-card" data-tab="advanced">
+<div class="resource-content">
+<span class="resource-badge">نخبة</span>
+<h3>OSCP - Offensive Security Certified Professional</h3>
+<p>أقوى شهادة عملية في اختبار الاختراق. امتحان 24 ساعة على شبكة حقيقية. تتطلب انضباطاً عالياً وممارسة مكثفة.</p>
+<div class="resource-links">
+<a href="https://www.offsec.com/courses/pen-200/" target="_blank" rel="noopener" class="res-official">الدورة الرسمية (PEN-200)</a>
+<a href="https://github.com/tryhackme/oscp-prep" target="_blank" rel="noopener" class="res-community">دليل التحضير</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="advanced">
+<div class="resource-content">
+<span class="resource-badge">تخصصي</span>
+<h3>Bug Bounty - HackerOne / Bugcrowd</h3>
+<p>برامج مكافآت الأخطاء الرسمية. تعلم منهجية Reconnaissance، Subdomain Enumeration، واكتشاف ثغرات يوم الصفر.</p>
+<div class="resource-links">
+<a href="https://www.hackerone.com" target="_blank" rel="noopener" class="res-official">HackerOne</a>
+<a href="https://www.bugcrowd.com" target="_blank" rel="noopener" class="res-community">Bugcrowd</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="advanced">
+<div class="resource-content">
+<span class="resource-badge">مرجع</span>
+<h3>MITRE ATT&CK Framework</h3>
+<p>قاعدة معرفة عالمية لتكتيكات وتقنيات الخصوم. أساسي لفهم دورة حياة الهجوم، threat hunting، و Blue Teaming.</p>
+<div class="resource-links">
+<a href="https://attack.mitre.org" target="_blank" rel="noopener" class="res-official">المصفوفة الرسمية</a>
+<a href="https://attack.mitre.org/resources/attack-navigator/" target="_blank" rel="noopener" class="res-community">مستكشف ATT&CK</a>
+</div>
+</div>
+</article>
+
+<!-- Tools -->
+<article class="resource-card" data-tab="tools">
+<div class="resource-content">
+<span class="resource-badge">أساسي</span>
+<h3>Kali Linux / Parrot OS</h3>
+<p>توزيعات لينكس مخصصة لاختبار الاختراق تأتي بأدوات مثبّتة مسبقاً. استخدمها كآلة افتراضية (VM) للعزل.</p>
+<div class="resource-links">
+<a href="https://www.kali.org/get-kali/" target="_blank" rel="noopener" class="res-official">تحميل Kali</a>
+<a href="https://parrotsec.org/download/" target="_blank" rel="noopener" class="res-community">تحميل Parrot</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="tools">
+<div class="resource-content">
+<span class="resource-badge">سطر أوامر</span>
+<h3>Nmap / Masscan / RustScan</h3>
+<p>أدوات المسح الشبكي الأساسية. Nmap للمرونة، Masscan للسرعة، RustScan للمسح السريع الحديث.</p>
+<div class="resource-links">
+<a href="https://nmap.org" target="_blank" rel="noopener" class="res-official">Nmap الرسمي</a>
+<a href="https://github.com/RustScan/RustScan" target="_blank" rel="noopener" class="res-community">RustScan</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="tools">
+<div class="resource-content">
+<span class="resource-badge">ويب</span>
+<h3>Burp Suite Community / OWASP ZAP</h3>
+<p>بروكسي الاعتراض الأساسي لاختبار تطبيقات الويب. Burp للمحترفين، ZAP بديل مفتوح المصدر قوي.</p>
+<div class="resource-links">
+<a href="https://portswigger.net/burp" target="_blank" rel="noopener" class="res-official">Burp Suite</a>
+<a href="https://www.zaproxy.org" target="_blank" rel="noopener" class="res-community">OWASP ZAP</a>
+</div>
+</div>
+</article>
+<article class="resource-card" data-tab="tools">
+<div class="resource-content">
+<span class="resource-badge">استغلال</span>
+<h3>Metasploit Framework / Exploit-DB</h3>
+<p>إطار العمل الأشهر للاستغلال وما بعد الاستغلال. Exploit-DB أرشيف عام للثغرات والاكسبلويتات.</p>
+<div class="resource-links">
+<a href="https://www.metasploit.com" target="_blank" rel="noopener" class="res-official">Metasploit</a>
+<a href="https://www.exploit-db.com" target="_blank" rel="noopener" class="res-community">Exploit-DB</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="cta">
+<h2>جاهز للبدء في رحلتك الأمنية؟</h2>
+<p>اختر مصدرك الأول، انضم للمجتمع، وابدأ التعلم بخطوات عملية وآمنة اليوم. الطريق إلى الاحتراف يبدأ بقرار واحد.</p>
+<a href="#resources" class="btn btn-primary" style="background:#fff;color:var(--pri)">استكشف المصادر الآن <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="logo" style="font-size:1.4rem">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+الأمن السيبراني
+</a>
+<p>منصة عربية رائدة في تعليم الأمن السيبراني الأخلاقي، اختبار الاختراق، وأمن المعلومات بمعايير عالمية ومحتوى محدث باستمرار.</p>
+</div>
+<nav class="footer-links">
+<h4>التعلم</h4>
+<ul>
+<li><a href="index.html#features">المسارات التعليمية</a></li>
+<li><a href="index.html#resources">المصادر المصنفة</a></li>
+<li><a href="about.html">منهجية التدريب</a></li>
+<li><a href="about.html#certifications">الشهادات المعتمدة</a></li>
+</ul>
+</nav>
+<nav class="footer-links">
+<h4>المجتمع</h4>
+<ul>
+<li><a href="about.html#community">المنتدى العربي</a></li>
+<li><a href="about.html#mentorship">برنامج التوجيه</a></li>
+<li><a href="about.html#events">الفعاليات والـ CTF</a></li>
+<li><a href="about.html#jobs">فرص عمل</a></li>
+</ul>
+</nav>
+<nav class="footer-links">
+<h4>القانون والأخلاقيات</h4>
+<ul>
+<li><a href="about.html#legal">الإطار القانوني</a></li>
+<li><a href="about.html#scope">نطاق العمل المسموح</a></li>
+<li><a href="about.html#reporting">كتابة التقارير</a></li>
+<li><a href="about.html#disclosure">الإفصاح المسؤول</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2025 الأمن السيبراني الأخلاقي. جميع الحقوق محفوظة. للتعلم الآمن والمسؤول فقط.</p>
+<div class="social">
+<a href="https://twitter.com" target="_blank" rel="noopener" aria-label="تويتر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+<a href="https://github.com" target="_blank" rel="noopener" aria-label="جيت هب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a>
+<a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="لينكد إن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+<a href="https://youtube.com" target="_blank" rel="noopener" aria-label="يوتيوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.44 24.12 24.12 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.44 24.12 24.12 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><path d="M10 15l5-3-5-3z"/></svg></a>
+</div>
+</div>
+</div>
+</footer>
+
+<script>
+// Theme toggle
+const themeToggle=document.getElementById('themeToggle');
+const sunIcon=themeToggle.querySelector('.sun');
+const moonIcon=themeToggle.querySelector('.moon');
+function setTheme(dark){
+document.documentElement.setAttribute('data-theme',dark?'dark':'');
+sunIcon.style.display=dark?'block':'none';
+moonIcon.style.display=dark?'none':'block';
+localStorage.setItem('theme',dark?'dark':'light');
+}
+const saved=localStorage.getItem('theme');
+setTheme(saved==='dark'||(!saved&&window.matchMedia('(prefers-color-scheme: dark)').matches));
+themeToggle.addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')!=='dark'));
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// Resource tabs
+const tabBtns=document.querySelectorAll('.tab-btn');
+const resourceCards=document.querySelectorAll('.resource-card');
+tabBtns.forEach(btn=>btn.addEventListener('click',()=>{
+const tab=btn.dataset.tab;
+tabBtns.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+btn.classList.add('active');btn.setAttribute('aria-selected','true');
+resourceCards.forEach(card=>{
+card.classList.toggle('active',card.dataset.tab===tab);
+});
+}));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const id=a.getAttribute('href');
+if(id.length>1){
+const el=document.querySelector(id);
+if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+});
+});
+
+// IntersectionObserver for fade-in
+const obs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform='translateY(0)';obs.unobserve(e.target);}});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.feature-card,.resource-card,.hero-card').forEach(el=>{
+el.style.opacity=0;el.style.transform='translateY(20px)';el.style.transition='opacity .6s ease,transform .6s ease';
+obs.observe(el);
+});
+</script>
+</body>
+</html>
