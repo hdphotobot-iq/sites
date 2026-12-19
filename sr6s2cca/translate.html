@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ترجمة الفيديوهات | VideoTranslate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1E90FF;--primary-dark:#1565c0;--primary-light:#64b5f6;--bg:#f8fafc;--card:#ffffff;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0;--success:#10b981;--shadow:0 4px 20px rgba(30,144,255,.12);--radius:16px;--transition:.3s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:12px;font-weight:600;font-size:1rem;cursor:pointer;transition:var(--transition);border:none}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(30,144,255,.25)}
+.btn-secondary{background:var(--card);color:var(--primary);border:2px solid var(--primary)}
+.btn-secondary:hover{background:var(--primary);color:#fff}
+.section{padding:80px 0}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:var(--text);margin-bottom:12px}
+.section-title p{font-size:1.1rem;color:var(--text-muted);max-width:600px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);transition:var(--transition);border:1px solid var(--border)}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(30,144,255,.15)}
+.icon-box{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--primary),var(--primary-light));display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:#fff;font-size:1.5rem}
+.grid{display:grid;gap:24px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* Header */
+.header{position:fixed;top:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:1000;border-bottom:1px solid var(--border);transition:var(--transition)}
+.header.scrolled{box-shadow:var(--shadow)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.4rem;color:var(--primary)}
+.logo svg{width:36px;height:36px}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{font-weight:500;color:var(--text);transition:var(--transition);position:relative;padding:8px 0}
+.nav-links a::after{content:'';position:absolute;bottom:0;right:0;width:0;height:2px;background:var(--primary);transition:var(--transition)}
+.nav-links a:hover{color:var(--primary)}
+.nav-links a:hover::after{width:100%}
+.nav-links a.active{color:var(--primary)}
+.nav-links a.active::after{width:100%}
+.menu-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--text);cursor:pointer}
+
+/* Hero */
+.hero{padding:160px 0 100px;background:linear-gradient(180deg,rgba(30,144,255,.05) 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-20%;width:800px;height:800px;background:radial-gradient(circle,var(--primary-light) 0%,transparent 70%);opacity:.15;animation:float 20s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,30px)}}
+.hero-content{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative}
+.hero-text h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;line-height:1.2;margin-bottom:20px;background:linear-gradient(135deg,var(--text),var(--primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-text p{font-size:1.2rem;color:var(--text-muted);margin-bottom:30px;max-width:500px}
+.hero-form{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-weight:600;margin-bottom:8px;color:var(--text)}
+.form-group input,.form-group select{width:100%;padding:14px 16px;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:1rem;transition:var(--transition);background:var(--bg)}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(30,144,255,.15)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-block{width:100%;justify-content:center;padding:16px}
+
+/* Features */
+.feature-card h3{font-size:1.25rem;font-weight:700;margin-bottom:10px;color:var(--text)}
+.feature-card p{color:var(--text-muted);font-size:.95rem}
+
+/* How it works */
+.step{display:flex;gap:20px;position:relative}
+.step:not(:last-child)::before{content:'';position:absolute;right:27px;top:60px;bottom:0;width:2px;background:linear-gradient(var(--primary),transparent);z-index:-1}
+.step-number{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;flex-shrink:0}
+.step-content h3{font-size:1.25rem;font-weight:700;margin-bottom:8px;color:var(--text)}
+.step-content p{color:var(--text-muted)}
+
+/* Platforms */
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.platform-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px;background:var(--card);border-radius:12px;border:1px solid var(--border);transition:var(--transition)}
+.platform-card:hover{border-color:var(--primary);transform:translateY(-2px)}
+.platform-card svg{width:40px;height:40px;color:var(--primary)}
+.platform-card span{font-weight:600;color:var(--text)}
+
+/* Get Started CTA */
+.cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius);padding:60px 40px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.1) 0%,transparent 70%);animation:rotate 30s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.cta-content{position:relative;z-index:1}
+.cta h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;margin-bottom:16px}
+.cta p{font-size:1.1rem;opacity:.9;margin-bottom:30px;max-width:600px;margin-left:auto;margin-right:auto}
+.cta .btn-primary{background:#fff;color:var(--primary)}
+.cta .btn-primary:hover{background:#f1f5f9;transform:translateY(-2px)}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:20px 0;font-weight:600;font-size:1.1rem;cursor:pointer;color:var(--text);transition:var(--transition);background:none;border:none;width:100%;text-align:right}
+.faq-question:hover{color:var(--primary)}
+.faq-question svg{transition:var(--transition);flex-shrink:0;margin-right:12px}
+.faq-item.active .faq-question svg{transform:rotate(180deg)}
+.faq-answer{max-height:0;overflow:hidden;transition:var(--transition);color:var(--text-muted);padding-right:28px}
+.faq-item.active .faq-answer{max-height:200px;padding-bottom:20px}
+
+/* Results */
+.results-section{display:none}
+.results-section.active{display:block;animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.result-card{background:var(--card);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:20px}
+.result-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.result-info h3{font-size:1.25rem;font-weight:700;color:var(--text)}
+.result-info p{color:var(--text-muted);font-size:.9rem}
+.result-actions{display:flex;gap:12px;flex-wrap:wrap}
+.progress-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:20px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:4px;width:0%;transition:width .5s ease}
+.status-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;font-size:.85rem;font-weight:600}
+.status-processing{background:#fef3c7;color:#92400e}
+.status-complete{background:#d1fae5;color:#065f46}
+.status-error{background:#fee2e2;color:#991b1b}
+
+/* Footer */
+.footer{background:var(--text);color:#fff;padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:40px;margin-bottom:40px}
+.footer-brand p{color:#94a3b8;margin-top:16px;max-width:300px}
+.footer-title{font-weight:700;margin-bottom:20px;font-size:1.1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-links a{color:#94a3b8;transition:var(--transition)}
+.footer-links a:hover{color:var(--primary-light)}
+.footer-bottom{padding-top:30px;border-top:1px solid #334155;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:#64748b;font-size:.9rem}
+
+/* Responsive */
+@media (max-width:992px){
+.hero-content{grid-template-columns:1fr;gap:40px}
+.hero-form{order:-1}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+.menu-toggle{display:block}
+.nav-links{position:fixed;top:72px;right:-100%;width:280px;height:calc(100vh - 72px);background:var(--card);flex-direction:column;align-items:flex-start;padding:30px;gap:0;box-shadow:var(--shadow);transition:var(--transition);border-left:1px solid var(--border)}
+.nav-links.active{right:0}
+.nav-links li{width:100%}
+.nav-links a{display:block;width:100%;padding:16px 0;border-bottom:1px solid var(--border)}
+.footer-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.section{padding:60px 0}
+.hero{padding:140px 0 80px}
+.cta{padding:40px 24px}
+}
+@media (max-width:480px){
+.btn{padding:12px 20px;font-size:.95rem}
+.card{padding:20px}
+.step{flex-direction:column;gap:12px}
+.step:not(:last-child)::before{display:none}
+.step-content{padding-right:14px}
+.result-actions{flex-direction:column}
+.result-actions .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="header" id="header">
+<nav class="nav container">
+<a href="index.html" class="logo" aria-label="VideoTranslate - الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 7V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2m10 0v5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7m10 0h-2M7 17v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><rect x="1" y="1" width="22" height="22" rx="2"/></svg>
+VideoTranslate
+</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="translate.html" class="active">ترجمة الفيديو</a></li>
+</ul>
+<button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="hero" aria-labelledby="hero-title">
+<div class="container">
+<div class="hero-content">
+<div class="hero-text">
+<h1 id="hero-title">ترجمة فيديوهاتك إلى <span style="-webkit-text-fill-color:var(--primary);">أكثر من 100 لغة</span> بنقرة واحدة</h1>
+<p>ارفع ملف الفيديو أو الصق الرابط، اختر اللغة المستهدفة، واحصل على فيديو مترجم مع ترجمة مزامنة وجاهزة للتحميل خلال دقائق.</p>
+</div>
+<div class="hero-form" role="region" aria-label="نموذج ترجمة الفيديو">
+<form id="translateForm" novalidate>
+<div class="form-group">
+<label for="videoInput">رابط الفيديو أو الملف</label>
+<input type="url" id="videoInput" name="videoUrl" placeholder="https://youtube.com/watch?v=... أو https://vimeo.com/... أو ارفع ملف" required aria-describedby="videoHelp">
+<small id="videoHelp" style="color:var(--text-muted);font-size:.85rem">يدعم: YouTube, Vimeo, Facebook, Twitter, Instagram, TikTok, وملفات MP4/MOV/WebM حتى 2 جيجابايت</small>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label for="sourceLang">لغة الفيديو الأصلية</label>
+<select id="sourceLang" name="sourceLang">
+<option value="auto">اكتشاف تلقائي</option>
+<option value="ar">العربية</option>
+<option value="en">الإنجليزية</option>
+<option value="fr">الفرنسية</option>
+<option value="es">الإسبانية</option>
+<option value="de">الألمانية</option>
+<option value="zh">الصينية</option>
+<option value="ja">اليابانية</option>
+<option value="ko">الكورية</option>
+<option value="ru">الروسية</option>
+<option value="pt">البرتغالية</option>
+<option value="it">الإيطالية</option>
+<option value="tr">التركية</option>
+<option value="hi">الهندية</option>
+</select>
+</div>
+<div class="form-group">
+<label for="targetLang">اللغة المستهدفة *</label>
+<select id="targetLang" name="targetLang" required>
+<option value="">اختر اللغة</option>
+<option value="ar">العربية</option>
+<option value="en">الإنجليزية</option>
+<option value="fr">الفرنسية</option>
+<option value="es">الإسبانية</option>
+<option value="de">الألمانية</option>
+<option value="zh">الصينية</option>
+<option value="ja">اليابانية</option>
+<option value="ko">الكورية</option>
+<option value="ru">الروسية</option>
+<option value="pt">البرتغالية</option>
+<option value="it">الإيطالية</option>
+<option value="tr">التركية</option>
+<option value="hi">الهندية</option>
+<option value="nl">الهولندية</option>
+<option value="pl">البولندية</option>
+<option value="sv">السويدية</option>
+<option value="da">الدنماركية</option>
+<option value="no">النرويجية</option>
+<option value="fi">الفنلندية</option>
+<option value="he">العبرية</option>
+<option value="th">التايلاندية</option>
+<option value="vi">الفيتنامية</option>
+<option value="id">الإندونيسية</option>
+<option value="ms">الماليزية</option>
+</select>
+</div>
+</div>
+<button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+بدء الترجمة
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="features" aria-labelledby="features-title">
+<div class="container">
+<div class="section-title">
+<h2 id="features-title">لماذا تختار VideoTranslate؟</h2>
+<p>تقنية متطورة لترجمة دقيقة وسريعة تحافظ على جودة فيديوهاتك</p>
+</div>
+<div class="grid grid-3">
+<article class="card feature-card">
+<div class="icon-box" aria-hidden="true">🎯</div>
+<h3>دقة عالية بالذكاء الاصطناعي</h3>
+<p>نماذج ترجمة متطورة تفهم السياق والمصطلحات التقنية لتقدم ترجمة طبيعية ودقيقة.</p>
+</article>
+<article class="card feature-card">
+<div class="icon-box" aria-hidden="true">⚡</div>
+<h3>معالجة سريعة</h3>
+<p>خوارزميات محسنة تترجم فيديو مدته ساعة في دقائق معدودة مع الحفاظ على المزامنة التامة.</p>
+</article>
+<article class="card feature-card">
+<div class="icon-box" aria-hidden="true">🌍</div>
+<h3>أكثر من 100 لغة</h3>
+<p>دعم شامل للغات العالمية بما فيها العربية، الإنجليزية، الصينية، الإسبانية، وغيرها الكثير.</p>
+</article>
+<article class="card feature-card">
+<div class="icon-box" aria-hidden="true">🔄</div>
+<h3>مزامنة مثالية</h3>
+<p>الترجمة تظهر في التوقيت الدقيق مع الفيديو الأصلي، مع خيار تعديل التوقيت يدوياً.</p>
+</article>
+<article class="card feature-card">
+<div class="icon-box" aria-hidden="true">📥</div>
+<h3>تحميل مرن</h3>
+<p>حمل الفيديو المترجم مدمجاً، أو ملف الترجمة المنفصل (SRT, VTT, ASS) للاستخدام المستقبلي.</p>
+</article>
+<article class="card feature-card">
+<div class="icon-box" aria-hidden="true">🔒</div>
+<h3>خصوصية وأمان</h3>
+<p>ملفاتك مشفرة ولا يتم تخزينها بعد المعالجة. نلتزم بمعايير GDPR وحماية البيانات.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" style="background:var(--card)" aria-labelledby="how-title">
+<div class="container">
+<div class="section-title">
+<h2 id="how-title">كيف يعمل؟</h2>
+<p>عملية بسيطة من 4 خطوات للحصول على فيديوك مترجم</p>
+</div>
+<div style="max-width:800px;margin:0 auto">
+<div class="step">
+<div class="step-number">1</div>
+<div class="step-content">
+<h3>أضف الفيديو</h3>
+<p>الصق رابط الفيديو من YouTube, Vimeo, Facebook وغيرها، أو ارفع ملف الفيديو مباشرة من جهازك (يدعم MP4, MOV, WebM حتى 2 جيجابايت).</p>
+</div>
+</div>
+<div class="step">
+<div class="step-number">2</div>
+<div class="step-content">
+<h3>اختر اللغات</h3>
+<p>حدد لغة الفيديو الأصلية (أو اتركها للاكتشاف التلقائي) واختر اللغة التي تريد الترجمة إليها من أكثر من 100 لغة مدعومة.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-number">3</div>
+<div class="step-content">
+<h3>المعالجة الذكية</h3>
+<p>يقوم نظامنا باستخراج الصوت، تحويله لنص، ترجمته بدقة، ثم إعادة مزامنة الترجمة مع الفيديو الأصلي تلقائياً.</p>
+</div>
+</div>
+<div class="step">
+<div class="step-number">4</div>
+<div class="step-content">
+<h3>حمل النتيجة</h3>
+<p>شاهد معاينة للفيديو المترجم، ثم حمل الفيديو مع الترجمة المدمجة، أو حمل ملف الترجمة المنفصل بصيغة SRT أو VTT.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="platforms-title">
+<div class="container">
+<div class="section-title">
+<h2 id="platforms-title">المنصات المدعومة</h2>
+<p>نعمل مع أشهر منصات الفيديو ومنصات التواصل الاجتماعي</p>
+</div>
+<div class="platform-grid">
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.166 3.166 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.169 3.169 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.166 3.166 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.168 3.168 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>YouTube</span></article>
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.2 8.4c-1.7-2.8-4.3-4.4-7.8-4.4-4.4 0-7.3 2.4-7.3 5.9 0 2.3 1.4 4.5 3.5 5.2-.3.6-.5 1.4-.5 2.2 0 2.2.4 2.7 1.2 3.2.2 0 .4 0 .5-.2 1.4-1.5 4-3.6 4-6.3 0-3.3-2.5-5.2-6.3-5.2-3.6 0-5.8 1.7-6.5 2.9-.6 1.1 0 2.4.9 3.3 3.8-.6 7.3-1.9 7.3-6.2 0-3.1-2.1-4.9-4.7-5.4 2.2-2.4 3.8-3.9 3.8-5.5 0-2.6-2.1-4.3-5.3-4.3-3.9 0-6.4 2.6-6.4 6.3 0 3.3 2.3 5.1 5.6 5.4-.4.4-.7.9-.7 1.6 0 4.4 3.7 7.8 9.6 7.8 3.6 0 5.8-1.7 6.6-3-.4-.7-.5-1.9-.3-3.1.4-3.8 3.4-6.5 7-6.9zm-15.4 3.4c0 1.1.7 1.8 1.7 1.8.9 0 1.5-.6 1.5-1.7 0-1.1-.7-1.9-1.6-1.9-.9 0-1.6.7-1.6 1.9z"/></svg><span>Vimeo</span></article>
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Facebook</span></article>
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg><span>Twitter/X</span></article>
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-.126-1.28-.072-1.687-.072-4.947 0-3.26 0-3.667-.072-4.947-.196-4.358-2.618-6.78-6.98-6.98-.127-1.28-.072-1.688-.072-4.947zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg><span>Instagram</span></article>
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53 20.28c-1.74 0-3.26-.78-4.1-2.01-.1-.14-.19-.31-.2-.5 0-.39.12-.77.35-1.07l.34-.42c-.6-.35-1.05-.87-1.33-1.52a11.13 11.13 0 0 1-1.58-7.6c0-6.11 4.96-11.07 11.07-11.07 6.1 0 11.06 4.96 11.06 11.07 0 3.27-1.28 6.24-3.35 8.42-.27.29-.58.5-1 .66l-.47.18c-.5-.3-.88-.76-1.23-1.32-.26-.44-.38-.9-.38-1.38v-.5c1.03.4 1.99.95 2.8 1.64.3.26.54.64.7.1.31-1.04.5-2.16.5-3.37 0-3.86-3.14-7-7-7s-7 3.14-7 7c0 1.2.2 2.33.5 3.38-.44.54-.21 1.23.1 1.54.8.7 1.77 1.25 2.8 1.65v.5c0 .48-.12.94-.37 1.38-.35.56-.73 1.02-1.23 1.32l-.47-.18c-.42-.16-.73-.37-1-.66C15.79 26.23 14.27 27 12.53 27c-6.11 0-11.07-4.96-11.07-11.07S6.42 4.86 12.53 4.86 23.6 9.82 23.6 15.93c0 3.14-1.2 6-3.18 8.13-.2.23-.4.5-.54.8-.29.57-.8.92-1.35.92z"/></svg><span>TikTok</span></article>
+<article class="platform-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.18"/><path d="M7 17l5-5 5 5"/></svg><span>ملفات محلية</span></article>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="results-title">
+<div class="container">
+<div id="resultsSection" class="results-section" aria-live="polite" aria-label="نتائج الترجمة">
+<div style="text-align:center;margin-bottom:30px">
+<h2 id="results-title" class="section-title" style="margin-bottom:30px"><h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:800;color:var(--text);margin-bottom:12px">نتائج الترجمة</h2><p style="font-size:1rem;color:var(--text-muted)">الفيديوهات المترجمة جاهزة للتحميل</p></h2>
+</div>
+<div id="resultsList"></div>
+</div>
+</div>
+</section>
+
+<section class="section" style="background:var(--card)" aria-labelledby="faq-title">
+<div class="container">
+<div class="section-title">
+<h2 id="faq-title">الأسئلة الشائعة</h2>
+<p>كل ما تحتاج معرفته عن خدمة ترجمة الفيديو</p>
+</div>
+<div style="max-width:800px;margin:0 auto">
+<article class="faq-item">
+<button class="faq-question" aria-expanded="false" aria-controls="faq1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>ما هي صيغ الفيديو المدعومة؟</button>
+<div class="faq-answer" id="faq1" aria-hidden="true"><p>ندعم جميع الصيغ الشائعة: MP4, MOV, WebM, AVI, MKV, FLV, WMV. الحد الأقصى لحجم الملف المرفوع هو 2 جيجابايت. بالنسبة للروابط، ندعم YouTube, Vimeo, Facebook, Twitter/X, Instagram, TikTok, والمزيد.</p></div>
+</article>
+<article class="faq-item">
+<button class="faq-question" aria-expanded="false" aria-controls="faq2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>كم تستغرق عملية الترجمة؟</button>
+<div class="faq-answer" id="faq2" aria-hidden="true"><p>يعتمد الوقت على طول الفيديو واللغات المختارة. عادةً فيديو مدته 10 دقائق يُترجم في 2-5 دقائق. فيديوهات أطول (ساعة+) قد تستغرق 15-30 دقيقة. ستحصل على إشعار عند الانتهاء.</p></div>
+</article>
+<article class="faq-item">
+<button class="faq-question" aria-expanded="false" aria-controls="faq3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>هل يمكنني تعديل الترجمة بعد إنشائها؟</button>
+<div class="faq-answer" id="faq3" aria-hidden="true"><p>نعم، نوفر محرر ترجمة مدمج يتيح لك مراجعة النص، تعديل التوقيت، تصحيح الأخطاء، ثم إعادة توليد الفيديو بالترجمة المعدلة قبل التحميل النهائي.</p></div>
+</article>
+<article class="faq-item">
+<button class="faq-question" aria-expanded="false" aria-controls="faq4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>ما دقة الترجمة للغات النادرة؟</button>
+<div class="faq-answer" id="faq4" aria-hidden="true"><p>للغات الشائعة (العربية، الإنجليزية، الإسبانية، الصينية...) الدقة تتجاوز 95%. للغات الأقل شيوعاً الدقة حوالي 85-90%. نوصي دائماً بمراجعة الترجمة للغات النادرة.</p></div>
+</article>
+<article class="faq-item">
+<button class="faq-question" aria-expanded="false" aria-controls="faq5"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>هل يتم حفظ فيديوهاتي على خوادمكم؟</button>
+<div class="faq-answer" id="faq5" aria-hidden="true"><p>لا. ملفاتك تُعالج مؤقتاً في ذاكرة آمنة وتُلغى فور اكتمال الترجمة. لا نخزن أي محتوى مستخدم. نستخدم تشفير TLS 1.3 للنقل و AES-256 للمعالجة المؤقتة.</p></div>
+</article>
+<article class="faq-item">
+<button class="faq-question" aria-expanded="false" aria-controls="faq6"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>ما صيغ ملفات الترجمة المتاحة للتحميل؟</button>
+<div class="faq-answer" id="faq6" aria-hidden="true"><p>يمكنك تحميل الترجمة بصيغ: SRT (الأكثر شيوعاً)، VTT (للويب)، ASS (متقدم مع تنسيق)، TXT (نص عادي). كما يمكن دمج الترجمة مباشرة في ملف الفيديو النهائي.</p></div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section cta" aria-labelledby="cta-title">
+<div class="container">
+<div class="cta-content">
+<h2 id="cta-title">جاهز لترجمة فيديوك الأول؟</h2>
+<p>انضم لآلاف المستخدمين الذين يثقون بـ VideoTranslate للوصول لجمهور عالمي</p>
+<a href="#hero" class="btn btn-primary" style="background:#fff;color:var(--primary)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> ابدأ الترجمة مجاناً</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer" role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<a href="index.html" class="logo" style="color:#fff" aria-label="VideoTranslate - الرئيسية">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M23 7V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2m10 0v5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V7m10 0h-2M7 17v-5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v5"/><rect x="1" y="1" width="22" height="22" rx="2"/></svg>
+VideoTranslate
+</a>
+<p>أداة ذكية لترجمة الفيديوهات بأكثر من 100 لغة بدقة عالية ومزامنة مثالية. وصل محتواك للعالم.</p>
+</div>
+<nav class="footer-nav" aria-label="روابط سريعة">
+<h3 class="footer-title">روابط سريعة</h3>
+<ul class="footer-links">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="translate.html">ترجمة الفيديو</a></li>
+<li><a href="mailto:support@videotranslate.example">الدعم الفني</a></li>
+</ul>
+</nav>
+<nav class="footer-nav" aria-label="المميزات">
+<h3 class="footer-title">المميزات</h3>
+<ul class="footer-links">
+<li><a href="#features">ترجمة بالذكاء الاصطناعي</a></li>
+<li><a href="#features">دعم 100+ لغة</a></li>
+<li><a href="#features">مزامنة تلقائية</a></li>
+<li><a href="#features">تحميل SRT/VTT</a></li>
+</ul>
+</nav>
+<nav class="footer-nav" aria-label="القانونية">
+<h3 class="footer-title">القانونية</h3>
+<ul class="footer-links">
+<li><a href="mailto:privacy@videotranslate.example">سياسة الخصوصية</a></li>
+<li><a href="mailto:terms@videotranslate.example">شروط الاستخدام</a></li>
+<li><a href="mailto:cookies@videotranslate.example">ملفات تعريف الارتباط</a></li>
+<li><a href="mailto:gdpr@videotranslate.example">GDPR</a></li>
+</ul>
+</nav>
+</div>
+<div class="footer-bottom">
+<p>© 2025 VideoTranslate. جميع الحقوق محفوظة.</p>
+<p>صنع بـ ❤️ للمبدعين حول العالم</p>
+</div>
+</div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const header=document.getElementById('header');
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+const translateForm=document.getElementById('translateForm');
+const submitBtn=document.getElementById('submitBtn');
+const resultsSection=document.getElementById('resultsSection');
+const resultsList=document.getElementById('resultsList');
+
+function toggleMenu(){
+const expanded=menuToggle.getAttribute('aria-expanded')==='true';
+menuToggle.setAttribute('aria-expanded',!expanded);
+navLinks.classList.toggle('active');
+}
+menuToggle.addEventListener('click',toggleMenu);
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+navLinks.classList.remove('active');
+menuToggle.setAttribute('aria-expanded','false');
+}));
+
+window.addEventListener('scroll',()=>{
+header.classList.toggle('scrolled',window.scrollY>20);
+});
+
+translateForm.addEventListener('submit',async e=>{
+e.preventDefault();
+const url=translateForm.videoUrl.value.trim();
+const target=translateForm.targetLang.value;
+if(!url||!target){alert('يرجى إدخال رابط الفيديو واختيار اللغة المستهدفة');return}
+submitBtn.disabled=true;
+submitBtn.innerHTML='<svg class="spinner" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1"><animateTransform attributeName="transform" type="rotate" dur="1s" from="0 12 12" to="360 12 12" repeatCount="indefinite"/></path></svg> جارٍ المعالجة...';
+resultsSection.classList.add('active');
+resultsList.innerHTML='';
+const jobId='job_'+Math.random().toString(36).slice(2,9);
+const card=document.createElement('div');
+card.className='result-card';
+card.dataset.job=jobId;
+card.innerHTML=`
+<div class="result-header">
+<div class="result-info">
+<h3>فيديو جديد</h3>
+<p>${url}</p>
+</div>
+<span class="status-badge status-processing"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity=".25"/><path d="M12 2a10 10 0 0 1 10 10"><animateTransform attributeName="transform" type="rotate" dur="1s" from="0 12 12" to="360 12 12" repeatCount="indefinite"/></path></svg> معالجة...</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+<div class="result-actions" style="display:none"></div>`;
+resultsList.prepend(card);
+const fill=card.querySelector('.progress-fill');
+const actions=card.querySelector('.result-actions');
+const badge=card.querySelector('.status-badge');
+let progress=0;
+const interval=setInterval(()=>{
+progress+=Math.random()*15;
+if(progress>95) progress=95;
+fill.style.width=progress+'%';
+},300);
+setTimeout(()=>{
+clearInterval(interval);
+fill.style.width='100%';
+badge.className='status-badge status-complete';
+badge.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> مكتمل';
+actions.style.display='flex';
+actions.innerHTML=`
+<button class="btn btn-primary" onclick="downloadResult('video')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> تحميل الفيديو</button>
+<button class="btn btn-secondary" onclick="downloadResult('srt')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> تحميل SRT</button>
+<button class="btn btn-secondary" onclick="downloadResult('vtt')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> تحميل VTT</button>`;
+submitBtn.disabled=false;
+submitBtn.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> بدء الترجمة';
+},3000+Math.random()*2000);
+});
+
+document.querySelectorAll('.faq-question').forEach(btn=>{
+btn.addEventListener('click',()=>{
+const item=btn.closest('.faq-item');
+const expanded=btn.getAttribute('aria-expanded')==='true';
+btn.setAttribute('aria-expanded',!expanded);
+item.classList.toggle('active');
+const answer=item.querySelector('.faq-answer');
+answer.setAttribute('aria-hidden',expanded);
+});
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const id=a.getAttribute('href');
+if(id.length>1){
+e.preventDefault();
+document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+}
+});
+});
+
+window.downloadResult=function(type){
+const formats={video:'video.mp4',srt:'subtitles.srt',vtt:'subtitles.vtt'};
+const a=document.createElement('a');
+a.href='data:text/plain;charset=utf-8,هذا ملف تجريبي للشرح فقط.';
+a.download=formats[type];
+a.click();
+alert('في الإصدار الحقيقي، سيبدأ تحميل الملف الحقيقي من الخادم.');
+};
+})();
+</script>
+</body>
+</html>
