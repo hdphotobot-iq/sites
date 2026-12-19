@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ترتيب الدوريات الخمس الكبرى | Football Leagues Ranking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f1a;--bg2:#111827;--card:#161d2e;--line:#23304a;--txt:#e8eefc;--muted:#94a3b8;--gold:#f5c542;--gold2:#e8b030;--ac:#3b82f6;--ac2:#2563eb;--grn:#10b981;--red:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--txt);line-height:1.7;min-height:100vh}
+a{color:var(--gold);text-decoration:none;transition:.2s}a:hover{color:#fff}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:10px;font-weight:700;font-size:1rem;cursor:pointer;border:none;transition:.25s}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b0f1a}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(245,197,66,.4)}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:#0b0f1a}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,15,26,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;color:var(--txt)}
+.logo svg{width:36px;height:36px}
+nav ul{display:flex;gap:28px;list-style:none}
+nav a{color:var(--muted);font-weight:600;font-size:.95rem;position:relative}
+nav a::after{content:"";position:absolute;bottom:-4px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transform-origin:right;transition:.3s}
+nav a:hover{color:var(--gold)}nav a:hover::after{transform:scaleX(1)}
+.menu-btn{display:none;background:none;border:none;color:var(--txt);font-size:1.5rem;cursor:pointer}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 20%,rgba(59,130,246,.12),transparent),radial-gradient(ellipse 40% 40% at 80% 80%,rgba(245,197,66,.08),transparent);pointer-events:none}
+.hero-content{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-text h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:900;line-height:1.2;margin-bottom:16px;background:linear-gradient(135deg,var(--txt),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-text p{font-size:1.15rem;color:var(--muted);margin-bottom:28px;max-width:520px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.badge{padding:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:50px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.hero-visual{position:relative}
+.trophy{width:100%;max-width:420px;margin:0 auto;filter:drop-shadow(0 20px 40px rgba(245,197,66,.15));animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.league-icons{display:flex;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap}
+.league-icon{width:64px;height:64px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:1.5rem;transition:.3s;cursor:pointer}
+.league-icon:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 24px rgba(245,197,66,.2)}
+
+/* Section */
+section{padding:100px 0;position:relative}
+.section-head{text-align:center;margin-bottom:60px}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;margin-bottom:12px;position:relative;display:inline-block}
+.section-head h2::after{content:"";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:60px;height:4px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px}
+.section-head p{color:var(--muted);max-width:600px;margin:0 auto;font-size:1.05rem}
+
+/* League Cards */
+.leagues-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.league-card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.35s;position:relative}
+.league-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:.4s}
+.league-card:hover::before{transform:scaleX(1)}
+.league-card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.card-header{padding:24px;display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.card-header .icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.card-header h3{font-size:1.25rem;font-weight:800}
+.card-header .rank{margin-right:auto;background:var(--accent);color:#0b0f1a;padding:4px 12px;border-radius:50px;font-weight:800;font-size:.85rem}
+.card-body{padding:0 24px 24px}
+.stat-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.stat-row:last-child{border:none}
+.stat-label{color:var(--muted);font-size:.95rem}
+.stat-value{font-weight:700;color:var(--txt)}
+.stat-value.gold{color:var(--gold)}
+.progress-bar{height:6px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.progress-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 1s ease-out}
+
+/* Comparison Table */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:16px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--gold);background:var(--card);position:sticky;top:0}
+td{color:var(--txt)}
+tr:hover td{background:rgba(245,197,66,.05)}
+.trend{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:50px}
+.trend.up{background:rgba(16,185,129,.15);color:var(--grn)}
+.trend.down{background:rgba(239,68,68,.15);color:var(--red)}
+.best{color:var(--gold);font-weight:700}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(245,197,66,.1));border:1px solid var(--line);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.cta::before{content:"";position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(245,197,66,.1),transparent);pointer-events:none}
+.cta h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:12px;position:relative}
+.cta p{color:var(--muted);margin-bottom:28px;position:relative}
+.cta .btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+
+/* Footer */
+footer{background:var(--bg);border-top:1px solid var(--line);padding:60px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:40px;margin-bottom:40px}
+.footer-brand p{color:var(--muted);margin-top:12px;max-width:300px}
+.footer-brand .social{display:flex;gap:12px;margin-top:20px}
+.footer-brand .social a{width:40px;height:40px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);transition:.2s}
+.footer-brand .social a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.footer-col h4{font-weight:700;margin-bottom:16px;color:var(--gold);font-size:.95rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{color:var(--muted);font-size:.95rem;transition:.2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{text-align:center;padding-top:30px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.show{opacity:1;transform:translateY(0)}
+
+/* Mobile */
+@media(max-width:900px){
+.hero-content{grid-template-columns:1fr;text-align:center}
+.hero-text p{margin-left:auto;margin-right:auto}
+.hero-badges{justify-content:center}
+.footer-grid{grid-template-columns:1fr 1fr;text-align:center}
+.footer-brand p{margin-left:auto;margin-right:auto}
+.footer-brand .social{justify-content:center}
+}
+@media(max-width:640px){
+nav{position:fixed;top:68px;right:-100%;width:280px;height:calc(100vh - 68px);background:var(--bg);border-left:1px solid var(--line);padding:24px;transition:.3s;z-index:99}
+nav.open{right:0}
+nav ul{flex-direction:column;gap:16px}
+.menu-btn{display:block}
+.footer-grid{grid-template-columns:1fr}
+section{padding:70px 0}
+.cta{padding:40px 24px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<div class="logo">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z"/><path d="M3 7l9 5 9-5"/><path d="M9 12l2 2 4-4"/></svg>
+دوريات النخبة
+</div>
+<nav id="nav">
+<ul>
+<li><a href="#ranking">الترتيب</a></li>
+<li><a href="#compare">مقارنة</a></li>
+<li><a href="#stats">إحصائيات</a></li>
+<li><a href="#contact">تواصل</a></li>
+</ul>
+</nav>
+<button class="menu-btn" id="menuBtn" aria-label="قائمة" aria-expanded="false">☰</button>
+</div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-content">
+<div class="hero-text fade-up">
+<h1 id="hero-title">الخمسة الكبار: ترتيب وتصنيف دوريات أوروبا العظمى</h1>
+<p>تحليل شامل لأقوى خمس دوريات في عالم كرة القدم بناءً على القوة التنافسية، الإيرادات، جودة اللاعبين، والحضور الجماهيري.</p>
+<div class="hero-badges" role="list" aria-label="تصنيفات الدوريات">
+<span class="badge" role="listitem">⚽ بريمير ليغ</span>
+<span class="badge" role="listitem">🇪🇸 لا ليغا</span>
+<span class="badge" role="listitem">🇩🇪 بوندسليغا</span>
+<span class="badge" role="listitem">🇮🇹Serie A</span>
+<span class="badge" role="listitem">🇫🇷 ليغ 1</span>
+</div>
+<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+<a href="#ranking" class="btn btn-primary">استكشف الترتيب <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+<a href="#compare" class="btn btn-outline">جدول المقارنة <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></a>
+</div>
+</div>
+<div class="hero-visual fade-up" style="transition-delay:.2s">
+<svg class="trophy" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f5c542"/><stop offset="100%" stop-color="#e8b030"/></linearGradient>
+<linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+</defs>
+<path d="M40 60 L30 220 L170 220 L160 60 Z" fill="url(#cupGrad)" stroke="#f5c542" stroke-width="2"/>
+<path d="M50 60 L55 30 L145 30 L150 60" fill="none" stroke="url(#cupGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="100" cy="55" rx="55" ry="8" fill="url(#cupGrad)" opacity="0.3"/>
+<rect x="20" y="220" width="160" height="20" rx="3" fill="url(#baseGrad)" stroke="#334155" stroke-width="1"/>
+<rect x="40" y="240" width="120" height="30" rx="3" fill="url(#baseGrad)" stroke="#334155" stroke-width="1"/>
+<text x="100" y="140" text-anchor="middle" font-family="Cairo" font-size="28" font-weight="900" fill="#0b0f1a">#1</text>
+<circle cx="100" cy="100" r="35" fill="none" stroke="url(#cupGrad)" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M70 180 Q100 150 130 180" fill="none" stroke="url(#cupGrad)" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="league-icons" role="list" aria-label="شعارات الدوريات">
+<div class="league-icon" role="listitem" title="بريمير ليغ" style="background:linear-gradient(135deg,#37003c,#1c002e);color:#fff">PL</div>
+<div class="league-icon" role="listitem" title="لا ليغا" style="background:linear-gradient(135deg,#ee2d2d,#a81c1c);color:#fff">LL</div>
+<div class="league-icon" role="listitem" title="بوندسليغا" style="background:linear-gradient(135deg,#d0001f,#8b0015);color:#fff">BL</div>
+<div class="league-icon" role="listitem" title="سيري آ" style="background:linear-gradient(135deg,#003399,#001f5c);color:#fff">SA</div>
+<div class="league-icon" role="listitem" title="ليغ 1" style="background:linear-gradient(135deg,#0052cc,#003380);color:#fff">L1</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ranking" aria-labelledby="ranking-title">
+<div class="container">
+<header class="section-head fade-up">
+<h2 id="ranking-title">ترتيب الدوريات الخمس الكبرى لموسم 2024/25</h2>
+<p>تصنيف مبني على معامل اليويفا، القوة المالية، التنافسية، والجاذبية العالمية</p>
+</header>
+<div class="leagues-grid" role="list">
+<article class="league-card fade-up" style="--accent:#37003c" role="listitem">
+<header class="card-header">
+<span class="rank">#1</span>
+<div class="icon" aria-hidden="true">🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+<h3>بريمير ليغ</h3>
+</header>
+<div class="card-body">
+<div class="stat-row"><span class="stat-label">معامل اليويفا</span><span class="stat-value gold">109.2</span></div>
+<div class="stat-row"><span class="stat-label">الإيرادات السنوية</span><span class="stat-value">6.5 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">متوسط الحضور</span><span class="stat-value">39,500</span></div>
+<div class="stat-row"><span class="stat-label">قيمة اللاعبين الإجمالية</span><span class="stat-value gold">11.2 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">الأندية في دوري الأبطال</span><span class="stat-value">4-5</span></div>
+<div class="stat-row"><span class="stat-label">التنافسية (مؤشر HHI)</span><span class="stat-value">0.12 <span class="badge" style="background:rgba(16,185,129,.2);color:#10b981;font-size:.7rem;padding:2px 8px">الأعلى</span></span></div>
+<div style="margin-top:16px;padding:12px;background:rgba(55,0,60,.15);border-radius:10px;border:1px solid rgba(55,0,60,.3);font-size:.9rem;color:#f5c542"><strong>المميز:</strong> الدوري الأغنى والأكثر متابعة عالمياً، 6 أندية تتنافس على اللقب سنوياً</div>
+</div>
+</article>
+
+<article class="league-card fade-up" style="--accent:#ee2d2d;transition-delay:.1s" role="listitem">
+<header class="card-header">
+<span class="rank">#2</span>
+<div class="icon" aria-hidden="true">🇪🇸</div>
+<h3>لا ليغا</h3>
+</header>
+<div class="card-body">
+<div class="stat-row"><span class="stat-label">معامل اليويفا</span><span class="stat-value gold">95.8</span></div>
+<div class="stat-row"><span class="stat-label">الإيرادات السنوية</span><span class="stat-value">3.6 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">متوسط الحضور</span><span class="stat-value">28,200</span></div>
+<div class="stat-row"><span class="stat-label">قيمة اللاعبين الإجمالية</span><span class="stat-value gold">5.8 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">الأندية في دوري الأبطال</span><span class="stat-value">4</span></div>
+<div class="stat-row"><span class="stat-label">التنافسية (مؤشر HHI)</span><span class="stat-value">0.18 <span class="badge" style="background:rgba(245,197,66,.2);color:#f5c542;font-size:.7rem;padding:2px 8px">متوسط</span></span></div>
+<div style="margin-top:16px;padding:12px;background:rgba(238,45,45,.15);border-radius:10px;border:1px solid rgba(238,45,45,.3);font-size:.9rem;color:#f5c542"><strong>المميز:</strong> موطن ريال مدريد وبرشلونة، تاريخ حافل في البطولات الأوروبية</div>
+</div>
+</article>
+
+<article class="league-card fade-up" style="--accent:#d0001f;transition-delay:.2s" role="listitem">
+<header class="card-header">
+<span class="rank">#3</span>
+<div class="icon" aria-hidden="true">🇩🇪</div>
+<h3>بوندسليغا</h3>
+</header>
+<div class="card-body">
+<div class="stat-row"><span class="stat-label">معامل اليويفا</span><span class="stat-value gold">84.3</span></div>
+<div class="stat-row"><span class="stat-label">الإيرادات السنوية</span><span class="stat-value">3.2 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">متوسط الحضور</span><span class="stat-value gold">43,800</span></div>
+<div class="stat-row"><span class="stat-label">قيمة اللاعبين الإجمالية</span><span class="stat-value gold">4.2 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">الأندية في دوري الأبطال</span><span class="stat-value">4</span></div>
+<div class="stat-row"><span class="stat-label">التنافسية (مؤشر HHI)</span><span class="stat-value">0.22 <span class="badge" style="background:rgba(239,68,68,.2);color:#ef4444;font-size:.7rem;padding:2px 8px">أقل</span></span></div>
+<div style="margin-top:16px;padding:12px;background:rgba(208,0,31,.15);border-radius:10px;border:1px solid rgba(208,0,31,.3);font-size:.9rem;color:#f5c542"><strong>المميز:</strong> أعلى متوسط حضور في العالم، نموذج 50+1 للملكية، تطوير المواهب الشابة</div>
+</div>
+</article>
+
+<article class="league-card fade-up" style="--accent:#003399;transition-delay:.3s" role="listitem">
+<header class="card-header">
+<span class="rank">#4</span>
+<div class="icon" aria-hidden="true">🇮🇹</div>
+<h3>سيري آ</h3>
+</header>
+<div class="card-body">
+<div class="stat-row"><span class="stat-label">معامل اليويفا</span><span class="stat-value gold">81.7</span></div>
+<div class="stat-row"><span class="stat-label">الإيرادات السنوية</span><span class="stat-value">2.8 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">متوسط الحضور</span><span class="stat-value">24,500</span></div>
+<div class="stat-row"><span class="stat-label">قيمة اللاعبين الإجمالية</span><span class="stat-value gold">4.5 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">الأندية في دوري الأبطال</span><span class="stat-value">4</span></div>
+<div class="stat-row"><span class="stat-label">التنافسية (مؤشر HHI)</span><span class="stat-value">0.15 <span class="badge" style="background:rgba(16,185,129,.2);color:#10b981;font-size:.7rem;padding:2px 8px">عالي</span></span></div>
+<div style="margin-top:16px;padding:12px;background:rgba(0,51,153,.15);border-radius:10px;border:1px solid rgba(0,51,153,.3);font-size:.9rem;color:#f5c542"><strong>المميز:</strong> مدرسة التكتيك والدفاع، عودة قوية للمنافسة الأوروبية، 5 أبطال مختلفين في 7 مواسم</div>
+</div>
+</article>
+
+<article class="league-card fade-up" style="--accent:#0052cc;transition-delay:.4s" role="listitem">
+<header class="card-header">
+<span class="rank">#5</span>
+<div class="icon" aria-hidden="true">🇫🇷</div>
+<h3>ليغ 1</h3>
+</header>
+<div class="card-body">
+<div class="stat-row"><span class="stat-label">معامل اليويفا</span><span class="stat-value gold">65.4</span></div>
+<div class="stat-row"><span class="stat-label">الإيرادات السنوية</span><span class="stat-value">2.1 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">متوسط الحضور</span><span class="stat-value">22,100</span></div>
+<div class="stat-row"><span class="stat-label">قيمة اللاعبين الإجمالية</span><span class="stat-value gold">3.8 مليار €</span></div>
+<div class="stat-row"><span class="stat-label">الأندية في دوري الأبطال</span><span class="stat-value">3-4</span></div>
+<div class="stat-row"><span class="stat-label">التنافسية (مؤشر HHI)</span><span class="stat-value">0.28 <span class="badge" style="background:rgba(239,68,68,.2);color:#ef4444;font-size:.7rem;padding:2px 8px">منخفض</span></span></div>
+<div style="margin-top:16px;padding:12px;background:rgba(0,82,204,.15);border-radius:10px;border:1px solid rgba(0,82,204,.3);font-size:.9rem;color:#f5c542"><strong>المميز:</strong> مصنع المواهب الأول عالمياً، هيمنة باريس سان جيرمان، تصدير اللاعبين للأندية الكبرى</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="compare" aria-labelledby="compare-title">
+<div class="container">
+<header class="section-head fade-up">
+<h2 id="compare-title">جدول المقارنة الشامل</h2>
+<p>مقارنة مباشرة بين المعايير الرئيسية للخمسة دوريات الكبرى</p>
+</header>
+<div class="table-wrap fade-up">
+<table role="table">
+<thead>
+<tr>
+<th>المعيار</th>
+<th>بريمير ليغ 🏴󠁧󠁢󠁥󠁮󠁧󠁿</th>
+<th>لا ليغا 🇪🇸</th>
+<th>بوندسليغا 🇩🇪</th>
+<th>سيري آ 🇮🇹</th>
+<th>ليغ 1 🇫🇷</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التصنيف العالمي</td>
+<td class="best">#1</td>
+<td>#2</td>
+<td>#3</td>
+<td>#4</td>
+<td>#5</td>
+</tr>
+<tr>
+<td>معامل اليويفا (2024)</td>
+<td class="best">109.2</td>
+<td>95.8</td>
+<td>84.3</td>
+<td>81.7</td>
+<td>65.4</td>
+</tr>
+<tr>
+<td>الإيرادات (مليار €)</td>
+<td class="best">6.5</td>
+<td>3.6</td>
+<td>3.2</td>
+<td>2.8</td>
+<td>2.1</td>
+</tr>
+<tr>
+<td>حقوق البث التلفزيوني</td>
+<td class="best">3.8</td>
+<td>1.5</td>
+<td>1.1</td>
+<td>1.0</td>
+<td>0.7</td>
+</tr>
+<tr>
+<td>متوسط الحضور</td>
+<td>39,500</td>
+<td>28,200</td>
+<td class="best">43,800</td>
+<td>24,500</td>
+<td>22,100</td>
+</tr>
+<tr>
+<td>قيمة السوق (مليار €)</td>
+<td class="best">11.2</td>
+<td>5.8</td>
+<td>4.2</td>
+<td>4.5</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>أبطال مختلفين (10 مواسم)</td>
+<td class="best">4</td>
+<td>2</td>
+<td>2</td>
+<td class="best">5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>لاعبين في كأس العالم 2022</td>
+<td class="best">136</td>
+<td>83</td>
+<td>75</td>
+<td>68</td>
+<td>55</td>
+</tr>
+<tr>
+<td>صافي إنفاق الانتقالات (2023)</td>
+<td class="best">+2.1B</td>
+<td>+0.4B</td>
+<td>+0.2B</td>
+<td>+0.3B</td>
+<td>-0.1B</td>
+</tr>
+<tr>
+<td>الأندية بملاك أجانب</td>
+<td>14/20</td>
+<td>8/20</td>
+<td>2/18*</td>
+<td>12/20</td>
+<td>10/18</td>
+</tr>
+<tr>
+<td>متوسط أهداف/مباراة</td>
+<td>2.85</td>
+<td>2.55</td>
+<td class="best">3.12</td>
+<td>2.48</td>
+<td>2.62</td>
+</tr>
+<tr>
+<td>لاعبين تحت 21 سنة (دقائق)</td>
+<td>12.5%</td>
+<td>14.2%</td>
+<td class="best">18.7%</td>
+<td>11.8%</td>
+<td>16.3%</td>
+</tr>
+</tbody>
+</table>
+<p style="margin-top:12px;font-size:.8rem;color:var(--muted);text-align:center">*بوندسليغا تطبق قاعدة 50+1 للملكية المحلية | البيانات محدثة لموسم 2024/25</p>
+</div>
+</div>
+</section>
+
+<section id="stats" aria-labelledby="stats-title">
+<div class="container">
+<header class="section-head fade-up">
+<h2 id="stats-title">مؤشرات الأداء التفصيلية</h2>
+<p>تصور بياني مبسط لأبرز المقاييس التنافسية والمالية</p>
+</header>
+<div class="leagues-grid">
+<div class="league-card fade-up" style="--accent:#3b82f6">
+<div class="card-body" style="padding:24px">
+<h3 style="font-size:1.1rem;margin-bottom:20px;color:var(--gold);display:flex;align-items:center;gap:8px">📈 تطور معامل اليويفا (5 سنوات)</h3>
+<div style="height:160px;position:relative">
+<svg viewBox="0 0 300 160" preserveAspectRatio="none" style="width:100%;height:100%" aria-hidden="true">
+<defs><linearGradient id="gridGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(59,130,246,.1)"/><stop offset="100%" stop-color="transparent"/></linearGradient></defs>
+<rect width="300" height="160" fill="url(#gridGrad)"/>
+<g stroke="var(--line)" stroke-width="0.5"><line x1="40" y1="20" x2="40" y2="140"/><line x1="40" y1="140" x2="280" y2="140"/>
+<line x1="40" y1="60" x2="280" y2="60" stroke-dasharray="4"/><line x1="40" y1="100" x2="280" y2="100" stroke-dasharray="4"/></g>
+<polyline fill="none" stroke="#3b82f6" stroke-width="3" points="40,130 90,95 140,110 190,70 240,50 280,40"/>
+<polyline fill="none" stroke="#ee2d2d" stroke-width="3" points="40,120 90,98 140,90 190,85 240,80 280,75"/>
+<polyline fill="none" stroke="#d0001f" stroke-width="3" points="40,115 90,100 140,95 190,90 240,88 280,85"/>
+<polyline fill="none" stroke="#003399" stroke-width="3" points="40,110 90,102 140,98 190,92 240,89 280,87"/>
+<polyline fill="none" stroke="#0052cc" stroke-width="3" points="40,100 90,95 140,93 190,90 240,89 280,88"/>
+<g font-size="9" fill="var(--muted)"><text x="40" y="150" text-anchor="middle">2020</text><text x="100" y="150" text-anchor="middle">2021</text><text x="160" y="150" text-anchor="middle">2022</text><text x="220" y="150" text-anchor="middle">2023</text><text x="280" y="150" text-anchor="middle">2024</text></g>
+</svg>
+</div>
+<div style="display:flex;gap:16px;margin-top:16px;font-size:.8rem;flex-wrap:wrap">
+<span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#3b82f6;border-radius:2px"></span>بريمر ليغ</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#ee2d2d;border-radius:2px"></span>لا ليغا</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#d0001f;border-radius:2px"></span>بوندسليغا</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#003399;border-radius:2px"></span>سيري آ</span>
+<span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:#0052cc;border-radius:2px"></span>ليغ 1</span>
+</div>
+</div>
+</div>
+
+<div class="league-card fade-up" style="--accent:#10b981">
+<div class="card-body" style="padding:24px">
+<h3 style="font-size:1.1rem;margin-bottom:20px;color:var(--gold);display:flex;align-items:center;gap:8px">💰 توزيع الإيرادات (مليار €)</h3>
+<div style="height:160px;position:relative">
+<svg viewBox="0 0 300 160" preserveAspectRatio="none" style="width:100%;height:100%" aria-hidden="true">
+<g>
+<rect x="30" y="30" width="50" height="100" fill="url(#cupGrad)" rx="4"/>
+<rect x="100" y="65" width="50" height="65" fill="#ee2d2d" rx="4" opacity="0.9"/>
+<rect x="170" y="75" width="50" height="55" fill="#d0001f" rx="4" opacity="0.9"/>
+<rect x="240" y="80" width="50" height="50" fill="#003399" rx="4" opacity="0.9"/>
+</g>
+<g font-size="11" fill="var(--txt)" font-weight="700" text-anchor="middle">
+<text x="55" y="25">6.5</text>
+<text x="125" y="60">3.6</text>
+<text x="195" y="70">3.2</text>
+<text x="265" y="75">2.8</text>
+</g>
+<g font-size="10" fill="var(--muted)" text-anchor="middle">
+<text x="55" y="145">PL</text>
+<text x="125" y="145">LL</text>
+<text x="195" y="145">BL</text>
+<text x="265" y="145">SA</text>
+</g>
+</svg>
+</div>
+<div style="margin-top:16px;font-size:.85rem;color:var(--muted);line-height:2">
+<div>البث التلفزيوني: ~55%</div>
+<div>التجاري والرعاية: ~25%</div>
+<div>يوم المباراة: ~15%</div>
+<div>أخرى: ~5%</div>
+</div>
+</div>
+</div>
+
+<div class="league-card fade-up" style="--accent:#ef4444">
+<div class="card-body" style="padding:24px">
+<h3 style="font-size:1.1rem;margin-bottom:20px;color:var(--gold);display:flex;align-items:center;gap:8px">🎯 مؤشر التنافسية (HHI)</h3>
+<div style="height:160px;display:flex;align-items:end;justify-content:center;gap:16px;padding-bottom:20px">
+<div style="flex:1;max-width:50px;background:linear-gradient(180deg,#37003c,#1c002e);border-radius:8px 8px 0 0;height:15%;display:flex;align-items:end;justify-content:center;padding-bottom:8px;font-size:.7rem;color:#fff">0.12 PL</div>
+<div style="flex:1;max-width:50px;background:linear-gradient(180deg,#ee2d2d,#a81c1c);border-radius:8px 8px 0 0;height:28%;display:flex;align-items:end;justify-content:center;padding-bottom:8px;font-size:.7rem;color:#fff">0.18 LL</div>
+<div style="flex:1;max-width:50px;background:linear-gradient(180deg,#003399,#001f5c);border-radius:8px 8px 0 0;height:22%;display:flex;align-items:end;justify-content:center;padding-bottom:8px;font-size:.7rem;color:#fff">0.15 SA</div>
+<div style="flex:1;max-width:50px;background:linear-gradient(180deg,#d0001f,#8b0015);border-radius:8px 8px 0 0;height:35%;display:flex;align-items:end;justify-content:center;padding-bottom:8px;font-size:.7rem;color:#fff">0.22 BL</div>
+<div style="flex:1;max-width:50px;background:linear-gradient(180deg,#0052cc,#003380);border-radius:8px 8px 0 0;height:45%;display:flex;align-items:end;justify-content:center;padding-bottom:8px;font-size:.7rem;color:#fff">0.28 L1</div>
+</div>
+<p style="font-size:.8rem;color:var(--muted);text-align:center">كلما انخفض المؤشر زادت التنافسية وتوازن القوى</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" class="cta" aria-labelledby="cta-title">
+<div class="container">
+<div class="fade-up">
+<h2 id="cta-title">هل تود متابعة تحديثات الترتيب أسبوعياً؟</h2>
+<p>اشترك في نشرتنا البريدية لتصلك أحدث التحليلات، تقارير المباريات، وتغيرات الترتيب مباشرة إلى بريدك الإلكتروني.</p>
+<div class="btns">
+<form onsubmit="event.preventDefault();alert('شكراً للاشتراك! ستصلك التحديثات قريباً 📬');this.reset()" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;max-width:480px">
+<input type="email" placeholder="بريدك الإلكتروني" required style="flex:1;min-width:220px;padding:14px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:1rem;outline:none" aria-label="البريد الإلكتروني">
+<button type="submit" class="btn btn-primary">اشترك الآن</button>
+</form>
+<a href="mailto:info@leagues-ranking.example?subject=استفسار%20عن%20ترتيب%20الدوريات&body=مرحباً،%20أود%20المزيد%20من%20المعلومات%20حول..." class="btn btn-outline">تواصل معنا</a>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer role="contentinfo">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo" style="font-size:1.1rem;margin-bottom:8px">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L3 7v10l9 5 9-5V7L12 2z"/><path d="M3 7l9 5 9-5"/><path d="M9 12l2 2 4-4"/></svg>
+دوريات النخبة
+</div>
+<p>منصة عربية متخصصة في تحليل وتصنيف دوريات كرة القدم العالمية، نقدم بيانات دقيقة وتحليلات معمقة لعشاق المستديرة.</p>
+<div class="social" role="list" aria-label="وسائل التواصل">
+<a href="#" role="listitem" aria-label="تويتر" title="تويتر"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.729h-3.308l-7.584-8.662-7.579 8.662H1.254l7.435-8.505L.4 2.25h3.306l7.58 8.652 7.674-8.652h3.301l-7.534 8.584 7.316 8.537z"/></svg></a>
+<a href="#" role="listitem" aria-label="يوتيوب" title="يوتيوب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.5c5 0 9.376-.505 9.376-.505s7.505 0 9.377-.505a3.016 3.016 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a href="#" role="listitem" aria-label="إنستغرام" title="إنستغرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+<a href="#" role="listitem" aria-label="جيت هب" title="جيت هب"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+</div>
+</div>
+
+<div class="footer-col">
+<h4>روابط سريعة</h4>
+<ul>
+<li><a href="#ranking">ترتيب الدوريات</a></li>
+<li><a href="#compare">جدول المقارنة</a></li>
+<li><a href="#stats">مؤشرات الأداء</a></li>
+<li><a href="#contact">الاشتراك بالنشرة</a></li>
+</ul>
+</div>
+
+<div class="footer-col">
+<h4>الدوريات</h4>
+<ul>
+<li><a href="#">بريمير ليغ</a></li>
+<li><a href="#">لا ليغا</a></li>
+<li><a href="#">بوندسليغا</a></li>
+<li><a href="#">سيري آ</a></li>
+<li><a href="#">ليغ 1</a></li>
+</ul>
+</div>
+
+<div class="footer-col">
+<h4>تواصل</h4>
+<ul>
+<li><a href="mailto:info@leagues-ranking.example">info@leagues-ranking.example</a></li>
+<li><a href="#">سياسة الخصوصية</a></li>
+<li><a href="#">شروط الاستخدام</a></li>
+<li><a href="#">خريطة الموقع</a></li>
+</ul>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2025 دوريات النخبة. جميع الحقوق محفوظة. تم التطوير بـ ❤️ لمجتمع كرة القدم العربي.
+</div>
+</div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const menuBtn=document.getElementById('menuBtn');
+const nav=document.getElementById('nav');
+menuBtn.addEventListener('click',()=>{
+const open=nav.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open);
+menuBtn.textContent=open?'✕':'☰';
+});
+// Close menu on link click
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+nav.classList.remove('open');
+menuBtn.setAttribute('aria-expanded','false');
+menuBtn.textContent='☰';
+}));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+anchor.addEventListener('click',function(e){
+const targetId=this.getAttribute('href');
+if(targetId==='#')return;
+const target=document.querySelector(targetId);
+if(target){
+e.preventDefault();
+target.scrollIntoView({behavior:'smooth',block:'start'});
+}
+});
+});
+
+// IntersectionObserver for fade-up
+const obs=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+obs.unobserve(entry.target);
+}
+});
+},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// Simple stat progress animation on scroll
+const statObs=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.querySelectorAll('.progress-bar span').forEach(bar=>{
+const w=bar.style.width||bar.getAttribute('data-width');
+if(w) bar.style.width=w;
+});
+statObs.unobserve(entry.target);
+}
+});
+},{threshold:0.5});
+document.querySelectorAll('.league-card').forEach(card=>statObs.observe(card));
+</script>
+</body>
+</html>
