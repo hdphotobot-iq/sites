@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استوديو نور – حلول إبداعية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#faf6f1;--card:#ffffff;--text:#2a2a2a;--accent:#00d4aa;--muted:#6b6b6b
+}
+html{scroll-behavior:smooth}
+body{
+font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:0;line-height:1.6}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{margin:0 0 .5rem;font-weight:700}
+p{margin:0 0 1rem}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem}
+.section{padding:4rem 0}
+@media(max-width:768px){.container{padding:.8rem}.section{padding:2rem 0}}
+/* Hero */
+.hero{background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(0,188,212,.1)),var(--bg);border-radius:20px;padding:3rem 1.5rem text-align:center; margin-bottom:3rem}
+.hero h1{font-size:2.5rem;color:var(--text);margin-bottom:.5rem}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:600px;margin:0 auto 2rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.7rem 1.5rem;border-radius:4px;font-weight:700;transition:.2s}
+.btn:hover{opacity:.9}
+@media(max-width:480px){.hero h1{font-size:2rem}}
+/* About */
+.about .container{text-align:center}
+.about p{color:var(--muted);max-width:800px;margin:0 auto}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:2rem}
+.service-card{background:var(--card);padding:2rem;border-radius:12px;text-align:center;transition:.3s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.05)}
+.service-card h3{margin:.5rem 0}
+@media(max-width:480px){.service-card{h padding:1rem}}
+/* Contact */
+.contact{background:var(--card);padding:2rem;border-radius:12px;margin-top:3rem}
+.contact h2{text-align:center;margin-bottom:1rem}
+.contact p{text-align:center;color:var(--muted);margin-bottom:2rem}
+.contact-form{max-width:600px;margin:0 auto}
+.contact-form input,.contact-form textarea{width:100%;padding:.8rem;margin:.5rem 0;border:1px solid #e0e0e0;border-radius:6px;font-family:inherit}
+.contact-form button{background:var(--accent);color:#fff;border:none;padding:.8rem 1.5rem;border-radius:6px;font-size:1rem;cursor:margin-top:.5rem}
+.contact-form button:hover{opacity:.9}
+.footer{background:#222;color:#fff;padding:2rem;text-align:center;margin-top:4rem}
+.footer a{color:#aaa}
+@media(max-width:480px){.contact-form input,.contact-form textarea{font-size:.9rem}}
+</style>
+</head>
+<body>
+<header class="fixed-top" style="background:var(--bg);padding:.8rem 0;box-shadow:0 2px 8px rgba(0,0,0,.05);width:100%;position:fixed;top:0;z-index:100">
+<div class="container" style="display:flex;justify-content:space-between;align-items:center">
+<nav>
+<ul style="display:flex;gap:2rem;list-style:none;margin:0;padding:0">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="contact.html">اتصل بنا</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" style="margin-top:80px">
+<h1>استوديو نور</h1>
+<p>نصمم تجارب رقمية لا تُنسى بحرفية وشغف.</p>
+<a href="#services" class="btn">اكتشف خدماتنا</a>
+</section>
+<section class="about" id="about" style="margin-top:2rem">
+<div class="container">
+<h2>من نحن</h2>
+<p>نحن فريق من المصممين والمطورين الذين يؤمنون بأن التصميم الجيد يغير العالم. نعمل مع startups والشركات الكبرى لنقدم حلول بصرية وتقنية متميزة.</p>
+</div>
+</section>
+<section class="services" id="services" style="margin-top:3rem">
+<div class="container">
+<h2>خدماتنا</h2>
+<div class="services-grid">
+<div class="service-card">
+<h3>الهوية البصرية</h3>
+<p>تصميم logotypات والهوية البصرية التي تميز علامتك التجارية.</p>
+</div>
+<div class="service-card">
+<h3>تطوير الويب</h3>
+<p>مواقع ويب سريعة، قابلة للتكيف، وتعمل على جميع الأجهزة.</p>
+</div>
+<div class="service-card">
+<h3>التسويق الرقمي</h3>
+<p>استراتيجيات وتحليلات لزيادة الوصول والتفاعل مع audience.</p>
+</div>
+</div>
+</section>
+<section class="contact" style="margin-top:4rem">
+<div class="container">
+<h2>اتصل بنا</h2>
+<p>نتشرف بتلقي رسائلكم واستفساراتكم. يمكنكم reaching us عبر النموذج أو البيانات التالية.</p>
+<form class="contact-form" action="mailto:info@nor-studio.com?subject=استفسار من الموقع" method="get" target="_blank">
+<input type="text" name="name" placeholder="اسمك" required>
+<input type="email" name="email" placeholder="البريد الإلكتروني" required>
+<textarea name="message" rows="4" placeholder="رسالته"></textarea>
+<button type="submit">إرسال الرسالة</button>
+</form>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container" style="text-align:center">
+<p>&copy; 2025 استوديو نور. جميع الحقوق محفوظة.</p>
+<p>تواصل معنا: <a href="tel:+96171234567">+961 71 234 567</a> | <a href="mailto:info@nor-studio.com">info@nor-studio.com</a></p>
+</div>
+</footer>
+<script>
+(()=>{const nav=document.querySelector('nav ul');const navLinks=document.querySelectorAll('nav ul li a');navLinks.forEach(link=>{link.addEventListener('click',e=>{e.preventDefault();const target=document.querySelector(link.getAttribute('href'));if(target){target.scrollIntoView({behavior:'smooth'});}})})()
+const navToggle=document.createElement('div');navToggle.style='display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.5rem;background:var(--accent);border-radius:4px';navToggle.innerHTML='<span></span><span></span><span></span>';const header=document.querySelector('header');header.style.position='relative';header.style.zIndex='100';header.insertBefore(navToggle,header.children[0]);navToggle.addEventListener('click',()=>{const isOpen=navToggle.getAttribute('data-open')==='true';navToggle.setAttribute('data-open',!isOpen);nav.style.display=isOpen?'none':'block';})
+if(window.innerWidth<768){navToggle.style.display='flex'}window.addEventListener('resize',()=>{navToggle.style.display=window.innerWidth<768?'flex':'none';nav.style.display='none'})
+})()
+</script>
+</body>
+</html>
