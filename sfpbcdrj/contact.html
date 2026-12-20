@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بصمة تك | تصميم وبناء مواقع احترافية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f7f3ec;--card:#fff;--ink:#3a342c;--brown:#8c7b6d;--cyan:#00bcd4;--cyan2:#00a3b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+a{text-decoration:none;color:inherit}
+h2{font-size:1.9rem;color:var(--brown)}
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+section{padding:3.5rem 1rem}
+.section-head{text-align:center;margin-bottom:2.5rem}
+.section-head p{color:#6b5d50;max-width:560px;margin:.4rem auto 0}
+
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(60,50,40,.1)}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;max-width:1100px;margin:0 auto}
+.logo{font-weight:700;color:var(--brown);font-size:1.25rem}
+.logo span{color:var(--cyan)}
+.nav-links{list-style:none;display:flex;gap:.2rem}
+.nav-links a{padding:.5rem .9rem;border-radius:6px;font-weight:600;transition:.25s}
+.nav-links a:hover{background:var(--cyan);color:#fff}
+.nav-links .active{color:var(--cyan)}
+.nav-toggle{display:none;font-size:1.4rem;cursor:pointer;user-select:none}
+@media(max-width:768px){
+header{position:relative}
+.nav-links{position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:.5rem 0;display:none;box-shadow:0 4px 8px rgba(0,0,0,.1);z-index:20}
+.nav-links.open{display:flex}
+.nav-links a{padding:.8rem 1rem;border-radius:0}
+.nav-toggle{display:block}
+}
+
+.hero{background:linear-gradient(135deg,#8c7b6d 0%,#b5a593 50%,#f7f3ec 100%);padding:4.5rem 1rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(rgba(0,188,212,.18),transparent 70%);top:-90px;left:-90px}
+.hero .container{position:relative}
+.hero h1{font-size:2.3rem;margin-bottom:.8rem;line-height:1.3}
+.hero p{font-size:1.15rem;color:#4a4238;max-width:620px;margin:0 auto 1.8rem}
+.btn{display:inline-block;background:linear-gradient(90deg,var(--cyan),var(--cyan2));color:#fff;border:none;padding:.85rem 1.8rem;font-size:1rem;border-radius:50px;cursor:pointer;font-weight:600;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,188,212,.35)}
+
+.about-grid{display:grid;gap:2rem;align-items:center;max-width:1000px;margin:0 auto}
+@media(min-width:768px){.about-grid{grid-template-columns:1fr 1fr}}
+.about-card{background:var(--card);padding:1.8rem;border-radius:12px;box-shadow:0 4px 14px rgba(60,50,40,.07);border-right:4px solid var(--cyan)}
+.features{list-style:none;margin-top:1rem}
+.features li{margin:.5rem 0;display:flex;gap:.6rem;align-items:start}
+
+.services{background:linear-gradient(180deg,#f7f3ec,#efe5d4)}
+.services-grid{display:grid;gap:1.3rem;max-width:1000px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.service-card{background:var(--card);border-radius:12px;padding:1.6rem;box-shadow:0 4px 12px rgba(60,50,40,.06);transition:transform .3s;border-top:4px solid transparent}
+.service-card:hover{transform:translateY(-6px);border-top-color:var(--cyan)}
+.service-card .icon{font-size:2rem;margin-bottom:.6rem;display:block}
+.service-card h3{color:var(--brown);margin-bottom:.4rem}
+.service-card p{color:#5f5346;font-size:.95rem}
+
+.stats{background:linear-gradient(135deg,#8c7b6d,#6d5f52);color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;max-width:900px;margin:0 auto;text-align:center}
+@media(min-width:640px){.stats-grid{grid-template-columns:repeat(4,1fr)}}
+.stat .num{font-size:2.2rem;font-weight:700}
+.stat p{opacity:.9}
+
+.cta{text-align:center;background:linear-gradient(135deg,rgba(0,188,212,.08),transparent)}
+.cta h2{font-size:1.8rem}
+.cta .btn{margin-top:1.5rem}
+
+.contact-wrap{max-width:620px;margin:0 auto;background:var(--card);padding:2rem;border-radius:14px;box-shadow:0 6px 18px rgba(60,50,40,.08)}
+form label{display:block;margin-top:1rem;font-weight:600;color:var(--brown)}
+form input,form textarea{width:100%;padding:.7rem;margin-top:.35rem;border:1px solid #d8cfc2;border-radius:8px;font-family:inherit;background:#fbf9f5;transition:border-color .2s}
+form input:focus,form textarea:focus{outline:none;border-color:var(--cyan)}
+form button{margin-top:1.4rem;width:100%}
+
+footer{background:#6d5f52;color:#f2ede6;text-align:center;padding:2rem 1rem;font-size:.9rem}
+footer .links{margin-top:.8rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}
+footer a{color:#f2ede6;text-decoration:underline}
+
+[data-scroll]{opacity:0;transform:translateY(24px);transition:.6s ease}
+[data-scroll].visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+<nav class="navbar">
+<div class="logo">بصمة<span>تك</span></div>
+<div class="nav-toggle" aria-label="فتح القائمة" onclick="toggleNav()">☰</div>
+<ul class="nav-links" id="nav-links">
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#about">من نحن</a></li>
+<li><a href="#services">خدماتنا</a></li>
+<li><a href="#stats">أعمالنا</a></li>
+<li><a href="#contact" class="active">اتصل بنا</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+<h1>ابنِ حضورك الرقمي بثقة</h1>
+<p>نصمم ونبرمج مواقع احترافية سريعة وآمنة تناسب نشاطك التجاري وتجذب عملاءك من أول نظرة.</p>
+<button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">اطلب عرض سعر مجاني</button>
+</div>
+</section>
+
+<section id="about" data-scroll>
+<div class="container">
+<div class="section-head"><h2>من نحن</h2><p>فريق يجمع بين الإبداع والتقنية لنحوّل أفكارك إلى تجربة رقمية مميزة تنافس بها.</p></div>
+<div class="about-grid">
+<div class="about-card">
+<h3>رؤيتنا</h3>
+<p>نؤمن أن كل نشاط تجاري يستحق موقعاً يعكس قيمته، لذلك نعمل يداً بيد مع عملائنا منذ الفكرة حتى الإطلاق، مع متابعة دورية بعد التسليم.</p>
+</div>
+<div class="about-card">
+<h3>لماذا تختارنا؟</h3>
+<ul class="features">
+<li>✅ تصميم مخصص حسب هوية علامتك التجارية</li>
+<li>✅ استجابة كاملة لجميع الشاشات والأجهزة</li>
+<li>✅ سرعة وأداء عالي ومعايير أمان صارمة</li>
+<li>✅ دعم فني ومتابعة دورية بعد التسليم</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="services" id="services" data-scroll>
+<div class="container">
+<div class="section-head"><h2>خدماتنا</h2><p>حلول رقمية متكاملة تغطي احتياجك من البداية إلى النهاية.</p></div>
+<ul class="services-grid">
+<li class="service-card"><span class="icon">🎨</span><h3>تصميم UI/UX</h3><p>واجهات جذابة وسهلة الاستخدام تركز على راحة زوارك.</p></li>
+<li class="service-card"><span class="icon">💻</span><h3>برمجة وتطوير المواقع</h3><p>بناء مواقع سريعة بأحدث التقنيات وفق أعلى معايير الجودة.</p></li>
+<li class="service-card"><span class="icon">🛒</span><h3>متاجر إلكترونية</h3><p>منصات بيع متكاملة تدعم الدفع وإدارة المنتجات بسهولة.</p></li>
+<li class="service-card"><span class="icon">🚀</span><h3>تحسين محركات البحث SEO</h3><p>رفع ترتيب موقعك في جوجل وجلب زوار حقيقيين.</p></li>
+<li class="service-card"><span class="icon">🔧</span><h3>استضافة وصيانة</h3><p>بيئة استضافة آمنة وصيانة دورية تضمن عمل موقعك بسلاسة.</p></li>
+<li class="service-card"><span class="icon">✨</span><h3>هوية بصرية كاملة</h3><p>شعار وألوان وملفات تعريف تعكس شخصية علامتك.</p></li>
+</ul>
+</div>
+</section>
+
+<section class="stats" id="stats" data-scroll>
+<div class="container">
+<div class="section-head"><h2 style="color:#fff">أعمالنا بالأرقام</h2></div>
+<div class="stats-grid">
+<div class="stat"><div class="num" data-target="120">0</div><p>مشروع مكتمل</p></div>
+<div class="stat"><div class="num" data-target="85">0</div><p>عميل راضٍ</p></div>
+<div class="stat"><div class="num" data-target="12">0</div><p>خبير تقني</p></div>
+<div class="stat"><div class="num" data-target="40">0</div><p>ساعة دعم أسبوعياً</p></div>
+</div>
+</div>
+</section>
+
+<section class="cta" data-scroll>
+<div class="container">
+<h2>جاهز للانطلاق؟ 🚀</h2><p>أخبرنا بفكرتك وسنحوّلها إلى موقع حقيقي خلال أيام، بلا مفاجآت في الأسعار.</p>
+<button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معنا الآن</button>
+</div>
+</section>
+
+<section id="contact" data-scroll>
+<div class="container">
+<div class="section-head"><h2>اتصل بنا</h2><p>لأي استفسار أو طلب خدمة، املأ النموذج وسنرد عليك في أقرب وقت.</p></div>
+<div class="contact-wrap">
+<form id="contactForm" onsubmit="return handleSubmit(event)">
+<label for="name">الاسم</label>
+<input type="text" id="name" name="name" required placeholder="أدخل اسمك">
+<label for="email">البريد الإلكتروني</label>
+<input type="email" id="email" name="email" required placeholder="example@domain.com">
+<label for="service">الخدمة المطلوبة</label>
+<input type="text" id="service" name="service" placeholder="مثلاً: تصميم موقع">
+<label for="message">الرسالة</label>
+<textarea id="message" name="message" rows="5" required placeholder="اكتب رسالتك..."></textarea>
+<button type="submit" class="btn">إرسال الرسالة</button>
+</form>
+</div>
+</div>
+</section>
+
+<footer>
+<p>© 2025 بصمة تك — جميع الحقوق محفوظة.</p>
+<div class="links">
+<a href="#home">الرئيسية</a><a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#contact">اتصل بنا</a>
+</div>
+</footer>
+
+<script>
+function toggleNav(){document.getElementById('nav-links').classList.toggle('open')}
+document.querySelectorAll('#nav-links a').forEach(a=>{a.addEventListener('click',()=>{document.getElementById('nav-links').classList.remove('open')})});
+function handleSubmit(e){e.preventDefault();alert('✅ تم استلام رسالتك بنجاح! سنتواصل معك في أقرب وقت.');e.target.reset();return false}
+const io=new IntersectionObserver(els=>{els.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');io.unobserve(el.target)}})},{threshold:.15});
+document.querySelectorAll('[data-scroll]').forEach(el=>io.observe(el));
+const nums=[...document.querySelectorAll('.num[data-target]')];
+const numIo=new IntersectionObserver(els=>{els.forEach(en=>{if(en.isIntersecting){const t=+en.target.dataset.target,c={from:0,to:t,duration:900};let s=performance.now();function f(now){const p=Math.min(1,(now-s)/c.duration);en.target.textContent=Math.floor(p*t);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f);numIo.unobserve(en.target)}})},{threshold:.5});
+nums.forEach(n=>numIo.observe(n));
+</script>
+</body>
+</html>
