@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نشر موقعك على الإنترنت - دليل شامل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:#f8fafc;color:#1e293b;line-height:1.8}
+.container{max-width:900px;margin:0 auto;padding:2rem 1rem}
+header.hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 40%,#0ea5e9 100%);color:#fff;padding:5rem 1rem;text-align:center;position:relative;overflow:hidden}
+header.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(14,165,233,.15) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(14,165,233,.1) 0%,transparent 50%)}
+header.hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:1rem;position:relative;z-index:1}
+header.hero p{font-size:1.15rem;opacity:.95;max-width:650px;margin:0 auto 1.5rem;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:.6rem 1.2rem;border-radius:50px;font-size:.9rem;font-weight:600;position:relative;z-index:1;border:1px solid rgba(255,255,255,.2)}
+section.card{background:#fff;border-radius:20px;padding:2.5rem;margin:2rem 0;box-shadow:0 8px 30px rgba(15,23,42,.08);border:1px solid #e2e8f0;transition:transform .3s,box-shadow .3s}
+section.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(15,23,42,.12)}
+section.card h2{color:#0f172a;font-size:1.6rem;margin-bottom:1.2rem;display:flex;align-items:center;gap:.6rem;border-bottom:2px solid #e0f2fe;padding-bottom:.8rem}
+.step{display:flex;gap:1.2rem;margin:1.2rem 0;padding:1.2rem;background:#f8fafc;border-radius:12px;border:1px solid #e2e8f0;transition:.2s}
+.step:hover{background:#f1f5f9;border-color:#bae6fd}
+.step-num{background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.1rem;flex-shrink:0;box-shadow:0 4px 12px rgba(14,165,233,.3)}
+.step h3{color:#0f172a;font-size:1.15rem;margin-bottom:.3rem}
+.step p{color:#475569;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#0ea5e9,#0284c7);color:#fff;padding:1rem 2.2rem;border-radius:12px;font-weight:600;text-decoration:none;transition:.25s;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(14,165,233,.3)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(14,165,233,.4)}
+.btn-secondary{background:linear-gradient(135deg,#64748b,#475569);box-shadow:0 4px 14px rgba(100,116,139,.3)}
+.btn-secondary:hover{box-shadow:0 8px 20px rgba(100,116,139,.4)}
+.code{background:#0f172a;color:#e2e8f0;padding:1.2rem;border-radius:12px;font-family:'SF Mono',Monaco,monospace;font-size:.85rem;overflow-x:auto;margin:1.2rem 0;direction:ltr;text-align:left;line-height:1.7;border:1px solid #1e293b}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.2rem 0}
+.tag{background:#e0f2fe;color:#0369a1;padding:.4rem 1rem;border-radius:50px;font-size:.85rem;font-weight:600;border:1px solid #bae6fd}
+table{width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.9rem}
+th,td{padding:.9rem 1rem;text-align:right;border-bottom:1px solid #e2e8f0}
+th{background:#f8fafc;color:#0f172a;font-weight:700}
+tr:hover td{background:#f8fafc}
+td:first-child{font-weight:600;color:#0f172a}
+.check{color:#10b981;font-weight:bold}
+.cross{color:#ef4444}
+.faq-item{border-bottom:1px solid #e2e8f0;padding:1rem 0}
+.faq-item:last-child{border-bottom:none}
+.faq-q{font-weight:700;color:#0f172a;margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+.faq-a{color:#475569}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.2rem 0}
+.res-card{background:#f8fafc;padding:1.2rem;border-radius:12px;border:1px solid #e2e8f0;transition:.2s}
+.res-card:hover{border-color:#bae6fd;transform:translateY(-2px)}
+.res-card h4{color:#0f172a;margin-bottom:.5rem;font-size:1rem}
+.res-card a{color:#0ea5e9;font-weight:600;text-decoration:none}
+.res-card a:hover{text-decoration:underline}
+footer{text-align:center;padding:3rem 1rem;color:#64748b;font-size:.9rem;background:#fff;border-top:1px solid #e2e8f0;margin-top:2rem}
+footer a{color:#0ea5e9;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.gradient-card{background:linear-gradient(135deg,#fef3c7 0%,#fde68a 100%) !important;border-color:#fcd34d !important}
+.gradient-card h2{border-color:rgba(217,119,6,.3)}
+@media (max-width:600px){section.card{padding:1.5rem}.step{flex-direction:column}.step-num{width:36px;height:36px}}
+</style>
+</head>
+<body>
+<header class="hero">
+<h1>🚀 نشر موقعك على الإنترنت</h1>
+<p>دليل شامل ومُحدّث لنشر ملف HTML الخاص بك مجاناً خلال دقائق — من الصفر إلى نطاق خاص</p>
+<div class="hero-badge">✅ لا بطاقة ائتمان • ✅ HTTPS تلقائي • ✅ نطاق فرعي مجاني</div>
+</header>
+
+<div class="container">
+
+<section class="card" id="methods">
+<h2>📋 أسهل 3 طرق نشر مجانية (2024)</h2>
+<div class="tags">
+<span class="tag">مجاني للأبد</span><span class="tag">HTTPS تلقائي</span><span class="tag">CDN عالمي</span><span class="tag">لا بطاقة ائتمان</span><span class="tag">نطاق فرعي مخصص</span>
+</div>
+
+<div class="step">
+<div class="step-num">1</div>
+<div>
+<h3>Netlify Drop — الأسهل والأسرع ⚡</h3>
+<p>سحب وإفلات فقط، يعمل فوراً دون حساب، يدعم النماذج ووظائف Serverless، نطاق <code>random-name.netlify.app</code></p>
+</div>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<div>
+<h3>GitHub Pages — للتحكم الكامل 🔧</h3>
+<p>مثالي للمشاريع المفتوحة، تكامل مع Git، نطاق <code>username.github.io</code> أو <code>username.github.io/repo</code>، تحديثات تلقائية عند كل push</p>
+</div>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<div>
+<h3>Vercel — للأداء الأفضل 🚀</h3>
+<p>نشر فوري، Edge Network سريع، نطاق <code>project.vercel.app</code>، ممتاز لـ SPA والتطبيقات الحديثة</p>
+</div>
+</div>
+<a href="https://app.netlify.com/drop" target="_blank" class="btn">جرب Netlify Drop الآن →</a>
+</section>
+
+<section class="card" id="netlify-detailed">
+<h2>🎯 طريقة Netfiy Drop بالتفصيل (دقيقتان)</h2>
+<ol style="margin-right:1.5rem;line-height:2.2">
+<li>افتح <a href="https://app.netlify.com/drop" target="_blank" style="color:#0ea5e9">app.netlify.com/drop</a> في متصفحك</li>
+<li>جهّز ملف <code>index.html</code> (وأي ملفات CSS/JS/صور) في مجلد واحد</li>
+<li>اسحب المجلد كاملاً أو ملف <code>index.html</code> فقط وأسقطه في المربع الرمادي</li>
+<li>انتظر 15–30 ثانية... سيظهر رابط موقعك: <code>amazing-name-123.netlify.app</code></li>
+<li><strong>(اختياري)</strong> اضغط "Change site name" واختر اسماً مخصصاً: <code>mysite.netlify.app</code></li>
+<li><strong>(اختياري)</strong> سجل دخول مجاني لحفظ الموقع وربط GitHub للتحديثات التلقائية</li>
+</ol>
+<div class="code"># هيكل المجلد المطلوب:
+my-site/
+├── index.html          ← ضروري (في الجذر)
+├── style.css
+├── script.js
+├── images/
+│   └── logo.png
+└── fonts/              ← اختياري
+    └── arabic-font.woff2</div>
+<a href="https://app.netlify.com/drop" target="_blank" class="btn">انشر الآن على Netlify →</a>
+</section>
+
+<section class="card" id="github-detailed">
+<h2>📂 طريقة GitHub Pages (للتحكم الكامل والتحديثات التلقائية)</h2>
+<div class="code"># 1. أنشئ حساب على github.com (مجاني)
+# 2. اضغط "+" → "New repository"
+#    Repository name: my-website (أو أي اسم)
+#    ✅ Public • ✅ Add a README file → Create repository
+# 3. اضغط "Add file" → "Upload files" → اسحب index.html وباقي الملفات
+# 4. Settings (الإعدادات) → Pages (في القائمة الجانبية)
+# 5. Source: "Deploy from a branch"
+#    Branch: main → / (root) → Save
+# 6. انتظر 1–2 دقيقة، تظهر رسالة: "Your site is live at..."
+#    رابطك: https://username.github.io/my-website</div>
+<details style="margin:1.2rem 0">
+<summary style="cursor:pointer;font-weight:600;color:#0ea5e9">💡 تفعيل التحديث التلقائي عند كل Push (GitHub Actions)</summary>
+<div class="code" style="margin-top:1rem"># في مستودعك: Settings → Pages → Build and deployment
+# Source: غيّر إلى "GitHub Actions"
+# سيظهر workflow جاهز، اضغط Configure → Commit
+# الآن كل git push يحدث الموقع تلقائياً!</div>
+</details>
+<a href="https://github.com/new" target="_blank" class="btn btn-secondary">أنشئ مستودع على GitHub →</a>
+</section>
+
+<section class="card" id="comparison">
+<h2>⚖️ مقارنة سريعة: أيهما تختار؟</h2>
+<table>
+<thead>
+<tr><th>الميزة</th><th>Netlify Drop</th><th>GitHub Pages</th><th>Vercel</th></tr>
+</thead>
+<tbody>
+<tr><td>سهولة البدء</td><td class="check">⭐⭐⭐ أسهل</td><td>⭐⭐ يحتاج Git</td><td>⭐⭐ سهل</td></tr>
+<tr><td>نطاق مجاني</td><td class="check">✅ *.netlify.app</td><td class="check">✅ *.github.io</td><td class="check">✅ *.vercel.app</td></tr>
+<tr><td>نطاق مخصص</td><td class="check">✅ مجاني</td><td class="check">✅ مجاني</td><td class="check">✅ مجاني</td></tr>
+<tr><td>HTTPS تلقائي</td><td class="check">✅</td><td class="check">✅</td><td class="check">✅</td></tr>
+<tr><td>نماذج اتصال</td><td class="check">✅ مدمج (100/شهر)</td><td class="cross">❌ يحتاج خدمة خارجية</td><td class="check">✅ مدمج</td></tr>
+<tr><td>Serverless Functions</td><td class="check">✅ 125k/شهر</td><td class="cross">❌</td><td class="check">✅ Hobby plan</td></tr>
+<tr><td>حماية كلمة مرور</td><td class="check">✅</td><td class="cross">❌</td><td class="check">✅</td></tr>
+<tr><td>أفضل لـ</td><td>مشاريع سريعة، نماذج</td><td>مشاريع مفتوحة، توثيق</td><td>تطبيقات React/Next.js</td></tr>
+</tbody>
+</table>
+<p style="margin-top:1rem;color:#475569"><strong>نصيحة:</strong> ابدأ بـ <strong>Netlify Drop</strong> الآن. لاحقاً اربط GitHub لـ CI/CD تلقائي.</p>
+</section>
+
+<section class="card" id="custom-domain">
+<h2>🌐 تريد نطاقاً خاصاً؟ (yourname.com أو yourname.dev)</h2>
+<p><strong>أين تشتري؟</strong> (أسعار تقريبية للسنة الأولى / التجديد)</p>
+<div class="res-grid">
+<div class="res-card"><h4>🏆 Cloudflare Registrar</h4>أرخص على المدى الطويل — بدون زيادة عند التجديد، WHOIS Privacy مجاني<br><a href="https://cloudflare.com/products/registrar" target="_blank">cloudflare.com/products/registrar →</a></div>
+<div class="res-card"><h4>💰 Namecheap</h4>شائع، دعم جيد، .com بـ ~$9.58/سنة، Privacy مجاني<br><a href="https://namecheap.com" target="_blank">namecheap.com →</a></div>
+<div class="res-card"><h4>🐷 Porkbun</h4>واجهة ممتازة، أسعار شفافة، .dev / .app متاحة<br><a href="https://porkbun.com" target="_blank">porkbun.com →</a></div>
+</div>
+<p><strong>الربط في Netlify:</strong> Site settings → Domain management → Add custom domain → اكتب نطاقك → اتبع تعليمات DNS (CNAME لـ www، A Record للجذر @ يشير لـ 75.2.60.5)</p>
+<p><strong>الربط في GitHub Pages:</strong> Settings → Pages → Custom domain → اكتب نطاقك → في مسجل النطاق أضف CNAME يشير لـ <code>username.github.io</code> أو A Records لـ GitHub IPs</p>
+<div class="code"># سجلات DNS الشائعة للنطاق الجذر (@):
+Type: A     Name: @     Value: 75.2.60.5      (Netlify)
+Type: A     Name: @     Value: 185.199.108.153 (GitHub - أضف الـ 4 IPs)
+Type: CNAME Name: www   Value: yoursite.netlify.app (أو username.github.io)</div>
+</section>
+
+<section class="card" id="checklist">
+<h2>✅ قائمة تحقق قبل النشر (لا تتخطاها!)</h2>
+<ul style="margin-right:1.5rem;line-height:2.2">
+<li>✅ ملف <code>index.html</code> موجود في <strong>الجذر (root)</strong> وليس في مجلد فرعي</li>
+<li>✅ جميع المسارات <strong>نسبية</strong> (مثل <code>style.css</code> أو <code>images/logo.png</code>) — <strong>لا</strong> مسارات مطلقة مثل <code>C:\Users\...</code> أو <code>/home/user/...</code></li>
+<li>✅ الصور والخطوط <strong>محلية</strong> أو من <strong>CDN موثوق</strong> (Google Fonts، Cloudflare، jsDelivr) — تجنب hotlinking</li>
+<li>✅ اختبر محلياً: افتح <code>index.html</code> بالمتصفح → تأكد من عدم وجود أخطاء في Console (F12)</li>
+<li>✅ وسم <code>&lt;meta name="viewport" content="width=device-width,initial-scale=1"&gt;</code> موجود في <code>&lt;head&gt;</code></li>
+<li>✅ ترميز UTF-8: <code>&lt;meta charset="UTF-8"&gt;</code> في أول <code>&lt;head&gt;</code></li>
+<li>✅ اتجاه RTL للصفحات العربية: <code>&lt;html lang="ar" dir="rtl"&gt;</code></li>
+<li>✅ لا توجد أخطاء 404 في Network tab (F12) عند تحميل الصفحة</li>
+<li>✅ ضغط الصور (WebP/AVIF) وتقليل حجم CSS/JS للأداء</li>
+<li>✅ وسم <code>&lt;title&gt;</code> و <code>&lt;meta description&gt;</code> فريدان لكل صفحة</li>
+</ul>
+</section>
+
+<section class="card" id="common-issues">
+<h2>🔧 مشاكل شائعة وحلولها السريعة</h2>
+<div class="faq-item">
+<div class="faq-q">❓ الموقع يظهر كود HTML بدل الصفحة؟</div>
+<div class="faq-a">تأكد أن الملف اسمه <strong>index.html</strong> بالضبط (حروف صغيرة) وفي جذر المجلد المرفوع.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">❓ الصور لا تظهر (أيقونة مكسورة)؟</div>
+<div class="faq-a">تحقق من المسار في <code>src</code> — يجب أن يكون نسبياً: <code>images/photo.jpg</code> وليس <code>/images/photo.jpg</code> أو مسار كامل. Linux حساس لحالة الأحرف!</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">❓ الخطوط العربية لا تظهر؟</div>
+<div class="faq-a">استخدم Google Fonts مع <code>&lt;link rel="preconnect"&gt;</code> أو حمل ملفات <code>.woff2</code> محلياً وحدد <code>font-family: 'Cairo', sans-serif</code> في CSS.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">❓ خطأ 404 عند تحديث الصفحة (SPA)؟</div>
+<div class="faq-a">في Netlify: أضف ملف <code>_redirects</code> فيه سطر: <code>/* /index.html 200</code>. في Vercel: أضف <code>vercel.json</code> مع rewrites.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">❓ "Mixed Content" تحذيرات في Console؟</div>
+<div class="faq-a">كل الموارد (صور، خطوط، CSS، JS) يجب أن تكون <strong>HTTPS</strong>. غيّر <code>http://</code> لـ <code>https://</code> أو استخدم مسارات نسبية.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">❓ الموقع بطيء؟</div>
+<div class="faq-a">فعّل الضغط (Netlify/Vercel يفعلان تلقائياً)، اضغط الصور، قلل طلبات HTTP، استخدم <code>preload</code> للخطوط الحرجة.</div>
+</div>
+</section>
+
+<section class="card" id="advanced">
+<h2>🚀 ميزات متقدمة تستحق المعرفة</h2>
+<div class="res-grid">
+<div class="res-card"><h4>📝 نماذج اتصال بدون خادم</h4>Netlify Forms: أضف <code>data-netlify="true"</code> لـ <code>&lt;form&gt;</code> — تصل الرسائل للوحة التحكم + إيميل مجاني (100/شهر)</div>
+<div class="res-card"><h4>🔐 حماية بكلمة مرور</h4>Netlify: Site settings → Access control → Password protection. Vercel: Deployment Protection. GitHub Pages: غير متاح مجاناً.</div>
+<div class="res-card"><h4>⚡ Edge Functions / Serverless</h4>Netlify Functions (Node/Go/Edge)، Vercel Serverless Functions — للتعامل مع APIs، قواعد بيانات، مصادقة.</div>
+<div class="res-card"><h4>🌍.headers و _redirects</h4>ملفات نصية في جذر المشروع للتحكم بـ Cache، CORS، Security Headers، Redirects، Rewrites.</div>
+<div class="res-card"><h4>📊 Analytics خاص</h4>Netlify Analytics (مدفوع)، Vercel Analytics (مجاني)، أو أضف Plausible / Umami الذاتي الاستضافة.</div>
+<div class="res-card"><h4>🔄 CI/CD تلقائي</h4>اربط GitHub/GitLab/Bitbucket — كل <code>git push</code> ينشر تلقائياً مع Preview Deployments للـ PRs.</div>
+</div>
+</section>
+
+<section class="card gradient-card" id="pro-tip">
+<h2>💡 نصيحة ذهبية: ابدأ صغيراً، تطوّر كبيراً</h2>
+<p><strong>لا تنتظر الكمال.</strong> اسحب ملفك إلى <strong>Netlify Drop الآن</strong> — لا حساب، لا Git، لا تعقيد. موقعك سيعمل في أقل من دقيقة.</p>
+<p>ثم لاحقاً:<br>
+→ <strong>اربط GitHub</strong> في إعدادات Netlify للتحديثات التلقائية<br>
+→ <strong>اشتري نطاق .dev أو .com</strong> من Cloudflare Registrar<br>
+→ <strong>أضف نماذج اتصال</strong> بـ <code>data-netlify="true"</code><br>
+→ <strong>فعّل Analytics</strong> لتعرف زوارك<br>
+→ <strong>أضف Security Headers</strong> بملف <code>_headers</code></p>
+<p style="margin-top:1rem;font-weight:700">🎯 خطوتك التالية: <a href="https://app.netlify.com/drop" target="_blank" style="color:#92400e;text-decoration:underline">افتح Netlify Drop وانشر موقعك</a></p>
+</section>
+
+</div>
+
+<footer>
+<p>دليل نشر المواقع المجاني — محدث 2024 | <a href="#methods">العودة للطرق</a> · <a href="#checklist">قائمة التحقق</a> · <a href="#common-issues">حل المشاكل</a></p>
+<p>ملفك جاهز؟ <strong>اسحبه إلى Netlify Drop</strong> وانشره في أقل من دقيقة 🚀</p>
+<p style="margin-top:.5rem;font-size:.8rem">هل تحتاج مساعدة؟ افتح ملف HTML في المتصفح → اضغط F12 → تبويب Console للأخطاء</p>
+</footer>
+
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'})})});
+// Simple scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform='translateY(0)';obs.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('section.card').forEach((s,i)=>{s.style.opacity=0;s.style.transform='translateY(20px)';s.style.transition=`opacity .6s ease ${i*80}ms, transform .6s ease ${i*80}ms`;obs.observe(s)});
+// Copy code blocks
+document.querySelectorAll('.code').forEach(b=>{const btn=document.createElement('button');btn.textContent='نسخ';btn.style.cssText='position:absolute;top:.5rem;left:.5rem;padding:.3rem .8rem;border-radius:6px;border:none;background:#0ea5e9;color:#fff;font-size:.75rem;cursor:pointer;font-family:Cairo';b.style.position='relative';b.appendChild(btn);btn.onclick=()=>{navigator.clipboard.writeText(b.textContent.replace('نسخ','').trim());btn.textContent='✓ نُسخ';setTimeout(()=>btn.textContent='نسخ',1500)}});
+</script>
+</body>
+</html>
