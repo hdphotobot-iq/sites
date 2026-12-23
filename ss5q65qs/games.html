@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مودات ستوب | الألعاب التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2DE2E6;--purple:#7C3AED;--gold:#FFB020;--bg1:#0B1020;--bg2:#141A33;--card:#0F1528;--text:#E8ECF1;--muted:#8A94A6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text);line-height:1.6;min-height:100vh}
+a{color:var(--sky);text-decoration:none;transition:.3s}
+a:hover{color:var(--gold)}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:50px;font-weight:700;cursor:pointer;border:none;transition:.3s}
+.btn-primary{background:linear-gradient(135deg,var(--sky),var(--purple));color:#051018;box-shadow:0 0 20px rgba(45,226,230,.4)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(124,58,237,.5);color:#051018}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#FF8C00);color:#1A0E00;box-shadow:0 0 20px rgba(255,176,32,.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,140,0,.5)}
+.section{padding:4rem 0;position:relative}
+.section::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--sky),transparent);opacity:.3}
+h1,h2,h3{font-weight:800;line-height:1.2}
+h2{font-size:clamp(1.5rem,4vw,2.5rem);margin-bottom:1.5rem;background:linear-gradient(135deg,var(--sky),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glow{position:relative}
+.glow::after{content:"";position:absolute;inset:-10px;background:radial-gradient(ellipse at center,var(--sky),transparent 70%);opacity:.15;filter:blur(20px);z-index:-1;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.25;transform:scale(1.1)}}
+.fire{background:linear-gradient(135deg,var(--sky),var(--purple),var(--gold));background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fireShift 4s ease infinite}
+@keyframes fireShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* Header/Nav */
+header{position:sticky;top:0;z-index:100;background:rgba(11,16,32,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(45,226,230,.15)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:1rem}
+.logo{display:flex;align-items:center;gap:.75rem;font-weight:900;font-size:1.5rem;color:var(--text)}
+.logo svg{width:40px;height:40px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{padding:.5rem 1rem;border-radius:8px;font-weight:600;color:var(--muted);position:relative}
+.nav-links a::after{content:"";position:absolute;bottom:0;left:50%;width:0;height:2px;background:var(--sky);transition:.3s;transform:translateX(-50%)}
+.nav-links a:hover,.nav-links a.active{color:var(--sky)}
+.nav-links a:hover::after,.nav-links a.active::after{width:80%}
+.menu-btn{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* Hero */
+.hero{padding:5rem 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(45,226,230,.15),transparent 70%);animation:heroPulse 4s ease-in-out infinite}
+@keyframes heroPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.5}50%{transform:translate(-50%,-50%) scale(1.2);opacity:.8}}
+.hero h1{font-size:clamp(2rem,6vw,4rem);margin-bottom:1rem}
+.hero p{font-size:clamp(1rem,2.5vw,1.25rem);color:var(--muted);max-width:600px;margin:0 auto 2rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin:3rem 0}
+.stat-card{background:rgba(15,21,40,.8);border:1px solid rgba(45,226,230,.2);border-radius:16px;padding:1.5rem;text-align:center;transition:.3s}
+.stat-card:hover{border-color:var(--sky);transform:translateY(-4px);box-shadow:0 20px 40px rgba(45,226,230,.1)}
+.stat-num{font-size:2.5rem;font-weight:900;background:linear-gradient(135deg,var(--sky),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{color:var(--muted);font-size:.9rem;margin-top:.25rem}
+
+/* Sections Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.card{background:rgba(15,21,40,.9);border:1px solid rgba(45,226,230,.15);border-radius:16px;overflow:hidden;transition:.3s;position:relative}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--purple),var(--gold));transform:scaleX(0);transform-origin:left;transition:.3s}
+.card:hover::before{transform:scaleX(1)}
+.card:hover{border-color:rgba(45,226,230,.4);transform:translateY(-8px);box-shadow:0 25px 50px rgba(0,0,0,.3)}
+.card-icon{width:60px;height:60px;margin:1.5rem auto 1rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(45,226,230,.2),rgba(124,58,237,.2));border-radius:12px}
+.card-icon svg{width:28px;height:28px;stroke:var(--sky)}
+.card h3{font-size:1.25rem;text-align:center;margin-bottom:.5rem}
+.card p{color:var(--muted);text-align:center;padding:0 1.5rem 1.5rem;font-size:.95rem}
+
+/* Game Cards */
+.game-card{padding:2rem}
+.game-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(45,226,230,.15)}
+.game-title{font-size:1.3rem;font-weight:800}
+.game-status{padding:.25rem .75rem;border-radius:20px;font-size:.8rem;font-weight:700}
+.status-ready{background:rgba(45,226,230,.2);color:var(--sky)}
+.status-playing{background:rgba(255,176,32,.2);color:var(--gold);animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.5}}
+.game-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto 1.5rem}
+.cell{aspect-ratio:1;background:rgba(11,16,32,.8);border:2px solid rgba(45,226,230,.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:900;cursor:pointer;transition:.2s;user-select:none}
+.cell:hover{border-color:var(--sky);background:rgba(45,226,230,.1)}
+.cell.x{color:var(--sky);text-shadow:0 0 20px var(--sky)}
+.cell.o{color:var(--gold);text-shadow:0 0 20px var(--gold)}
+.cell.win{animation:winPop .5s ease;background:rgba(45,226,230,.2);border-color:var(--sky)}
+@keyframes winPop{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.game-controls{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.game-info{text-align:center;color:var(--muted);margin-top:1rem;font-size:.9rem}
+.game-info span{color:var(--sky);font-weight:700}
+
+/* Coin Catcher */
+.catcher-area{position:relative;width:100%;height:300px;background:rgba(11,16,32,.6);border:2px dashed rgba(45,226,230,.3);border-radius:16px;overflow:hidden;touch-action:none}
+.catcher{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:80px;height:60px;display:flex;align-items:center;justify-content:center;font-size:2rem;transition:left .1s linear;z-index:10}
+.coin{position:absolute;top:-40px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(340px)}}
+.catcher-score{text-align:center;margin-top:1rem;font-size:1.2rem}
+.catcher-score span{color:var(--gold);font-weight:900}
+
+/* Counter Game */
+.counter-display{font-size:4rem;font-weight:900;text-align:center;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--sky),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-shadow:0 0 40px rgba(45,226,230,.3);margin:1.5rem 0}
+.counter-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.counter-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center;padding-top:1rem;border-top:1px solid rgba(45,226,230,.15)}
+.counter-stat small{display:block;color:var(--muted);font-size:.75rem;margin-bottom:.25rem}
+.counter-stat strong{color:var(--gold)}
+
+/* Telegram Bar */
+.telegram-bar{background:linear-gradient(135deg,rgba(45,226,230,.1),rgba(124,58,237,.1));border:1px solid rgba(45,226,230,.3);border-radius:16px;padding:2rem;text-align:center;margin:2rem 0;position:relative;overflow:hidden}
+.telegram-bar::before{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at center,rgba(45,226,230,.1),transparent);pointer-events:none}
+.telegram-bar h3{font-size:1.5rem;margin-bottom:.5rem;position:relative}
+.telegram-bar p{color:var(--muted);margin-bottom:1.5rem;position:relative}
+
+/* Latest Additions */
+.badge{display:inline-block;padding:.2rem .6rem;border-radius:20px;font-size:.7rem;font-weight:800;margin-left:.5rem}
+.badge-new{background:rgba(45,226,230,.2);color:var(--sky);animation:pulse 1.5s infinite}
+.badge-hot{background:rgba(255,176,32,.2);color:var(--gold)}
+.add-item{display:flex;align-items:center;gap:1rem;padding:1rem;background:rgba(15,21,40,.6);border-radius:12px;margin-bottom:.75rem;transition:.3s;border:1px solid transparent}
+.add-item:hover{border-color:rgba(45,226,230,.3);transform:translateX(-4px)}
+.add-icon{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(45,226,230,.2),rgba(124,58,237,.2))}
+.add-icon svg{width:22px;height:22px;stroke:var(--sky)}
+.add-info h4{font-size:1rem}
+.add-info p{font-size:.8rem;color:var(--muted)}
+.add-meta{margin-right:auto;display:flex;gap:1rem;font-size:.75rem;color:var(--muted)}
+.add-meta span{display:flex;align-items:center;gap:.3rem}
+.add-meta svg{width:14px;height:14px}
+
+/* Publish Guide */
+.guide-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.step{background:rgba(15,21,40,.8);border:1px solid rgba(45,226,230,.15);border-radius:16px;padding:2rem;text-align:center;position:relative;transition:.3s}
+.step:hover{border-color:rgba(45,226,230,.4);transform:translateY(-4px)}
+.step-num{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--sky),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#051018;margin:0 auto 1rem;box-shadow:0 0 20px rgba(45,226,230,.4)}
+.step h4{font-size:1.1rem;margin-bottom:.5rem}
+.step p{color:var(--muted);font-size:.9rem}
+.keyword-box{background:rgba(45,226,230,.1);border:2px dashed var(--sky);border-radius:12px;padding:2rem;text-align:center;margin-top:2rem}
+.keyword-box code{background:rgba(124,58,237,.2);padding:.5rem 1.5rem;border-radius:8px;font-size:1.5rem;font-weight:900;color:var(--gold);letter-spacing:.2em}
+
+/* Legal Sections */
+.legal-section{background:rgba(15,21,40,.6);border:1px solid rgba(45,226,230,.15);border-radius:16px;padding:2rem;margin-bottom:1.5rem}
+.legal-section h3{font-size:1.3rem;margin-bottom:1rem;color:var(--sky)}
+.legal-section p{color:var(--muted);line-height:1.8;margin-bottom:1rem}
+.legal-section ul{margin-right:1.5rem;color:var(--muted)}
+.legal-section li{margin-bottom:.5rem}
+
+/* Footer */
+footer{background:rgba(11,16,32,.95);border-top:1px solid rgba(45,226,230,.15);padding:3rem 0 1.5rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-bottom:2rem}
+.footer-col h4{font-size:1rem;margin-bottom:1rem;color:var(--sky)}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:.5rem}
+.footer-col a{color:var(--muted);font-size:.9rem;transition:.2s}
+.footer-col a:hover{color:var(--sky);padding-right:.5rem}
+.footer-bottom{text-align:center;padding-top:1.5rem;border-top:1px solid rgba(45,226,230,.1);color:var(--muted);font-size:.85rem}
+.footer-bottom a{color:var(--sky)}
+
+/* Mobile */
+@media(max-width:768px){
+.menu-btn{display:block}
+.nav-links{position:absolute;top:100%;right:0;left:0;background:rgba(11,16,32,.98);backdrop-filter:blur(12px);flex-direction:column;padding:1rem;gap:.5rem;border-bottom:1px solid rgba(45,226,230,.15);display:none}
+.nav-links.open{display:flex}
+.nav-links a{width:100%;text-align:center}
+.hero{padding:3rem 0}
+.section{padding:3rem 0}
+.counter-display{font-size:2.5rem}
+.cell{font-size:1.8rem}
+}
+
+/* Animations */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.stagger-1{transition-delay:.1s}.stagger-2{transition-delay:.2s}.stagger-3{transition-delay:.3s}.stagger-4{transition-delay:.4s}
+</style>
+</head>
+<body>
+<header>
+<nav class="container">
+<a href="index.html" class="logo" aria-label="مودات ستوب - الرئيسية">
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2"/><path d="M24 12v24M12 24h24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+مودات ستوب
+</a>
+<ul class="nav-links" id="navLinks" role="navigation" aria-label="القائمة الرئيسية">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="games.html" class="active">الألعاب</a></li>
+<li><a href="downloads.html">التحميلات</a></li>
+<li><a href="admin.html">لوحة المالك</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+</nav>
+</header>
+
+<main>
+<section class="hero section">
+<div class="container">
+<h1 class="fire">🎮 الألعاب التفاعلية</h1>
+<p>العب مباشرة في المتصفح: إكس أو، صائد العملات، عداد المتعة — بدون تحميل، بدون انتظار</p>
+<div class="glow" style="display:inline-block;padding:1rem 2rem;border-radius:50px;background:rgba(45,226,230,.1);border:1px solid rgba(45,226,230,.3);margin-top:1.5rem">
+<span style="font-weight:700;color:var(--sky)">جديد</span> — ألعاب مطورة خصيصاً لمجتمع مودات ستوب
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="stats">
+<div class="stat-card fade-up"><div class="stat-num" data-count="1247">0</div><div class="stat-label">جولة لعبت اليوم</div></div>
+<div class="stat-card fade-up stagger-1"><div class="stat-num" data-count="3">0</div><div class="stat-label">ألعاب متاحة</div></div>
+<div class="stat-card fade-up stagger-2"><div class="stat-num" data-count="892">0</div><div class="stat-label">لاعب نشط</div></div>
+<div class="stat-card fade-up stagger-3"><div class="stat-num" data-count="47">0</div><div class="stat-label">ساعة لعب إجمالية</div></div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="gamesTitle">
+<div class="container">
+<h2 id="gamesTitle" class="fade-up">🎯 الألعاب القابلة للتشغيل</h2>
+<div class="grid" id="gamesGrid">
+<article class="game-card card fade-up" data-game="xo">
+<header class="game-header">
+<h3 class="game-title">❌⭕ إكس أو (X O)</h3>
+<span class="game-status status-ready" id="xoStatus">جاهز للعب</span>
+</header>
+<div class="game-board" id="xoBoard" role="grid" aria-label="لوحة إكس أو"></div>
+<div class="game-controls">
+<button class="btn btn-primary" id="xoReset" aria-label="إعادة تعيين اللعبة">🔄 جولة جديدة</button>
+<button class="btn btn-gold" id="xoToggle" aria-label="تبديل اللاعب الأول">👤 تبديل البداية</button>
+</div>
+<div class="game-info">دورك: <span id="xoTurn">❌ إكس</span> | الفوز: <span id="xoXScore">0</span> – <span id="xoOScore">0</span> | التعادل: <span id="xoDraws">0</span></div>
+</article>
+
+<article class="game-card card fade-up stagger-1" data-game="catcher">
+<header class="game-header">
+<h3 class="game-title">🪙 صائد العملات</h3>
+<span class="game-status status-ready" id="catchStatus">اضغط ابدأ</span>
+</header>
+<div class="catcher-area" id="catchArea" tabindex="0" aria-label="منطقة اللعب، استخدم الأسهم أو اللمس للتحرك">
+<div class="catcher" id="catcher" aria-hidden="true">🛒</div>
+</div>
+<div class="game-controls">
+<button class="btn btn-primary" id="catchStart" aria-label="بدء اللعبة">▶️ ابدأ</button>
+<button class="btn" id="catchPause" style="background:rgba(124,58,237,.2);color:var(--purple);border:1px solid var(--purple)" aria-label="إيقاف مؤقت">⏸️ توقف</button>
+</div>
+<div class="catcher-score">النقاط: <span id="catchScore">0</span> | الوقت: <span id="catchTime">30</span>ث | أفضل: <span id="catchBest">0</span></div>
+</article>
+
+<article class="game-card card fade-up stagger-2" data-game="counter">
+<header class="game-header">
+<h3 class="game-title">⏱️ عداد المتعة</h3>
+<span class="game-status status-ready" id="counterStatus">جاهز</span>
+</header>
+<div class="counter-display" id="counterDisplay">0</div>
+<div class="counter-btns">
+<button class="btn btn-primary" id="counterInc" aria-label="زيادة العداد">➕ زيادة</button>
+<button class="btn" id="counterDec" style="background:rgba(239,68,68,.2);color:#EF4444;border:1px solid #EF4444" aria-label="إنقاص العداد">➖ إنقاص</button>
+<button class="btn btn-gold" id="counterAuto" aria-label="بدء العد التلقائي">🤖 تلقائي</button>
+<button class="btn" id="counterReset" style="background:rgba(100,116,139,.2);color:#64748B;border:1px solid #64748B" aria-label="إعادة تعيين">🔄 تصفير</button>
+</div>
+<div class="counter-stats">
+<div class="counter-stat"><small>أعلى قيمة</small><strong id="counterMax">0</strong></div>
+<div class="counter-stat"><small>أقل قيمة</small><strong id="counterMin">0</strong></div>
+<div class="counter-stat"><small>النقرات</small><strong id="counterClicks">0</strong></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="telegramTitle">
+<div class="container">
+<div class="telegram-bar fade-up" id="telegramBar">
+<h3 id="telegramTitle">📢 انضم لجالية مودات ستوب</h3>
+<p>احصل على أحدث المودات، الهاكات، المابات، وأخبار الألعاب أولاً بأول</p>
+<a href="https://t.me/STOP_Q1" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:1.1rem;padding:1rem 2.5rem">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.5 7.5l-4 3.5-4-3.5v7l4 3.5 4-3.5v-7z"/></svg>
+انضم لقناة Telegram
+</a>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="latestTitle">
+<div class="container">
+<h2 id="latestTitle" class="fade-up">🆕 آخر ما أُضيف</h2>
+<div class="card fade-up" style="padding:1.5rem">
+<div class="add-item fade-up">
+<div class="add-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+<div class="add-info">
+<h4>لعبة إكس أو المحسنة <span class="badge badge-new">جديد</span></h4>
+<p>نظام نقاط، تتبع الانتصارات، تأثيرات بصرية محسنة</p>
+</div>
+<div class="add-meta">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> منذ ساعة</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 1.2ك مشاهدة</span>
+</div>
+</div>
+<div class="add-item fade-up stagger-1">
+<div class="add-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+<div class="add-info">
+<h4>صائد العملات - وضع السرعة <span class="badge badge-hot">مميز</span></h4>
+<p>عملات أسرع، نقاط مضاعفة، لوحة متصدرين يومية</p>
+</div>
+<div class="add-meta">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> أمس</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 890 مشاهدة</span>
+</div>
+</div>
+<div class="add-item fade-up stagger-2">
+<div class="add-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+<div class="add-info">
+<h4>عداد المتعة - تحدي الثواني</h4>
+<p>اضغط بأكبر سرعة ممكنة في 10 ثوانٍ، سجل رقمك القياسي</p>
+</div>
+<div class="add-meta">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> قبل 3 أيام</span>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> 567 مشاهدة</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="guideTitle">
+<div class="container">
+<h2 id="guideTitle" class="fade-up">📖 آلية النشر ونظام المالك</h2>
+<div class="guide-steps">
+<div class="step fade-up">
+<div class="step-num">1</div>
+<h4>طلب الإذن</h4>
+<p>تواصل مع المالك عبر تيليجرام لطلب صلاحية النشر</p>
+</div>
+<div class="step fade-up stagger-1">
+<div class="step-num">2</div>
+<h4>استلام الكلمة</h4>
+<p>المالك يرسل لك <strong>كلمة التنزيل</strong> السرية</p>
+</div>
+<div class="step fade-up stagger-2">
+<div class="step-num">3</div>
+<h4>لوحة التحكم</h4>
+<p>ادخل <a href="admin.html">صفحة المالك</a>، ألصق الكلمة في حقل التحقق</p>
+</div>
+<div class="step fade-up stagger-3">
+<div class="step-num">4</div>
+<h4>انشر محتواك</h4>
+<p>أضف مودات، هاكات، مابات، روابط تحميل — تظهر فوراً</p>
+</div>
+</div>
+<div class="keyword-box fade-up">
+<p style="margin-bottom:1rem;color:var(--muted)">كلمة التنزيل الحالية (مثال للعرض):</p>
+<code id="keywordDisplay">STOP_MODS_2024</code>
+<p style="margin-top:1rem;font-size:.85rem;color:var(--muted)">⚠️ الكلمة الحقيقية تُرسل حصرياً من المالك عبر تيليجرام</p>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="legalTitle">
+<div class="container">
+<h2 id="legalTitle" class="fade-up" style="display:none">القوانين والسياسات</h2>
+<div id="privacy" class="legal-section fade-up">
+<h3>🔒 سياسة الخصوصية</h3>
+<p>نحن في مودات ستوب نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. هذه السياسة توضح كيف نجمع ونستخدم ونحمي معلوماتك عند استخدامك لموقعنا.</p>
+<h4>البيانات التي نجمعها</h4>
+<ul>
+<li>معلومات الجهاز والمتصفح (نوع المتصفح، نظام التشغيل، عنوان IP)</li>
+<li>بيانات الاستخدام (الصفحات المزورة، الوقت المستغرق، الألعاب الملعوبة)</li>
+<li>ملفات تعريف الارتباط (Cookies) لتحسين تجربة المستخدم</li>
+</ul>
+<h4>كيف نستخدم بياناتك</h4>
+<ul>
+<li>تحسين أداء الموقع والألعاب</li>
+<li>حفظ أفضل النتائج والإعدادات محلياً في متصفحك</li>
+<li>توفير تجربة مخصصة وآمنة</li>
+</ul>
+<h4>مشاركة البيانات</h4>
+<p>لا نبيع أو نشارك بياناتك مع أطراف ثالثة. البيانات تبقى في متصفحك (localStorage) أو تستخدم لتحليلات مجهولة عبر أدوات قياسية.</p>
+<h4>حقوقك</h4>
+<p>يمكنك مسح بياناتك المحلية من إعدادات المتصفح، أو التواصل معنا لحذف أي معلومات مخزنة.</p>
+</div>
+
+<div id="terms" class="legal-section fade-up stagger-1">
+<h3>📋 شروط الاستخدام</h3>
+<p>باستخدامك لموقع مودات ستوب، فإنك توافق على الشروط التالية:</p>
+<h4>استخدام الموقع</h4>
+<ul>
+<li>الموقع متاح للاستخدام الشخصي غير التجاري</li>
+<li>يمنع محاولة اختراق أو إتلاف الألعاب أو السيرفرات</li>
+<li>يمنع نشر محتوى مخالف، ضار، أو ينتهك حقوق الملكية</li>
+</ul>
+<h4>المحتوى والنشر</h4>
+<ul>
+<li>المحتوى المنشور من قبل الأعضاء يعبر عن رأيهم وليس بالضرورة رأي الإدارة</li>
+<li>الإدارة تحتفظ بحق حذف أي محتوى مخالف دون إشعار مسبق</li>
+<li>كلمة التنزيل سرية ولا يجوز مشاركتها مع غير المصرح لهم</li>
+</ul>
+<h4>الألعاب</h4>
+<ul>
+<li>الألعاب مقدمة "كما هي" للترفيه فقط</li>
+<li>لا نضمن توفر الألعاب بشكل دائم أو خلوها من الأخطاء</li>
+<li>النتائج والأرقام القياسية تخزن محلياً ويمكن فقدها</li>
+</ul>
+<h4>إخلاء المسؤولية</h4>
+<p>مودات ستوب غير مسؤول عن أي أضرار مباشرة أو غير مباشرة ناتجة عن استخدام الموقع أو محتواه.</p>
+</div>
+
+<div id="cookies" class="legal-section fade-up stagger-2">
+<h3>🍪 ملفات تعريف الارتباط</h3>
+<p>نستخدم ملفات تعريف الارتباط (Cookies) وتقنيات تخزين محلية لتحسين تجربتك:</p>
+<h4>أنواع الكوكيز المستخدمة</h4>
+<ul>
+<li><strong>أساسية:</strong> ضرورية لعمل الموقع (حفظ حالة القائمة، تفضيلات اللغة)</li>
+<li><strong>أداء:</strong> تجمع بيانات مجهولة عن استخدام الصفحات والألعاب</li>
+<li><strong>وظيفية:</strong> تحفظ أفضل النتائج، إعدادات الألعاب، كلمة التنزيل المدخلة</li>
+</ul>
+<h4>التخزين المحلي (localStorage)</h4>
+<ul>
+<li>أفضل نتيجة في صائد العملات</li>
+<li>إحصائيات عداد المتعة (أعلى/أقل قيمة، عدد النقرات)</li>
+<li>نتائج إكس أو (انتصارات، تعادلات)</li>
+<li>كلمة التحقق للوحة المالك (مشفرة)</li>
+</ul>
+<h4>إدارة الكوكيز</h4>
+<p>يمكنك تعطيل أو حذف الكوكيز من إعدادات متصفحك. لاحظ أن تعطيلها قد يؤثر على عمل بعض الميزات (مثل حفظ النتائج).</p>
+</div>
+
+<div id="report" class="legal-section fade-up stagger-3">
+<h3>🚫 الإبلاغ عن محتوى</h3>
+<p>إذا وجدت محتوى مخالفاً (حقوق ملكية، محتوى ضار، سبام، روابط خبيثة)، يرجى الإبلاغ عنه:</p>
+<h4>طرق الإبلاغ</h4>
+<ul>
+<li>تواصل مع المالك مباشرة عبر <a href="https://t.me/STOP_Q1" target="_blank" rel="noopener">قناة تيليجرام</a></li>
+<li>أرسل بريداً إلكترونياً إلى: <a href="mailto:admin@modsstop.example">admin@modsstop.example</a></li>
+<li>استخدم نموذج التواصل في لوحة المالك (للمصرح لهم)</li>
+</ul>
+<h4>معلومات مطلوبة</h4>
+<ul>
+<li>رابط الصفحة أو المحتوى المخالف</li>
+<li>وصف المخالفة (انتهاك حقوق، محتوى ضار، سبام، غيرها)</li>
+<li>أي أدلة داعمة (لقطات شاشة، روابط)</li>
+</ul>
+<h4>مدة المعالجة</h4>
+<p>نهدف لمراجعة البلاغات خلال 24-48 ساعة. سيتم اتخاذ الإجراء المناسب (حذف، تعديل، حظر الناشر) وإبلاغك بالنتيجة إن أمكن.</p>
+</div>
+
+<div id="support" class="legal-section fade-up">
+<h3>💬 الدعم الفني</h3>
+<p>نحن هنا للمساعدة. تواصل معنا لأي استفسار تقني أو اقتراح:</p>
+<h4>القنوات المتاحة</h4>
+<ul>
+<li><strong>تيليجرام (الأسرع):</strong> <a href="https://t.me/STOP_Q1" target="_blank" rel="noopener">STOP_Q1</a> — رد خلال دقائق عادة</li>
+<li><strong>البريد الإلكتروني:</strong> <a href="mailto:admin@modsstop.example">admin@modsstop.example</a> — رد خلال 24 ساعة</li>
+</ul>
+<h4>الأسئلة الشائعة</h4>
+<ul>
+<li><strong>اللعبة لا تعمل؟</strong> جرب تحديث الصفحة، تأكد من تفعيل JavaScript، امسح كاش المتصفح</li>
+<li><strong>النتيجة لم تحفظ؟</strong> تأكد من عدم تفعيل "منع التتبع" أو إضافات تحجب localStorage</li>
+<li><strong>كلمة التنزيل لا تعمل؟</strong> تواصل مع المالك للحصول على الكلمة المحدثة</li>
+<li><strong>أريد إضافة لعبة/مود؟</strong> اطلب صلاحية النشر من المالك عبر تيليجرام</li>
+</ul>
+<h4>اقتراحات وتحسينات</h4>
+<p>نرحب بأفكاركم! أرسلوا مقترحاتكم لألعاب جديدة، ميزات، أو تحسينات عبر القنوات أعلاه.</p>
+</div>
+
+<div id="credits" class="legal-section fade-up stagger-1">
+<h3>👥 فريق التطوير والشكر</h3>
+<p>مودات ستوب مشروع مجتمعي تم تطويره بحب للمجتمع العربي:</p>
+<h4>فريق التطوير</h4>
+<ul>
+<li><strong>المالك والمطور الرئيسي:</strong> STOP_Q1 — فكرة، تصميم، برمجة، إدارة</li>
+<li><strong>مساهمو المحتوى:</strong> أعضاء المجتمع الذين يشاركون المودات، الهاكات، المابات</li>
+<li><strong>المختبرون:</strong> اللاعبون الذين يجربون الألعاب ويبلغون عن الأخطاء</li>
+</ul>
+<h4>تقنيات ومكتبات مستخدمة</h4>
+<ul>
+<li>HTML5, CSS3, Vanilla JavaScript (بدون إطار عمل خارجي)</li>
+<li>خط <a href="https://fonts.google.com/specimen/Cairo" target="_blank" rel="noopener">Cairo</a> من Google Fonts</li>
+<li>أيقونات SVG مخصصة ورموز Emoji أصلية</li>
+<li>تدرجات CSS، متغيرات CSS، Intersection Observer API</li>
+</ul>
+<h4>شكر خاص</h4>
+<ul>
+<li>مجتمع اللاعبين العرب على دعمهم المستمر</li>
+<li>قناة تيليجرام STOP_Q1 لكونها المركز الرئيسي</li>
+<li>كل من ساهم بفكرة، بلاغ خطأ، أو كلمة تشجيع</li>
+</ul>
+<p style="margin-top:1.5rem;text-align:center;color:var(--gold);font-weight:700">صُنع بـ ❤️ في 2024 — مودات ستوب</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<h4>مودات ستوب</h4>
+<ul>
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="games.html">الألعاب التفاعلية</a></li>
+<li><a href="downloads.html">قسم التحميلات</a></li>
+<li><a href="admin.html">لوحة المالك</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>الأقسام الرئيسية</h4>
+<ul>
+<li><a href="downloads.html#mods">🎮 المودات</a></li>
+<li><a href="downloads.html#hacks">⚡ الهاكات</a></li>
+<li><a href="downloads.html#maps">🗺️ المابات</a></li>
+<li><a href="downloads.html#mc">⛏️ تحميل ماينكرافت</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>التواصل</h4>
+<ul>
+<li><a href="https://t.me/STOP_Q1" target="_blank" rel="noopener">📱 قناة تيليجرام</a></li>
+<li><a href="mailto:admin@modsstop.example">✉️ تواصل مع المالك</a></li>
+<li><a href="#report">🚫 الإبلاغ عن محتوى</a></li>
+<li><a href="#support">💬 الدعم الفني</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>معلومات</h4>
+<ul>
+<li><a href="#privacy">🔒 سياسة الخصوصية</a></li>
+<li><a href="#terms">📋 شروط الاستخدام</a></li>
+<li><a href="#cookies">🍪 ملفات تعريف الارتباط</a></li>
+<li><a href="#credits">👥 فريق التطوير</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2024 مودات ستوب — صُنع بـ ❤️ للمجتمع العربي | <a href="https://t.me/STOP_Q1" target="_blank" rel="noopener">STOP_Q1</a></p>
+</div>
+</div>
+</footer>
+
+<script>
+// ==== Shared Utilities ====
+const $=(s,ctx=document)=>ctx.querySelector(s);
+const $$=(s,ctx=document)=>[...ctx.querySelectorAll(s)];
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+
+// ==== Nav Toggle ====
+const navLinks=$('#navLinks'),menuBtn=$('#menuBtn');
+menuBtn?.addEventListener('click',()=>{
+const open=navLinks.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open);
+menuBtn.textContent=open?'✕':'☰';
+});
+$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded',false);menuBtn.textContent='☰';}));
+
+// ==== Intersection Observer for Animations ====
+const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1,rootMargin:'0px 0px -50px'});
+$$('.fade-up').forEach(el=>obs.observe(el));
+
+// ==== Stat Counters ====
+const statObs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){const el=e.target.querySelector('[data-count]');if(el&&!el.dataset.done){animateCount(el);el.dataset.done='1';}}});},{threshold:.5});
+$$('.stat-card').forEach(el=>statObs.observe(el));
+function animateCount(el){const target=+el.dataset.count;let cur=0;const dur=1500,start=performance.now();
+function tick(now){const p=clamp((now-start)/dur,0,1);el.textContent=Math.floor(p*target);if(p<1)requestAnimationFrame(tick);else el.textContent=target;}
+requestAnimationFrame(tick);}
+
+// ==== Game 1: Tic Tac Toe ====
+const xoBoard=$('#xoBoard'),xoTurn=$('#xoTurn'),xoXScore=$('#xoXScore'),xoOScore=$('#xoOScore'),xoDraws=$('#xoDraws'),xoStatus=$('#xoStatus'),xoReset=$('#xoReset'),xoToggle=$('#xoToggle');
+let xoState=['','','','','','','','',''],xoCurrent='X',xoGameOver=false,xoXFirst=true,xoScores={X:0,O:0,D:0};
+const winLines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function xoRender(){xoBoard.innerHTML='';xoState.forEach((v,i)=>{const btn=document.createElement('button');btn.className='cell'+(v?` ${v.toLowerCase()}`:'');btn.dataset.idx=i;btn.textContent=v==='X'?'❌':v==='O'?'⭕':'';btn.setAttribute('role','gridcell');btn.setAttribute('aria-label',v?`${v==='X'?'إكس':'أو'} في الخلية ${i+1}`:`خلية فارغة ${i+1}`);xoBoard.appendChild(btn);});}
+function xoCheck(){for(const [a,b,c] of winLines){if(xoState[a]&&xoState[a]===xoState[b]&&xoState[a]===xoState[c]){return[a,b,c];}}return xoState.every(v=>v)?'draw':null;}
+function xoEnd(res){xoGameOver=true;if(res==='draw'){xoScores.D++;xoDraws.textContent=xoScores.D;xoTurn.textContent='🤝 تعادل!';xoStatus.textContent='تعادل';xoStatus.className='game-status status-ready';}else{xoScores[res]++;(res==='X'?xoXScore:xoOScore).textContent=xoScores[res];xoTurn.textContent=`🏆 ${res==='X'?'❌ إكس':'⭕ أو'} فاز!`;xoStatus.textContent=`فاز ${res==='X'?'إكس':'أو'}`;xoStatus.className='game-status';xoStatus.style.background='rgba(255,176,32,.2)';xoStatus.style.color='var(--gold)';res.forEach(i=>xoBoard.children[i].classList.add('win'));}
+setTimeout(()=>{xoStatus.textContent='اضغط جولة جديدة';xoStatus.className='game-status status-ready';},2000);}
+function xoCellClick(i){if(xoGameOver||xoState[i])return;xoState[i]=xoCurrent;xoRender();const res=xoCheck();if(res){xoEnd(res===true?'draw':res);return;}xoCurrent=xoCurrent==='X'?'O':'X';xoTurn.textContent=xoCurrent==='X'?'xoCurrent==='X'?'O':'X';xoTurn.textContent=xoCurrent==='X'?'❌ إكس':'⭕ أو';}
+function xoResetGame(){xoState=['','','','','','','','',''];xoGameOver=false;xoCurrent=xoXFirst?'X':'O';xoTurn.textContent=xoCurrent==='X'?'❌ إكس':'⭕ أو';xoStatus.textContent='جاهز للعب';xoStatus.className='game-status status-ready';xoRender();}
+xoBoard?.addEventListener('click',e=>{const btn=e.target.closest('.cell');if(btn)xoCellClick(+btn.dataset.idx);});
+xoReset?.addEventListener('click',xoResetGame);
+xoToggle?.addEventListener('click',()=>{xoXFirst=!xoXFirst;xoResetGame();});
+xoRender();
+
+// ==== Game 2: Coin Catcher ====
+const catchArea=$('#catchArea'),catcher=$('#catcher'),catchScore=$('#catchScore'),catchTime=$('#catchTime'),catchBest=$('#catchBest'),catchStart=$('#catchStart'),catchPause=$('#catchPause'),catchStatus=$('#catchStatus');
+let catchGame=null,catchScoreVal=0,catchTimeVal=30,catchBestVal=0,catchPaused=false,catchX=0;
+function catchStartGame(){if(catchGame)return;catchScoreVal=0;catchTimeVal=30;catchPaused=false;catchScore.textContent=0;catchTime.textContent=30;catchStatus.textContent='جاري اللعب...';catchStatus.className='game-status status-playing';catchStart.disabled=true;catchArea.focus();catcher.style.left='50%';catchX=catchArea.clientWidth/2;
+catchGame=setInterval(()=>{if(catchPaused)return;catchTimeVal--;catchTime.textContent=catchTimeVal;if(catchTimeVal<=0)catchEndGame();spawnCoin();},1000);}
+function catchEndGame(){clearInterval(catchGame);catchGame=null;catchStart.disabled=false;catchStatus.textContent=`انتهى! النقاط: ${catchScoreVal}`;catchStatus.className='game-status status-ready';if(catchScoreVal>catchBestVal){catchBestVal=catchScoreVal;catchBest.textContent=catchBestVal;localStorage.setItem('catchBest',catchBestVal);}}
+function spawnCoin(){const coin=document.createElement('div');coin.className='coin';coin.textContent='🪙';coin.style.left=Math.random()*(catchArea.clientWidth-40)+'px';catchArea.appendChild(coin);const fallDur=Math.random()*1500+1500;coin.animate([{transform:'translateY(-40px)'},{transform:`translateY(${catchArea.clientHeight+20}px)`}],{duration:fallDur,easing:'linear'}).onfinish=()=>coin.remove();checkCatch(coin,fallDur);}
+function checkCatch(coin,dur){const check=setInterval(()=>{if(catchPaused)return;const cRect=coin.getBoundingClientRect();const pRect=catcher.getBoundingClientRect();if(cRect.bottom>=pRect.top&&cRect.right>=pRect.left&&cRect.left<=pRect.right){catchScoreVal++;catchScore.textContent=catchScoreVal;coin.remove();clearInterval(check);}},50);setTimeout(()=>clearInterval(check),dur+100);}
+catchArea?.addEventListener('mousemove',e=>{if(!catchGame||catchPaused)return;const rect=catchArea.getBoundingClientRect();catchX=clamp(e.clientX-rect.left,40,rect.width-40);catcher.style.left=catchX+'px';});
+catchArea?.addEventListener('touchmove',e=>{if(!catchGame||catchPaused)return;e.preventDefault();const rect=catchArea.getBoundingClientRect();catchX=clamp(e.touches[0].clientX-rect.left,40,rect.width-40);catcher.style.left=catchX+'px';},{passive:false});
+catchStart?.addEventListener('click',catchStartGame);
+catchPause?.addEventListener('click',()=>{if(!catchGame)return;catchPaused=!catchPaused;catchPause.textContent=catchPaused?'▶️ استئناف':'⏸️ توقف';catchStatus.textContent=catchPaused?'متوقف مؤقتاً':'جاري اللعب...';});
+catchBest.textContent=localStorage.getItem('catchBest')||0;
+
+// ==== Game 3: Counter ====
+const counterDisplay=$('#counterDisplay'),counterInc=$('#counterInc'),counterDec=$('#counterDec'),counterAuto=$('#counterAuto'),counterReset=$('#counterReset'),counterMax=$('#counterMax'),counterMin=$('#counterMin'),counterClicks=$('#counterClicks'),counterStatus=$('#counterStatus');
+let counterVal=0,counterMaxVal=0,counterMinVal=0,counterClickVal=0,counterAutoInterval=null;
+function counterUpdate(){counterDisplay.textContent=counterVal;counterMaxVal=Math.max(counterMaxVal,counterVal);counterMinVal=Math.min(counterMinVal,counterVal);counterMax.textContent=counterMaxVal;counterMin.textContent=counterMinVal;counterClicks.textContent=counterClickVal;counterDisplay.style.textShadow=`0 0 ${Math.min(40,counterVal*2)}px rgba(45,226,230,.5)`;}
+counterInc?.addEventListener('click',()=>{counterVal++;counterClickVal++;counterUpdate();});
+counterDec?.addEventListener('click',()=>{counterVal--;counterClickVal++;counterUpdate();});
+counterReset?.addEventListener('click',()=>{counterVal=0;counterClickVal=0;counterMaxVal=0;counterMinVal=0;counterUpdate();clearInterval(counterAutoInterval);counterAutoInterval=null;counterAuto.textContent='🤖 تلقائي';counterStatus.textContent='مصفّر';setTimeout(()=>counterStatus.textContent='جاهز',1000);});
+counterAuto?.addEventListener('click',()=>{if(counterAutoInterval){clearInterval(counterAutoInterval);counterAutoInterval=null;counterAuto.textContent='🤖 تلقائي';counterStatus.textContent='متوقف';}else{counterAutoInterval=setInterval(()=>{counterVal++;counterUpdate();},100);counterAuto.textContent='⏹️ إيقاف';counterStatus.textContent='عد تلقائي نشط';}});
+
+// ==== Keyboard Support for XO ====
+document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9'){const idx=+e.key-1;if(!xoGameOver&&!xoState[idx])xoCellClick(idx);}if(e.key==='r'||e.key==='R')xoResetGame();});
+
+// ==== Smooth Scroll for Anchor Links ====
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const target=document.getElementById(id);if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});target.focus({preventScroll:true});}}));
+
+// ==== Parallax Hero ====
+const hero=$('.hero');
+window.addEventListener('scroll',()=>{if(!hero)return;const scrolled=window.scrollY;hero.style.backgroundPositionY=`${scrolled*0.3}px`;},{passive:true});
+
+// ==== Load Saved Best Score ====
+catchBest.textContent=localStorage.getItem('catchBest')||0;
+</script>
+</body>
+</html>
