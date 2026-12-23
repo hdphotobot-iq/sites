@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تواصل معنا | مواد ستوب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a0f2c;--navy2:#0f1738;--navy3:#141e4a;--white:#fff;--koi:#d4aaff;--koi2:#b886e8;--gray:#1a1f3a;--gray2:#23294a;--card:rgba(20,30,74,.85);--card-hover:rgba(30,45,100,.95);--border:rgba(212,170,255,.2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 50%,var(--navy3) 100%);color:var(--white);min-height:100vh;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Fixed Top Nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,15,44,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.4rem;color:var(--white)}
+.logo::before{content:"📦";font-size:1.6rem;filter:drop-shadow(0 0 8px var(--koi))}
+.nav-links{display:flex;gap:8px;list-style:none}
+.nav-links a{display:block;padding:10px 18px;border-radius:10px;font-weight:600;font-size:.95rem;transition:.3s;position:relative}
+.nav-links a::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--koi);transition:width .3s}
+.nav-links a:hover::after,.nav-links a.active::after{width:70%}
+.nav-links a:hover{background:rgba(212,170,255,.1);color:var(--koi)}
+.menu-btn{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer}
+
+/* Hero - Contact Version */
+.hero{position:relative;min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 20px 80px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(212,170,255,.12) 0%,transparent 70%),radial-gradient(circle at 20% 80%,rgba(184,134,232,.08) 0%,transparent 50%),url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");pointer-events:none}
+.hero-content{position:relative;max-width:800px;animation:fadeUp .8s ease-out}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900;line-height:1.2;margin-bottom:16px;background:linear-gradient(135deg,var(--white) 0%,var(--koi) 50%,var(--koi2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1rem,2.2vw,1.25rem);color:rgba(255,255,255,.85);margin-bottom:32px;max-width:600px;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:linear-gradient(135deg,var(--koi) 0%,var(--koi2) 100%);color:var(--navy);font-weight:700;border-radius:12px;border:none;cursor:pointer;transition:.3s;box-shadow:0 8px 30px rgba(212,170,255,.3);font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(212,170,255,.4)}
+.btn:active{transform:translateY(0)}
+.btn-outline{background:transparent;color:var(--white);border:2px solid var(--koi);box-shadow:none}
+.btn-outline:hover{background:var(--koi);color:var(--navy)}
+
+/* Sections */
+.section{padding:100px 20px;position:relative}
+.section-header{text-align:center;margin-bottom:60px}
+.section-header h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:900;margin-bottom:12px;background:linear-gradient(135deg,var(--white),var(--koi));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.section-header p{color:rgba(255,255,255,.7);font-size:1.1rem}
+
+/* Contact Info Grid */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 28px;text-align:center;transition:.4s;backdrop-filter:blur(10px);position:relative;overflow:hidden}
+.contact-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--koi),var(--koi2));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.contact-card:hover::before{transform:scaleX(1)}
+.contact-card:hover{background:var(--card-hover);border-color:var(--koi);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.contact-icon{width:70px;height:70px;margin:0 auto 20px;background:linear-gradient(135deg,rgba(212,170,255,.15),rgba(184,134,232,.15));border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--koi);transition:.3s}
+.contact-card:hover .contact-icon{transform:scale(1.1) rotate(5deg);color:var(--koi2)}
+.contact-card h3{font-size:1.25rem;font-weight:700;margin-bottom:12px;color:var(--white)}
+.contact-card p{color:rgba(255,255,255,.75);font-size:.95rem;line-height:1.8}
+.contact-card a{color:var(--koi);font-weight:600;transition:.2s}
+.contact-card a:hover{color:var(--koi2);text-decoration:underline}
+
+/* Contact Form */
+.contact-form-section{background:linear-gradient(180deg,transparent,rgba(30,45,100,.3))}
+.form-wrapper{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:48px;backdrop-filter:blur(15px)}
+.form-group{margin-bottom:24px}
+.form-group label{display:block;margin-bottom:10px;font-weight:600;color:var(--white);font-size:.95rem}
+.form-group input,.form-group textarea{width:100%;padding:16px 18px;background:rgba(10,15,44,.8);border:1px solid var(--border);border-radius:12px;color:var(--white);font-family:inherit;font-size:1rem;transition:.3s}
+.form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--koi);box-shadow:0 0 0 4px rgba(212,170,255,.15)}
+.form-group textarea{min-height:150px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.submit-btn{width:100%;padding:18px;font-size:1.1rem}
+
+/* Social Links */
+.social-section{background:linear-gradient(180deg,rgba(30,45,100,.2),transparent)}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;max-width:800px;margin:0 auto}
+.social-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:30px 24px;text-align:center;transition:.3s;text-decoration:none}
+.social-card:hover{background:var(--card-hover);border-color:var(--koi);transform:translateY(-4px);box-shadow:0 15px 40px rgba(0,0,0,.25)}
+.social-icon{font-size:2.5rem;margin-bottom:12px;display:block;filter:drop-shadow(0 0 12px var(--koi))}
+.social-card h4{font-size:1.1rem;font-weight:700;margin-bottom:6px;color:var(--white)}
+.social-card span{font-size:.85rem;color:rgba(255,255,255,.6)}
+
+/* Map Placeholder */
+.map-placeholder{aspect-ratio:16/9;background:linear-gradient(135deg,var(--navy2),var(--navy3));border:1px solid var(--border);border-radius:20px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:1.1rem;overflow:hidden;position:relative}
+.map-placeholder::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");pointer-events:none}
+
+/* Fixed Bottom Bar */
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;z-index:1000;background:var(--gray);border-top:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.bottom-bar a{color:var(--koi);font-weight:600;font-size:.9rem;transition:.2s}
+.bottom-bar a:hover{color:var(--koi2);text-decoration:underline}
+.bottom-bar p{font-size:.85rem;color:rgba(255,255,255,.6)}
+.bottom-links{display:flex;gap:20px}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+/* Floating Particles */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.particle{position:absolute;width:4px;height:4px;background:var(--koi);border-radius:50%;opacity:.4;animation:floatParticle 20s infinite linear}
+@keyframes floatParticle{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:.4}90%{opacity:.4}100%{transform:translateY(-100px) scale(1);opacity:0}}
+
+/* Responsive */
+@media(max-width:768px){
+.nav-links{position:fixed;top:68px;right:-100%;width:280px;height:calc(100vh - 68px);background:var(--navy);flex-direction:column;padding:24px;gap:8px;border-left:1px solid var(--border);transition:right .3s;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+.nav-links.open{right:0}
+.menu-btn{display:block}
+.hero{min-height:60vh;padding:100px 20px 60px}
+.section{padding:70px 20px}
+.form-row{grid-template-columns:1fr}
+.form-wrapper{padding:30px 24px}
+.bottom-bar{justify-content:center;text-align:center}
+}
+@media(max-width:480px){
+.hero h1{font-size:2rem}
+.contact-card{padding:28px 20px}
+.social-card{padding:24px 16px}
+}
+</style>
+</head>
+<body>
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<nav class="nav" role="navigation" aria-label="التنقل الرئيسي">
+<div class="container nav-inner">
+<a href="index.html" class="logo" aria-label="مواد ستوب - الرئيسية">مواد ستوب</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="products.html">المنتجات</a></li>
+<li><a href="about.html">من نحن</a></li>
+<li><a href="contact.html" class="active">تواصل معنا</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+</div>
+</nav>
+
+<header class="hero" role="banner">
+<div class="hero-content animate-on-scroll">
+<h1>تواصل معنا 📞</h1>
+<p>فريقنا جاهز لخدمتك على مدار الساعة — اسأل، استفسر، أو اطلب عرض سعر خاص لمشروعك</p>
+<a href="#contact-form" class="btn" style="animation:fadeUp .8s ease-out .3s both">ابدأ المحادثة</a>
+</div>
+</header>
+
+<section class="section contact-form-section" id="contact-form" aria-labelledby="form-title">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<h2 id="form-title">أرسل لنا رسالة</h2>
+<p>املأ النموذج وسنرد عليك خلال 24 ساعة كحد أقصى</p>
+</div>
+<div class="form-wrapper animate-on-scroll">
+<form action="mailto:info@mawadstop.com" method="POST" enctype="text/plain" onsubmit="return handleSubmit(event)">
+<div class="form-row">
+<div class="form-group">
+<label for="name">الاسم الكامل *</label>
+<input type="text" id="name" name="name" placeholder="أحمد محمد" required aria-required="true">
+</div>
+<div class="form-group">
+<label for="email">البريد الإلكتروني *</label>
+<input type="email" id="email" name="email" placeholder="ahmed@example.com" required aria-required="true">
+</div>
+</div>
+<div class="form-group">
+<label for="phone">رقم الجوال</label>
+<input type="tel" id="phone" name="phone" placeholder="+966 50 123 4567">
+</div>
+<div class="form-group">
+<label for="subject">الموضوع *</label>
+<select id="subject" name="subject" required style="width:100%;padding:16px 18px;background:rgba(10,15,44,.8);border:1px solid var(--border);border-radius:12px;color:var(--white);font-family:inherit;font-size:1rem;appearance:none;cursor:pointer">
+<option value="">اختر الموضوع</option>
+<option value="طلب عرض سعر">📋 طلب عرض سعر</option>
+<option value="استفسار عن منتج">🔍 استفسار عن منتج</option>
+<option value="شكوى أو اقتراح">💬 شكوى أو اقتراح</option>
+<option value="تعاون وشراكة">🤝 تعاون وشراكة</option>
+<option value="أخرى">❓ أخرى</option>
+</select>
+</div>
+<div class="form-group">
+<label for="message">الرسالة *</label>
+<textarea id="message" name="message" placeholder="اكتب رسالتك هنا..." required aria-required="true"></textarea>
+</div>
+<button type="submit" class="btn submit-btn">إرسال الرسالة 📤</button>
+</form>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="info-title">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<h2 id="info-title">معلومات التواصل</h2>
+<p>نحن هنا لخدمتك — تواصل بالطريقة التي تناسبك</p>
+</div>
+<div class="contact-grid">
+<article class="contact-card animate-on-scroll" style="transition-delay:.1s">
+<div class="contact-icon" aria-hidden="true">📍</div>
+<h3>عنوان المقر الرئيسي</h3>
+<p>طريق الملك فهد، حي العليا<br>الرياض 12214، المملكة العربية السعودية</p>
+</article>
+<article class="contact-card animate-on-scroll" style="transition-delay:.2s">
+<div class="contact-icon" aria-hidden="true">📞</div>
+<h3>رقم الهاتف الموحد</h3>
+<p><a href="tel:+966920000000">9200 000 00</a><br>متاح يومياً 8 صباحاً - 10 مساءً</p>
+</article>
+<article class="contact-card animate-on-scroll" style="transition-delay:.3s">
+<div class="contact-icon" aria-hidden="true">📧</div>
+<h3>البريد الإلكتروني</h3>
+<p><a href="mailto:info@mawadstop.com">info@mawadstop.com</a><br>للدعم الفني: <a href="mailto:support@mawadstop.com">support@mawadstop.com</a></p>
+</article>
+<article class="contact-card animate-on-scroll" style="transition-delay:.4s">
+<div class="contact-icon" aria-hidden="true">🕐</div>
+<h3>ساعات العمل</h3>
+<p>السبت - الخميس: 8:00 - 22:00<br>الجمعة: 14:00 - 22:00<br>العطل الرسمية: مغلق</p>
+</article>
+</div>
+</section>
+
+<section class="section social-section" aria-labelledby="social-title">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<h2 id="social-title">تابعنا على وسائل التواصل</h2>
+<p>كن أول من يعرف بالعروض الجديدة والمنتجات الحصرية</p>
+</div>
+<div class="social-grid">
+<a href="https://twitter.com" target="_blank" rel="noopener" class="social-card animate-on-scroll" aria-label="تويتر">
+<span class="social-icon" aria-hidden="true">𝕏</span>
+<h4>تويتر</h4>
+<span>@mawadstop</span>
+</a>
+<a href="https://instagram.com" target="_blank" rel="noopener" class="social-card animate-on-scroll" aria-label="انستغرام">
+<span class="social-icon" aria-hidden="true">📷</span>
+<h4>انستغرام</h4>
+<span>@mawadstop</span>
+</a>
+<a href="https://snapchat.com" target="_blank" rel="noopener" class="social-card animate-on-scroll" aria-label="سناب شات">
+<span class="social-icon" aria-hidden="true">👻</span>
+<h4>سناب شات</h4>
+<span>mawadstop.sa</span>
+</a>
+<a href="https://linkedin.com" target="_blank" rel="noopener" class="social-card animate-on-scroll" aria-label="لينكد إن">
+<span class="social-icon" aria-hidden="true">💼</span>
+<h4>لينكد إن</h4>
+<span>شركة مواد ستوب</span>
+</a>
+<a href="https://youtube.com" target="_blank" rel="noopener" class="social-card animate-on-scroll" aria-label="يوتيوب">
+<span class="social-icon" aria-hidden="true">▶️</span>
+<h4>يوتيوب</h4>
+<span>قناة مواد ستوب</span>
+</a>
+<a href="https://wa.me/966920000000" target="_blank" rel="noopener" class="social-card animate-on-scroll" aria-label="واتساب">
+<span class="social-icon" aria-hidden="true">💬</span>
+<h4>واتساب</h4>
+<span>مراسلة فورية</span>
+</a>
+</div>
+</div>
+</section>
+
+<section class="section" aria-labelledby="map-title">
+<div class="container">
+<div class="section-header animate-on-scroll">
+<h2 id="map-title">موقعنا على الخريطة</h2>
+<p>زُر معرضنا الرئيسي واستكشف المنتجات عن قرب</p>
+</div>
+<div class="map-placeholder animate-on-scroll" role="img" aria-label="خريطة توضح موقع مواد ستوب في الرياض">
+🗺️ خريطة تفاعلية — اضغط للانتقال إلى خرائط جوجل
+</div>
+</section>
+
+<footer class="bottom-bar" role="contentinfo">
+<div class="container" style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px">
+<p>© 2025 مواد ستوب. جميع الحقوق محفوظة.</p>
+<div class="bottom-links">
+<a href="index.html">الرئيسية</a>
+<a href="products.html">المنتجات</a>
+<a href="about.html">من نحن</a>
+<a href="contact.html">تواصل</a>
+</div>
+</div>
+</footer>
+
+<script>
+// Particles
+const particlesContainer=document.getElementById('particles');
+for(let i=0;i<25;i++){
+const p=document.createElement('div');
+p.className='particle';
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*20+'s';
+p.style.animationDuration=15+Math.random()*15+'s';
+p.style.opacity=0.2+Math.random()*0.3;
+particlesContainer.appendChild(p);
+}
+
+// Mobile Menu
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{
+const open=navLinks.classList.toggle('open');
+menuBtn.setAttribute('aria-expanded',open);
+menuBtn.textContent=open?'✕':'☰';
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+navLinks.classList.remove('open');
+menuBtn.setAttribute('aria-expanded',false);
+menuBtn.textContent='☰';
+}));
+
+// Scroll Animations
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.animate-on-scroll').forEach(el=>observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+a.addEventListener('click',e=>{
+const id=a.getAttribute('href');
+if(id.length>1){
+e.preventDefault();
+document.querySelector(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+});
+});
+
+// Form handling
+function handleSubmit(e){
+e.preventDefault();
+const form=e.target;
+const data=new FormData(form);
+const params=new URLSearchParams();
+data.forEach((v,k)=>params.append(k,v));
+const subject=encodeURIComponent(`رسالة من موقع مواد ستوب - ${data.get('subject')||'عام'}`);
+const body=encodeURIComponent(`الاسم: ${data.get('name')}\nالبريد: ${data.get('email')}\nالهاتف: ${data.get('phone')||'غير محدد'}\nالموضوع: ${data.get('subject')}\n\nالرسالة:\n${data.get('message')}`);
+window.location.href=`mailto:info@mawadstop.com?subject=${subject}&body=${body}`;
+form.reset();
+showToast('✅ تم فتح تطبيق البريد لإرسال رسالتك');
+return false;
+}
+
+function showToast(msg){
+const t=document.createElement('div');
+t.textContent=msg;
+t.style.cssText='position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--koi);color:var(--navy);padding:14px 28px;border-radius:12px;font-weight:700;z-index:2000;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:fadeUp .4s ease';
+document.body.appendChild(t);
+setTimeout(()=>{t.style.animation='fadeUp .4s ease reverse';setTimeout(()=>t.remove(),400);},4000);
+}
+
+// Active nav highlight
+const path=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('.nav-links a').forEach(a=>{
+if(a.getAttribute('href')===path)a.classList.add('active');
+});
+</script>
+</body>
+</html>
