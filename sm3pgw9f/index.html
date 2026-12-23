@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مواد ستوب - وجهتك للمواد الأصلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1220;--navy2:#111a2e;--white:#fff;--koi:#a855f7;--gray:#1e1e1e;--card:#ffffff1a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--navy);color:var(--white);line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,18,32,.95);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff10}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:auto;padding:1rem}
+.logo{font-weight:700;font-size:1.4rem;letter-spacing:.5px}
+.nav{display:flex;gap:1.5rem}
+.nav a{font-weight:600;transition:color .3s}
+.nav a:hover{color:var(--koi)}
+.hamburger{display:none;background:none;border:none;color:var(--white);font-size:1.5rem}
+@media(max-width:768px){
+.nav{position:fixed;top:60px;right:0;background:var(--navy2);flex-direction:column;padding:2rem 1.5rem;gap:1rem;width:220px;transform:translateX(100%);transition:transform .3s}
+.nav.open{transform:translateX(0)}
+.hamburger{display:block}
+}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--navy) 0%,#15203a 100%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,var(--koi)30%,transparent 70%),radial-gradient(circle at 70% 80%,#06b6d420%,transparent 60%);opacity:.4}
+.hero .wrap{position:relative;z-index:1;padding:1rem}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:700;margin-bottom:1rem;text-shadow:0 0 30px var(--koi)}
+.hero p{font-size:clamp(1rem,2.5vw,1.25rem);max-width:700px;margin:0 auto 2rem;opacity:.9}
+.btn{display:inline-block;padding:.9rem 2rem;background:linear-gradient(135deg,var(--koi),#06b6d4);color:var(--white);font-weight:700;border-radius:50px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px -10px var(--koi)}
+.section{max-width:1200px;margin:auto;padding:4rem 1rem}
+.section h2{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:700;text-align:center;margin-bottom:2.5rem;position:relative}
+.section h2::after{content:"";display:block;width:60px;height:4px;background:linear-gradient(90deg,var(--koi),#06b6d4);margin:.5rem auto 0;border-radius:2px}
+.grid{display:grid;gap:1.5rem}
+@media(min-width:600px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid #ffffff10;border-radius:16px;padding:1.5rem;backdrop-filter:blur(12px);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -15px var(--koi)}
+.card .icon{font-size:2rem;margin-bottom:.5rem;display:block}
+.card h3{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.card p{font-size:.9rem;opacity:.8}
+.features .card{text-align:center}
+.products{position:relative}
+.products::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--koi)15%,transparent 70%);pointer-events:none;z-index:0}
+.products .wrap{position:relative;z-index:1}
+.filter{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-bottom:2rem}
+.filter button{padding:.5rem 1rem;background:transparent;border:1px solid #ffffff20;color:var(--white);border-radius:50px;font-weight:600;cursor:pointer;transition:.3s}
+.filter button.active,.filter button:hover{background:linear-gradient(135deg,var(--koi),#06b6d4);border-color:transparent}
+.product-card .price{font-weight:700;color:var(--koi);margin:.5rem 0}
+.product-card .btn{width:100%;text-align:center}
+.reviews .card{text-align:right}
+.review-stars{color:#fbbf24;margin-bottom:.5rem}
+.review-author{font-weight:700;margin-top:.5rem;color:var(--koi)}
+.bottombar{position:fixed;bottom:0;left:0;right:0;background:var(--gray);border-top:1px solid #ffffff10;padding:.8rem;text-align:center;font-size:.85rem;opacity:.9}
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap">
+<div class="logo">🛠️ مواد ستوب</div>
+<nav class="nav" id="nav">
+<a href="index.html">الرئيسية</a>
+<a href="products.html">المنتجات</a>
+<a href="about.html">من نحن</a>
+<a href="contact.html">تواصل</a>
+</nav>
+<button class="hamburger" aria-label="قائمة" onclick="toggleMenu()">☰</button>
+</div>
+</header>
+<main>
+<section class="hero fade-in">
+<div class="wrap">
+<h1>مواد ستوب</h1>
+<p>أفضل مواد البناء والتشطيب بأسعار لا تقبل المنافسة وجودة مضمونة</p>
+<a href="products.html" class="btn">تسوق الآن</a>
+</div>
+</section>
+<section class="section features fade-in">
+<h2>لماذا تختارنا؟</h2>
+<div class="grid grid-3">
+<div class="card"><span class="icon">🚚</span><h3>توصيل سريع</h3><p>شحن خلال 24 ساعة لأغلب المدن مع تتبع مباشر</p></div>
+<div class="card"><span class="icon">💰</span><h3>أسعار منافسة</h3><p>عروض حصرية وخصومات كمية للمقاولين وأصحاب المشاريع</p></div>
+<div class="card"><span class="icon">✅</span><h3>مواد أصلية</h3><p>منتجات معتمدة من الموردين الرسميين وضمان جودة</p></div>
+</div>
+</section>
+<section class="section products fade-in" id="products">
+<h2>أحدث المواد</h2>
+<div class="filter" role="tablist" aria-label="تصفية المنتجات">
+<button class="active" data-cat="all" role="tab">All</button>
+<button data-cat="building" role="tab">Building</button>
+<button data-cat="electrical" role="tab">Electrical</button>
+<button data-cat="plumbing" role="tab">Plumbing</button>
+<button data-cat="finishing" role="tab">Finishing</button>
+<button data-cat="insulation" role="tab">Insulation</button>
+</div>
+<div class="grid grid-3" id="productGrid">
+<article class="product-card card" data-cat="building"><span class="icon">🏗️</span><h3>أسمنت بورتلاند</h3><p>قوة عالية 52.5N، مثالي للخرسانة المسلحة</p><div class="price">180 ر.س / كيس</div><button class="btn" onclick="buy('أسمنت بورتلاند')">اطلب الآن</button></article>
+<article class="product-card card" data-cat="electrical"><span class="icon">⚡</span><h3>أسلاك كهربائية</h3><p>نحاس نقي 99.9%، مقاسات متعددة</p><div class="price">45 ر.س / متر</div><button class="btn" onclick="buy('أسلاك كهربائية')">اطلب الآن</button></article>
+<article class="product-card card" data-cat="plumbing"><span class="icon">🚰</span><h3>مواسير PVC</h3><p>مقاومة للضغط والتآكل، أقطار ½-4 بوصة</p><div class="price">30 ر.س / متر</div><button class="btn" onclick="buy('مواسير PVC')">اطلب الآن</button></article>
+<article class="product-card card" data-cat="finishing"><span class="icon">🎨</span><h3>دهانات داخلية</h3><p>ألوان عصرية، قابلة للغسل، منخفضة VOC</p><div class="price">120 ر.س / جالون</div><button class="btn" onclick="buy('دهانات داخلية')">اطلب الآن</button></article>
+<article class="product-card card" data-cat="building"><span class="icon">🧱</span><h3>بلاط سيراميك</h3><p>تصاميم حديثة، مقاومة للانزلاق، مقاس 60×60</p><div class="price">85 ر.س / م²</div><button class="btn" onclick="buy('بلاط سيراميك')">اطلب الآن</button></article>
+<article class="product-card card" data-cat="insulation"><span class="icon">🛡️</span><h3>مواد عزل حراري</h3><p>بولي يوريثان عالي الكفاءة، سماكة 5 سم</p><div class="price">210 ر.س / لوح</div><button class="btn" onclick="buy('مواد عزل حراري')">اطلب الآن</button></article>
+</div>
+</section>
+<section class="section reviews fade-in">
+<h2>آراء عملائنا</h2>
+<div class="grid grid-3">
+<div class="card"><div class="review-stars">★★★★★</div><p>"خدمة ممتازة وتوصيل قبل الموعد، المواد مطابقة للمواصفات تماماً."</p><div class="review-author">أحمد المقاول</div></div>
+<div class="card"><div class="review-stars">★★★★★</div><p>"أسعار لا تقارن بالسوق وجودة عالية، سأكرر الطلب لمشاريعي القادمة."</p><div class="review-author">سارة المهندسة</div></div>
+<div class="card"><div class="review-stars">★★★★☆</div><p>"التواصل سهل والدعم الفني ساعدني في اختيار المواد المناسبة."</p><div class="review-author">خالد المالك</div></div>
+</div>
+</section>
+</main>
+<footer class="bottombar">
+© 2025 مواد ستوب | <a href="index.html">الرئيسية</a> • <a href="products.html">المنتجات</a> • <a href="about.html">من نحن</a> • <a href="contact.html">تواصل</a>
+</footer>
+<script>
+const nav=document.getElementById('nav');
+function toggleMenu(){nav.classList.toggle('open')}
+document.querySelectorAll('.filter button').forEach(btn=>{btn.addEventListener('click',()=>{document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cat=btn.dataset.cat;document.querySelectorAll('.product-card').forEach(card=>{card.style.display=cat==='all'||card.dataset.cat===cat?'block':'none'});})});
+const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+function buy(name){alert('تم إضافة "'+name+'" إلى سلة الطلبات. سيتم تحويلك لإتمام الشراء.');location.href='mailto:sales@mawadstop.com?subject=طلب%20شراء&body=أرغب%20بشراء%20'+encodeURIComponent(name);}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})})});
+</script>
+</body>
+</html>
