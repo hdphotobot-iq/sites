@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع تجريبي - عرض توضيحي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #ffffff; --section: #f0f0f0; --text: #333333; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+header { position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); z-index: 100; border-bottom: 1px solid #eaeaea; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+.logo { font-weight: 700; font-size: 1.6rem; color: var(--text); text-decoration: none; }
+.nav-links { display: flex; gap: 25px; list-style: none; }
+.nav-links a { color: var(--text); text-decoration: none; font-weight: 700; }
+.menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text); }
+.hero { min-height: 65vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(135deg, #ffffff, #f0f0f0); padding: 70px 20px; }
+.hero h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); margin-bottom: 15px; }
+.hero p { font-size: clamp(1rem, 4vw, 1.25rem); max-width: 620px; margin: 0 auto 25px; opacity: 0.85; }
+.btn { display: inline-block; background: var(--text); color: #fff; padding: 12px 26px; border-radius: 6px; text-decoration: none; font-weight: 700; transition: opacity 0.2s; }
+.btn:hover { opacity: 0.85; }
+.about { padding: 60px 20px; background: var(--section); }
+.about h2 { text-align: center; font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 30px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; text-align: center; }
+.card { background: #fff; padding: 25px; border-radius: 10px; border: 1px solid #e2e2e2; font-size: 0.95rem; }
+.contact { padding: 60px 20px; text-align: center; }
+.contact h2 { margin-bottom: 15px; font-size: clamp(1.5rem, 5vw, 2rem); }
+.contact p { max-width: 520px; margin: 0 auto 30px; opacity: 0.85; }
+form { max-width: 540px; margin: 0 auto; display: grid; gap: 14px; text-align: right; }
+input, textarea { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; font-size: 1rem; }
+button.submit { background: var(--text); color: #fff; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-weight: 700; font-family: inherit; font-size: 1rem; }
+button.submit:hover { opacity: 0.9; }
+.cta { padding: 55px 20px; text-align: center; background: linear-gradient(90deg, #f0f0f0, #ffffff); }
+footer { background: #f0f0f0; color: var(--text); text-align: center; padding: 28px 20px; border-top: 1px solid #e2e2e2; font-size: 0.9rem; }
+@media (max-width: 768px) {
+  .nav-links { position: fixed; top: 70px; right: 0; width: 72%; background: #fff; flex-direction: column; padding: 20px; transform: translateX(100%); transition: transform 0.3s ease; box-shadow: -2px 4px 10px rgba(0,0,0,0.06); border-left: 1px solid #eee; }
+  .nav-links.open { transform: translateX(0); }
+  .menu-toggle { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <a href="index.html" class="logo">تجريبي</a>
+    <ul class="nav-links">
+      <li><a href="#home">الرئيسية</a></li>
+      <li><a href="about.html">عن الموقع</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+    <button class="menu-toggle" aria-label="فتح القائمة">☰</button>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <h1>مرحباً بك في موقعنا التجريبي</h1>
+    <p>تصميم بسيط ومرن باستخدام ألوان محايدة وخطوط عربية احترافية، متوافق مع جميع أجهزة الجوال والحواسيب.</p>
+    <a href="#about" class="btn">اعرف المزيد</a>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="container">
+    <h2>عن الموقع</h2>
+    <div class="about-grid">
+      <div class="card">✅ تصميم متجاوب بالكامل يعمل على الشاشات الصغيرة والكبيرة.</div>
+      <div class="card">✅ تمرير سلس بين أقسام الصفحة باستخدام CSS مخصص.</div>
+      <div class="card">✅ ألوان هادئة: أبيض، رمادي فاتح، ورمادي داكن.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <h2>تواصل معنا</h2>
+    <p>نرغب في سماع آرائك حول هذا العرض التجريبي، راسلنا عبر النموذج أدناه.</p>
+    <form action="mailto:demo@example.com" method="POST" enctype="text/plain" onsubmit="alert('سيفتح برنامج البريد الإلكتروني لإرسال رسالتك.'); return true;">
+      <input type="text" name="name" placeholder="اسمك الكامل" required>
+      <input type="email" name="email" placeholder="بريدك الإلكتروني" required>
+      <textarea name="message" rows="5" placeholder="اكتب رسالتك هنا" required></textarea>
+      <button type="submit" class="submit">إرسال الرسالة</button>
+    </form>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <h2>مستعد للبدء؟</h2>
+    <p>تواصل معنا الآن لبدء مشروعك التجريبي。</p>
+    <a href="#contact" class="btn">تواصل معنا</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    &copy; 2024 موقع تجريبي. جميع الحقوق محفوظة. | <a href="index.html" style="color:var(--text); text-decoration:underline;">الرئيسية</a> | <a href="about.html" style="color:var(--text); text-decoration:underline;">عن الموقع</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const toggle = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.nav-links');
+toggle.addEventListener('click', () => menu.classList.toggle('open'));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.card, section h2').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'all 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
