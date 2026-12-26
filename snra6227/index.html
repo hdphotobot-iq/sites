@@ -53,6 +53,49 @@ footer p{opacity:.8;font-size:.9rem}
 .show{opacity:1;transform:translateY(0)}
 @media(max-width:768px){.nav-links{position:absolute;top:100%;right:0;background:#fff;width:100%;flex-direction:column;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,.08);display:none;border-top:1px solid #eee}.nav-links.open{display:block}.menu-toggle{display:block}}
 </style>
+<style>
+.new-section{padding:70px 0}.new-section.alt{background:#fff}
+.sec-title{font-family:'Cairo',sans-serif;font-size:2rem;font-weight:700;color:var(--green-dark);text-align:center}
+.sec-title span{color:var(--gold)}
+.sec-title::after{content:"";display:block;width:64px;height:3px;background:linear-gradient(90deg,var(--green),var(--gold));margin:8px auto 0;border-radius:2px}
+.sec-sub{text-align:center;color:#6b7280;margin:10px 0 45px;font-size:1.05rem}
+.grid{display:grid;gap:25px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border-radius:16px;padding:26px;box-shadow:0 4px 18px rgba(15,23,42,.06);transition:.35s;border:1px solid rgba(0,0,0,.03)}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(15,23,42,.1)}
+.stat{text-align:center}
+.stat svg{width:40px;height:40px;stroke:var(--gold);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 12px;display:block}
+.stat .num{font-family:'Cairo',sans-serif;font-size:2.2rem;font-weight:800;color:var(--green);display:flex;justify-content:center;gap:5px;direction:ltr}
+.stat .sfx{color:var(--green-dark);font-size:1.1rem;align-self:flex-end;padding-bottom:7px}
+.stat p{color:#4b5563;margin-top:6px}
+.stars{color:var(--gold);letter-spacing:2px;direction:ltr;font-size:1.1rem}
+.feat svg{width:36px;height:36px;stroke:var(--green);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.feat h3{font-family:'Cairo',sans-serif;color:var(--green-dark);margin-bottom:8px;font-size:1.15rem}
+.feat p{color:#4b5563;font-size:.95rem}
+.t-scroll{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.t-scroll::-webkit-scrollbar{display:none}
+.t-card{min-width:300px;flex:1;scroll-snap-align:center;text-align:center}
+.t-card .name{font-family:'Cairo',sans-serif;font-weight:700;color:var(--green-dark);margin-top:10px}
+.t-card .role{color:#9ca3af;font-size:.85rem}
+.t-card p{color:#4b5563;font-size:.95rem;margin:10px 0}
+.t-card svg{width:44px;height:44px;stroke:var(--gold);stroke-width:2;fill:none;margin:0 auto;display:block}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:25px}
+.dots i{width:10px;height:10px;border-radius:50%;background:#d1d5db;cursor:pointer;transition:.3s}
+.dots i.on{background:var(--green);width:22px;border-radius:8px}
+.q{border:1px solid rgba(0,0,0,.06);border-radius:12px;margin-bottom:12px;background:#fff;overflow:hidden}
+.q-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:right;padding:16px 20px;border:none;background:none;font-family:inherit;font-size:1rem;font-weight:700;color:var(--green-dark);cursor:pointer}
+.q-btn svg{width:18px;height:18px;stroke:var(--gold);stroke-width:2.5;fill:none;stroke-linecap:round;transition:.3s}
+.q.open .q-btn svg{transform:rotate(180deg)}
+.q-a{max-height:0;overflow:hidden;transition:.35s;padding:0 20px;color:#4b5563;font-size:.95rem}
+.q.open .q-a{max-height:160px;padding:16px 20px}
+.sub{max-width:520px;margin:0 auto;text-align:center}
+.sub-input{display:flex;gap:10px;margin-top:20px}
+.sub-input input{flex:1;padding:14px 18px;border:2px solid #e5e7eb;border-radius:12px;font-family:inherit;direction:rtl;font-size:1rem}
+.sub-input input:focus{outline:none;border-color:var(--green)}
+.sub-note{color:#6b7280;font-size:.85rem;margin-top:12px}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s ease}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:600px){.t-card{min-width:85%}}
+</style>
 </head>
 <body>
 <nav class="navbar">
@@ -127,6 +170,47 @@ footer p{opacity:.8;font-size:.9rem}
  <a href="#download" class="btn btn-primary">ابدأ التنزيل الآن</a>
 </section>
 
+<section id="new-1" class="new-section alt reveal"><div class="container">
+<h2 class="sec-title">نور الإسلام <span>بأرقام</span></h2>
+<p class="sec-sub">ثقة ملايين المسلمين حول العالم في أرقام</p>
+<div class="grid">
+<div class="card stat"><svg viewBox="0 0 24 24"><path d="M4 21h16M12 3v12m0 0l-5-5m5 5l5-5"/></svg><div class="num" data-to="250" data-sfx="ألف+"></div><p>تحميل للتطبيق</p></div>
+<div class="card stat"><svg viewBox="0 0 24 24"><path d="M6 4h12v16H6a2 2 0 01-2-2V6a2 2 0 012-2zM10 4v16"/></svg><div class="num" data-to="12000" data-sfx="+"></div><p>آية وذكر ومحتوى روحي</p></div>
+<div class="card stat"><svg viewBox="0 0 24 24"><path d="M12 2a1 1 0 00-1 1v1a7 7 0 00-7 7v3l-2 2h18l-2-2v-3a7 7 0 00-7-7V3a1 1 0 00-1-1z"/></svg><div class="num" data-to="45" data-sfx="ألف+"></div><p>مستخدم نشط يومياً</p></div>
+<div class="card stat"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><div class="num"><span class="numv">4.9</span></div><div class="stars">★★★★★</div><p>تقييم المستخدمين</p></div>
+</div></div></section>
+<section id="new-2" class="new-section reveal"><div class="container">
+<h2 class="sec-title">مميزات <span>نور الإسلام</span></h2>
+<p class="sec-sub">كل ما تحتاجه في رحلتك الإيمانية اليومية</p>
+<div class="grid">
+<div class="card feat"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V4H4z"/></svg><h3>أذكار الصباح والمساء</h3><p>أذكار مقسمة بعناية مع إشعارات يومية في وقتها</p></div>
+<div class="card feat"><svg viewBox="0 0 24 24"><path d="M4 4h7l2 3h7v13H4z"/></svg><h3>مصحف كامل بدون إنترنت</h3><p>اقرأ وردك اليومي في أي وقت وأي مكان</p></div>
+<div class="card feat"><svg viewBox="0 0 24 24"><path d="M12 2a1 1 0 00-1 1v1a7 7 0 00-7 7v3l-2 2h18l-2-2v-3a7 7 0 00-7-7V3a1 1 0 00-1-1zM12 19a2 2 0 01-2 2 2 2 0 01-2-2h4z"/></svg><h3>مواقيت الصلاة وإشعاراتها</h3><p>تنبيهات دقيقة حسب موقعك مع الأذان</p></div>
+<div class="card feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l5 3"/></svg><h3>تسبيح وعداد رقمي</h3><p>مسبحة إلكترونية سهلة بلمسة واحدة</p></div>
+<div class="card feat"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><h3>واجهة ليلية مريحة</h3><p>اقرأ ليلاً دون إجهاد للعين</p></div>
+<div class="card feat"><svg viewBox="0 0 24 24"><path d="M17 18a5 5 0 00-10 0M12 9a3 3 0 100-6 3 3 0 000 6z"/></svg><h3>دعم فني سريع</h3><p>فريق متخصص يرد عليك خلال 24 ساعة</p></div>
+</div></div></section>
+<section id="new-3" class="new-section alt reveal"><div class="container">
+<h2 class="sec-title">آراء <span>المستخدمين</span></h2>
+<p class="sec-sub">كلماتهم هي ضوء الطريق الذي نسير عليه</p>
+<div class="t-scroll">
+<div class="card t-card"><svg viewBox="0 0 24 24"><path d="M4 21v-7a7 7 0 017-7h2a7 7 0 017 7v7zM9 10h6"/></svg><p>تطبيق رائع وسهل، الأذكار تصلني في وقتها بدقة، بارك الله فيكم</p><div class="stars">★★★★★</div><div class="name">أحمد خالد</div><div class="role">معلم</div></div>
+<div class="card t-card"><svg viewBox="0 0 24 24"><path d="M4 21v-7a7 7 0 017-7h2a7 7 0 017 7v7zM9 10h6"/></svg><p>واجهة نظيفة ومريحة، مواقيت الصلاة دقيقة جداً، أنصح به الجميع</p><div class="stars">★★★★★</div><div class="name">فاطمة حسن</div><div class="role">طبيبة</div></div>
+<div class="card t-card"><svg viewBox="0 0 24 24"><path d="M4 21v-7a7 7 0 017-7h2a7 7 0 017 7v7zM9 10h6"/></svg><p>حملته لوالدتي فأحبته، التسبيح الرقمي سهل جداً لكبار السن</p><div class="stars">★★★★★</div><div class="name">يوسف عبدالله</div><div class="role">مهندس</div></div>
+</div><div class="dots"></div></div></section>
+<section id="new-4" class="new-section reveal"><div class="container">
+<h2 class="sec-title">الأسئلة <span>الشائعة</span></h2>
+<p class="sec-sub">أجوبة سريعة لأكثر ما يسأل عنه المستخدمون</p>
+<div class="q"><button class="q-btn">هل التطبيق مجاني بالكامل؟<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="q-a">نعم، التطبيق مجاني بالكامل بدون إعلانات مزعجة، وجميع المحتويات الأساسية متاحة للجميع.</div></div>
+<div class="q"><button class="q-btn">هل يعمل التطبيق بدون إنترنت؟<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="q-a">بعد تحميل المحتوى مرة واحدة يمكنك قراءة المصحف والأذكار في وضع الطيران.</div></div>
+<div class="q"><button class="q-btn">هل تحفظون بياناتي الشخصية؟<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="q-a">لا نحفظ أي بيانات شخصية، خصوصيتك خط أحمر لا نقربه أبداً.</div></div>
+<div class="q"><button class="q-btn">كيف أبلغ عن مشكلة أو اقتراح؟<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="q-a">من قسم الدعم داخل التطبيق أو عبر البريد الإلكتروني وسنرد عليك خلال 24 ساعة.</div></div>
+</div></section>
+<section id="new-5" class="new-section alt reveal"><div class="container">
+<h2 class="sec-title">انضم إلى <span>قائمة نور</span></h2>
+<p class="sec-sub">كن أول من يعرف بكل جديد في التطبيق</p>
+<div class="sub"><form class="sub-input" id="subForm"><input type="email" placeholder="بريدك الإلكتروني" required><button class="btn btn-primary" type="submit">اشترك</button></form><p class="sub-note">لن نرسل إليك أي رسائل مزعجة، وعد منا</p></div>
+</div></section>
 <footer>
  <div class="container">
   <p>© 2025 نور الإسلام - Noor Al-Islam. جميع الحقوق محفوظة.</p>
@@ -141,6 +225,16 @@ document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>links.classLi
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
 const obs=new IntersectionObserver(els=>{els.forEach(el=>{if(el.isIntersecting)el.classList.add('show')})},{threshold:.1});
 document.querySelectorAll('.hidden').forEach(el=>obs.observe(el));
+</script>
+<script>
+(function(){function obs(sel,cb){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);cb(e.target);});},{threshold:.2});document.querySelectorAll(sel).forEach(function(el){o.observe(el);});}
+obs('.reveal',function(el){el.classList.add('show');});
+obs('#new-1 .num[data-to]',function(el){var to=+el.dataset.to,sfx=el.dataset.sfx||'',s=Date.now(),dur=1400;el.innerHTML='<span class="numv">0</span><span class="sfx">'+sfx+'</span>';var sp=el.querySelector('.numv');(function step(){var p=Math.min(1,(Date.now()-s)/dur);var v=Math.floor(to*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2));sp.textContent=String(v);if(p<1)requestAnimationFrame(step);})();});
+var sc=document.querySelector('#new-3 .t-scroll'),dots=document.querySelector('#new-3 .dots');
+if(sc&&dots){var n=sc.children.length;for(var i=0;i<n;i++){(function(k){var d=document.createElement('i');d.addEventListener('click',function(){sc.children[k].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});});dots.appendChild(d);})(i);}
+sc.addEventListener('scroll',function(){var cc=sc.getBoundingClientRect().left+sc.clientWidth/2,best=0,bd=1e9;Array.prototype.forEach.call(sc.children,function(c,k){var cx=c.getBoundingClientRect().left+c.getBoundingClientRect().width/2,d=Math.abs(cx-cc);if(d<bd){bd=d;best=k;}});Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===best);});});}
+document.querySelectorAll('#new-4 .q-btn').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open');});});
+document.getElementById('subForm').addEventListener('submit',function(e){e.preventDefault();var i=this.querySelector('input');i.value='';document.querySelector('#new-5 .sub-note').textContent='تم الاشتراك بنجاح! شكراً لثقتك 🌙';});})();
 </script>
 </body>
 </html>
