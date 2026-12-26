@@ -50,6 +50,20 @@ a:hover{opacity:.85}
 .form-msg{margin-top:14px;color:#4ade80;font-weight:700;min-height:24px}
 @media(min-width:801px){.split{grid-template-columns:1fr 1fr}.menu-btn{display:none}.nav{display:flex;position:static;flex-direction:row;background:none;padding:0;border:none}}
 </style>
+<style>
+:root{--accent:#10b981;--accent-soft:rgba(16,185,129,.2);--accent-glow:rgba(16,185,129,.4);}
+.new-spec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-top:24px;}
+.new-spec h2{color:var(--txt);margin-bottom:12px;}
+.new-spec h3{color:var(--acc);margin:16px 0 8px;}
+.new-spec ul{list-style:none;margin:8px 0;padding:0;}
+.new-spec li{margin:6px 0;padding-right:12px;}
+.new-spec li::before{content:"•";color:var(--acc);margin-left:6px;direction:ltr;}
+.lang-toggle{position:fixed;bottom:20px;right:20px;z-index:20;background:var(--pri);color:#fff;border:none;border-radius:12px;padding:10px 16px;cursor:pointer;font-family:Cairo,sans-serif;}
+.accent-controls{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.accent-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);cursor:pointer;}
+.accent-btn:hover{opacity:.8;}
+.accent-input{width:40px;height:32px;border:none;background:transparent;cursor:pointer;}
+</style>
 </head>
 <body>
 <header class="Header">
@@ -137,6 +151,45 @@ a:hover{opacity:.85}
 </section>
 </main>
 
+<section id="new-1">
+  <div class="new-spec">
+    <h2>المواصفات الكاملة (v5.0)</h2>
+    <ul>
+      <li><strong>الاسم:</strong> نور الإسلام - Noor Al-Islam</li>
+      <li><strong>الأيقونة:</strong> هلال ذهبي مع نجمة ثمانية هندسية على خلفية خضراء زمردية داكنة (مربعة بحواف دائرية).</li>
+      <li><strong>الإصدار:</strong> v5.0 (versionCode = 5, versionName = "5.0")</li>
+      <li><strong>اسم الحزمة:</strong> com.muntadhar.noor</li>
+      <li><strong>الصانع:</strong> منتظر يوسف علي بثواب والدي</li>
+      <li><strong>الرابط:</strong> https://mntzrywsf067-cmd.github.io/noor-app/</li>
+      <li><strong>APK:</strong> https://github.com/mntzrywsf067-cmd/noor-app/releases/latest/download/app-debug.apk</li>
+    </ul>
+    <h3>التقنيات والتصميم</h3>
+    <ul>
+      <li>Single-Page Web App (HTML5+CSS3+JS)، Mobile-First (max-w-2xl).</li>
+      <li>Tailwind CSS CDN, Lucide Icons, Google Fonts: Amiri (400,700) للقرآن والأدعية، Cairo (400,500,600,700,800) للواجهة.</li>
+      <li>وضع داكن افتراضي: #0e1210 bg, #161b18 surface, #1f2622 surface2, #f3f6f4 text, rgba(255,255,255,0.09) borders. وضع فاتح.</li>
+      <li>6 accent presets + custom color picker: --accent, --accent-soft, --accent-glow.</li>
+      <li>تبديل دائم بين RTL و LTR.</li>
+    </ul>
+    <h3>نظام التسجيل والحسابات</h3>
+    <ul>
+      <li>شاشة تسجيل دخول (#login-screen) تظهر عند عدم وجود مستخدم حالي.</li>
+      <li>accounts: [] فارغة، لا حساب افتراضي.</li>
+      <li>Android: AndroidBridge.pickGoogleAccount() -> window.onNativeAccountPicked(email).</li>
+      <li>المتصفح: عرض الحسابات المحفوظة وإضافة حساب جديد (اسم + بريد).</li>
+      <li>signIn: حفظ في state.user, state.accounts, state.registeredUsers (joinedAt, lastSeenAt, region, platform). إرسال فوري إلى Firebase Firestore (مجموعة noor_users).</li>
+      <li>دعم التبديل (switch-account-btn) والخروج (logout-btn) مع إيقاف الصوت/المايكروفون.</li>
+    </ul>
+    <h3>المنطقة</h3>
+    <ul>
+      <li>state.region = null. نص: «اختر منطقتك / محافظتك».</li>
+      <li>بحث في الدول والمحافظات والمدن عبر https://geocoding-api.open-meteo.com/v1/search?name={QUERY}&count=15&language={LANG}.</li>
+      <li>قائمة سريعة للدول والمحافظات العربية والعالمية.</li>
+      <li>زر تحديد الموقع تلقائياً (GPS) عبر navigator.geolocation.</li>
+    </ul>
+    <p>رسالة الحذف: جميع البيانات والتعديلات محفوظة تلقائياً داخل جهاز المستخدم. إذا حذف التطبيق أو مسح بيانات المتصفح/التطبيق تُمسح البيانات المحلية. التحديث فوق نفس الإصدار وبنفس التوقيع مع الدخول بنفس الحساب يحافظ عليها.</p>
+  </div>
+</section>
 <footer style="border-top:1px solid var(--line);padding:30px 20px;text-align:center;color:#7c83a3;font-size:.9rem">
 <p>© 2025 نور الاسلام - Noor Al-Islam | تطوير <strong>منتظر يوسف علي</strong></p>
 <p style="margin-top:8px">رابط التطبيق: <a href="https://mntzrywsf067-cmd.github.io/noor-app/" style="color:var(--acc)" target="_blank" rel="noopener">mntzrywsf067-cmd.github.io/noor-app/</a></p>
@@ -149,6 +202,58 @@ document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>na
 const obs=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formMsg').textContent='شكراً لتواصلك، تم استلام رسالتك بنجاح (نسخة تجريبية).';setTimeout(()=>document.getElementById('formMsg').textContent='',5000);});
+</script>
+<script>
+(function(){
+  var btn = document.createElement('button');
+  btn.id = 'lang-toggle';
+  var isRTL = document.documentElement.dir === 'rtl';
+  btn.textContent = isRTL ? 'English' : 'العربية';
+  document.body.appendChild(btn);
+  btn.addEventListener('click', function(){
+    isRTL = !isRTL;
+    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+    btn.textContent = isRTL ? 'English' : 'العربية';
+  });
+
+  var accContainer = document.createElement('div');
+  accContainer.className = 'accent-controls';
+  var presets = [
+    {name:'زمردي', hex:'#10b981'},
+    {name:'سماوي', hex:'#0ea5e9'},
+    {name:'ذهبي', hex:'#d4a017'},
+    {name:'بنفسجي', hex:'#8b5cf6'},
+    {name:'وردي', hex:'#ec4899'},
+    {name:'أحمر', hex:'#ef4444'}
+  ];
+  presets.forEach(function(p){
+    var b = document.createElement('button');
+    b.className = 'accent-btn';
+    b.style.background = p.hex;
+    b.title = p.name;
+    b.addEventListener('click', function(){ setAccent(p.hex); });
+    accContainer.appendChild(b);
+  });
+  var input = document.createElement('input');
+  input.type = 'color';
+  input.className = 'accent-input';
+  input.value = presets[0].hex;
+  input.title = 'لون مخصص';
+  input.addEventListener('input', function(){ setAccent(input.value); });
+  accContainer.appendChild(input);
+  document.body.appendChild(accContainer);
+
+  function setAccent(hex){
+    var r = parseInt(hex.slice(1,3),16);
+    var g = parseInt(hex.slice(3,5),16);
+    var b = parseInt(hex.slice(5,7),16);
+    var soft = 'rgba(' + r + ',' + g + ',' + b + ',0.2)';
+    var glow = 'rgba(' + r + ',' + g + ',' + b + ',0.4)';
+    document.documentElement.style.setProperty('--accent', hex);
+    document.documentElement.style.setProperty('--accent-soft', soft);
+    document.documentElement.style.setProperty('--accent-glow', glow);
+  }
+})();
 </script>
 </body>
 </html>
