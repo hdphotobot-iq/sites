@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار الأخلاقيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:#f5f5f5;color:#333;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+.container{max-width:1200px;margin:auto;padding:0 1rem;}
+.hero{background:linear-gradient(135deg,#4a90e2,#007aff);color:#fff;padding:4rem 1rem;text-align:center;}
+.hero h1{font-size:2.5rem;margin-bottom:1rem;}
+.hero p{font-size:1.2rem;margin-bottom:2rem;}
+.hero button{background:#fff;color:#000;padding:.8rem 1.5rem;border:none;border-radius:4px;cursor:pointer;font-size:1rem;}
+nav{background:#222;color:#fff;padding:.5rem 1rem;display:flex;justify-content:flex-end;}
+nav.toggle{display:none;}
+nav ul{list-style:none;display:flex;gap:1rem;}
+nav a{color:#fff;font-weight:700;padding:.5rem;}
+nav.toggle .menu{display:none;position:absolute;top:100%;right:0;background:#333;width:200px;flex-direction:column;list-style:none;margin:0;padding:.5rem 0;}
+nav.toggle .menu.show{display:flex;}
+nav a{display:block;}
+.section{padding:3rem 1rem;text-align:center;}
+.section h2{font-size:2rem;margin-bottom:1rem;color:#007aff;}
+.section p{max-width:800px;margin:auto;font-size:1.1rem;}
+.card{background:#fff;padding:1.5rem;margin:1rem auto;max-width:800px;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.1);}
+.card h3{margin-bottom:.5rem;color:#007aff;}
+.cta{background:#007aff;color:#fff;padding:3rem 1rem;text-align:center;}
+.cta h2{font-size:2.2rem;margin-bottom:1rem;}
+.cta p{font-size:1.1rem;margin-bottom:2rem;}
+.cta button{background:#fff;color:#007aff;padding:.8rem 1.5rem;border:none;border-radius:4px;cursor:pointer;font-size:1rem;}
+footer{background:#222;color:#fff;padding:2rem 1rem;text-align:center;font-size:.9rem;}
+@media(max-width:768px){
+nav.toggle{display:block;}
+nav ul.menu{display:none;background:#333;position:absolute;top:100%;right:0;width:200px;flex-direction:column;}
+nav ul.menu.show{display:flex;}
+nav a{padding:.5rem;display:block;}
+.hero h1{font-size:2rem;}
+.container,.hero,.cta,.card,.section{transition:opacity .8s ease-out,transform .8s ease-out;}
+</style>
+</head>
+<body>
+<nav class="toggle">
+  <div class="container">
+    <ul id="menu" class="menu">
+      <li><a href="#about">من نحن</a></li>
+      <li><a href="#test">الاختبار</a></li>
+      <li><a href="#result">نتائج</a></li>
+      <li><a href="#stories">قصص</a></li>
+      <li><a href="#contact">اتصل بنا</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <h1>اختبار الأخلاقيات</h1>
+  <p>اكتشف قيمك وتصرفاتك عبر أسئلة بسيطة وممتعة</p>
+  <button onclick="document.getElementById('test').scrollIntoView({behavior:'smooth'});">ابدأ الآن</button>
+</section>
+
+<section id="what" class="section">
+  <h2>ما هو الاختبار؟</h2>
+  <p>اختبارنا يتكوّن من 10 أسئلة تُقَيِّم سلوكك في مواقف مختلفة. كل سؤال يطرح موقفاً واقعياً وتختار ما يناسبك.</p>
+  <div class="card">
+    <h3>مثال على سؤال</h3>
+    <p>« إذا رأيت شخصًا يُخطئ في حقه، هل ستساعده أم تُبقي عينيك على مصلحتك؟»</p>
+    <p style="font-size:.9rem;color:#555;">اختر الإجابة عبر الرابط التالي:</p>
+    <a href="mailto:test@example.com?subject=إجابتي&body=1-أقنع%202-أرفض" style="color:#007aff;font-weight:700;">ابدأ الآن</a>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <h2>من نحن</h2>
+  <p>نحن جمعية تهدف إلى تعزيز الوعي الأخلاقي بين الأفراد في المجتمع العربي. من خلال اختبارات تفاعلية، نساعدك على فهم قيمك وتوجيه سلوكك نحو الأفضل.</p>
+</section>
+
+<section id="test" class="section">
+  <h2>كيف يعمل الاختبار</h2>
+  <p>يتضمن الاختبار 10 أسئلة تُقَيِّم سلوكك في مواقف مختلفة. بعد الإجابة، ستحصل على نتيجة توضح قوتك الأخلاقية وتوصيات للتحسين.</p>
+  <div class="card">
+    <h3>مثال على سؤال</h3>
+    <p>« إذا رأيت شخصًا يُخطئ في حقه، هل ستساعده أم تُبقي عينيك على مصلحتك؟»</p>
+    <p style="font-size:.9rem;color:#555;">اختر الإجابة عبر الرابط التالي:</p>
+    <a href="mailto:test@example.com?subject=إجابتي&body=1-أقنع%202-أرفض" style="color:#007aff;font-weight:700;">ابدأ الآن</a>
+  </div>
+</section>
+
+<section id="result" class="section">
+  <h2>نتائج الاختبار</h2>
+  <p>بعد إكمال الأسئلة، ستحصل على تقرير يوضح نسبة قوتك الأخلاقية، مع توصيات لتحسين سلوكك.</p>
+  <div class="card">
+    <h3>توقعات النتيجة</h3>
+    <p>ستظهر لك فئة مثل "الأخلاقية العالية"، "متوسطة" أو "منخفضة" بناءً على إجاباتك.</p>
+    <p style="font-size:.9rem;color:#555;">يمكنك مشاركة التقرير مع好友 عبر البريد.</p>
+  </div>
+</section>
+
+<section id="stories" class="section">
+  <h2>قصص نجاح</h2>
+  <p>إليك بعض القصص الواقعية لأفراد طبقوا النصائح بعد اختبارهم:</p>
+  <div class="card">
+    <h3>قصة أمينة</h3>
+    <p>بعد معرفة أن ей سلوكها "متوسط"، بدأت بتحسين تفاعلها مع الزملاء ونالت ثقة الجميع.</p>
+    <p style="font-size:.9rem;color:#555;">🌟 شكرًا لتجربة الاختبار!</p>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <h2>اتصل بنا</h2>
+  <p>لأي استفسار أو تعاون، أرسل لنا رسالة على البريد الإلكتروني.</p>
+  <form action="mailto:test@example.com" method="post" onsubmit="event.preventDefault();alert('تم إرسال رسالتك بنجاح!');">
+    <input type="email" name="email" placeholder="بريدك الإلكتروني" required style="padding:.5rem;width:80%;max-width:400px;margin-bottom:1rem;border:none;border-radius:4px;">
+    <button type="submit">إرسال</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 جمعية الأخلاقيات. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+/* Menu toggle */
+document.querySelector('.toggle').addEventListener('click', () => {
+  document.getElementById('menu').classList.toggle('show');
+});
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth'});
+  });
+});
+
+/* Fade-in on scroll */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.section, .hero, .cta, .card').forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(20px)';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
