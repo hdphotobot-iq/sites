@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الإسلام - Noor Al-Islam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {box-sizing:border-box;margin:0;padding:0}
+:root{--green:#059669;--green-dark:#064e3b;--gold:#d4a300;--bg:#f8fafc;--text:#1f2933;--white:#fff}
+body{font-family:'Tajawal','Cairo',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;direction:rtl;text-align:right}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;padding:12px 24px;border-radius:12px;font-weight:700;transition:.3s;cursor:pointer;border:none;font-family:inherit}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green-dark));color:#fff}
+.btn-primary:hover{filter:brightness(1.1);transform:translateY(-2px)}
+.btn-outline{border:2px solid var(--green);color:var(--green);background:transparent}
+.btn-outline:hover{background:var(--green);color:#fff}
+.navbar{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:100;border-bottom:1px solid rgba(0,0,0,.05)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:15px 20px}
+.logo{font-family:'Cairo',sans-serif;font-size:1.5rem;font-weight:700;color:var(--green-dark);display:flex;align-items:center;gap:10px}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{font-weight:700;font-size:.95rem;transition:color .3s}
+.nav-links a:hover{color:var(--green)}
+.menu-toggle{display:none;background:none;border:none;color:var(--green-dark);font-size:1.5rem;cursor:pointer}
+.hero{padding:100px 20px;background:linear-gradient(135deg,#ecfdf5 0%,#d1fae5 50%,#bbf7d0 100%);position:relative;overflow:hidden;text-align:center}
+.hero h1{font-family:'Cairo',sans-serif;font-size:clamp(2rem,6vw,3.5rem);color:var(--green-dark);margin-bottom:15px;line-height:1.2}
+.hero p{font-size:clamp(1rem,3vw,1.25rem);color:#374151;margin-bottom:30px;max-width:700px;margin-left:auto;margin-right:auto}
+.hero-actions{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+.app-mock{margin-top:40px;max-width:300px;width:100%;margin-left:auto;margin-right:auto;position:relative}
+.mock-phone{background:#111;border-radius:30px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.3);position:relative}
+.mock-screen{background:linear-gradient(180deg,#064e3b,#047857);height:560px;border-radius:22px;overflow:hidden;position:relative}
+.mock-screen::before{content:"";position:absolute;top:-20%;left:-20%;width:100%;height:140%;background:linear-gradient(45deg,transparent,rgba(255,255,255,.15),transparent);transform:rotate(25deg);animation:shimmer 3s infinite}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+.section{padding:70px 20px}
+.section-title{font-family:'Cairo',sans-serif;font-size:clamp(1.5rem,4vw,2rem);color:var(--green-dark);margin-bottom:40px;text-align:center;position:relative;display:inline-block;left:50%;transform:translateX(-50%)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:var(--white);padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);transition:.3s;text-align:center;border:1px solid rgba(5,150,105,.1)}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.card .icon{font-size:2.5rem;margin-bottom:15px}
+.card h3{margin-bottom:10px;color:var(--green-dark)}
+.download-section{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;text-align:center;padding:100px 20px}
+.download-section h2{font-family:'Cairo',sans-serif;font-size:clamp(1.5rem,5vw,2.5rem);margin-bottom:15px}
+.download-section p{opacity:.9;margin-bottom:30px;font-size:1.1rem}
+.dev-card{background:rgba(255,255,255,.1);backdrop-filter:blur(10px);padding:30px;border-radius:20px;margin:40px auto 0;max-width:600px;border:1px solid rgba(255,255,255,.2)}
+.dev-card p{margin-bottom:10px;opacity:.95}
+.dev-card .name{color:#fbbf24;font-weight:700;font-size:1.2rem}
+.cta{padding:80px 20px;text-align:center}
+.cta h2{font-size:clamp(1.5rem,5vw,2rem);margin-bottom:20px;color:var(--green-dark)}
+footer{background:var(--green-dark);color:#fff;padding:40px 20px;text-align:center}
+footer p{opacity:.8;font-size:.9rem}
+.hidden{opacity:0;transform:translateY(30px);transition:all .6s ease}
+.show{opacity:1;transform:translateY(0)}
+@media(max-width:768px){.nav-links{position:absolute;top:100%;right:0;background:#fff;width:100%;flex-direction:column;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,.08);display:none;border-top:1px solid #eee}.nav-links.open{display:block}.menu-toggle{display:block}}
+</style>
+</head>
+<body>
+<nav class="navbar">
+ <div class="container nav-inner">
+  <div class="logo">🕌 نور الإسلام</div>
+  <ul class="nav-links" id="navLinks">
+   <li><a href="#features">المميزات</a></li>
+   <li><a href="#about">عن التطبيق</a></li>
+   <li><a href="#download">تحميل</a></li>
+   <li><a href="#developer">المطور</a></li>
+  </ul>
+  <a href="#download" class="btn btn-primary">تحميل التطبيق</a>
+  <div class="menu-toggle" id="menuToggle">☰</div>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="container">
+  <h1>نور الإسلام <br><span style="font-size:1rem;font-weight:400;color:#047857">Noor Al-Islam</span></h1>
+  <p>تطبيقك الروحي اليومي لأوقات الصلاة، القرآن الكريم، الأذكار، والقبلة — بكل سهولة وأناقة.</p>
+  <div class="hero-actions">
+   <a href="#download" class="btn btn-primary">تحميل تطبيق الأندرويد (APK)</a>
+   <a href="https://mntzrywsf067-cmd.github.io/noor-app/" class="btn btn-outline" target="_blank" rel="noopener">زيارة موقع التطبيق</a>
+  </div>
+  <div class="app-mock">
+   <div class="mock-phone"><div class="mock-screen"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="features">
+ <h2 class="section-title">لماذا تختار نور الإسلام؟</h2>
+ <div class="features">
+  <div class="card hidden"><div class="icon">⏰</div><h3>أوقات الصلاة</h3><p>مواقيت دقيقة لجميع المدن مع تنبيهات الصلاة.</p></div>
+  <div class="card hidden"><div class="icon">📖</div><h3>القرآن الكريم</h3><p>تصفح المصحف وترتيل آيات الله بسهولة وسرعة.</p></div>
+  <div class="card hidden"><div class="icon">🧭</div><h3>الاتجاه القبلي</h3><p>حدد اتجاه القبلة بدقة باستخدام مستشعرات هاتفك.</p></div>
+  <div class="card hidden"><div class="icon">🤲</div><h3>الأذكار اليومية</h3><p>أذكار الصباح والمساء وتقرب إلى الله على مدار اليوم.</p></div>
+ </div>
+</section>
+
+<section class="section" id="about" style="background:#f0fdf4">
+ <div class="container" style="max-width:800px;margin:0 auto;text-align:right">
+  <h2 class="section-title">عن التطبيق</h2>
+  <p style="font-size:1.1rem;color:#374151;margin-bottom:20px">تم تصميم تطبيق نور الإسلام ليكون رفيقك الروحي، يجمع بين البراعة التقنية والبساطة لمساعدتك على أداء صلواتك، قراءة القرآن، وذكر الله في كل لحظة.</p>
+  <p style="font-size:1.1rem;color:#374151;margin-bottom:0">모든 الميزات مصممة لتكون سهلة الاستخدام لكل الأعمار، مع واجهة عربية بالكامل وتصميم مريح للعين.</p>
+ </div>
+</section>
+
+<section class="download-section" id="download">
+ <div class="container">
+  <h2>حمل التطبيق الآن</h2>
+  <p>نسخة أندرويد (APK) مباشرة للتنزيل والتثبيت.</p>
+  <a href="https://mntzrywsf067-cmd.github.io/noor-app/" class="btn btn-primary" style="background:linear-gradient(135deg,#fff,#f1f5f9);color:var(--green-dark);box-shadow:0 10px 25px rgba(0,0,0,.2)" target="_blank" rel="noopener">⬇️ تنزيل ملف التطبيق (APK)</a>
+  <p style="margin-top:20px;opacity:.8;font-size:.9rem">بعد التنزيل، افتح الملف من مجلد "التنزيلات" وثبت التطبيق.</p>
+ </div>
+</section>
+
+<section class="section" id="developer" style="background:#fff;text-align:center">
+ <div class="container">
+  <h2 class="section-title">المطور</h2>
+  <div class="dev-card hidden">
+   <p>تم التطوير بـ ❤️ من قبل:</p>
+   <div class="name">منتظر يوسف علي</div>
+   <p style="margin-top:15px;font-style:italic">بثواب والدي، ارجو الفاتحة والرحمة 🤲</p>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <h2>نور في كل خطوة</h2>
+ <p style="max-width:600px;margin:0 auto 30px;opacity:.8">انضم إلى آلاف المستخدمين الذين يعتمدون على نور الإسلام في عباداتهم اليومية.</p>
+ <a href="#download" class="btn btn-primary">ابدأ التنزيل الآن</a>
+</section>
+
+<footer>
+ <div class="container">
+  <p>© 2025 نور الإسلام - Noor Al-Islam. جميع الحقوق محفوظة.</p>
+  <p>تطوير: منتظر يوسف علي | بثواب والدي، ارجو الفاتحة والرحمة</p>
+ </div>
+</footer>
+
+<script>
+const toggle=document.getElementById('menuToggle');const links=document.getElementById('navLinks');
+toggle.onclick=()=>links.classList.toggle('open');
+document.querySelectorAll('.nav-links a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+const obs=new IntersectionObserver(els=>{els.forEach(el=>{if(el.isIntersecting)el.classList.add('show')})},{threshold:.1});
+document.querySelectorAll('.hidden').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
