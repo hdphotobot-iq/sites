@@ -40,6 +40,15 @@ ul a{color:#334155;font-weight:600}
 footer{padding:30px 20px;text-align:center;color:#64748b;font-size:14px;border-top:1px solid #e2e8f0}
 @media(max-width:640px){.menu-btn{display:block}ul{position:absolute;top:100%;right:0;background:#fff;width:100%;flex-direction:column;padding:20px;display:none;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1)}ul.active{display:flex}.hero h1{font-size:30px}}
 </style>
+<style>
+.add-section{padding:40px 20px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);border-radius:20px;margin:40px 0}
+.add-section h2{color:#1e3a8a;text-align:center;margin-bottom:24px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,0.08);text-align:center}
+.card svg{width:100%;height:140px;border-radius:12px;background:#e0e7ff}
+.card video{width:100%;border-radius:12px;background:#000}
+.card h3{color:#1e3a8a;margin:12px 0 8px;font-size:18px}
+</style>
 </head>
 <body>
 <header><nav class="container"><div class="logo">مراقب<span>زائر</span></div><button class="menu-btn" onclick="toggleMenu()">☰</button><ul id="navLinks"><li><a href="#about">عن الصفحة</a></li><li><a href="#visitor">معلوماتك</a></li><li><a href="#contact">تواصل</a></li></ul></nav></header>
@@ -52,6 +61,27 @@ footer{padding:30px 20px;text-align:center;color:#64748b;font-size:14px;border-t
 
 <section class="cta" id="contact"><div class="container"><h2>تواصل معنا</h2><p>إذا كانت لديك استفسارات حول البيانات المعروضة، راسلنا عبر البريد الإلكتروني.</p><a href="mailto:info@example.com?subject=استفسار من موقع بيانات الزائر&body=مرحباً، لدي استفسار حول معلومات الزائر التي عُرضت في الموقع." class="btn">إرسال رسالة 📧</a></div></section>
 
+<section id="new-1" class="add-section">
+<h2>الصور والفيديوهات</h2>
+<div class="gallery-grid">
+<div class="card">
+<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#e0e7ff"/><circle cx="100" cy="50" r="20" fill="#2563eb"/><rect x="20" y="70" width="160" height="30" fill="#7c3aed" opacity="0.6"/></svg>
+<h3>منظر طبيعي</h3>
+</div>
+<div class="card">
+<svg viewBox="0 0 200 120"><rect width="200" height="120" fill="#ede9fe"/><circle cx="40" cy="30" r="15" fill="#7c3aed"/><circle cx="160" cy="40" r="10" fill="#2563eb"/><rect x="0" y="80" width="200" height="40" fill="#c4b5fd"/></svg>
+<h3>ألوان جميلة</h3>
+</div>
+<div class="card">
+<video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls></video>
+<h3>فيديو 1</h3>
+</div>
+<div class="card">
+<video src="https://www.w3schools.com/html/mov_bbb.mp4" controls></video>
+<h3>فيديو 2</h3>
+</div>
+</div>
+</section>
 <footer><div class="container">جميع الحقوق محفوظة &copy; 2024 - موقع بيانات الزائر</div></footer>
 
 <script>
