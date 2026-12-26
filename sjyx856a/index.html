@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متصفحك.Play - العب من المتصفح</title>
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --bg-subtle: #111827;
+      --fg: #e8edf5;
+      --muted: #6b7997;
+      --accent: #00d4aa;
+      --accent2: #0066ff;
+      --card: #1a2232;
+      --border: #2a344f;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    [dir="ltr"] { direction: ltr; }
+
+    /* Gradients */
+    .bg-gradient { background: linear-gradient(180deg, #060910 0%, #0a0e17 100%); }
+    .hero-gradient { 
+      background: linear-gradient(135deg, #0a0e17 0%, #111827 50%, #0a0e17 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    /* Utilities */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .btn {
+      display: inline-block; padding: 12px 28px; border-radius: 30px; 
+      font-weight: 600; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4); }
+    .btn-secondary { background: transparent; color: var(--fg); border: 2px solid var(--border); margin-left: 12px; }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Header */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(10, 14, 23, 0.8);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 70px; }
+    .logo { font-size: 1.8rem; font-weight: 800; letter-spacing: 1px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.2s; position: relative; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--accent); transition: width 0.3s; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 120px 20px 80px; }
+    .hero h1 { font-size: 3.5rem; font-weight: 900; margin-bottom: 20px; background: linear-gradient(135deg, var(--fg), var(--muted)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.3rem; color: var(--muted); max-width: 600px; margin: 0 auto 40px; }
+    .play-btn { padding: 16px 40px; font-size: 1.1rem; }
+
+    /* Sections */
+    .section { padding: 80px 20px; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: 2.2rem; margin-bottom: 10px; }
+    .section-title p { color: var(--muted); }
+
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+    .feature-card {
+      background: var(--card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .feature-card h3 { margin-bottom: 10px; color: var(--accent); }
+    .feature-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Games Grid */
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    .game-card {
+      background: var(--bg-subtle);;border-radius: 10px; padding: 30px 20px; text-align: center; transition: transform 0.2s; cursor: default; user-select: none; }
+    .game-card:hover { transform: translateY(-3px); background: var(--card); }
+    .game-card img { width: 100%; height: 150px; border-radius: 8px; object-fit: cover; margin-bottom: 12px; background: var(--border); }
+    .game-card h4 { font-size: 1rem; margin-bottom: 4px; }
+    .game-card small { color: var(--muted); font-size: 0.75rem; }
+    .footer { background: var(--bg-subtle); border-top: 1px solid var(--border); padding: 40px 20px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    /* Mobile menu */
+    .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: var(--bg); flex-direction: column; align-items: center; gap: 20px; padding: 20px 0; }
+      .nav-links.active { display: flex; }
+      .menu-toggle { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">متصفحك.Play</div>
+      <ul class="nav-links">
+        <li><a href="#features">المميزات</a></li>
+        <li><a href="#games">ألعاب</a></li>
+        <li><a href="#about">عن الموقع</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">☰</div>
+    </div>
+  </header>
+
+  <section class="hero hero-gradient">
+    <div class="container">
+      <h1>العب مباشرة من المتصفح</h1>
+      <p>لا حاجة لتحميل أو تثبيت. اضغط وابدأ اللعب فوراً على أي جهاز</p>
+      <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+        <a href="#games" class="btn btn-primary">ابدأ اللعب</a>
+        <a href="#about" class="btn btn-secondary">تعرف علينا</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>لماذا تختار متصفحك.Play؟</h2>
+        <p>تجربة لعب فائقة السلاسة على أي جهاز</p>
+      </div>
+      <div class="features">
+        <div class="feature-card">
+          <h3>لا حاجة لتحميل</h3>
+          <p>جميع الألعاب تعمل instantly من خلال المتصفح،وفر مساحة التخزين وابدأ اللعب فوراً</p>
+        </div>
+        <div class="feature-card">
+          <h3>متوافق مع جميع الأجهزة</h3>
+          <p>هواتف، أجهزة لوحية، أجهزة كمبيوتر - اللعبة تتكيف تلقائياً مع شاشتك</p>
+        </div>
+        <div class="feature-card">
+          <h3>ألعاب مجانية تماماً</h3>
+          <p>مكتبة ضخمة من الألعاب بدون رسوم اشتراك أو مدفوعات خفية</p>
+        </div>
+        <div class="feature-card">
+          <h3>لا يتطلب تسجيل دخول</h3>
+          <p>ادخل العب وانسى - لا بريد إلكتروني، لا حسابات، مجرد متعة بحتة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gradient" id="games">
+    <div class="container">
+      <div class="section-title">
+        <h2>تشكيلة الألعاب</h2>
+        <p>اكتشف ألعابك المفضلة من الفئات المختلفة</p>
+      </div>
+      <div class="games" id="gamesGrid">
+        <!-- الألعاب ستُfilled بواسطة JS -->
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-title">
+        <h2>عن متصفحك.Play</h2>
+        <p>منصة تم إنشاؤها لتجربة لعب فورية بدون تعقيدات</p>
+      </div>
+      <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+        <p style="color: var(--muted); margin: 20px 0; line-height: 1.8;">
+          نؤمن أن المتعة يجب أن تكون متاحة للجميع، في أي وقت، على أي Device. تم تصميم المنصة لتكون خفيفة السريعة، مع تركيز كامل على تجربة المستخدم وألعاب ممتعة لا تنتهي. سواء كنت تقف دقيقة واحدة بين اجتماعاتك أو تقضي вечерاً كاملاً، ستجد هنا ما يشغلك دون الحاجة لتحميل شيء.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+          <span style="background: var(--card); padding: 8px 16px; border-radius: 20px; color: var(--accent); font-size: 0.85rem;">متوافق مع 99% من المتصفحات</span>
+          <span style="background: var(--card); padding: 8px 16px; border-radius: 20px; color: var(--accent); font-size: 0.85rem;">100% مجاني</span>
+          <span style="background: var(--card); padding: 8px 16px; border-radius: 20px; color: var(--accent); font-size: 0.85rem;">خصوصية كاملة</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 متصفحك.Play. جميع الحقوق محفوظة.<br>منصة ألعاب فورية | تم تصميمها بعناية ♥</p>
+    </div>
+  </footer></div>
+      <div class="games" id="gamesGrid">
+        <div class="game-card">
+          <h4>ألعاب الألغاز</h4>
+          <small>استمتع بتحديات منطقية</small>
+        </div>
+        <div class="game-card">
+          <h4>ألعابArcade</h4>
+          <small>كلاسيكيات ممتعة</small>
+        </div>
+        <div class="game-card">
+          <h4>ألعاب 전략</h4>
+          <small>اختبر مهاراتك</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-gradient" style="padding-bottom: 40px;">
+    <div class="container">
+      <div style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <p style="color: var(--muted); font-size: 0.9rem; max-width: 600px; margin: 0 auto;">
+          جاهز للعب؟ المتصفح الخاص بك هو كل ما تحتاجه. استمتع بألعاب عالية الجودة بدون أي تحميلات، مباشرة في نافذة المتصفح.
+        </p>
+        <div style="margin-top: 24px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="window.location='https://mailto:play@browser.app'">تواصل معنا</button>
+          <button class="btn btn-secondary">اكتشف المزيد</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2024 متصفحك.Play. جميع الحقوق محفوظة.<br>منصة ألعاب فورية | تم تصميمها بعناية ♥</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Smooth reveal on scroll
+    const observerOptions = { threshold: 0.1, distance: '10px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.style.opacity = '1';
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card, .game-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.6s ease';
+      observer.observe(el);
+    });
+
+    // Mobile nav close on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
