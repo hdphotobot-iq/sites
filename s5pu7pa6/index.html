@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ألعاب مهكرة - تحميل ألعاب أندرويد مجاناً</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {font-family:'Cairo',sans-serif;direction:rtl;line-height:1.6;color:#e2e8f0;background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 100%);min-height:100vh}
+a {color:#38bdf8;text-decoration:none}
+ul {list-style:none}
+.container {max-width:1024px;margin:0 auto;padding:0 20px}
+.header {position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(15,23,42,0.8);backdrop-filter:blur(8px);border-bottom:1px solid rgba(56,189,248,0.2)}
+.nav {display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo {font-weight:700;font-size:1.4rem;color:#fff;display:flex;align-items:center;gap:8px}
+.logo span {color:#38bdf8}
+.nav-links {display:flex;gap:24px;align-items:center}
+.nav-links a {color:#cbd5e1;font-size:0.95rem;transition:color .2s}
+.nav-links a:hover {color:#38bdf8}
+.menu-btn {display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer}
+.hero {padding:150px 20px 90px;text-align:center;background:radial-gradient(circle at top right,rgba(56,189,248,0.15),transparent 40%),radial-gradient(circle at bottom left,rgba(244,114,182,0.1),transparent 40%)}
+.hero h1 {font-size:clamp(2rem,6vw,3rem);margin-bottom:16px;line-height:1.2;background:linear-gradient(to right,#fff,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p {font-size:1.1rem;color:#94a3b8;max-width:600px;margin:0 auto 30px}
+.btn {display:inline-block;padding:14px 28px;border-radius:12px;font-weight:700;font-size:1rem;background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#000;transition:transform .2s,box-shadow .2s}
+.btn:hover {transform:translateY(-2px);box-shadow:0 10px 25px -5px rgba(56,189,248,0.4)}
+.small-btn {padding:8px 16px;border-radius:10px;font-weight:700;font-size:.85rem;background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#000;border:none;cursor:pointer}
+.section {padding:80px 0}
+.section-title {text-align:center;font-size:clamp(1.5rem,5vw,2rem);margin-bottom:40px;color:#fff}
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card {background:rgba(30,41,59,0.6);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:22px;transition:transform .2s;border-top:3px solid transparent}
+.card:hover {transform:translateY(-5px);border-color:#38bdf8;background:rgba(30,41,59,0.9)}
+.card h3 {margin-bottom:10px;color:#fff;font-size:1.1rem}
+.card p {color:#94a3b8;font-size:0.9rem;margin-bottom:14px}
+.tag {display:inline-block;font-size:0.75rem;padding:4px 10px;border-radius:20px;background:rgba(56,189,248,0.15);color:#38bdf8;margin-bottom:10px}
+.features {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+.feature div {width:48px;height:48px;margin:0 auto 14px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#0ea5e9);display:grid;place-items:center;font-size:1.5rem}
+.feature h4 {color:#fff;margin-bottom:8px}
+.feature p {color:#94a3b8;font-size:0.9rem}
+.updates {background:rgba(15,23,42,0.4);border-radius:16px;padding:40px}
+.updates li {border-bottom:1px solid rgba(255,255,255,0.06);padding:14px 0;display:flex;justify-content:space-between;align-items:center;color:#cbd5e1}
+.updates li:last-child {border:none}
+.updates span {color:#38bdf8;font-weight:700}
+.cta {text-align:center;padding:80px 20px;background:linear-gradient(135deg,rgba(56,189,248,0.1),rgba(14,165,233,0.05));border-radius:24px;margin:40px 0}
+.cta h2 {font-size:1.8rem;margin-bottom:12px;color:#fff}
+.cta p {color:#94a3b8;margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto}
+form {max-width:420px;margin:0 auto;display:flex;gap:10px;flex-wrap:wrap}
+input {flex:1;padding:12px 16px;border-radius:10px;border:none;font-family:inherit;font-size:0.95rem;min-width:220px}
+footer {border-top:1px solid rgba(255,255,255,0.08);padding:40px 0;text-align:center;color:#64748b;font-size:0.85rem}
+@media (max-width:768px) {
+.nav-links {position:fixed;top:70px;right:0;left:0;background:#0f172a;flex-direction:column;padding:24px;display:none;box-shadow:0 4px 6px -1px rgba(0,0,0,0.4)}
+.nav-links.active {display:flex}
+.menu-btn {display:block}
+}
+.fade {opacity:0;transform:translateY(24px);transition:all .7s ease}
+.fade.show {opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="header">
+<div class="container">
+<div class="nav">
+<div class="logo">🎮 <span>ألعاب مهكرة</span></div>
+<button class="menu-btn" id="menuBtn">☰</button>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">الرئيسية</a></li>
+<li><a href="#games">الألعاب</a></li>
+<li><a href="#features">المميزات</a></li>
+<li><a href="#updates">التحديثات</a></li>
+<li><a href="#contact">اتصل بنا</a></li>
+</ul>
+</div>
+</div>
+</header>
+
+<section class="hero fade" id="home">
+<div class="container">
+<h1>تحميل ألعاب أندرويد مهكرة برابط مباشر</h1>
+<p>أحدث الألعاب والتطبيقات المدفوعة مجاناً لهاتفك، بدون إعلانات مزعجة وبتحديثات دورية.</p>
+<a class="btn" href="#games">ابدأ التحميل الآن</a>
+</div>
+</section>
+
+<section class="section fade" id="games">
+<div class="container">
+<h2 class="section-title">ألعاب مميزة</h2>
+<div class="grid">
+<div class="card fade">
+<div class="tag">🔥 إجراء</div>
+<h3>لعبة القتال الأسطورية</h3>
+<p>نسخة مهكرة بأموال غير محدودة وجميع الشخصيات مفتوحة.</p>
+<button class="small-btn">تحميل</button>
+</div>
+<div class="card fade">
+<div class="tag">🏎️ سباق</div>
+<h3>سباق السيارات المحترف</h3>
+<p>جميع السيارات مفتوحة بسرعة قصوى دون الحاجة لشراء.</p>
+<button class="small-btn">تحميل</button>
+</div>
+<div class="card fade">
+<div class="tag">🧩 ألغاز</div>
+<h3>لعبة الألغاز الذكية</h3>
+<p>المستويات全部 مفتوحة وإشارات غير محدودة لحل الألغاز.</p>
+<button class="small-btn">تحميل</button>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section fade" id="features">
+<div class="container">
+<h2 class="section-title">لماذا تختار موقعنا؟</h2>
+<div class="features">
+<div class="feature fade">
+<div>📱</div>
+<h4>دعم جميع الأجهزة</h4>
+<p>تعمل الألعاب على معظم هواتف وأجهزة أندرويد.</p>
+</div>
+<div class="feature fade">
+<div>⚡</div>
+<h4>تحميل سريع</h4>
+<p>روابط مباشرة وسريعة بدون انتظار أو إعلانات منبثقة.</p>
+</div>
+<div class="feature fade">
+<div>🔄</div>
+<h4>تحديثات مستمرة</h4>
+<p>نضيف إصدارات جديدة من الألعاب المهكرة أولاً بأول.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section fade" id="updates">
+<div class="container">
+<h2 class="section-title">آخر التحديثات</h2>
+<div class="updates fade">
+<ul>
+<li><span>لعبة القتال الأسطورية</span> <span>الإصدار 2.4.1</span></li>
+<li><span>سباق السيارات المحترف</span> <span>الإصدار 1.8.3</span></li>
+<li><span>لعبة الألغاز الذكية</span> <span>الإصدار 3.0.2</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="cta fade" id="contact">
+<div class="container">
+<h2>انضم لقائمتنا البريدية</h2>
+<p>تصل إليك أحدث الألعاب والتطبيقات المهكرة مباشرة على بريدك الإلكتروني.</p>
+<form id="contactForm" onsubmit="event.preventDefault(); alert('شكراً لتواصلك! سنرسل لك أحدث الألعاب قريباً.'); this.reset();">
+<input type="email" placeholder="أدخل بريدك الإلكتروني" required>
+<button type="submit" class="btn">انضم الآن</button>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<p>جميع الحقوق محفوظة لموقع ألعاب مهكرة &copy; 2024 | المحتوى للأغراض التعليمية والتجريبية فقط.</p>
+</div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').onclick=function(){
+document.getElementById('navLinks').classList.toggle('active')
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+a.onclick=function(e){
+e.preventDefault()
+var target=document.getElementById(this.getAttribute('href').slice(1))
+if(target){target.scrollIntoView({behavior:'smooth'})}
+document.getElementById('navLinks').classList.remove('active')
+}
+})
+const obs=new IntersectionObserver(function(entries){
+entries.forEach(function(en){
+if(en.isIntersecting){en.target.classList.add('show');obs.unobserve(en.target)}
+})
+},{threshold:0.1})
+document.querySelectorAll('.fade').forEach(function(el){obs.observe(el)})
+</script>
+
+</body>
+</html>
