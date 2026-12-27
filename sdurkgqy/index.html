@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شركة الإبداع | حلول رقمية احترافية</title>
+<meta name="description" content="شركة الإبداع تقدم تصميم واجهات، تطوير مواقع، وتسويق رقمي بجودة عالية.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--p:#2563eb;--p2:#7c3aed;--ink:#0f172a;--muted:#64748b;
+--g:linear-gradient(135deg,#2563eb 0%,#7c3aed 60%,#06b6d4 100%);
+--max:1140px;--gap:1.25rem;--r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;color:var(--ink);line-height:1.75;background:#f8fafc}
+.container{max-width:var(--max);margin:auto;padding:0 var(--gap)}
+img,svg{max-width:100%}
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid #e2e8f0}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:.85rem 0}
+.logo{font-weight:900;font-size:1.25rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{list-style:none;display:flex;gap:1.1rem;align-items:center}
+nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:.25rem 0;border-bottom:2px solid transparent;transition:.25s}
+nav a:hover{color:var(--p);border-color:var(--p)}
+.toggle{display:none;font-size:1.6rem;line-height:1;cursor:pointer;background:none;border:0;color:var(--ink)}
+@media(max-width:820px){
+.toggle{display:block}
+nav ul{display:none;position:absolute;top:100%;right:0;left:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid #e2e8f0;padding:.5rem 0}
+nav.open ul{display:flex}
+nav a{display:block;padding:.75rem 1.25rem;border:0}
+}
+/* ===== Hero ===== */
+.hero{background:var(--g);color:#fff;padding:4.5rem 0 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -60% -10%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);border-radius:50%}
+.hero .inner{position:relative;z-index:1}
+.hero h1{font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.3;font-weight:900;margin-bottom:1rem}
+.hero p{font-size:clamp(1rem,2.6vw,1.15rem);max-width:640px;margin:0 auto 1.75rem;opacity:.94}
+.btn{display:inline-block;background:#fff;color:var(--p);font-weight:700;padding:.85rem 1.7rem;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.hero .actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+/* ===== Sections ===== */
+section.block{padding:3.25rem 0}
+h2.title{font-size:clamp(1.5rem,4vw,2rem);font-weight:900;margin-bottom:.5rem}
+.lead{color:var(--muted);max-width:620px;margin-bottom:2rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:var(--r);padding:1.5rem;transition:transform .3s,box-shadow .3s;opacity:0;transform:translateY(18px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(37,99,235,.12)}
+.card .ico{font-size:1.9rem;margin-bottom:.6rem}
+.card h3{font-size:1.1rem;margin-bottom:.4rem;color:var(--p)}
+.card p{color:var(--muted);font-size:.95rem}
+.alt{background:#fff}
+/* ===== Download / sources ===== */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.link{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:var(--r);padding:1.1rem;text-decoration:none;color:var(--ink);transition:.25s}
+.link:hover{border-color:var(--p);box-shadow:0 12px 26px rgba(37,99,235,.12);transform:translateY(-3px)}
+.link b{display:block;font-size:1rem}
+.link small{color:var(--muted);font-size:.85rem}
+.link .em{font-size:1.5rem}
+/* ===== Contact ===== */
+form{display:grid;gap:.9rem;max-width:620px}
+label{font-weight:600;font-size:.9rem;display:block;margin-bottom:.3rem}
+input,textarea{width:100%;padding:.75rem .9rem;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:.95rem;background:#fff;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.submit{background:var(--g);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.28)}
+.note{margin-top:.9rem;padding:.85rem 1rem;border-radius:10px;background:#ecfdf5;color:#065f46;font-size:.9rem;display:none;border:1px solid #a7f3d0}
+.note.show{display:block}
+/* ===== Footer ===== */
+footer{background:var(--ink);color:#cbd5e1;padding:2.25rem 0;text-align:center;font-size:.9rem}
+footer a{color:#93c5fd;text-decoration:none}
+footer .brand{font-weight:900;color:#fff;font-size:1.1rem;margin-bottom:.4rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container bar">
+    <div class="logo">شركة الإبداع</div>
+    <button class="toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#about">عنّا</a></li>
+        <li><a href="#services">خدماتنا</a></li>
+        <li><a href="#features">لماذا نحن</a></li>
+        <li><a href="#download">التحميل</a></li>
+        <li><a href="#contact">اتصل بنا</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="container inner">
+    <h1>نبتكر حلولاً رقمية تصنع الفرق</h1>
+    <p>من الفكرة إلى الإطلاق: تصميم واجهات أنيقة، تطوير مواقع سريعة، واستراتيجيات تسويق رقمي تحقق نتائج قابلة للقياس.</p>
+    <div class="actions">
+      <a href="#contact" class="btn">احصل على عرض مجاني</a>
+      <a href="#services" class="btn ghost">استكشف خدماتنا</a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="about">
+  <div class="container">
+    <h2 class="title">من نحن</h2>
+    <p class="lead">نحن فريق عربي من الخبراء في التقنية والتصميم، بخبرة تتجاوز عشر سنوات في بناء المواقع والمنتجات الرقمية. نعمل معك خطوة بخطوة لنحوّل فكرتك إلى منتج يعمل بكفاءة ويجذب عملاءك.</p>
+  </div>
+</section>
+
+<section class="block alt" id="services">
+  <div class="container">
+    <h2 class="title">خدماتنا</h2>
+    <p class="lead">حلول متكاملة تغطي رحلتك الرقمية من أول خطوة حتى ما بعد الإطلاق.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">🎨</div><h3>تصميم UI/UX</h3><p>واجهات جذابة وسهلة الاستخدام مبنية على دراسة سلوك المستخدم.</p></div>
+      <div class="card"><div class="ico">💻</div><h3>تطوير المواقع</h3><p>مواقع سريعة ومتجاوبة مع محركات البحث ومهيأة للجوال أولاً.</p></div>
+      <div class="card"><div class="ico">📈</div><h3>التسويق الرقمي</h3><p>خطط محتوى وإعلانات مدروسة لزيادة وصولك ومبيعاتك.</p></div>
+      <div class="card"><div class="ico">🛒</div><h3>متاجر إلكترونية</h3><p>متجر متكامل مع بوابات دفع وشحن وتقارير مبيعات واضحة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="container">
+    <h2 class="title">لماذا تختارنا؟</h2>
+    <p class="lead">لأننا نهتم بالتفاصيل التي تصنع تجربة المستخدم النهائية.</p>
+    <div class="cards">
+      <div class="card"><div class="ico">⚡</div><h3>سرعة الأداء</h3><p>كود نظيف وخفيف يحقق نتائج ممتازة في اختبارات السرعة.</p></div>
+      <div class="card"><div class="ico">🏆</div><h3>جودة عالية</h3><p>معايير صارمة في التصميم والبرمجة واختبار الجودة قبل التسليم.</p></div>
+      <div class="card"><div class="ico">🛡️</div><h3>أمان وموثوقية</h3><p>حماية للبيانات ونسخ احتياطية دورية لضمان استمرارية موقعك.</p></div>
+      <div class="card"><div class="ico">🤝</div><h3>دعم فني 24/7</h3><p>فريق دعم يجيبك بسرعة عبر الواتساب والبريد الإلكتروني.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="download">
+  <div class="container">
+    <h2 class="title">مواقع تنزّل منها المشروع</h2>
+    <p class="lead">احفظ الملف <code>index.html</code> على جهازك، ثم ارفعه أو شاركه عبر إحدى هذه المنصات المجانية:</p>
+    <div class="links">
+      <a class="link" href="https://pages.github.com/" target="_blank" rel="noopener"><span class="em">🐙</span><span><b>GitHub Pages</b><small>استضافة مجانية ثابتة من مستودعك</small></span></a>
+      <a class="link" href="https://www.netlify.com/drop" target="_blank" rel="noopener"><span class="em">🌐</span><span><b>Netlify Drop</b><small>اسحب الملف واحصل على رابط فوراً</small></span></a>
+      <a class="link" href="https://vercel.com/" target="_blank" rel="noopener"><span class="em">▲</span><span><b>Vercel</b><small>نشر سريع مع رابط دائم ومجاني</small></span></a>
+      <a class="link" href="https://drive.google.com/" target="_blank" rel="noopener"><span class="em">📁</span><span><b>Google Drive</b><small>احفظ الملف وشاركه مع فريقك</small></span></a>
+      <a class="link" href="https://app.netlify.com/" target="_blank" rel="noopener"><span class="em">☁️</span><span><b>Cloudflare Pages</b><small>استضافة سريعة عبر شبكة عالمية</small></span></a>
+      <a class="link" href="https://codepen.io/pen/" target="_blank" rel="noopener"><span class="em">✏️</span><span><b>CodePen</b><small>جرّب الكود وعدّله في المتصفح</small></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contact">
+  <div class="container">
+    <h2 class="title">اتصل بنا</h2>
+    <p class="lead">املأ النموذج وسيُفتح برنامج البريد لديك مع رسالة جاهزة، أو راسلنا مباشرة على <a href="mailto:info@example.com">info@example.com</a>.</p>
+
+    <form id="contactForm" action="mailto:info@example.com" method="post" enctype="text/plain">
+      <div>
+        <label for="name">الاسم الكامل</label>
+        <input type="text" id="name" name="name" required placeholder="مثال: أحمد العلي">
+      </div>
+      <div>
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" required placeholder="you@example.com">
+      </div>
+      <div>
+        <label for="message">رسالتك</label>
+        <textarea id="message" name="message" rows="4" required placeholder="أخبرنا عن مشروعك..."></textarea>
+      </div>
+      <button type="submit" class="btn submit">إرسال الرسالة</button>
+      <p class="note" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="brand">شركة الإبداع</div>
+    <p>&copy; 2025 شركة الإبداع. جميع الحقوق محفوظة.</p>
+    <p><a href="mailto:info@example.com">info@example.com</a> · <a href="#hero">العودة للأعلى ↑</a></p>
+  </div>
+</footer>
+
+<script>
+// قائمة الجوال
+const t=document.getElementById('menuToggle'),nav=document.getElementById('nav');
+t.addEventListener('click',()=>{const o=nav.classList.toggle('open');t.setAttribute('aria-expanded',o);t.textContent=o?'✕':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');t.textContent='☰';t.setAttribute('aria-expanded','false');}));
+
+// تمرير سلس
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const el=document.querySelector(a.getAttribute('href'));
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+// نموذج: يفتح البريد مع رسالة جاهزة + رسالة تأكيد
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const n=this.name.value.trim(),m=this.email.value.trim(),b=this.message.value.trim();
+  const msg=document.getElementById('formMsg');
+  const url='mailto:info@example.com?subject='+encodeURIComponent('رسالة من '+n)+'&body='+encodeURIComponent(b+'\n\n— '+n+' ('+m+')');
+  window.location.href=url;
+  msg.textContent='✅ تم تجهيز رسالتك! إن لم يُفتح برنامج البريد تلقائياً، راسلنا على info@example.com';
+  msg.classList.add('show');
+  this.reset();
+});
+
+// ظهور تدريجي للعناصر
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
+</script>
+</body>
+</html>
