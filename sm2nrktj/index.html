@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعب | ألعاب مجانية بسيطة للجميع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box }
+:root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --accent: #38bdf8; --accent2: #818cf8; --muted: #94a3b8; --radius: 16px }
+body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); color: var(--text); line-height: 1.6; min-height: 100vh }
+a { color: inherit; text-decoration: none }
+ul { list-style: none }
+.container { max-width: 1024px; margin: 0 auto; padding: 0 20px }
+header { position: sticky; top: 0; z-index: 100; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(255,255,255,0.06) }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px }
+.brand { font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent }
+.nav-links { display: none; gap: 24px }
+.nav-links a { font-weight: 700; color: var(--muted); transition: color .2s }
+.nav-links a:hover { color: var(--text) }
+.menu-btn { background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer }
+.mobile-menu { display: none; position: absolute; right: 20px; top: 60px; background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); width: 200px; box-shadow: 0 10px 25px rgba(0,0,0,0.3) }
+.mobile-menu a { display: block; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 700 }
+.mobile-menu a:last-child { border-bottom: none }
+.hero { padding: 100px 20px 60px; text-align: center }
+.hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin-bottom: 16px; line-height: 1.2 }
+.hero p { color: var(--muted); max-width: 600px; margin: 0 auto 30px; font-size: 1.1rem }
+.cta { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #000; padding: 14px 32px; border-radius: 50px; font-weight: 700; transition: transform .2s }
+.cta:hover { transform: translateY(-2px) }
+.section { padding: 60px 20px }
+.section h2 { text-align: center; font-size: clamp(1.4rem, 4vw, 2rem); margin-bottom: 10px }
+.section .desc { text-align: center; color: var(--muted); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px }
+.feature { background: var(--card); padding: 28px; border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.06); text-align: center; transition: transform .3s }
+.feature:hover { transform: translateY(-5px) }
+.feature .icon { font-size: 2rem; margin-bottom: 14px }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px }
+.game { background: var(--card); border-radius: var(--radius); border: 1px solid rgba(255,255,255,0.06); overflow: hidden; transition: transform .3s }
+.game:hover { transform: translateY(-5px) }
+.game .top { height: 140px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 3rem }
+.game .body { padding: 20px }
+.game h3 { margin-bottom: 8px }
+.game p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px }
+.game button { width: 100%; padding: 10px; border: none; border-radius: 8px; background: var(--text); color: #000; font-weight: 700; cursor: pointer }
+.steps { display: flex; flex-wrap: wrap; gap: 30px; justify-content: center }
+.step { text-align: center; max-width: 200px }
+.step .num { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #000; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px }
+.cta-section { text-align: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #000; border-radius: var(--radius); padding: 50px 20px; margin-top: 40px }
+.cta-section h2 { color: #000 }
+.cta-section p { margin-bottom: 24px; opacity: 0.9 }
+form { max-width: 400px; margin: 0 auto; display: flex; gap: 10px; flex-wrap: wrap }
+form input { flex: 1; padding: 12px; border-radius: 8px; border: none; min-width: 120px }
+form button { padding: 12px 24px; border-radius: 8px; border: none; background: #000; color: #fff; font-weight: 700; cursor: pointer }
+footer { padding: 40px 20px; text-align: center; color: var(--muted); border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.9rem }
+.hidden { opacity: 0; transform: translateY(20px); transition: all 0.6s ease }
+.show { opacity: 1; transform: none }
+@media (min-width: 768px) { .nav-links { display: flex } .menu-btn { display: none } .mobile-menu { display: none !important } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="container">
+    <div class="brand">🎮 لعب</div>
+    <button class="menu-btn" aria-label="فتح القائمة">☰</button>
+    <div class="mobile-menu">
+      <a href="#about">عن الموقع</a>
+      <a href="#games">الألعاب</a>
+      <a href="#how">كيف تبدأ</a>
+      <a href="#join">انضم إلينا</a>
+    </div>
+    <div class="nav-links">
+      <a href="#about">عن الموقع</a>
+      <a href="#games">الألعاب</a>
+      <a href="#how">كيف تبدأ</a>
+      <a href="#join">انضم إلينا</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>ألعاب بسيطة ومجانية للجميع</h1>
+  <p> العب أفضل الألعاب السهلة والممتعة مباشرة في متصفحك بدون تحميل أو تسجيل، مناسبة للأطفال والكبار.</p>
+  <a href="#games" class="cta">استكشف الألعاب</a>
+</section>
+
+<section id="about" class="section hidden">
+  <h2>لماذا تختار لعب؟</h2>
+  <p class="desc">نقدم لك مجموعة من الألعاب الخفيفة والسريعة التي تعمل على جميع الأجهزة، مع تجربة آمنة وخالية من الإعلانات المزعجة.</p>
+  <div class="features">
+    <div class="feature"><div class="icon">🆓</div><h3>مجاني تمامًا</h3><p>لا دفع ولا اشتراكات، كل الألعاب متاحة للجميع.</p></div>
+    <div class="feature"><div class="icon">📱</div><h3>يعمل على الجوال</h3><p>متوافق مع الهواتف الذكية وأجهزة الكمبيوتر واللوحات.</p></div>
+    <div class="feature"><div class="icon">⚡</div><h3>بدون تحميل</h3><p>ابدأ اللعب فورًا في المتصفح دون تثبيت أي شيء.</p></div>
+    <div class="feature"><div class="icon">👨‍👩‍👧</div><h3>مناسبة للعائلة</h3><p>ألعاب آمنة وبسيطة تناسب جميع الأعمار.</p></div>
+  </div>
+</section>
+
+<section id="games" class="section hidden">
+  <h2>ألعاب شائعة</h2>
+  <p class="desc">اختر لعبتك المفضلة وانطلق في المغامرة فورًا.</p>
+  <div class="games">
+    <div class="game"><div class="top">🧠</div><div class="body"><h3>لعبة الذاكرة</h3><p>احفظ أماكن البطاقات وابقِ تركيزك عاليًا.</p><button onclick="playGame('لعبة الذاكرة')">لعب الآن</button></div></div>
+    <div class="game"><div class="top">🧩</div><div class="body"><h3>لعبة الألغاز</h3><p>حل الألغاز बुद्धية بتحديات ممتعة.</p><button onclick="playGame('لعبة الألغاز')">لعب الآن</button></div></div>
+    <div class="game"><div class="top">🏃</div><div class="body"><h3>لعبة السرعة</h3><p>رد سريع وانقر على الأهداف قبل انتهاء الوقت.</p><button onclick="playGame('لعبة السرعة')">لعب الآن</button></div></div>
+    <div class="game"><div class="top">🔗</div><div class="body"><h3>لعبة المطابقة</h3><p>اجمع الأشكال المتشابهة في أسرع وقت ممكن.</p><button onclick="playGame('لعبة المطابقة')">لعب الآن</button></div></div>
+    <div class="game"><div class="top">🔢</div><div class="body"><h3>لعبة الرياضيات</h3><p>حسابات بسيطة تجعل التعلم ممتعًا للأطفال.</p><button onclick="playGame('لعبة الرياضيات')">لعب الآن</button></div></div>
+    <div class="game"><div class="top">🎨</div><div class="body"><h3>لعبة التلوين</h3><p>أطلق إبداعك مع ألوان جميلة ورسومات ممتعة.</p><button onclick="playGame('لعبة التلوين')">لعب الآن</button></div></div>
+  </div>
+</section>
+
+<section id="how" class="section hidden">
+  <h2>كيف تبدأ؟</h2>
+  <p class="desc">ثلاث خطوات فقط تفصلك عن المرح.</p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>اختر لعبتك</h3><p>تصفح الألعاب واختر ما يعجبك من القائمة.</p></div>
+    <div class="step"><div class="num">2</div><h3>اضغط لعب</h3><p>انقر على زر "لعب الآن" لبدء اللعبة فورًا.</p></div>
+    <div class="step"><div class="num">3</div><h3>استمتع</h3><p>ابدأ المغامرة وقضِ وقتًا ممتعًا ومفيدًا.</p></div>
+  </div>
+</section>
+
+<section id="join" class="cta-section hidden">
+  <h2>انضم إلينا مجانًا</h2>
+  <p>أبلغني بأحدث الألعاب والتحديثات عبر بريدك الإلكتروني.</p>
+  <form onsubmit="event.preventDefault(); alert('شكرًا لانضمامك! سنوافيك بأحدث الألعاب قريبًا 🎉');">
+    <input type="email" placeholder="بريدك الإلكتروني" required>
+    <button type="submit">انضم الآن</button>
+  </form>
+</section>
+
+<footer>
+  <p>© 2024 موقع لعب – ألعاب مجانية بسيطة. جميع الحقوق محفوظة.</p>
+</footer>
+
+<script>
+const btn = document.querySelector('.menu-btn');
+const mm = document.querySelector('.mobile-menu');
+btn.addEventListener('click', () => { mm.style.display = mm.style.display === 'block' ? 'none' : 'block'; });
+
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    if (mm) mm.style.display = 'none';
+  });
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.hidden').forEach(el => observer.observe(el));
+
+window.playGame = (name) => alert(`جاري تحميل ${name}، استمتع باللعب! 🎮`);
+</script>
+
+</body>
+</html>
