@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="box-sizing:border-box; margin:0; font-family:'Cairo',sans-serif;">
+<head>
+<meta charset="UTF-8">
+<title>لعبة لغز المتحرك - 15 Puzzle</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --c1:#1abc9c; --c2:#34495e; --c3:#ecf0f1; --c4:#e74c3c; --c5:#2c3e50
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#ecf0f1;color:#2c3e50;font-family:'Cairo',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{
+  background:var(--c1);border:none;color:#fff;padding:10px 20px;border-radius:5px;
+  cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,background .2s
+}
+button:hover{background:#16a085;transform:scale(1.05)}
+nav{
+  background:var(--c2);padding:1rem;position:sticky;top:0;z-index:100
+}
+nav ul{display:flex;gap:2rem;list-style:none;flex-wrap:wrap;justify-content:center}
+nav a{color:#ecf0f1;font-weight:600;transition:color .2s;padding:8px 12px;border-radius:5px}
+nav a:hover{color:var(--c1);background:rgba(255,255,255,.1)}
+header{
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  color:#fff;padding:3rem 2rem;text-align:center
+}
+header h1{font-size:2.2rem;margin-bottom:.5rem}
+header p{font-size:1.1rem;opacity:.9}
+footer{
+  background:var(--c2);color:#ecf0f1;padding:1.5rem 1rem;text-align:center;margin-top:2rem
+}
+footer small{color:#bdc3c7;font-size:.9rem}
+section{
+  max-width:900px;margin:3rem auto;padding:2rem;background:#fff;border-radius:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,.1);margin-bottom:3rem
+}
+h1,h2{color:var(--c2);margin-bottom:1rem;text-align:center}
+p{margin-bottom:1.2rem}
+.grid{
+  display:grid;gap:8px;width:100%;max-width:620px;margin:auto
+}
+.cell{
+  background:var(--c3);aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  font-size:2rem;font-weight:bold;color:var(--c2);border-radius:4px;
+  transition:background .3s,transform .2s,user-select:none
+}
+.cell.dragging{opacity:.5;transform:scale(1.05)}
+.cell.empty{background:transparent;color:transparent}
+.controls{
+  display:flex;gap:1rem;margin-top:1rem;align-items:center;justify-content:center
+}
+#message{
+  margin-top:.8rem;text-align:center;min-height:1.8rem;font-size:.95rem
+}
+.animate-bounce{
+  animation:bounce .5s ease-out
+}
+@keyframes bounce{
+  0%,20%,53%,80%,100%{transform:translateY(0)}
+  40%{transform:translateY(-30px)}
+  70%{transform:translateY(-15px)}
+}
+@media(max-width:550px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  header,p{font-size:.95rem}
+  .controls{flex-direction:column;width:100%}
+  button{width:100%;padding:.8rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>لعبة لغز المتحرك</h1>
+  <p>15 Puzzle - حولها لترتيب الأرقام من 1 إلى 15</p>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#home">الرئيسية</a></li>
+    <li><a href="#game">لعبة</a></li>
+    <li><a href="#highscores">القوائم</a></li>
+    <li><a href="#about">عن اللعبة</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="home" style="text-align:center;padding-top:4rem;">
+    <h2>مرحبًا بك</h2>
+    <p>لعبة لغز كلاسيكية 4×4. اضغط “ابدأ اللعبة” لترتيب الصناديق بواسطة السحب والإفلات.</p>
+    <div class="controls">
+      <button onclick="startGame()">ابدأ اللعبة</button>
+      <span id="message" style="margin-left:1rem;"></span>
+    </div>
+  </section>
+
+  <section id="game" style="padding:2rem 0;">
+    <h2>لعبة puzzle 4×4</h2>
+    <div class="grid" id="puzzle" role="grid" aria-label="لغز 15 مربع"></div>
+    <div class="controls">
+      <button onclick="restartGame()">إعادة الضبط</button>
+      <span id="moves" style="margin:0 2rem;">الحركات: 0</span>
+      <button onclick="shareScore()">مشاركة</button>
+    </div>
+    <div id="message"></div>
+  </section>
+
+  <section id="highscores">
+    <h2>القوائم العالية</h2>
+    <p style="font-size:1rem;text-align:center;margin-bottom:1rem;color:#555;">يحفظ المتصفح أعلى 5 درجات.</p>
+    <ol id="scoresList" style="padding-left:1.5rem; margin-top:1rem; max-height:200px; overflow-y:auto; list-style-type:decimal; direction:ltr; text-align:left;">
+      <!-- scores populated by JS -->
+    </ol>
+  </section>
+
+  <section id="about">
+    <h2>عن اللعبة</h2>
+    <p>لعبة لغز移动 (15 Puzzle) كلاسيكية، باستخدام JavaScript puro. اس...اسحب الصناديق لترتيب الأرقام من 1 إلى 15 مع الفراغ الأخير. درجاتك تُحفظ في localStorage. التصميم متجاوب وألوانه <strong>#1abc9c</strong>، <strong>#34495e</strong>، <strong>#ecf0f1</strong>، <strong>#e74c3c</strong>.</p>
+<p>تم تطويره من قبل مبرمج مستقل.</p>
+</section>
+</main>
+
+<footer>
+  <p>&copy; 2025 لعبة لغز المتحرك · جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+(function(){'use strict';
+  const cols=4,rows=4,cells=[...Array(cols*rows).keys()]; // 0..15
+  let moves=0, dragging=null;
+
+  function renderGrid(){
+    const container=document.getElementById('puzzle');
+    container.innerHTML='';
+    cells.forEach((c,i)=>{ // c=0..15, 0=empty
+      const cell=document.createElement('div');
+      cell.className='cell';
+      if(c===0){
+        cell.textContent='';
+        cell.dataset.empty='true';
+        cell.classList.add('empty');
+      }else{
+        cell.textContent=c;
+      }
+      cell.dataset.idx=i;
+      cell.addEventListener('dragstart',e=>{ dragging=c; e.dataTransfer.setData('text/plain',i); });
+      cell.addEventListener('dragover',e=>{ e.preventDefault(); });
+      cell.addEventListener('drop',e=>{
+        e.preventDefault();
+        if(dragging===null)return;
+        const emptyIdx=cells.findIndex(x=>x===0);
+        const r1=Math.floor(dragging/cols), c1=dragging%cols, r2=Math.floor(emptyIdx/cols), c2=emptyIdx%cols;
+        if(Math.abs(r1-r2)+Math.abs(c1-c2)===1){
+          [cells[dragging],cells[emptyIdx]]=[cells[emptyIdx],cells[dragging]];
+          moves++; updateMoves(); renderGrid(); checkWin();
+        }
+      });
+      cell.addEventListener('click',()=>move(dragging));
+      container.appendChild(cell);
+    });
+    updateMoves();
+    checkWin();
+  }
+
+  function move(idx){
+    const emptyIdx=cells.findIndex(x=>x===0);
+    const r1=Math.floor(idx/cols), c1=idx%cols, r2=Math.floor(emptyIdx/cols), c2=emptyIdx%cols;
+    if(Math.abs(r1-r2)+Math.abs(c1-c2)===1){
+      [cells[idx],cells[emptyIdx]]=[cells[emptyIdx],cells[idx]];
+      moves++; updateMoves(); renderGrid(); checkWin();
+    }
+  }
+
+  function updateMoves(){
+    document.getElementById('moves').textContent='الحركات: '+moves;
+  }
+
+  function checkWin(){
+    const win=cells.every((v,i)=>v===i||v===0);
+    const msg=document.getElementById('message');
+    if(win){ msg.textContent='مبروك! لقد فزت!'; msg.style.color='#27ae60'; }
+  }
+
+  function startGame(){ 
+    moves=0; 
+    cells=shuffleArray([...Array(16).keys()]); 
+    renderGrid(); 
+  }
+  function restartGame(){ startGame(); }
+
+  // simple shuffle
+  function shuffleArray(arr){
+    for(let i=arr.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    return arr;
+  }
+
+  // highscores from localStorage
+  function loadScores(){
+    const raw=localStorage.getItem('puzzleScores');
+    return raw? JSON.parse(raw) : [];
+  }
+  function saveScore(m){
+    let scores=loadScores();
+    scores.push(m);
+    scores.sort((a,b)=>b-a);
+    if(scores.length>5) scores.splice(5);
+    localStorage.setItem('puzzleScores',JSON.stringify(scores));
+    renderScores();
+  }
+  function renderScores(){
+    const list=document.getElementById('scoresList');
+    list.innerHTML='';
+    loadScores().forEach((s,i)=>{ const li=document.createElement('li'); li.textContent=i+1+'. '+s; list.appendChild(li); });
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{
+    renderScores();
+    cells=shuffleArray([...Array(16).keys()]);
+    renderGrid();
+  });
+
+  function shareScore(){
+    const text=' حصلت على '+document.getElementById('moves').textContent+'movements في لعبة اللغز 15 Puzzle!';
+    if(navigator.share){navigator.share({title:'15 Puzzle Score',text:text})}
+    else{alert('درجاتك: '+document.getElementById('moves').textContent);}}
+})();
+</script>
+</body>
+</html>
