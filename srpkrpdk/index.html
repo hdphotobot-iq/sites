@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة الألغاز</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+:root{
+  --c1:#1abc9c; --c2:#34495e; --c3:#ecf0f1; --c4:#e74c3c
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--c3);color:var(--c2);line-height:1.6}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+img{max-width:100%;height:auto}
+button{background:var(--c1);border:none;color:#fff;padding:0.6rem 1.2rem;border-radius:4px;cursor:pointer;font-family:inherit}
+button:hover{opacity:0.9}
+header{
+  background:linear-gradient(135deg,var(--c2),var(--c1));
+  color:#fff;padding:1rem 2rem;
+  position:fixed;width:100%;top:0;z-index:100
+}
+nav ul{display:flex;gap:1.5rem}
+nav a:hover{color:#fff;text-decoration:underline}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:8rem 1rem 2rem}
+.hero h1{font-size:2.5rem;margin-bottom:1rem;background:linear-gradient(to right,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;margin-bottom:2rem;max-width:600px;margin-left:auto;margin-right:auto}
+.section{padding:4rem 2rem;text-align:center}
+h2{font-size:2rem;margin-bottom:1rem;color:var(--c2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;max-width:1200px;margin:auto}
+.card{
+  background:#fff;border-radius:8px;padding:1.5rem;box-shadow:0 2px 6px rgba(0,0,0,0.1);
+  transition:transform 0.3s,box-shadow 0.3s
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+footer{
+  background:var(--c2);color:#fff;text-align:center;padding:2rem;
+  margin-top:2rem;font-size:0.9rem
+}
+@media(max-width:600px){
+  .nav ul{gap:1rem}
+  .hero h1{font-size:2rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <ul>
+      <li><a href="index.html">الرئيسية</a></li>
+      <li><a href="game.html">لعبة الألغاز</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>لعبة الألغاز</h1>
+    <p>اختبر ذكاءك وتمتع بوقتك مع لعبة السحب والإفلات الممتعة</p>
+    <button onclick="location.href='game.html'">العب الآن</button>
+  </div>
+</section>
+
+<section class="section" id="high-scores">
+  <h2>التصنيفات العالمية</h2>
+  <div class="grid">
+    <div class="card"><strong>اسمي</strong> <span>12,345 نقطة</span></div>
+    <div class="card"><strong>زائر</strong> <span>9,876 نقطة</span></div>
+    <div class="card"><strong>ضيف</strong> <span>7,543 نقطة</span></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>عن اللعبة</h2>
+  <p>لعبة سحب وإفلات بسيطة تجمع بين المرح والتحدي العقلي.	arrange القطع في أماكنها الصحيحة لجمع النقاط و كسر التصنيفات.</p>
+  <p>مميزات:<br>• تتبع النقاط عبر localStorage<br>• تصميم متجاوب<br>• رسوم متحركة ناعمة</p>
+</section>
+
+<footer>
+  <p>&copy; 2025 لعبة الألغاز | جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+  // Toggle menu for mobile
+  const nav = document.querySelector('nav ul');
+  const btn = document.createElement('button');
+  btn.textContent='القائمة';
+  btn.style.display='none';
+  btn.style.background='none';btn.style.color= '#fff';btn.style.border='none';btn.style.padding='0.5rem';
+  header.querySelector('nav').appendChild(btn);
+  btn.onclick = () => nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  if(window.innerWidth < 600) nav.style.display='none', header.querySelector('nav ul').prepend(btn);
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e){
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
